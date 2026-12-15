@@ -48,6 +48,8 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Défense ne rend plus d'énergie aux lanceurs de sorts.
 - Arbres de talents : 12 classes × 3 branches × 5 paliers (rangs 3-3-3-3-1, palier suivant ouvert à 3 points dans la branche). 1 point par niveau dès le niveau 2 (29 au niveau 30 pour 39 possibles). Réapprendre : 25 × niveau² pièces d'or.
 - Mage : nouveau sort Rayon ardent (niv. 3) ; Sage : Mot blessant ; Druide : Fouet de lianes.
+- Barrières de l'Abîme aux étages 13, 23, 33… (5 barrières en rotation) : 3 épreuves, d20 + caractéristique + maîtrise contre DD 12 + 0,27 × étage, 2 réussites requises ; 2 échecs = retour à la surface. Une barrière franchie reste ouverte pour ce héros.
+- Design (maquettes de l'utilisateur) : combat en scène (décor flou tiré de l'illustration ennemie, « Tour N », VS, journal parchemin à icônes, boutons sombres à icônes) ; inventaire en lignes (icône, badge de rareté, niveau, bouton à icône).
 - Combat : illustrations en grand format portrait, nom en surimpression, cible et danger soulignés. Pendant un combat, le menu permet de consulter, pas de lancer une autre activité.
 
 ## À revoir / prochaines étapes
@@ -55,6 +57,5 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Forge / amélioration d'objets (dépense d'or), objets uniques pour les gardiens ordinaires.
 - Écart entre classes : la simulation joue mal les capacités (ex. Rage) ; à améliorer avant de rééquilibrer les classes.
 - Export / import de sauvegarde.
-- Barrières de l'Abîme (curios bloquants à des étages fixes) : discutées, à faire.
 - Plafond 50 : prévoir un 6e palier ou plus de rangs dans les arbres (49 points).
 - Illustrations manquantes : squelette, orque, golem, manticore, jeune dragon, Sombrécaille, Chevalier sans visage, Écho d'Aurvandel, cadavre (curio).
