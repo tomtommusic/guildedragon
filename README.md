@@ -33,6 +33,7 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 ## Décisions prises
 - Sauvegarde v2 (clé guilde-dragon-v2) : les anciens héros ont été remis à zéro.
 - Genre du héros au choix (textes, race et classe accordés).
+- Création : achat de points D&D 5e (27 points, scores 8 à 15 avant la race, 14 coûte 7 et 15 coûte 9) au lieu des dés.
 - Caractéristiques : plafond 25 sans équipement ; tous les 4 niveaux, 2 points OU un don (12 dons). Plus de points à chaque niveau ni de points par la quête quotidienne.
 - Équipement : 10 emplacements (arme, main secondaire, tête, torse, mains, pieds, cape, amulette, 2 anneaux), 6 raretés (Commun, Magique, Rare, Épique, Légendaire, Unique), affixes selon le niveau d'objet, 8 pouvoirs légendaires. Armure lourde : DEX limitée à +1.
 - Abîme : téléportation au début de chaque tranche de 10 étages déjà ouverte ; chaque gardien majeur a 2 objets uniques formant une panoplie (bonus 2 pièces) ; 7 curios propres à l'Abîme, rares, sans doublon par descente.

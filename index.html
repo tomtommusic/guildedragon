@@ -427,7 +427,11 @@ const GU={aube:{n:"L'Ordre de l'Aube",d:"Chevaliers et prêtres jurés de proté
 
 /* --- héros --- */
 const roll6=()=>Array.from({length:6},()=>{const r=[d(1,6),d(1,6),d(1,6),d(1,6)].sort((a,b)=>a-b);return r[1]+r[2]+r[3]});
-function baseStats(rolls,cls,race){const s={},so=[...rolls].sort((a,b)=>b-a);CL[cls].pr.forEach((k,i)=>s[k]=so[i]+(RACES[race].b[k]||0));return s}
+/* achat de points (D&D 5e) : 27 points, scores de 8 à 15 avant la race */
+const PB_COST={8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9},PB_TOTAL=27,PB_STD=[15,14,13,12,10,8];
+const pbSpent=pb=>ST.reduce((t,k)=>t+PB_COST[pb[k]],0);
+const pbSuggest=cls=>{const o={};CL[cls].pr.forEach((k,i)=>o[k]=PB_STD[i]);return o};
+function baseStats(rolls,cls,race){if(!Array.isArray(rolls)){const s={};ST.forEach(k=>s[k]=rolls[k]+(RACES[race].b[k]||0));return s}const s={},so=[...rolls].sort((a,b)=>b-a);CL[cls].pr.forEach((k,i)=>s[k]=so[i]+(RACES[race].b[k]||0));return s}
 function eff(h){const s={...h.stats},f=heroFx(h);for(const[k,v]of Object.entries(f.st))s[k]=(s[k]||0)+v;return s}
 function maxHP(h){const c=CL[h.cls],m=mod(eff(h).con),f=heroFx(h);let x=Math.max(8,c.hd+6+m+(h.lvl-1)*Math.max(1,Math.floor(c.hd/2)+1+m))+f.pv+((h.feats||{}).robuste?2*h.lvl:0);if(f.sets.echo)x=Math.round(x*1.1);return x}
 function maxMP(h){return 3+2*h.lvl+Math.max(0,mod(eff(h)[CL[h.cls].main]))+heroFx(h).mp}
@@ -485,7 +489,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-15 11h30';
+const GAME_VERSION='2026-12-15 12h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -745,16 +749,18 @@ const POTS=[['min','Potion mineure','2d4+2'],['std','Potion de soins','4d4+4'],[
 const potRoll=k=>{const a={min:d(2,4)+2,std:d(4,4)+4,sup:d(8,4)+8}[k];return Math.round(a*(S.hero.race==='xiongmao'?1.25:1)*(1+heroFx(S.hero).pot/100))};
 const blasonPick=(g,c,ag,ac)=>`<div class="pick">${AV.map((x,i)=>`<button data-a="${ag}" data-v="${i}" aria-pressed="${i===g}" ${i===g?'class="main"':''} style="font-variant-emoji:text">${x}</button>`).join('')}</div><div class="pick" style="margin-top:6px">${AVC.map((x,i)=>`<button data-a="${ac}" data-v="${i}" aria-label="Couleur ${i+1}" aria-pressed="${i===c}" style="background:${x};color:#fff;${i===c?'outline:3px solid #1f5296;outline-offset:2px':''}">${i===c?'✓':''}</button>`).join('')}</div>`;
 V.creation=()=>{
- const st=baseStats(CR.rolls,CR.cls,CR.race);
+ CR.pb=CR.pb||pbSuggest(CR.cls);const st=baseStats(CR.pb,CR.cls,CR.race);
  return `<h2>Forge ton héros</h2><p class="dim">Comme à l'époque : un nom, un blason, une race, une classe, et les dés décident du reste.</p>
  <label for="cname"><b>Nom du personnage</b></label><input id="cname" maxlength="28" value="${esc(CR.name)}" placeholder="Ex. : Kaelen Ombrelune">
  <h3 style="margin-top:18px">Genre</h3><div class="row"><button data-a="csx" data-v="m" aria-pressed="${CR.sx!=='f'}" ${CR.sx!=='f'?'class="main"':''}>Masculin</button><button data-a="csx" data-v="f" aria-pressed="${CR.sx==='f'}" ${CR.sx==='f'?'class="main"':''}>Féminin</button><span class="small dim">Accorde les textes du jeu (« un guerrier », « une guerrière »).</span></div>
  <h3 style="margin-top:18px">Blason</h3><div class="row" style="align-items:flex-start;gap:16px">${avSvg({g:CR.g,c:CR.c},64)}<div style="flex:1"><div class="pick">${AV.map((g,i)=>`<button data-a="glyph" data-v="${i}" aria-pressed="${i===CR.g}" ${i===CR.g?'class="main"':''} style="font-variant-emoji:text">${g}</button>`).join('')}</div><div class="pick" style="margin-top:6px">${AVC.map((c,i)=>`<button data-a="col" data-v="${i}" aria-label="Couleur ${i+1}" aria-pressed="${i===CR.c}" style="background:${c};${i===CR.c?'outline:3px solid var(--gold)':''}">${i===CR.c?'✓':''}</button>`).join('')}</div></div></div>
  <h3 style="margin-top:18px">Race</h3><div class="grid">${Object.entries(RACES).map(([k,r])=>`<div class="card ${k===CR.race?'sel':''}"><b>${r.n}</b><div class="small dim">${r.d}</div><button data-a="race" data-v="${k}">${k===CR.race?'Choisie':'Choisir'}</button></div>`).join('')}</div>
  <h3 style="margin-top:18px">Classe</h3><div class="grid">${Object.entries(CL).map(([k,c])=>`<div class="card ${k===CR.cls?'sel':''}"><b>${c.n}</b> <span class="tag">d${c.hd} PV</span><div class="small dim">${c.d}<br>Capacités : ${c.ab.map(a=>a.n).join(', ')}</div><button data-a="cls" data-v="${k}">${k===CR.cls?'Choisie':'Choisir'}</button></div>`).join('')}</div>
- <h3 style="margin-top:18px">Caractéristiques</h3><p class="dim small">4d6, on garde les trois meilleurs. Les meilleurs jets vont aux caractéristiques clés de ta classe, puis les bonus de race s'ajoutent.</p>
- <div class="stats">${ST.map(k=>`<div><span>${STN[k]}</span><b>${st[k]}</b><span>${sg(mod(st[k]))}</span></div>`).join('')}</div>
- <div class="row" style="margin-top:14px"><button data-a="reroll">Relancer les dés</button><button class="main" data-a="create">S'éveiller</button><span id="cerr" class="small" style="color:#ff8f80"></span></div>`;
+ <h3 style="margin-top:18px">Caractéristiques</h3><p class="dim small">Achat de points, comme dans D&D 5e : chaque caractéristique part de 8 et monte jusqu'à 15. Tu as ${PB_TOTAL} points ; les scores élevés coûtent plus cher (14 coûte 7, 15 coûte 9). Les bonus de race s'ajoutent ensuite.</p>
+ <div class="codex" style="margin:8px 0"><span class="cx">[ CODEX ]</span> Points restants : <b>${PB_TOTAL-pbSpent(CR.pb)}</b> / ${PB_TOTAL}</div>
+ <div class="stats">${ST.map(k=>{const v=CR.pb[k],rb=RACES[CR.race].b[k]||0,nx=PB_COST[v+1]!==undefined?PB_COST[v+1]-PB_COST[v]:null;return `<div><span>${STN[k]}${CL[CR.cls].main===k?' ★':''}</span><b>${st[k]}</b><span>${sg(mod(st[k]))}</span><div class="small dim" style="margin-top:2px">achat ${v}${rb?` · race ${sg(rb)}`:''}</div><div class="row" style="gap:4px;justify-content:center;margin-top:4px"><button data-a="pb" data-v="${k}:-1" ${v<=8?'disabled':''} aria-label="Retirer un point en ${STN[k]}" style="min-height:34px;padding:2px 10px">−</button><button data-a="pb" data-v="${k}:1" ${nx===null||nx>PB_TOTAL-pbSpent(CR.pb)?'disabled':''} aria-label="Ajouter un point en ${STN[k]}" title="${nx===null?'Maximum 15':'Coûte '+nx+' point'+(nx>1?'s':'')}" style="min-height:34px;padding:2px 10px">+</button></div></div>`}).join('')}</div>
+ <p class="small dim" style="margin:6px 0 0">★ caractéristique principale de ta classe.</p>
+ <div class="row" style="margin-top:14px"><button data-a="pbsug">Répartition conseillée pour ma classe</button><button data-a="pbraz">Tout remettre à 8</button><button class="main" data-a="create">S'éveiller</button><span id="cerr" class="small" style="color:#ff8f80"></span></div>`;
 };
 V.accueil=()=>{
  const h=S.hero;if(!h)return V.creation();
@@ -1021,9 +1027,10 @@ const H={
  mnav:v=>{mMore=false;H.nav(v)},
  mmore:()=>{mMore=!mMore;render()},
  nav:v=>{if(v==='taverne')S.board=S.board||'taverne';draft='';go(v)},
- glyph:v=>{CR.g=+v;render()},col:v=>{CR.c=+v;render()},race:v=>{CR.race=v;render()},cls:v=>{CR.cls=v;render()},reroll:()=>{CR.rolls=roll6();render()},
+ glyph:v=>{CR.g=+v;render()},col:v=>{CR.c=+v;render()},race:v=>{CR.race=v;render()},cls:v=>{CR.cls=v;if(!CR.pbT)CR.pb=pbSuggest(v);render()},
+ pb:v=>{const[k,dd]=v.split(':'),n=CR.pb[k]+(+dd);if(n<8||n>15)return;const t={...CR.pb,[k]:n};if(pbSpent(t)>PB_TOTAL)return;CR.pb=t;CR.pbT=1;render()},pbsug:()=>{CR.pb=pbSuggest(CR.cls);CR.pbT=0;render()},pbraz:()=>{CR.pb=Object.fromEntries(ST.map(k=>[k,8]));CR.pbT=1;render()},
  create:()=>{const n=CR.name.trim();if(n.length<2){$('#cerr').textContent='Donne un nom à ton héros (2 lettres minimum).';return}if(S.npcs.some(x=>x.name.toLowerCase()===n.toLowerCase())){$('#cerr').textContent='Ce nom est déjà pris par un autre aventurier.';return}
-  S.hero=newHero(n,CR.race,CR.cls,{g:CR.g,c:CR.c},CR.rolls,CR.sx);news(`${n}, ${raceN(S.hero).toLowerCase()} ${clsN(S.hero).toLowerCase()} de rang E, s'inscrit au Bureau des Éveillés.`);S.seen=1;save();go('accueil')},
+  if(pbSpent(CR.pb)>PB_TOTAL)return;S.hero=newHero(n,CR.race,CR.cls,{g:CR.g,c:CR.c},{...CR.pb},CR.sx);news(`${n}, ${raceN(S.hero).toLowerCase()} ${clsN(S.hero).toLowerCase()} de rang E, s'inscrit au Bureau des Éveillés.`);S.seen=1;save();go('accueil')},
  equip:(v,b)=>{const h=S.hero,i=h.inv.findIndex(x=>x.id==v),it=h.inv[i];if(!it)return;const sl=it.slot==='anneau'?(b&&b.dataset.s)||(!h.eq.anneau?'anneau':!h.eq.anneau2?'anneau2':'anneau'):it.slot;const ohp=maxHP(h);h.inv.splice(i,1);if(h.eq[sl])h.inv.push(h.eq[sl]);h.eq[sl]=it;h.hp=Math.min(maxHP(h),Math.max(1,h.hp+maxHP(h)-ohp));h.mp=Math.min(h.mp,maxMP(h));save();render()},
  feat:v=>{const h=S.hero;h.feats=h.feats||{};if((h.pts||0)<2||h.feats[v]||!FEATS[v])return;const ohp=maxHP(h);h.feats[v]=1;h.pts-=2;h.hp+=Math.max(0,maxHP(h)-ohp);addAct('lvl',`Nouveau don : ${FEATS[v][0]}`,FEATS[v][1]);save();render()},
  unequip:v=>{const h=S.hero;if(!h.eq[v])return;h.inv.push(h.eq[v]);delete h.eq[v];h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h));save();render()},
