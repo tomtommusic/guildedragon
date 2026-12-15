@@ -1802,12 +1802,14 @@ function mnavHtml(){
  return `${mMore?`<div class="msheet"><div class="msh">Toutes les sections</div>${NAV.map(([k,l])=>`<button data-a="mnav" data-v="${k}" class="${mOnNav(k)?'on':''}">${svgI(IC[k],'ico')}<span>${l}</span></button>`).join('')}</div>`:''}<nav class="mbar">${b('accueil','Accueil')}${b('aventure','Quêtes')}${b('donjons','Brèches')}${b('fiche','Inventaire')}<button data-a="mmore" class="${mMore||more?'on':''}"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>${mMore?'Fermer':'Plus'}</span></button></nav>`;
 }
 function render(){
+ const _y=window.scrollY,_same=render._v===view;if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))document.activeElement.blur();
  if(!S.hero&&view!=='creation'&&view!=='intro')view=S.seen?'accueil':'intro';
  $('#side').innerHTML=side();const m=$('#main');m.innerHTML=(C&&!C.over&&view!=='combat'?`<div class="codex" style="margin-bottom:14px;border-color:#ff6b5c"><span class="cx">[ CODEX ]</span> Un combat est en cours. Tu peux consulter tes menus, mais rien d'autre tant qu'il n'est pas terminé. <button class="main" data-a="nav" data-v="combat" style="margin-left:8px;min-height:34px">Retourner au combat</button></div>`:'')+(V[view]||V.accueil)();m.classList.toggle('dash',view==='accueil'&&!!S.hero);
  $('#acts').innerHTML=actsHtml();$('#chip').innerHTML=S.hero?`<svg viewBox="0 0 24 24" width="22" height="22" fill="#e9dcc0" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z"/></svg><span>${esc(S.hero.name)}</span>`:'';
  const fc=view==='combat'&&C&&!C.over;document.body.classList.toggle('incombat',!!fc);document.body.classList.toggle('cview',view==='combat');m.classList.toggle('vcombat',view==='combat');
  $('#mnav').innerHTML=S.hero&&!fc&&view!=='creation'&&view!=='intro'?mnavHtml():'';
  const l=$('#log');if(l){try{const lh=+localStorage.getItem('gdd-logh');if(lh>=140)l.style.setProperty('--logh',lh+'px')}catch(e){}l.scrollTop=l.scrollHeight;if(window.ResizeObserver&&matchMedia('(min-width:901px)').matches){new ResizeObserver(en=>{const hh=Math.round(en[0].target.getBoundingClientRect().height);if(hh>=140)try{localStorage.setItem('gdd-logh',hh)}catch(e){}}).observe(l)}}if(C){C.shake=null;C.alarm=0}musSync();
+ if(_same&&Math.abs(window.scrollY-_y)>1)window.scrollTo(0,_y);render._v=view;
 }
 function go(v){view=v;render();window.scrollTo({top:Math.min(window.scrollY,$('.wrap').offsetTop)})}
 
