@@ -84,6 +84,27 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
 .pcvp:active{cursor:grabbing}
 .pcvp img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none}
 .pcgrid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fff3 1px,transparent 1px) 0 33.33%/100% 33.33%,linear-gradient(90deg,#fff3 1px,transparent 1px) 33.33% 0/33.33% 100%}
+
+/* ---- Combat sur ordinateur : journal et actions côte à côte, journal redimensionnable ---- */
+@media(min-width:901px){
+ body.cview .wrap{grid-template-columns:220px minmax(0,1fr)}
+ body.cview #acts{display:none}
+ #main.vcombat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:0 14px;align-items:start}
+ #main.vcombat>details,#main.vcombat>.fight,#main.vcombat>.alert{grid-column:1/-1}
+ #main.vcombat>.alert{margin:0 0 10px}
+ #main.vcombat>.log{grid-column:1;grid-row:span 2;resize:vertical;min-height:140px;max-height:85vh;height:var(--logh,300px)}
+ #main.vcombat>.acts{grid-column:2;margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+ #main.vcombat>.acts>button{min-width:0;margin:0}
+ #main.vcombat>.acts>button.main:first-child{grid-column:1/-1}
+ #main.vcombat>.acts>div{grid-column:1/-1}
+ .logtip{grid-column:1;font-size:13px;color:var(--dim);margin:2px 0 0}
+}
+@media(min-width:901px) and (max-height:900px){
+ header{min-height:110px}
+ .fight{margin-bottom:8px}
+ .fight .monimg{height:96px!important}
+ .fight .card{padding:10px 12px}
+}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -489,7 +510,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-15 12h00';
+const GAME_VERSION='2026-12-15 12h40';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -521,7 +542,7 @@ function startFight(enemy,o){
  if(o.kind==='pvp'){a.hp=a.maxhp;a.mp=a.maxmp}
  if(o.intro)hist(o.intro);hist(`Combat (${o.kind}) contre ${foes.map(f=>`${f.name} niv. ${f.lvl}, ${f.hp} PV, CA ${f.ca}`).join(' ; ')} — héros ${a.hp}/${a.maxhp} PV`);
  if(o.intro)clog(o.intro,foes.some(f=>f.boss)?'bossin':'sys');
- view='combat';
+ view='combat';setTimeout(()=>{const m=$('#main');if(m&&m.getBoundingClientRect().top<0||window.scrollY<($('.wrap')||{offsetTop:0}).offsetTop-20)window.scrollTo({top:$('.wrap').offsetTop-4,behavior:'smooth'})},30);
  if(o.first){clog(`${N(a)} prend l'initiative par surprise !`,'sys');render();return}
  const ia=d(1,20)+mod(a.st.dex)+(a.fx?a.fx.init:0),ib=Math.max(...foes.map(e=>d(1,20)+(e.st?mod(e.st.dex):Math.floor(e.lvl/3))));
  clog(`Initiative : ${esc(a.name)} ${ia} — ${foes.length>1?'les ennemis':esc(foes[0].name)} ${ib}.`,'sys');
@@ -926,9 +947,9 @@ function render(){
  if(!S.hero&&view!=='creation'&&view!=='intro')view=S.seen?'accueil':'intro';
  $('#side').innerHTML=side();const m=$('#main');m.innerHTML=(V[view]||V.accueil)();m.classList.toggle('dash',view==='accueil'&&!!S.hero);
  $('#acts').innerHTML=actsHtml();$('#chip').innerHTML=S.hero?`<svg viewBox="0 0 24 24" width="22" height="22" fill="#e9dcc0" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z"/></svg><span>${esc(S.hero.name)}</span>`:'';
- const fc=view==='combat'&&C&&!C.over;document.body.classList.toggle('incombat',!!fc);m.classList.toggle('vcombat',view==='combat');
+ const fc=view==='combat'&&C&&!C.over;document.body.classList.toggle('incombat',!!fc);document.body.classList.toggle('cview',view==='combat');m.classList.toggle('vcombat',view==='combat');
  $('#mnav').innerHTML=S.hero&&!fc&&view!=='creation'&&view!=='intro'?mnavHtml():'';
- const l=$('#log');if(l)l.scrollTop=l.scrollHeight;if(C){C.shake=null;C.alarm=0}musSync();
+ const l=$('#log');if(l){try{const lh=+localStorage.getItem('gdd-logh');if(lh>=140)l.style.setProperty('--logh',lh+'px')}catch(e){}l.scrollTop=l.scrollHeight;if(window.ResizeObserver&&matchMedia('(min-width:901px)').matches){new ResizeObserver(en=>{const hh=Math.round(en[0].target.getBoundingClientRect().height);if(hh>=140)try{localStorage.setItem('gdd-logh',hh)}catch(e){}}).observe(l)}}if(C){C.shake=null;C.alarm=0}musSync();
 }
 function go(v){view=v;render();window.scrollTo({top:Math.min(window.scrollY,$('.wrap').offsetTop)})}
 
