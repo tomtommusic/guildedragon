@@ -88,8 +88,8 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
 
 /* ---- Combat sur ordinateur : journal et actions côte à côte, journal redimensionnable ---- */
 @media(min-width:901px){
- body.cview .wrap{grid-template-columns:220px minmax(0,1fr)}
- body.cview #acts{display:none}
+ body.cview .wrap{grid-template-columns:minmax(0,1fr);padding-left:16px}
+ body.cview #acts,body.cview #side{display:none}
  #main.vcombat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:0 14px;align-items:start;align-content:start}
  #main.vcombat>details{grid-column:1/-1;grid-row:1}
  #main.vcombat>.fight{grid-column:1/-1;grid-row:2}
@@ -103,8 +103,8 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
  #main.vcombat .cside>.acts>div{grid-column:1/-1}
  #main.vcombat .cside>.acts>div h3{margin:0 0 4px}
  .logtip{grid-column:1;font-size:13px;color:var(--dim);margin:2px 0 0}
- .fight .hcard .cbars{display:none}
- #main.vcombat>.fight{grid-template-columns:minmax(200px,.7fr) auto minmax(0,2fr)!important}
+ 
+ #main.vcombat>.fight{grid-template-columns:minmax(240px,.8fr) auto minmax(0,2fr)!important}
  #main.vcombat .fight .foes{grid-template-columns:repeat(auto-fill,minmax(220px,270px))!important}
  .fight .hcard .card{padding:10px 12px}
 }
@@ -519,7 +519,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-15 13h30';
+const GAME_VERSION='2026-12-15 13h40';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
