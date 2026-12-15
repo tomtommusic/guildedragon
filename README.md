@@ -31,16 +31,18 @@ monHp .04 · monAtk 3 · monDb 2 · monCa 5 · bossHp 1.65 (−0.08 par rang) ·
 abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · curios 20 % · brèches scellées 3 % (PV ×2.9).
 
 ## Décisions prises
+- Courbe d'XP : combats par niveau ≈ 4 + niv + 0,06·niv² (≈ 165 brèches jusqu'au niv. 30, ≈ 590 jusqu'au niv. 50). Gardiens ×2,5. XP plafonnée à niv. héros + 3 ; −20 % par niveau quand l'ennemi a 2 niveaux ou plus de moins.
+- Barbare : CA = meilleur entre l'armure et la CON (plus d'addition). Défense et sauvegarde ne se cumulent plus.
 - Arène : pas d'XP. Frappe téméraire : +1d4, −1 CA pour un tour.
 - Attaques spéciales des boss : alerte visible, mais sans conseil ni dégâts annoncés.
 - Abîme : point de passage tous les 10 étages ; gardien tous les 5, gardien majeur tous les 10.
 - Version mobile (≤ 700 px) : navigation en bas, combat empilé ; l'ordinateur reste inchangé.
 
 ## À revoir / prochaines étapes
-- L'XP des gardiens semble un peu généreuse (idée : ×2,5 au lieu de ×4).
 - Plafond au niveau 50, courbe d'XP qui s'accélère, capacités aux niveaux 15, 25 et 40.
 - Fin de jeu axée sur l'équipement : affixes, pièces de classe, panoplies, forge.
 - Boss uniques de l'Abîme, étages-énigmes, curios sans doublon.
-- Écart entre classes : mage, nécromancien, sage et barbare trop faibles.
+- Écart entre classes : la simulation joue mal les capacités (ex. Rage) ; à améliorer avant de rééquilibrer les classes.
+- Points de caractéristique : une seule stat peut monter à 30 (CA très élevée en fin de jeu) ; à revoir.
 - Export / import de sauvegarde.
 - Illustrations manquantes : squelette, orque, gnoll, ogre, golem, manticore, jeune dragon, Sombrécaille, Chevalier sans visage, Écho d'Aurvandel, cadavre (curio).
