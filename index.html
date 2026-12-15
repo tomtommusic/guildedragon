@@ -248,43 +248,62 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
 @media(max-width:700px){.irow{grid-template-columns:48px minmax(0,1fr);gap:8px 10px;padding:8px 10px}.iico{width:46px;height:46px}.iico svg{width:26px;height:26px}.iqty{grid-column:1;justify-self:start;font-size:13px;padding:2px 8px}.iact{grid-column:2}.ihead h2{font-size:26px}.inm b{font-size:16px}}
 
 /* ===== arbre de compétences : habillage gothique ===== */
-.skwin{margin-top:22px;background:radial-gradient(ellipse at 50% 0%,#2a1f17,#0f0b08 70%);border:3px solid #5a4630;outline:1px solid #b8862f;outline-offset:-7px;border-radius:6px;padding:16px;color:#e9dcc0;box-shadow:0 8px 24px #0008,inset 0 0 40px #000}
-.skhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.skhead h3{margin:0;font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;letter-spacing:.08em;font-size:30px;color:#e9c77a;text-shadow:0 2px 0 #000,0 0 12px #e9b54e44;padding:6px 18px;border:1px solid #6b5333;background:linear-gradient(#2b2017,#17110c)}
-.skcx{flex:1;min-width:240px;font-size:14px;line-height:1.45;padding:8px 12px;border:1px solid #6b5333;background:#120d09;color:#d8c9a6}
+.skwin{margin-top:22px;position:relative;background:radial-gradient(ellipse at 50% 0%,#2b211a,#0d0a08 75%);border:4px solid #3e3226;box-shadow:0 0 0 1px #b8862f,0 0 0 5px #1a140f,0 0 0 6px #6b5333,0 10px 30px #000a,inset 0 0 60px #000;border-radius:4px;padding:18px;color:#e9dcc0}
+.skwin::before,.skwin::after{content:'✥';position:absolute;top:6px;color:#8c6a3a;font-size:22px;text-shadow:0 0 6px #000}
+.skwin::before{left:10px}.skwin::after{right:10px}
+.skhead{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap;margin-bottom:14px}
+.skplaque{display:flex;align-items:center;gap:12px;padding:8px 22px;border:2px solid #6b5333;outline:1px solid #2a2018;outline-offset:3px;background:linear-gradient(#2e241b,#15100c);box-shadow:inset 0 0 18px #000}
+.skplaque h3{margin:0;font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;letter-spacing:.1em;font-size:32px;color:#e3c27a;text-shadow:0 2px 0 #000,0 0 14px #e9b54e55;white-space:nowrap}
+.skorn{color:#a8845a;font-size:24px}
+.skcx{flex:1;min-width:240px;font-size:14px;line-height:1.5;padding:10px 14px;border:1px solid #6b5333;background:#100c09;color:#d8c9a6;box-shadow:inset 0 0 12px #000}
 .sktabs{display:none}
-.skbody{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px}
+.skbody{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}
 .skcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.skcol{border:1px solid #5a4630;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 55%,#120c08) 0,#16100b 110px,#120d09);border-radius:4px;padding:8px;box-shadow:inset 0 0 18px #000}
-.skth{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;border-bottom:1px solid #6b5333;color:#e9c77a}
-.skth b{font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.04em;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
-.skth span{border:1px solid #8c5d17;background:#0d0906;padding:1px 8px;font-weight:700;color:#f2c55a}
-.skgrid{position:relative;height:500px;margin-top:6px}
+.skcol{position:relative;border:2px solid #3e3226;outline:1px solid #6b5333;outline-offset:-5px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--tc) 85%,#000) 0,color-mix(in srgb,var(--tc) 45%,#0d0a08) 45%,#0e0b08 100%);border-radius:3px;padding:10px 8px;box-shadow:inset 0 0 30px #000}
+.skth{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 4px 10px;margin-bottom:4px;border-bottom:1px solid #6b5333;box-shadow:0 1px 0 #000;text-align:center}.skth .skpt{position:absolute;right:0;top:0}
+.skem{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:#f1d79c;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 70%,#fff 10%),#120c08 75%);box-shadow:0 0 14px color-mix(in srgb,var(--tc) 80%,#000),inset 0 0 8px #000;border:1px solid #8c6a3a}
+.skth b{min-width:0;font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.05em;font-size:20px;color:#ecd39a;text-shadow:0 2px 2px #000;overflow-wrap:anywhere;line-height:1.1}
+.skpt{flex:none;min-width:30px;text-align:center;border:1px solid #8c6a3a;background:#0b0806;padding:2px 8px;font-weight:700;color:#f2c55a;font-size:16px}
+.skgrid{position:relative;height:600px}
 .skarr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.skarr line{stroke:#5a5048;stroke-width:6;vector-effect:non-scaling-stroke}
-.skarr circle{fill:#5a5048}
-.sktile{position:absolute;transform:translate(-50%,-50%);width:60px;height:60px;min-height:0!important;padding:0!important;display:grid;place-items:center;border-radius:3px!important;background:linear-gradient(#4a3524,#2a1d12)!important;border:2px solid #7a5a32!important;color:#a8916c;box-shadow:inset 0 0 0 2px #00000088,0 3px 6px #000c;cursor:pointer;margin:0!important}
-.sktile .skn{position:absolute;right:-14px;bottom:-6px;min-width:22px;height:22px;line-height:20px;background:#0d0906;border:1px solid #8a7a60;color:#f3e9d8;font-size:13px;font-weight:700;text-align:center}
-.sktile .sklv{position:absolute;left:-6px;top:-8px;font-size:10px;color:#a8916c;background:#0d0906;border:1px solid #4a3a26;padding:0 3px;line-height:14px}
-.sktile.skhas{color:#f6dc9a;background:linear-gradient(#7a5530,#3a2614)!important;border-color:#c9a25a!important}
-.sktile.sklock{filter:grayscale(1) brightness(.6)}
-.sktile.skcan{border-color:#e9b54e!important;box-shadow:inset 0 0 0 2px #00000088,0 0 10px #e9b54e99}
-.sktile.sksel{outline:3px solid #f2c55a;outline-offset:3px}
-.skdet{border:1px solid #6b5333;background:linear-gradient(#1b140e,#110c08);padding:14px;text-align:center;box-shadow:inset 0 0 16px #000;align-self:start;position:sticky;top:10px}
-.skdi{width:72px;height:72px;margin:0 auto 8px;display:grid;place-items:center;border:2px solid #c9a25a;background:radial-gradient(#7a3a1a,#2a1408);color:#f6dc9a;box-shadow:0 0 16px #e9b54e44}
-.skdet h4{margin:0;font-family:Georgia,serif;font-size:22px;color:#e9c77a}
-.skrk{font-size:13px;color:#c9b896;margin:2px 0 8px}
-.skdet p{font-size:14px;margin:6px 0;color:#e0d2b4}
-.skln{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;border-top:1px dotted #4a3a26;padding:5px 0;text-align:left}
-.skln span{color:#a8916c}.skln b{color:#f3e9d8;text-align:right}
-.sksyn{font-size:13px;text-align:left;border:1px solid #3a2e22;padding:6px 8px;margin:8px 0;background:#0d0906}.sksyn b{color:#e9c77a}.sksyn span{color:#a8916c}
-.skwarn{color:#ff9b8f!important;font-weight:700}
-.skbtn{width:100%;margin-top:10px;background:linear-gradient(#7a2216,#3a0d08)!important;color:#f3e3bf!important;border:1px solid #c9a25a!important;font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.08em;font-size:18px}
+.skarr line{stroke:#7a6a58;stroke-width:5;vector-effect:non-scaling-stroke}
+.skarr polygon{fill:#7a6a58}
+.sktile{position:absolute;transform:translate(-50%,-50%);width:56px;height:56px;min-height:0!important;padding:0!important;display:block;border-radius:2px!important;background:transparent!important;border:0!important;margin:0!important;cursor:pointer;box-shadow:none}
+.sktile .skic{position:absolute;inset:0;display:grid;place-items:center;border-radius:2px;background:linear-gradient(145deg,#5a4430,#24180f);border:2px solid #7a5a32;outline:1px solid #000;color:#9a8566;box-shadow:inset 0 0 0 2px #00000080,inset 0 -10px 16px #00000066,0 4px 8px #000}
+.sktile .skn{position:absolute;right:-16px;bottom:-4px;min-width:30px;height:20px;line-height:18px;background:#0b0806;border:1px solid #8a7a60;color:#f3e9d8;font-size:11.5px;font-weight:700;text-align:center;padding:0 3px}
+.sktile .sklv{position:absolute;left:-7px;top:-8px;font-size:10px;color:#c9b896;background:#0b0806;border:1px solid #4a3a26;padding:0 3px;line-height:14px}
+.sktile .sklb{position:absolute;left:50%;top:62px;transform:translateX(-50%);width:max-content;max-width:96px;background:#0b0806d9;padding:1px 4px;border-radius:2px;font-size:11.5px;line-height:1.15;color:#d8c9a6;text-align:center;font-family:Georgia,serif;text-shadow:0 1px 2px #000;pointer-events:none}
+.sktile.skhas .skic{color:#ffe3a0;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--tc) 85%,#f2a54a 25%),#24150c);border-color:#d0a65c}
+.sktile.skhas .sklb{color:#f3e2b5}
+.sktile.sklock .skic{filter:grayscale(1) brightness(.55)}.sktile.sklock .sklb{color:#7a6c58}
+.sktile.skcan .skic{border-color:#f2c55a;box-shadow:inset 0 0 0 2px #00000080,0 0 12px #e9b54ecc}
+.sktile.sksel .skic{outline:3px solid #f2c55a;outline-offset:3px}
+.skdet{position:sticky;top:10px;align-self:start;border:2px solid #3e3226;outline:1px solid #6b5333;outline-offset:-5px;background:linear-gradient(#1b140f,#0e0a07);padding:16px 14px;text-align:center;box-shadow:inset 0 0 22px #000}
+.skdi{width:84px;height:84px;margin:4px auto 10px;display:grid;place-items:center;border:2px solid #c9a25a;outline:1px solid #000;outline-offset:2px;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 90%,#f2a54a 20%),#1a0d07 80%);color:#ffe3a0;box-shadow:0 0 20px color-mix(in srgb,var(--tc) 90%,#000)}
+.skdet h4{margin:0;font-family:Georgia,serif;font-size:25px;color:#ecd39a;text-shadow:0 2px 2px #000}
+.skrk{font-size:15px;color:#d8c9a6;margin:2px 0 6px;font-family:Georgia,serif}
+.skdiv{height:1px;margin:10px 18px;background:linear-gradient(90deg,transparent,#8c6a3a,transparent);position:relative}
+.skdiv::after{content:'◆';position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:10px;color:#8c6a3a}
+.skdet p{font-size:14.5px;margin:4px 0;color:#e6d8ba;line-height:1.4}
+.skdet .sksub{margin-top:10px;color:#b8a582;font-size:13.5px;text-align:left}
+.skdet .skval{color:#f3e9d8;font-weight:700;text-align:left;margin-top:0}
+.sksyn{font-size:13px;text-align:left;border:1px solid #3a2e22;padding:6px 8px;margin:10px 0;background:#0b0806}.sksyn b{color:#e3c27a}.sksyn span{color:#a8916c}
+.skreq{margin:12px 0 4px;padding:8px;border:1px solid #3a2e22;background:#0b0806;font-family:Georgia,serif}.skreq span{display:block;color:#b8a582;font-size:14px}.skreq b{font-size:26px;color:#e0453a;text-shadow:0 0 8px #e0453a66}
+.skwarn{color:#ff9b8f!important;font-weight:700;font-size:13.5px!important}
+.skbtn{width:100%;margin-top:10px;min-height:46px;background:linear-gradient(#8a2418,#3a0c07)!important;color:#f3e3bf!important;border:2px solid #c9a25a!important;outline:1px solid #000;font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.1em;font-size:19px;box-shadow:inset 0 0 10px #000,0 0 10px #8a241866}
+.skbtn span{display:inline-block;margin-right:8px;color:#f2c55a}
 .skbtn[disabled]{opacity:.4}
-.skfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;border:1px solid #5a4630;background:#0d0906;color:#d8c9a6;font-size:15px}
-.skfoot button{min-height:34px;background:#2a1d12;color:#f3e9d8;border-color:#8c5d17}
-@media(max-width:1180px){.skbody{grid-template-columns:1fr}.skdet{position:static}}
-@media(max-width:700px){.sktabs{display:flex;gap:4px;margin-bottom:8px}.sktabs button{flex:1;background:#1a120c;color:#d8c9a6;border-color:#5a4630;min-height:38px}.sktabs button.on{background:color-mix(in srgb,var(--tc) 70%,#120c08);color:#f6dc9a;border-color:#c9a25a}.skcols{grid-template-columns:1fr}.skcol{display:none}.skcol.skon{display:block}.skgrid{height:460px;margin:6px 24px}.skhead h3{font-size:22px}}
+.skfoot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:14px;padding:10px 14px;border:2px solid #3e3226;outline:1px solid #6b5333;outline-offset:-5px;background:linear-gradient(#17120d,#0b0806);color:#d8c9a6}
+.skmid{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-family:Georgia,serif;font-size:17px}.skmid b{color:#f2c55a;font-size:22px}
+.skmid button{min-height:36px;background:#2a1d12;color:#f3e9d8;border-color:#8c5d17}
+.skorb{position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;border:3px solid #6b5333;box-shadow:0 0 0 2px #000,inset 0 0 18px #000,0 0 14px #000;background:#0b0806}
+.skorb i{position:absolute;left:0;right:0;bottom:0;display:block}
+.skred i{background:radial-gradient(circle at 35% 30%,#ff7a6a,#b3121b 45%,#4a0306)}
+.skblue i{background:radial-gradient(circle at 35% 30%,#8fb6ff,#1f4fc0 45%,#061a4a)}
+.skorb::after{content:'';position:absolute;left:18%;top:10%;width:35%;height:22%;border-radius:50%;background:#ffffff40;filter:blur(2px)}
+.skorb span{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;font-size:15px;line-height:1}.skorb small{font-size:11px;opacity:.85}
+@media(max-width:1250px){.skbody{grid-template-columns:1fr}.skdet{position:static}}
+@media(max-width:700px){.skplaque h3{font-size:22px;white-space:normal}.skplaque{padding:6px 12px}.sktabs{display:flex;gap:4px;margin-bottom:8px}.sktabs button{flex:1;background:#1a120c;color:#d8c9a6;border-color:#5a4630;min-height:40px;font-family:Georgia,serif}.sktabs button.on{background:color-mix(in srgb,var(--tc) 75%,#120c08);color:#f6dc9a;border-color:#c9a25a}.skcols{grid-template-columns:1fr}.skcol{display:none}.skcol.skon{display:block}.skgrid{margin:0 26px}.skorb{width:62px;height:62px}.skmid{font-size:15px}.skwin{padding:12px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -441,7 +460,9 @@ function swing(u,t,c,o={}){
  if(o.extra){const x=d(o.extra[0]*(crit?2:1),o.extra[1]);dmg+=x;parts.push(`${o.ab||'technique'} +${x}`)}
  if(u.bf.die){const x=d(1,u.bf.die);dmg+=x;parts.push(`${u.bf.dsrc||'bonus'} +${x}`)}
  {const k=o.abk||o.ab,x=k?tdb(u,k):0;if(x){dmg+=x;parts.push(`talents +${x}`)}}
- if(u.dm)dmg=Math.round(dmg*u.dm);const [mu,mn]=dmult(t,o.dtype,c);if(mu!==1)dmg=Math.round(dmg*mu);if(t.bf.def){dmg=Math.ceil(dmg/2);parts.push('défense ½')}if(u.fx){if(u.fx.pow.premier&&!u.bf.p1){const x=d(2,6);dmg+=x;u.bf.p1=1;parts.push(`Premier sang +${x}`)}if(u.fx.pow.fureur&&u.bf.kills){const x=Math.min(3,u.bf.kills);dmg+=x;parts.push(`Fureur +${x}`)}}if(t.fx&&t.fx.dr){dmg-=t.fx.dr;parts.push(`armure −${t.fx.dr}`)}dmg=Math.max(1,dmg);t.hp=Math.max(0,t.hp-dmg);if(crit)c.shake=t;
+ if(o.add){dmg+=o.add;parts.push(`${o.ab||'technique'} +${o.add}`)}
+ if(o.mul&&o.mul!==1){dmg=Math.round(dmg*o.mul);parts.push(`synergies +${Math.round((o.mul-1)*100)} %`)}
+ if(u.dm)dmg=Math.round(dmg*u.dm);const [mu,mn]=dmult(t,o.dtype,c);if(mu!==1)dmg=Math.round(dmg*mu);if(t.bf.def){dmg=Math.ceil(dmg/2);parts.push('défense ½')}if(u.fx){if(u.fx.pow.premier&&!u.bf.p1){const x=d(2,6);dmg+=x;u.bf.p1=1;parts.push(`Premier sang +${x}`)}if(u.fx.pow.fureur&&u.bf.kills){const x=Math.min(3,u.bf.kills);dmg+=x;parts.push(`Fureur +${x}`)}}if(t.fx&&t.fx.dr){dmg-=t.fx.dr;parts.push(`armure −${t.fx.dr}`)}if(t.bf&&t.bf.dr){dmg-=t.bf.dr;parts.push(`rage −${t.bf.dr}`)}dmg=Math.max(1,dmg);t.hp=Math.max(0,t.hp-dmg);if(crit)c.shake=t;
  c.log(txt+` <span class="c-${crit?'c':'h'}${side}">${crit?'<b>COUP CRITIQUE !</b> '+pick(CRITT):pick(HITT)} ${dg(dmg)}</span> <span class="dim small">(${parts.join(' · ')})</span>.${mn}`,'hit');killed(t,c);heroAfter(u,t,c,dmg,o);return true;
 }
 const SPF={'Hache tournoyante':'fait tournoyer sa hache dans un cercle mortel','Rayon nécrotique':'pointe son sceptre et libère un rayon de mort verdâtre','Souffle de feu':'gonfle sa poitrine et crache un torrent de flammes','Onde de la brèche':'libère une onde de choc bleutée qui fait vibrer la pierre'};
@@ -450,7 +471,7 @@ const TAGK={mort:['Squelette','Goule','Ombre','Liche','Ysmaël','Chevalier sans 
 const tagsFor=n=>Object.keys(TAGK).filter(k=>TAGK[k].some(x=>n.includes(x)));
 const SPDT={'Trait de feu':'feu','Nova de givre':'froid','Rayon arcanique':'arcane','Rayon ardent':'feu','Météore':'feu',"Lumière de l'aube":'sacré','Colonne de lumière':'sacré','Doigt de mort':'ombre','Fouet de lianes':'nature','Tempête de la nature':'nature','Cacophonie':'psy','Mot blessant':'arcane','Mot de fin':'arcane','Flamme sacrée':'sacré','Boule de feu':'feu','Ronces':'nature','Trait nécrotique':'ombre','Moquerie cruelle':'psy','Verbe de pouvoir':'arcane'};
 function dmult(t,dt,c){if(!dt||!t.tags)return[1,''];if(dt==='feu'&&t.tags.includes('regen')){t.bf.burn=2;return[1,` <b>Les brûlures empêcheront ${t.name} de se régénérer.</b>`]}
- if(t.tags.includes('mort')){if(dt==='sacré')return[1.5,' <b>Vulnérable : ×1,5 !</b>'];if(dt==='ombre')return[.5,' <i>Les morts résistent à l\'ombre : ½.</i>']}return[1,'']}
+ if(t.tags.includes('mort')){if(dt==='sacré')return[1.5,' <b>Vulnérable : ×1,5 !</b>'];if(dt==='ombre')return[.75,' <i>Les morts résistent à l\'ombre : −25 %.</i>']}return[1,'']}
 function defd(t,dmg){return t.bf&&t.bf.def?Math.ceil(dmg/2):dmg}
 function spell(u,t,c,name,dice,bonus,saveHalf,mul){
  let dmg=d(dice[0]+tdx(u,name),dice[1])+bonus+tdb(u,name)+(u.bf&&u.bf.aig?2:0),note='';if(mul&&mul!==1)dmg=Math.round(dmg*mul);
@@ -808,68 +829,243 @@ function talTxt(nd,r){if(nd.ab){const a=TAB[nd.ab];return `Nouvelle capacité : 
   else{const x=tv(v,r);if(!x)continue;p.push(k==='crit'?'critique élargi d\'un cran':k==='ls'?`vol de vie ${x} %`:k==='regen'?`+${x} PV régénéré${x>1?'s':''} par tour`:k==='dr'?`dégâts reçus −${x}`:k==='dc'?`DD des sorts ${sg(x)}`:k==='hb'?`soins +${x} %`:k==='pvl'?`+${x} PV par niveau`:k==='gold'?`or trouvé +${x} %`:k==='pot'?`potions +${x} %`:`${sg(x)} ${TALK[k]||k}`)}}
  return p.join(' · ')||'—'}
 
-/* ===== compétences façon Diablo 2 (mage pour l'instant) =====
+/* ===== compétences façon Diablo 2, toutes les classes =====
    - 1 point par niveau (dès le niveau 1)
-   - une compétence s'ouvre au niveau requis, si ses prérequis ont au moins 1 point
+   - une compétence s'ouvre à son niveau si ses prérequis ont au moins 1 point
    - 10 rangs max ; rang max actuel = niveau du héros − niveau requis + 1
-   - synergies : un point dans une compétence renforce une autre */
+   - synergies (% par point dans une autre compétence) et maîtrises (% par type de dégâts) */
 const SK_MAX=10,SK_ROWS=[1,6,12,18,24,30];
 const skR=(h,id)=>(h.sk||{})[id]||0;
+const ce=Math.ceil,fl=Math.floor;
+/* fabriques : chacune renvoie (rang, multiplicateur) => (u, cible, combat) => effet */
+const SPL=(nm,dice,stat,save,ex)=>(r,m)=>(u,t,c)=>{spell(u,t,c,nm,dice(r,u),stat?mod(u.st[stat]):0,save,m);if(ex)ex(r,u,t,c)};
+const SWG=(nm,o)=>(r,m)=>(u,t,c)=>{const hit=swing(u,t,c,{ab:nm,mul:m,atk:o.atk?o.atk(r):0,mult:o.mult?o.mult(r):undefined,extra:o.extra?o.extra(r,u):undefined,add:o.add?o.add(r,u):0,dtype:o.dt,verb:o.verb});if(o.ex)o.ex(r,u,t,c,hit)};
+const HEAL=(nm,amt,txt)=>(r,m)=>(u,t,c)=>c.log(`<b>${nm}</b> — ${N(u)} ${txt} : +<b>${heal(u,Math.round(amt(r,u)*m))}</b> PV.`,'heal');
+const BUFF=(nm,key,fx,txt)=>(r,m)=>(u,t,c)=>{const e=fx(r,u);if(!u.bf[key]){if(e.atk)u.bf.atk=(u.bf.atk||0)+e.atk;if(e.ca)u.bf.ca=(u.bf.ca||0)+e.ca;if(e.db)u.db+=e.db;if(e.die){u.bf.die=Math.max(u.bf.die||0,e.die);u.bf.dsrc=nm}if(e.dmg)u.dmg=e.dmg;if(e.dr)u.bf.dr=(u.bf.dr||0)+e.dr}const hx=e.heal?heal(u,e.heal):0;c.log(`<b>${nm}</b> — ${N(u)} ${txt(r,u)}${hx?` +<b>${hx}</b> PV`:''}.`,'heal')};
+const DEB=(nm,key,fx,txt)=>(r,m)=>(u,t,c)=>{const e=fx(r);if(!t.bf[key]){t.bf[key]=1;t.bf.atk=(t.bf.atk||0)+(e.atk||0);t.bf.ca=(t.bf.ca||0)+(e.ca||0)}c.log(`<b>${nm}</b> — ${N(u)} ${fill(txt,u,t)} : ${[e.atk?`${sg(e.atk)} à l'attaque`:'',e.ca?`${sg(e.ca)} CA`:''].filter(Boolean).join(', ')}.`,'sys')};
+const PET=(nm,pet,dmg,db,hits,verb,dt)=>(r,m)=>(u,t,c)=>{const w={name:pet+' de '+u.name.split(' ')[0],atk:u.atk,dmg,db:db(r,u),bf:{}};let x=t;for(let i=0;i<hits;i++){if(!x)break;swing(w,x,c,{ab:i?'':nm,mul:m,dtype:dt,verb:i?'revient à la charge sur {t}':verb});x=nextT(x)}};
+const STUN=(t,c,dc)=>{if(t.hp>0){const s=1+R(20)+fl(t.lvl/2);if(s<dc){t.bf.stun=1;if(t.charge)t.charge=0;c.log(`${N(t)} est étourdi <span class="dim small">(sauvegarde ${s} contre DD ${dc})</span> : il perdra son prochain tour.`,'sys')}}};
+const ADDTXT=(o)=>{for(const[k,v]of Object.entries(o)){if(v[0])SPT[k]=v[0];if(v[1])SPDT[k]=v[1]}};
+ADDTXT({'Trait de feu':["lance un trait de feu sur {t}",'feu'],'Rayon ardent':[0,'feu'],'Météore':[0,'feu'],'Rayon arcanique':["libère un rayon d'énergie pure sur {t}",'arcane'],'Nova de givre':["libère une onde de glace qui fige {t}",'froid'],
+ 'Jugement céleste':["fait tomber un rayon de lumière sur {t}",'sacré'],'Éclair de savoir':["frappe {t} d'un éclair de pure connaissance",'arcane'],'Satire mordante':["décoche à {t} une satire si cruelle qu'elle fait mal",'psy'],'Transfusion':["aspire la vie de {t}",'ombre'],'Mot de fin':[0,'arcane']});
+const sp=(dt)=>dt;
 const SKT={
- mage:{tabs:[
-  {n:'Feu',d:'Brûler tout ce qui bouge.',c:'#7a1f12',ic:'flame'},
-  {n:'Arcanes',d:"L'énergie pure et le temps.",c:'#1f3466',ic:'arcane'},
-  {n:'Abjuration',d:'Survivre au prochain coup.',c:'#1f4a2e',ic:'ward'}],
- sk:{
-  trait:{n:'Trait de feu',tab:0,row:0,col:0,lvl:1,ic:'bolt',act:{c:0,dt:'feu'},d:'Sort mineur, gratuit : un trait de feu sur un ennemi, sauvegarde pour moitié.',v:r=>`${1+Math.floor(r/2)}d8 + INT`},
-  rayon:{n:'Rayon ardent',tab:0,row:1,col:0,lvl:6,req:['trait'],ic:'ray',act:{c:3,dt:'feu'},d:'Un rayon de feu blanc sur un ennemi, sauvegarde pour moitié.',v:r=>`${2+r}d8 + INT`,syn:[['trait',5]]},
-  boule:{n:'Boule de feu',tab:0,row:2,col:1,lvl:12,req:['rayon'],ic:'ball',act:{c:4,sig:1,aoe:1,dt:'feu'},d:'Explose sur tous les ennemis, sauvegarde pour moitié. Capacité signature.',v:r=>`${4+r}d8 · tous`,syn:[['rayon',6],['meteore',4]]},
-  meteore:{n:'Météore',tab:0,row:4,col:1,lvl:24,req:['boule'],ic:'meteor',act:{c:5,sig:1,aoe:1,dt:'feu'},d:"Un météore s'écrase sur tous les ennemis, sauvegarde pour moitié. Capacité signature.",v:r=>`${6+2*r}d8 · tous`,syn:[['boule',5]]},
-  mfeu:{n:'Maîtrise du feu',tab:0,row:5,col:2,lvl:30,ic:'crown',pas:1,d:'Tous tes sorts de feu font plus de dégâts.',v:r=>`+${10+5*r} % dégâts de feu`},
-  proj:{n:'Projectiles magiques',tab:1,row:0,col:1,lvl:1,ic:'missile',act:{c:0},d:'Sort mineur, gratuit : des projectiles qui touchent toujours, 1d4+1 chacun.',v:r=>`${Math.min(7,2+Math.floor(r/2))} projectiles`},
-  esprit:{n:'Esprit vif',tab:1,row:1,col:0,lvl:6,ic:'mind',pas:1,d:"Plus d'énergie, et de l'énergie qui revient en combat.",v:r=>`+${3*r} énergie max${r>=10?' · +2':r>=5?' · +1':''}${r>=5?' énergie par tour':''}`},
-  rarc:{n:'Rayon arcanique',tab:1,row:2,col:1,lvl:12,req:['proj'],ic:'arcray',act:{c:3,dt:'arcane'},d:'Un rayon d\'énergie pure sur un ennemi. Aucune sauvegarde possible.',v:r=>`${3+r}d8`,syn:[['proj',5]]},
-  temps:{n:'Arrêt du temps',tab:1,row:3,col:2,lvl:18,req:['rarc'],ic:'clock',act:{c:4,sig:1,aoe:1},d:'Chaque ennemi qui rate sa sauvegarde perd son prochain tour. Capacité signature.',v:r=>`DD des sorts +${Math.floor(r/2)}`},
-  march:{n:'Maîtrise des arcanes',tab:1,row:5,col:1,lvl:30,ic:'eye',pas:1,d:'Tes sorts sont plus difficiles à esquiver.',v:r=>`DD des sorts +${Math.ceil(r/3)}`},
-  armure:{n:'Armure du mage',tab:2,row:0,col:0,lvl:1,ic:'armor',act:{c:2,once:'arm'},d:'Un voile de force pour tout le combat.',v:r=>`+${2+Math.floor(r/3)} CA`},
-  garde:{n:'Garde arcanique',tab:2,row:1,col:1,lvl:6,req:['armure'],ic:'bubble',pas:1,d:'Une barrière permanente amortit chaque coup.',v:r=>`dégâts reçus −${Math.floor((r+2)/3)}`},
-  contre:{n:'Contresort',tab:2,row:2,col:2,lvl:12,ic:'counter',pas:1,d:'Tu résistes mieux aux attaques spéciales.',v:r=>`sauvegardes +${Math.ceil(r/2)}`},
-  nova:{n:'Nova de givre',tab:2,row:3,col:0,lvl:18,req:['armure'],ic:'frost',act:{c:4,aoe:1,dt:'froid'},d:"Une onde de glace frappe tous les ennemis (sauvegarde pour moitié) et les ralentit : −1 à l'attaque.",v:r=>`${1+r}d6 · tous`,syn:[['armure',5]]},
-  egide:{n:"Barrière d'Égide",tab:2,row:5,col:1,lvl:30,req:['garde'],ic:'sun',pas:1,d:"Pouvoir Égide (attaques spéciales −25 %) et régénération.",v:r=>`Égide · +${Math.floor((r+1)/2)} PV par tour`}}}};
+ guerrier:{tabs:[{n:'Armes',d:"L'art de frapper fort.",c:'#6e1a10',ic:'sword'},{n:'Défense',d:'Tenir la ligne.',c:'#16305e',ic:'armor'},{n:'Champion',d:'Endurance et élan.',c:'#1d4a2a',ic:'crown'}],sk:{
+  coup:{n:'Coup puissant',tab:0,row:0,col:1,lvl:1,ic:'sword',d:'Attaque à −2 qui ajoute des dés de dégâts.',v:r=>`+${1+fl(r/2)}d8`,act:{c:1,tag:'arme',f:SWG('Coup puissant',{atk:()=>-2,extra:r=>[1+fl(r/2),8],verb:"lève son arme à deux mains et l'abat de toutes ses forces sur {t}"})}},
+  marme:{n:'Maîtrise des armes',tab:0,row:1,col:0,lvl:6,ic:'sword2',d:'Toutes tes attaques gagnent en précision et en force.',v:r=>`+${ce(r/3)} att. · +${fl(r/2)} dégâts`,pas:r=>({atk:ce(r/3),dmg:fl(r/2)})},
+  tourb:{n:"Tourbillon d'acier",tab:0,row:2,col:1,lvl:12,req:['coup'],ic:'whirl',d:'Une attaque contre chaque ennemi. Capacité signature.',v:r=>`+${1+fl(r/3)}d6 · tous`,syn:[['coup',5]],act:{c:4,sig:1,aoe:1,tag:'arme',f:SWG("Tourbillon d'acier",{extra:r=>[1+fl(r/3),6],verb:'tournoie sur lui-même, sa lame fauchant {t} au passage'})}},
+  exec:{n:"Coup d'exécution",tab:0,row:3,col:2,lvl:18,req:['coup'],ic:'axe',d:"Attaque à +2 qui double les dés de l'arme. Capacité signature.",v:r=>`dés ×2 · +${2*r} dégâts`,syn:[['marme',5]],act:{c:3,sig:1,tag:'arme',f:SWG("Coup d'exécution",{atk:()=>2,mult:()=>2,add:r=>2*r,verb:"prend son élan et abat son arme sur {t} pour en finir"})}},
+  mguerre:{n:'Maître de guerre',tab:0,row:5,col:1,lvl:30,req:['marme'],ic:'crown',d:'Critique élargi et coups plus lourds.',v:r=>`critique 19-20 · +${5*r} % dégâts d'arme`,pas:r=>({crit:1,mul:{arme:5*r}})},
+  souffle:{n:'Second souffle',tab:1,row:0,col:0,lvl:1,ic:'heart',d:'Tu puises dans tes dernières forces.',v:r=>`1d10 + niveau + ${2*r} PV`,act:{c:3,h:1,f:HEAL('Second souffle',(r,u)=>d(1,10)+u.lvl+2*r,'serre les dents et puise dans ses dernières forces')}},
+  peau:{n:'Peau dure',tab:1,row:1,col:1,lvl:6,ic:'skin',d:'Plus de PV à chaque niveau.',v:r=>`+${ce(r/3)} PV par niveau`,pas:r=>({pvl:ce(r/3)})},
+  garde:{n:'Garde haute',tab:1,row:2,col:0,lvl:12,ic:'armor',d:'Meilleure défense et meilleures sauvegardes.',v:r=>`+${ce(r/4)} CA · sauvegardes +${ce(r/2)}`,pas:r=>({ca:ce(r/4),save:ce(r/2)})},
+  mur:{n:"Mur d'acier",tab:1,row:3,col:1,lvl:18,req:['peau'],ic:'wall',d:'Plus rien ne passe pendant tout le combat.',v:r=>`+${2+fl(r/3)} CA pour le combat`,act:{c:3,once:'mur',f:BUFF("Mur d'acier",'mur',r=>({ca:2+fl(r/3)}),(r)=>`plante ses pieds et lève sa garde : +${2+fl(r/3)} CA pour le combat`)}},
+  inebr:{n:'Inébranlable',tab:1,row:5,col:1,lvl:30,req:['mur'],ic:'anvil',d:'Tu encaisses tout, et tu survis une fois à un coup mortel.',v:r=>`dégâts reçus −${ce(r/3)} · Phénix`,pas:r=>({dr:ce(r/3),pow:{phenix:1}})},
+  endu:{n:'Endurance',tab:2,row:0,col:2,lvl:1,ic:'mind',d:"Plus d'énergie, et de l'énergie qui revient en combat.",v:r=>`+${2*r} énergie${r>=5?' · +1 par tour':''}`,pas:r=>({mp:2*r,mpr:r>=5?1:0})},
+  soif:{n:'Soif de bataille',tab:2,row:1,col:1,lvl:6,ic:'blood',d:'Chaque coup réussi te soigne.',v:r=>`vol de vie ${1+r} %`,pas:r=>({ls:1+r})},
+  veteran:{n:'Vétéran',tab:2,row:2,col:2,lvl:12,ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  fougue:{n:'Fougue',tab:2,row:3,col:1,lvl:18,req:['soif'],ic:'double',d:'Deux attaques immédiates. Capacité signature.',v:r=>`2 attaques · +${r} dégâts`,syn:[['endu',3]],act:{c:0,sig:1,tag:'arme',f:(r,m)=>(u,t,c)=>{swing(u,t,c,{ab:'Fougue',mul:m,add:r,verb:'puise dans une réserve insoupçonnée et frappe {t}'});const t2=nextT(t);if(t2)swing(u,t2,c,{mul:m,add:r,verb:'enchaîne aussitôt sur {t}'})}}},
+  seigneur:{n:'Seigneur de guerre',tab:2,row:5,col:1,lvl:30,req:['fougue'],ic:'banner',d:'Chaque ennemi abattu te rend plus fort.',v:r=>`Fureur · +${ce(r/4)} att. · +${ce(r/2)} dégâts`,pas:r=>({pow:{fureur:1},atk:ce(r/4),dmg:ce(r/2)})}}},
+ paladin:{tabs:[{n:'Vengeance',d:'La lumière qui frappe.',c:'#6e1a10',ic:'sun'},{n:'Protection',d:'Le bouclier des faibles.',c:'#16305e',ic:'armor'},{n:'Dévotion',d:'La foi qui endure.',c:'#1d4a2a',ic:'cross'}],sk:{
+  chat:{n:'Châtiment divin',tab:0,row:0,col:1,lvl:1,ic:'sun',d:'Attaque qui ajoute des dégâts sacrés.',v:r=>`+${1+fl(r/2)}d8 sacrés`,act:{c:2,tag:'sacré',f:SWG('Châtiment divin',{extra:r=>[1+fl(r/2),8],dt:'sacré',verb:"fait flamboyer son arme d'une lumière sacrée et frappe {t}"})}},
+  zele:{n:'Zèle',tab:0,row:1,col:0,lvl:6,ic:'sword2',d:'Ta foi guide ton bras.',v:r=>`+${ce(r/3)} att. · +${fl(r/2)} dégâts`,pas:r=>({atk:ce(r/3),dmg:fl(r/2)})},
+  jugement:{n:'Jugement divin',tab:0,row:2,col:1,lvl:12,req:['chat'],ic:'hammer',d:'Une attaque chargée de lumière. Capacité signature.',v:r=>`+${3+r}d8 sacrés`,syn:[['chat',5]],act:{c:3,sig:1,tag:'sacré',f:SWG('Jugement divin',{extra:r=>[3+r,8],dt:'sacré',verb:"invoque le jugement des cieux et frappe {t} d'une lumière aveuglante"})}},
+  aube:{n:"Lumière de l'aube",tab:0,row:3,col:2,lvl:18,req:['jugement'],ic:'dawn',d:'Une aube aveuglante sur tous les ennemis, sauvegarde pour moitié. Capacité signature.',v:r=>`${3+r}d8 + CHA · tous`,syn:[['chat',4]],act:{c:4,sig:1,aoe:1,tag:'sacré',f:SPL("Lumière de l'aube",r=>[3+r,8],'cha',1)}},
+  croise:{n:'Croisé',tab:0,row:5,col:1,lvl:30,req:['zele'],ic:'crown',d:'Ta lumière brûle plus fort.',v:r=>`critique 19-20 · +${10+5*r} % dégâts sacrés`,pas:r=>({crit:1,mul:{'sacré':10+5*r}})},
+  aura:{n:'Aura de protection',tab:1,row:0,col:1,lvl:1,ic:'halo',d:'Une aura dorée pour tout le combat.',v:r=>`+${2+fl(r/4)} CA · +${1+fl(r/5)} att.`,act:{c:3,once:'aura',f:BUFF('Aura de protection','aura',r=>({ca:2+fl(r/4),atk:1+fl(r/5)}),r=>`s'entoure d'une aura dorée : +${2+fl(r/4)} CA et +${1+fl(r/5)} à l'attaque`)}},
+  foi:{n:'Foi inébranlable',tab:1,row:1,col:0,lvl:6,ic:'counter',d:'Tu résistes aux attaques spéciales.',v:r=>`sauvegardes +${ce(r/2)}`,pas:r=>({save:ce(r/2)})},
+  benie:{n:'Armure bénie',tab:1,row:2,col:1,lvl:12,req:['aura'],ic:'armor',d:'Ton armure est bénie.',v:r=>`+${ce(r/4)} CA · dégâts reçus −${fl(r/4)}`,pas:r=>({ca:ce(r/4),dr:fl(r/4)})},
+  rempart:{n:'Rempart sacré',tab:1,row:3,col:2,lvl:18,req:['benie'],ic:'wall',d:'Une lumière qui referme tes plaies. Capacité signature.',v:r=>`+${2+fl(r/2)} × niveau PV`,act:{c:3,sig:1,h:1,f:HEAL('Rempart sacré',(r,u)=>(2+fl(r/2))*u.lvl,'lève son bouclier ; une lumière blanche referme ses plaies')}},
+  serment:{n:'Serment de protection',tab:1,row:5,col:1,lvl:30,req:['benie'],ic:'shield2',d:'Les attaques spéciales te font moins mal.',v:r=>`Égide · dégâts reçus −${ce(r/3)}`,pas:r=>({pow:{egide:1},dr:ce(r/3)})},
+  impo:{n:'Imposition des mains',tab:2,row:0,col:1,lvl:1,ic:'hand',d:'Tes mains referment les plaies. Capacité signature.',v:r=>`+${2+fl(r/2)} × niveau PV`,act:{c:3,sig:1,h:1,f:HEAL('Imposition des mains',(r,u)=>(2+fl(r/2))*u.lvl,'pose ses mains sur ses plaies, qui se referment dans une lueur dorée')}},
+  endsac:{n:'Endurance sacrée',tab:2,row:1,col:0,lvl:6,ic:'skin',d:'Plus de PV à chaque niveau.',v:r=>`+${ce(r/3)} PV par niveau`,pas:r=>({pvl:ce(r/3)})},
+  grace:{n:'Grâce',tab:2,row:2,col:1,lvl:12,req:['impo'],ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  priere:{n:'Prière du matin',tab:2,row:3,col:0,lvl:18,ic:'mind',d:"Plus d'énergie.",v:r=>`+${3*r} énergie${r>=5?' · +1 par tour':''}`,pas:r=>({mp:3*r,mpr:r>=5?1:0})},
+  martyr:{n:'Martyr',tab:2,row:5,col:1,lvl:30,req:['grace'],ic:'cross',d:'Tu survis une fois à un coup mortel et tes soins sont plus forts.',v:r=>`Phénix · soins +${5*r} %`,pas:r=>({pow:{phenix:1},hb:5*r})}}},
+ voleur:{tabs:[{n:'Assassin',d:'Un seul coup, au bon endroit.',c:'#6e1a10',ic:'dagger'},{n:'Ombre',d:"Être là où l'ennemi ne frappe pas.",c:'#16305e',ic:'cloak'},{n:'Filou',d:'Or, potions et coups bas.',c:'#1d4a2a',ic:'coin'}],sk:{
+  sourn:{n:'Attaque sournoise',tab:0,row:0,col:1,lvl:1,ic:'dagger',d:'Une attaque dans le dos.',v:r=>`+${1+fl(r/2)}d6`,act:{c:2,tag:'arme',f:SWG('Attaque sournoise',{extra:r=>[1+fl(r/2),6],verb:"se glisse dans l'angle mort de {t} et frappe entre deux côtes"})}},
+  vitaux:{n:'Points vitaux',tab:0,row:1,col:0,lvl:6,ic:'target',d:'Tu sais où frapper.',v:r=>`+${ce(r/2)} dégâts${r>=5?' · critique 19-20':''}`,pas:r=>({dmg:ce(r/2),crit:r>=5?1:0})},
+  poison:{n:'Lame empoisonnée',tab:0,row:2,col:2,lvl:12,req:['sourn'],ic:'drop',d:'Si elle touche, poison pendant 3 tours.',v:r=>`poison ${2+fl(r/3)}d6 × 3 tours`,act:{c:3,tag:'arme',f:SWG('Lame empoisonnée',{verb:"enduit sa lame d'un poison verdâtre et entaille {t}",ex:(r,u,t,c,hit)=>{if(!hit||t.hp<=0)return;if(t.tags&&t.tags.includes('mort')){c.log(`Le poison n'a aucun effet sur ${N(t)} : les morts ne saignent plus.`,'miss');return}t.bf.poison=3;t.bf.pd=2+fl(r/3);c.log(`Le poison se répand dans les veines ${de(t)} : ${2+fl(r/3)}d6 par tour pendant 3 tours.`,'bad')}})}},
+  assas:{n:'Assassinat',tab:0,row:3,col:1,lvl:18,req:['sourn'],ic:'skull',d:'Attaque à +2 qui ajoute beaucoup de dés. Capacité signature.',v:r=>`+${3+r}d6 · +2 att.`,syn:[['sourn',5]],act:{c:3,sig:1,tag:'arme',f:SWG('Assassinat',{atk:()=>2,extra:r=>[3+r,6],verb:"disparaît dans l'ombre et réapparaît dans le dos de {t}"})}},
+  massas:{n:'Maître assassin',tab:0,row:5,col:1,lvl:30,req:['assas'],ic:'crown',d:'Tes lames ne pardonnent pas.',v:r=>`+${ce(r/3)} att. · +${5*r} % dégâts d'arme`,pas:r=>({atk:ce(r/3),mul:{arme:5*r}})},
+  cote:{n:'Pas de côté',tab:1,row:0,col:1,lvl:1,ic:'cloak',d:'Tu danses hors de portée pour tout le combat.',v:r=>`+${2+fl(r/3)} CA`,act:{c:2,once:'esq',f:BUFF('Pas de côté','esq',r=>({ca:2+fl(r/3)}),r=>`se met à danser hors de portée : +${2+fl(r/3)} CA pour le combat`)}},
+  legers:{n:'Pieds légers',tab:1,row:1,col:0,lvl:6,ic:'boot',d:'Plus rapide que les autres.',v:r=>`initiative +${r}${r>=6?' · +1 CA':''}`,pas:r=>({init:r,ca:r>=6?1:0})},
+  esquive:{n:'Esquive instinctive',tab:1,row:2,col:1,lvl:12,req:['cote'],ic:'counter',d:'Tu évites le pire.',v:r=>`sauvegardes +${ce(r/2)} · dégâts reçus −${fl(r/4)}`,pas:r=>({save:ce(r/2),dr:fl(r/4)})},
+  poudre:{n:'Poudre aveuglante',tab:1,row:3,col:2,lvl:18,ic:'cloud',d:"Tous les ennemis sont aveuglés pour le combat.",v:r=>`ennemis ${-(2+fl(r/4))} att. · −1 CA`,act:{c:3,once:'pdr',aoe:1,f:DEB('Poudre aveuglante','pdr',r=>({atk:-(2+fl(r/4)),ca:-1}),"lance une poignée de poudre au visage de {t}")}},
+  contre:{n:'Contre-attaque',tab:1,row:5,col:1,lvl:30,req:['esquive'],ic:'swords',d:'Quand on te rate, tu ripostes.',v:r=>`Riposte · +${ce(r/4)} CA`,pas:r=>({pow:{riposte:1},ca:ce(r/4)})},
+  doigts:{n:'Doigts agiles',tab:2,row:0,col:0,lvl:1,ic:'coin',d:"Plus d'or sur chaque cadavre.",v:r=>`or trouvé +${5*r} %`,pas:r=>({gold:5*r})},
+  herbo:{n:'Herboriste des rues',tab:2,row:1,col:1,lvl:6,ic:'flask',d:'Tes potions soignent mieux.',v:r=>`potions +${8*r} %`,pas:r=>({pot:8*r})},
+  coupbas:{n:'Coup bas',tab:2,row:2,col:0,lvl:12,req:['doigts'],ic:'boot2',d:"Un coup déloyal qui laisse l'ennemi à découvert (−1 CA pour le combat).",v:r=>`+${1+fl(r/2)}d4 · +1 att.`,act:{c:1,tag:'arme',f:SWG('Coup bas',{atk:()=>1,extra:r=>[1+fl(r/2),4],verb:'frappe {t} là où ça fait mal',ex:(r,u,t,c,hit)=>{if(hit&&!t.bf.cbas&&t.hp>0){t.bf.cbas=1;t.bf.ca=(t.bf.ca||0)-1;c.log(`${N(t)} est à découvert : −1 CA.`,'sys')}}})}},
+  oppo:{n:'Opportuniste',tab:2,row:3,col:1,lvl:18,ic:'mind',d:"Plus d'énergie.",v:r=>`+${2*r} énergie${r>=5?' · +1 par tour':''}`,pas:r=>({mp:2*r,mpr:r>=5?1:0})},
+  roi:{n:'Roi des voleurs',tab:2,row:5,col:1,lvl:30,req:['oppo'],ic:'crown',d:'Ton premier coup est toujours le pire.',v:r=>`Premier sang · or +${5*r} % · vol de vie ${r} %`,pas:r=>({pow:{premier:1},gold:5*r,ls:r})}}},
+ rodeur:{tabs:[{n:'Archerie',d:'La flèche qui ne manque pas.',c:'#6e1a10',ic:'bow'},{n:'Maître des bêtes',d:'Le loup et toi.',c:'#1d4a2a',ic:'wolf'},{n:'Pisteur',d:'Connaître sa proie.',c:'#16305e',ic:'track'}],sk:{
+  double:{n:'Tir double',tab:0,row:0,col:1,lvl:1,ic:'bow',d:'Deux tirs à −2.',v:r=>`2 tirs · +${fl(r/2)} dégâts chacun`,act:{c:2,tag:'arme',f:(r,m)=>(u,t,c)=>{swing(u,t,c,{atk:-2,mul:m,add:fl(r/2),ab:'Tir double',verb:'décoche une première flèche vers {t}'});const t2=nextT(t);if(t2)swing(u,t2,c,{atk:-2,mul:m,add:fl(r/2),verb:'encoche aussitôt une seconde flèche et vise {t}'})}}},
+  assure:{n:'Tir assuré',tab:0,row:1,col:0,lvl:6,ic:'target',d:'Ta main ne tremble pas.',v:r=>`+${ce(r/3)} att. · +${fl(r/2)} dégâts`,pas:r=>({atk:ce(r/3),dmg:fl(r/2)})},
+  pluie:{n:'Pluie de flèches',tab:0,row:2,col:1,lvl:12,req:['double'],ic:'rain',d:'Un tir contre chaque ennemi. Capacité signature.',v:r=>`+${1+fl(r/2)}d6 · tous`,syn:[['double',5]],act:{c:4,sig:1,aoe:1,tag:'arme',f:SWG('Pluie de flèches',{extra:r=>[1+fl(r/2),6],verb:'fait pleuvoir une volée de flèches sur {t}'})}},
+  perfo:{n:'Tir perforant',tab:0,row:3,col:2,lvl:18,req:['double'],ic:'arrow',d:'Un tir puissant à +2.',v:r=>`+${2+r}d8 · +2 att.`,syn:[['assure',4]],act:{c:3,tag:'arme',f:SWG('Tir perforant',{atk:()=>2,extra:r=>[2+r,8],verb:'bande son arc à le briser et transperce {t}'})}},
+  faucon:{n:'Œil de faucon',tab:0,row:5,col:1,lvl:30,req:['pluie'],ic:'eye',d:'Rien ne t\'échappe.',v:r=>`critique 19-20 · +${5*r} % dégâts d'arme`,pas:r=>({crit:1,mul:{arme:5*r}})},
+  loup:{n:'Compagnon loup',tab:1,row:0,col:1,lvl:1,ic:'wolf',d:'Ton loup mord.',v:r=>`2d6 + niveau/2 + ${r}`,syn:[['crocs',8]],act:{c:3,tag:'bete',f:PET('Compagnon loup','Loup',[2,6],(r,u)=>fl(u.lvl/2)+r,1,'surgit des fourrés et se jette sur {t}')}},
+  instinct:{n:'Instinct de la meute',tab:1,row:1,col:0,lvl:6,ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  crocs:{n:'Crocs acérés',tab:1,row:2,col:2,lvl:12,req:['loup'],ic:'fang',d:'Ton loup frappe plus fort (synergie).',v:r=>`loup +${8*r} %`,pas:()=>({})},
+  meute:{n:'Assaut de la meute',tab:1,row:3,col:1,lvl:18,req:['loup'],ic:'wolf2',d:'Ton loup attaque deux fois. Capacité signature.',v:r=>`2 × (2d6 + niveau/2 + ${2*r})`,syn:[['crocs',8]],act:{c:4,sig:1,tag:'bete',f:PET('Assaut de la meute','Loup',[2,6],(r,u)=>fl(u.lvl/2)+2*r,2,'hurle et se jette sur {t}')}},
+  sbetes:{n:'Seigneur des bêtes',tab:1,row:5,col:1,lvl:30,req:['meute'],ic:'crown',d:'La mort des autres te nourrit.',v:r=>`Soif · +${ce(r/3)} PV par tour`,pas:r=>({pow:{soif:1},regen:ce(r/3)})},
+  marque:{n:'Marque du chasseur',tab:2,row:0,col:1,lvl:1,ic:'track',d:'Tu désignes ta proie pour tout le combat.',v:r=>`+1d${[4,6,8,10][Math.min(3,fl(r/3))]} par coup${r>=5?' · +1 att.':''}`,act:{c:2,once:'marq',f:BUFF('Marque du chasseur','marq',r=>({die:[4,6,8,10][Math.min(3,fl(r/3))],atk:r>=5?1:0}),r=>`désigne sa proie et ne la quitte plus des yeux : +1d${[4,6,8,10][Math.min(3,fl(r/3))]} dégâts à chaque coup`)}},
+  cuir:{n:'Cuir de traque',tab:2,row:1,col:0,lvl:6,ic:'skin',d:'Une armure de chasseur.',v:r=>`+${ce(r/4)} CA · +${fl(r/4)} PV par niveau`,pas:r=>({ca:ce(r/4),pvl:fl(r/4)})},
+  piege:{n:'Piège à mâchoires',tab:2,row:2,col:1,lvl:12,req:['marque'],ic:'trap',d:"L'ennemi peut rester pris un tour.",v:r=>`2d6 + niveau/2 + ${2*r} · immobilise`,act:{c:3,f:(r,m)=>(u,t,c)=>{const x=Math.round((d(2,6)+fl(u.lvl/2)+2*r)*m);t.hp=Math.max(0,t.hp-x);c.log(`<b>Piège à mâchoires</b> — ${N(t)} pose le pied sur le piège de ${N(u)}. Les mâchoires d'acier se referment : <span class="c-hp">${dg(x)}</span>.`,'hit');killed(t,c);STUN(t,c,u.dc+fl(r/3))}}},
+  survie:{n:'Survie',tab:2,row:3,col:2,lvl:18,ic:'counter',d:'Tu sais encaisser.',v:r=>`dégâts reçus −${ce(r/4)} · sauvegardes +${ce(r/2)}`,pas:r=>({dr:ce(r/4),save:ce(r/2)})},
+  traqueur:{n:'Traqueur',tab:2,row:5,col:1,lvl:30,req:['piege'],ic:'crown',d:'Tu frappes le premier, et fort.',v:r=>`Premier sang · initiative +${r} · +${ce(r/2)} dégâts`,pas:r=>({pow:{premier:1},init:r,dmg:ce(r/2)})}}},
+ pretre:{tabs:[{n:'Lumière',d:'Le feu des dieux.',c:'#6e1a10',ic:'sun'},{n:'Vie',d:'Soigner, encore et toujours.',c:'#1d4a2a',ic:'heart'},{n:'Guerre',d:'La masse au service de la foi.',c:'#16305e',ic:'hammer'}],sk:{
+  flamme:{n:'Flamme sacrée',tab:0,row:0,col:1,lvl:1,ic:'flame',d:'Sort mineur, gratuit : feu divin sur un ennemi, sauvegarde pour moitié.',v:r=>`${1+ce(r/2)}d8 + SAG`,act:{c:0,tag:'sacré',f:SPL('Flamme sacrée',r=>[1+ce(r/2),8],'sag',1)}},
+  celeste:{n:'Jugement céleste',tab:0,row:1,col:0,lvl:6,req:['flamme'],ic:'ray',d:'Un rayon de lumière sur un ennemi, sauvegarde pour moitié.',v:r=>`${2+r}d8 + SAG`,syn:[['flamme',5]],act:{c:3,tag:'sacré',f:SPL('Jugement céleste',r=>[2+r,8],'sag',1)}},
+  colonne:{n:'Colonne de lumière',tab:0,row:2,col:1,lvl:12,req:['celeste'],ic:'dawn',d:'La lumière tombe sur tous les ennemis, sauvegarde pour moitié. Capacité signature.',v:r=>`${4+r}d8 · tous`,syn:[['celeste',6]],act:{c:4,sig:1,aoe:1,tag:'sacré',f:SPL('Colonne de lumière',r=>[4+r,8],'sag',1)}},
+  feudiv:{n:'Feu divin',tab:0,row:3,col:2,lvl:18,ic:'mind',d:'Tes sorts sont plus durs à esquiver.',v:r=>`DD des sorts +${ce(r/4)} · +${r} énergie`,pas:r=>({dc:ce(r/4),mp:r})},
+  courroux:{n:'Courroux divin',tab:0,row:5,col:1,lvl:30,req:['colonne'],ic:'crown',d:'Ta lumière brûle plus fort.',v:r=>`+${10+5*r} % dégâts sacrés`,pas:r=>({mul:{'sacré':10+5*r}})},
+  soins:{n:'Soins',tab:1,row:0,col:1,lvl:1,ic:'heart',d:'Une prière qui referme les blessures.',v:r=>`${1+fl(r/3)}d8 + SAG + niveau`,act:{c:2,h:1,f:HEAL('Soins',(r,u)=>d(1+fl(r/3),8)+mod(u.st.sag)+u.lvl,'murmure une prière et ses blessures se referment')}},
+  benies:{n:'Mains bénies',tab:1,row:1,col:0,lvl:6,ic:'hand',d:'Tes soins sont plus forts.',v:r=>`soins +${5*r} %`,pas:r=>({hb:5*r})},
+  grace:{n:'Grâce',tab:1,row:2,col:2,lvl:12,ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  supreme:{n:'Guérison suprême',tab:1,row:3,col:1,lvl:18,req:['soins'],ic:'cross',d:'Une colonne de lumière qui chasse le poison. Capacité signature.',v:r=>`+${3+fl(r/2)} × niveau PV`,act:{c:3,sig:1,h:1,f:(r,m)=>(u,t,c)=>{u.bf.poison=0;c.log(`<b>Guérison suprême</b> — Une colonne de lumière descend sur ${N(u)} : +<b>${heal(u,Math.round((3+fl(r/2))*u.lvl*m))}</b> PV.`,'heal')}}},
+  sanct:{n:'Sanctuaire',tab:1,row:5,col:1,lvl:30,req:['supreme'],ic:'shield2',d:'Le mal glisse sur toi.',v:r=>`dégâts reçus −${ce(r/3)} · sauvegardes +${r}`,pas:r=>({dr:ce(r/3),save:r})},
+  bened:{n:'Bénédiction',tab:2,row:0,col:1,lvl:1,ic:'halo',d:'Une voix divine guide ton bras pour le combat.',v:r=>`+${2+fl(r/4)} att. · +${fl(r/3)} dégâts`,act:{c:3,once:'ben',f:BUFF('Bénédiction','ben',r=>({atk:2+fl(r/4),db:fl(r/3)}),r=>`reçoit la bénédiction de son dieu : +${2+fl(r/4)} à l'attaque${fl(r/3)?` et +${fl(r/3)} dégâts`:''}`)}},
+  bras:{n:'Bras de la foi',tab:2,row:1,col:0,lvl:6,ic:'sword2',d:'Ta masse frappe juste.',v:r=>`+${ce(r/3)} att. · +${fl(r/2)} dégâts`,pas:r=>({atk:ce(r/3),dmg:fl(r/2)})},
+  marteau:{n:'Marteau spirituel',tab:2,row:2,col:1,lvl:12,req:['bened'],ic:'hammer',d:'Un marteau de lumière frappe. Capacité signature.',v:r=>`2d8 + SAG + niveau/3 + ${2*r}`,syn:[['bras',5]],act:{c:3,sig:1,tag:'sacré',f:(r,m)=>(u,t,c)=>swing({name:'Marteau spirituel',atk:u.atk+2,dmg:[2,8],db:mod(u.st.sag)+fl(u.lvl/3)+2*r,bf:{}},t,c,{mul:m,dtype:'sacré',ab:'Marteau spirituel',verb:"tournoie dans les airs et s'abat sur {t}"})}},
+  armfoi:{n:'Armure de foi',tab:2,row:3,col:2,lvl:18,ic:'armor',d:'Ta foi te protège.',v:r=>`+${ce(r/4)} CA · dégâts reçus −${fl(r/4)}`,pas:r=>({ca:ce(r/4),dr:fl(r/4)})},
+  avatar:{n:'Avatar de guerre',tab:2,row:5,col:1,lvl:30,req:['marteau'],ic:'crown',d:'Chaque ennemi abattu te galvanise.',v:r=>`Fureur · critique 19-20 · +${ce(r/3)} dégâts`,pas:r=>({pow:{fureur:1},crit:1,dmg:ce(r/3)})}}},
+ mage:{tabs:[{n:'Feu',d:'Brûler tout ce qui bouge.',c:'#6e1a10',ic:'flame'},{n:'Arcanes',d:"L'énergie pure et le temps.",c:'#16305e',ic:'arcane'},{n:'Abjuration',d:'Survivre au prochain coup.',c:'#1d4a2a',ic:'ward'}],sk:{
+  trait:{n:'Trait de feu',tab:0,row:0,col:0,lvl:1,ic:'bolt',d:'Sort mineur, gratuit : un trait de feu sur un ennemi, sauvegarde pour moitié.',v:r=>`${1+ce(r/2)}d8 + INT`,act:{c:0,tag:'feu',f:SPL('Trait de feu',r=>[1+ce(r/2),8],'int',1)}},
+  rayon:{n:'Rayon ardent',tab:0,row:1,col:0,lvl:6,req:['trait'],ic:'ray',d:'Un rayon de feu blanc sur un ennemi, sauvegarde pour moitié.',v:r=>`${3+r}d8 + INT`,syn:[['trait',5]],act:{c:3,tag:'feu',f:SPL('Rayon ardent',r=>[3+r,8],'int',1)}},
+  boule:{n:'Boule de feu',tab:0,row:2,col:1,lvl:12,req:['rayon'],ic:'ball',d:'Explose sur tous les ennemis, sauvegarde pour moitié. Capacité signature.',v:r=>`${5+r}d8 · tous`,syn:[['rayon',6],['meteore',4]],act:{c:4,sig:1,aoe:1,tag:'feu',f:SPL('Boule de feu',r=>[5+r,8],0,1)}},
+  meteore:{n:'Météore',tab:0,row:4,col:1,lvl:24,req:['boule'],ic:'meteor',d:"Un météore s'écrase sur tous les ennemis, sauvegarde pour moitié. Capacité signature.",v:r=>`${6+2*r}d8 · tous`,syn:[['boule',5]],act:{c:5,sig:1,aoe:1,tag:'feu',f:SPL('Météore',r=>[6+2*r,8],0,1)}},
+  mfeu:{n:'Maîtrise du feu',tab:0,row:5,col:2,lvl:30,ic:'crown',d:'Tous tes sorts de feu font plus de dégâts.',v:r=>`+${10+5*r} % dégâts de feu`,pas:r=>({mul:{feu:10+5*r}})},
+  proj:{n:'Projectiles magiques',tab:1,row:0,col:1,lvl:1,ic:'missile',d:'Sort mineur, gratuit : des projectiles qui touchent toujours, 1d6+1 chacun.',v:r=>`${Math.min(7,2+fl(r/2))} projectiles`,act:{c:0,tag:'arcane',f:(r,m)=>(u,t,c)=>{const k=Math.min(7,2+fl(r/2));let x=u.bf.aig?2:0;for(let i=0;i<k;i++)x+=d(1,6)+1;x=Math.round(x*m);t.hp=Math.max(0,t.hp-x);c.log(`<b>Projectiles magiques</b> — ${N(u)} tend la main : ${k} traits de lumière bleue filent droit sur ${N(t)}, impossibles à esquiver. ${dg(x)}.`,'hit');killed(t,c)}}},
+  esprit:{n:'Esprit vif',tab:1,row:1,col:0,lvl:6,ic:'mind',d:"Plus d'énergie, et de l'énergie qui revient en combat.",v:r=>`+${3*r} énergie${r>=10?' · +2 par tour':r>=5?' · +1 par tour':''}`,pas:r=>({mp:3*r,mpr:r>=10?2:r>=5?1:0})},
+  rarc:{n:'Rayon arcanique',tab:1,row:2,col:1,lvl:12,req:['proj'],ic:'arcray',d:"Un rayon d'énergie pure sur un ennemi. Aucune sauvegarde possible.",v:r=>`${4+r}d8 + INT`,syn:[['proj',5]],act:{c:3,tag:'arcane',f:SPL('Rayon arcanique',r=>[4+r,8],'int',0)}},
+  temps:{n:'Arrêt du temps',tab:1,row:3,col:2,lvl:18,req:['rarc'],ic:'clock',d:'Le temps broie tous les ennemis ; chacun qui rate sa sauvegarde perd son prochain tour. Capacité signature.',v:r=>`${2+r}d6 · tous · étourdit (DD +${fl(r/2)})`,act:{c:4,sig:1,aoe:1,tag:'arcane',f:(r,m)=>(u,t,c)=>{const dg0=Math.round(d(2+r,6)*m);t.hp=Math.max(0,t.hp-dg0);c.log(`<b>Arrêt du temps</b> — Le temps se tord autour ${de(t)} : <span class="c-hp">${dg(dg0)}</span>.`,'hit');killed(t,c);if(t.hp<=0)return;const dc=u.dc+fl(r/2),sv=1+R(20)+fl(t.lvl/2);if(sv<dc){t.bf.stun=1;if(t.charge)t.charge=0;c.log(`<b>Arrêt du temps</b> — Le temps se fige autour ${de(t)} <span class="dim small">(sauvegarde ${sv} contre DD ${dc})</span> : il perdra son prochain tour.`,'sys')}else c.log(`<b>Arrêt du temps</b> — ${N(t)} s'arrache à l'emprise du temps <span class="dim small">(sauvegarde ${sv} contre DD ${dc})</span>.`,'miss')}}},
+  march:{n:'Maîtrise des arcanes',tab:1,row:5,col:1,lvl:30,ic:'eye',d:'Tes sorts sont plus difficiles à esquiver.',v:r=>`DD des sorts +${ce(r/3)} · +${5*r} % dégâts arcaniques`,pas:r=>({dc:ce(r/3),mul:{arcane:5*r}})},
+  armure:{n:'Armure du mage',tab:2,row:0,col:0,lvl:1,ic:'armor',d:'Un voile de force pour tout le combat.',v:r=>`+${2+fl(r/3)} CA`,act:{c:2,once:'arm',f:BUFF('Armure du mage','arm',r=>({ca:2+fl(r/3)}),r=>`tisse un voile de force translucide autour de lui : +${2+fl(r/3)} CA pour le combat`)}},
+  garde:{n:'Garde arcanique',tab:2,row:1,col:1,lvl:6,req:['armure'],ic:'bubble',d:'Une barrière permanente amortit chaque coup.',v:r=>`dégâts reçus −${fl((r+2)/3)}`,pas:r=>({dr:fl((r+2)/3)})},
+  contre:{n:'Contresort',tab:2,row:2,col:2,lvl:12,ic:'counter',d:'Tu résistes mieux aux attaques spéciales.',v:r=>`sauvegardes +${ce(r/2)}`,pas:r=>({save:ce(r/2)})},
+  nova:{n:'Nova de givre',tab:2,row:3,col:0,lvl:18,req:['armure'],ic:'frost',d:"Une onde de glace frappe tous les ennemis (sauvegarde pour moitié) et les ralentit : −1 à l'attaque.",v:r=>`${3+r}d6 · tous`,syn:[['armure',5]],act:{c:4,aoe:1,tag:'froid',f:SPL('Nova de givre',r=>[3+r,6],0,1,(r,u,t)=>{if(t.hp>0&&!t.bf.nova){t.bf.nova=1;t.bf.atk=(t.bf.atk||0)-1}})}},
+  egide:{n:"Barrière d'Égide",tab:2,row:5,col:1,lvl:30,req:['garde'],ic:'sun',d:'Pouvoir Égide (attaques spéciales −25 %) et régénération.',v:r=>`Égide · +${fl((r+1)/2)} PV par tour`,pas:r=>({pow:{egide:1},regen:fl((r+1)/2)})}}},
+ sage:{tabs:[{n:'Érudition',d:'Les mots qui frappent.',c:'#16305e',ic:'book'},{n:'Guérison',d:'Les mots qui réparent.',c:'#1d4a2a',ic:'leaf'},{n:'Révélation',d:'Voir avant les autres.',c:'#6e1a10',ic:'eye'}],sk:{
+  mot:{n:'Mot blessant',tab:0,row:0,col:1,lvl:1,ic:'quill',d:'Sort mineur, gratuit : un mot qui entaille, sauvegarde pour moitié.',v:r=>`${1+ce(r/2)}d8 + INT`,act:{c:0,tag:'arcane',f:SPL('Mot blessant',r=>[1+ce(r/2),8],'int',1)}},
+  eclair:{n:'Éclair de savoir',tab:0,row:1,col:0,lvl:6,req:['mot'],ic:'thunder',d:'Un éclair de pure connaissance sur un ennemi, sauvegarde pour moitié.',v:r=>`${3+r}d8 + INT`,syn:[['mot',5]],act:{c:3,tag:'arcane',f:SPL('Éclair de savoir',r=>[3+r,8],'int',1)}},
+  parole:{n:'Parole de savoir',tab:2,row:1,col:0,lvl:6,ic:'eye',d:"Tu nommes la faille de l'ennemi pour tout le combat.",v:r=>`ennemi ${-(2+fl(r/4))} CA`,act:{c:2,deb:1,f:DEB('Parole de savoir','rev',r=>({ca:-(2+fl(r/4))}),"nomme à voix haute la faille de {t}")}},
+  verbe:{n:'Verbe de pouvoir',tab:0,row:2,col:1,lvl:12,req:['eclair'],ic:'book',d:"Un mot ancien qui peut étourdir. Capacité signature.",v:r=>`${4+r}d8 + INT · étourdit`,syn:[['eclair',6]],act:{c:4,sig:1,tag:'arcane',f:SPL('Verbe de pouvoir',r=>[4+r,8],'int',0,(r,u,t,c)=>STUN(t,c,u.dc+fl(r/3)))}},
+  motfin:{n:'Mot de fin',tab:0,row:4,col:2,lvl:24,req:['verbe'],ic:'skull',d:"Tue net un ennemi affaibli (seuil réduit de moitié contre un gardien) ; sinon de lourds dégâts. Capacité signature.",v:r=>`achève sous ${20+r} % · sinon ${4+r}d8`,act:{c:4,sig:1,tag:'arcane',f:(r,m)=>(u,t,c)=>{const th=(20+r)/100*(t.boss?.5:1);if(t.hp<=t.maxhp*th){t.hp=0;c.log(`<b>Mot de fin</b> — ${N(u)} prononce un mot que personne n'avait dit depuis mille ans. ${N(t)} se tait pour toujours.`,'hit');killed(t,c)}else spell(u,t,c,'Mot de fin',[4+r,8],mod(u.st.int),0,m)}}},
+  anciens:{n:'Mots anciens',tab:0,row:5,col:1,lvl:30,req:['verbe'],ic:'crown',d:'Tes mots portent plus loin.',v:r=>`DD des sorts +${ce(r/3)} · +${10+5*r} % dégâts arcaniques`,pas:r=>({dc:ce(r/3),mul:{arcane:10+5*r}})},
+  lumiere:{n:'Lumière apaisante',tab:1,row:0,col:1,lvl:1,ic:'heart',d:'Une lumière douce sur tes plaies.',v:r=>`${1+fl(r/3)}d8 + INT + niveau`,act:{c:2,h:1,f:HEAL('Lumière apaisante',(r,u)=>d(1+fl(r/3),8)+mod(u.st.int)+u.lvl,'baigne ses plaies d\'une lumière douce')}},
+  patience:{n:'Patience',tab:1,row:1,col:0,lvl:6,ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  medit:{n:'Méditation',tab:1,row:2,col:2,lvl:12,ic:'mind',d:"Plus d'énergie.",v:r=>`+${3*r} énergie${r>=5?' · +1 par tour':''}`,pas:r=>({mp:3*r,mpr:r>=5?1:0})},
+  renouv:{n:'Renouveau',tab:1,row:3,col:1,lvl:18,req:['lumiere'],ic:'leaf',d:"Un vieux texte de guérison. Capacité signature.",v:r=>`+${2+fl(r/3)} × niveau PV · +10 énergie`,act:{c:0,sig:1,h:1,f:(r,m)=>(u,t,c)=>{u.mp=Math.min(u.maxmp,u.mp+10);c.log(`<b>Renouveau</b> — ${N(u)} récite un vieux texte de guérison : +<b>${heal(u,Math.round((2+fl(r/3))*u.lvl*m))}</b> PV et +10 énergie.`,'heal')}}},
+  serenite:{n:'Sérénité',tab:1,row:5,col:1,lvl:30,req:['renouv'],ic:'shield2',d:'Rien ne te trouble.',v:r=>`sauvegardes +${r} · dégâts reçus −${ce(r/3)}`,pas:r=>({save:r,dr:ce(r/3)})},
+  regard:{n:'Regard perçant',tab:2,row:0,col:1,lvl:1,ic:'target',d:'Tu vois les ouvertures.',v:r=>`+${ce(r/3)} att. · initiative +${r}`,pas:r=>({atk:ce(r/3),init:r})},
+  revel:{n:'Révélation totale',tab:2,row:2,col:1,lvl:12,req:['parole'],ic:'eye',d:'Tous les ennemis sont exposés pour le combat.',v:r=>`ennemis ${-(2+fl(r/4))} CA · −1 att.`,act:{c:3,once:'revt',aoe:1,f:DEB('Révélation totale','revt',r=>({ca:-(2+fl(r/4)),atk:-1}),"énumère chaque faiblesse de {t}")}},
+  presc:{n:'Prescience',tab:2,row:3,col:2,lvl:18,ic:'counter',d:'Tu vois venir les coups.',v:r=>`+${ce(r/4)} CA · sauvegardes +${ce(r/3)} · +${2*r} énergie`,pas:r=>({ca:ce(r/4),save:ce(r/3),mp:2*r})},
+  omni:{n:'Omniscience',tab:2,row:5,col:1,lvl:30,req:['revel'],ic:'crown',d:'Tu sais où frapper avant même de lever la main.',v:r=>`Premier sang · critique 19-20 · +${ce(r/3)} att.`,pas:r=>({pow:{premier:1},crit:1,atk:ce(r/3)})}}},
+ moine:{tabs:[{n:'Main ouverte',d:'Le poing comme une arme.',c:'#6e1a10',ic:'fist'},{n:'Corps de diamant',d:'Un corps qui ne cède pas.',c:'#16305e',ic:'lotus'},{n:'Vent',d:'Vitesse et souffle.',c:'#1d4a2a',ic:'wind'}],sk:{
+  deluge:{n:'Déluge de coups',tab:0,row:0,col:1,lvl:1,ic:'fist',d:'Une attaque, puis un coup de pied.',v:r=>`attaque + coup de pied 1d4 + ${r}`,act:{c:2,tag:'arme',f:(r,m)=>(u,t,c)=>{swing(u,t,c,{mul:m,ab:'Déluge de coups',verb:'enchaîne une rafale de coups de poing sur {t}'});const t2=nextT(t);if(t2)swing({...u,dmg:[1,4],db:r,bf:{}},t2,c,{mul:m,verb:'termine par un coup de pied sauté sur {t}'})}}},
+  pression:{n:'Points de pression',tab:0,row:1,col:0,lvl:6,ic:'target',d:'Tu frappes les nerfs.',v:r=>`+${ce(r/3)} att. · DD +${fl(r/4)}`,pas:r=>({atk:ce(r/3),dc:fl(r/4)})},
+  etourd:{n:'Frappe étourdissante',tab:0,row:2,col:1,lvl:12,req:['deluge'],ic:'thunder',d:"Si elle touche, l'ennemi peut perdre son prochain tour.",v:r=>`attaque + ${r} · étourdit (DD +${fl(r/3)})`,act:{c:2,tag:'arme',f:SWG('Frappe étourdissante',{add:r=>r,verb:'vise un point de pression sur la nuque de {t}',ex:(r,u,t,c,hit)=>{if(hit)STUN(t,c,u.dc+fl(r/3))}})}},
+  paume:{n:'Paume tremblante',tab:0,row:3,col:2,lvl:18,req:['etourd'],ic:'palm',d:'Une onde de ki. Capacité signature.',v:r=>`+${2+r}d8`,syn:[['deluge',5]],act:{c:3,sig:1,tag:'arme',f:SWG('Paume tremblante',{extra:r=>[2+r,8],verb:'pose la paume sur la poitrine de {t} et libère une onde de ki'})}},
+  mmaitre:{n:'Main du maître',tab:0,row:5,col:1,lvl:30,req:['paume'],ic:'crown',d:'Chaque coup est parfait.',v:r=>`critique 19-20 · +${5*r} % dégâts d'arme`,pas:r=>({crit:1,mul:{arme:5*r}})},
+  plen:{n:'Plénitude du corps',tab:1,row:0,col:1,lvl:1,ic:'lotus',d:'Ton souffle répare ton corps. Capacité signature.',v:r=>`+${2+fl(r/2)} × niveau PV`,act:{c:3,sig:1,h:1,f:HEAL('Plénitude du corps',(r,u)=>(2+fl(r/2))*u.lvl,'ferme les yeux et laisse son souffle réparer son corps')}},
+  fer:{n:'Peau de fer',tab:1,row:1,col:0,lvl:6,ic:'skin',d:'Ton corps devient une armure.',v:r=>`+${ce(r/4)} CA · +${fl(r/4)} PV par niveau`,pas:r=>({ca:ce(r/4),pvl:fl(r/4)})},
+  souffle:{n:'Souffle maîtrisé',tab:1,row:2,col:2,lvl:12,ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  diamant:{n:'Corps de diamant',tab:1,row:3,col:1,lvl:18,req:['plen'],ic:'gem',d:'Rien ne te brise.',v:r=>`sauvegardes +${ce(r/2)} · dégâts reçus −${ce(r/4)}`,pas:r=>({save:ce(r/2),dr:ce(r/4)})},
+  deviation:{n:'Déviation',tab:1,row:5,col:1,lvl:30,req:['diamant'],ic:'swords',d:'Tu détournes les coups et ripostes.',v:r=>`Riposte · +${ce(r/5)} CA`,pas:r=>({pow:{riposte:1},ca:ce(r/5)})},
+  pasvent:{n:'Pas du vent',tab:2,row:0,col:1,lvl:1,ic:'wind',d:'Tu agis avant tout le monde.',v:r=>`initiative +${r}`,pas:r=>({init:r})},
+  ki:{n:'Ki profond',tab:2,row:1,col:0,lvl:6,ic:'mind',d:"Plus d'énergie.",v:r=>`+${3*r} énergie${r>=5?' · +1 par tour':''}`,pas:r=>({mp:3*r,mpr:r>=5?1:0})},
+  rafale:{n:'Rafale de vent',tab:2,row:2,col:1,lvl:12,req:['pasvent'],ic:'whirl',d:'Une attaque contre chaque ennemi. Capacité signature.',v:r=>`+${1+fl(r/2)}d6 · tous`,act:{c:4,sig:1,aoe:1,tag:'arme',f:SWG('Rafale de vent',{extra:r=>[1+fl(r/2),6],verb:'traverse la salle comme une bourrasque et frappe {t}'})}},
+  danse:{n:'Danse du vent',tab:2,row:3,col:2,lvl:18,ic:'blood',d:'Chaque coup te rend des forces.',v:r=>`vol de vie ${1+r} % · +${ce(r/4)} att.`,pas:r=>({ls:1+r,atk:ce(r/4)})},
+  tempint:{n:'Tempête intérieure',tab:2,row:5,col:1,lvl:30,req:['rafale'],ic:'crown',d:'Tes coups emportent aussi les voisins.',v:r=>`Tempête · +${ce(r/2)} dégâts`,pas:r=>({pow:{tempete:1},dmg:ce(r/2)})}}},
+ barde:{tabs:[{n:'Satire',d:'Les mots qui blessent.',c:'#6e1a10',ic:'mask'},{n:'Mélodie',d:'La musique qui soigne.',c:'#1d4a2a',ic:'note'},{n:'Lames',d:'Le duelliste derrière le musicien.',c:'#16305e',ic:'rapier'}],sk:{
+  moq:{n:'Moquerie cruelle',tab:0,row:0,col:1,lvl:1,ic:'mask',d:"Sort mineur, gratuit : dégâts psychiques (sauvegarde pour moitié) et l'ennemi a −1 à l'attaque.",v:r=>`${1+ce(r/2)}d6 + CHA`,act:{c:0,tag:'psy',f:SPL('Moquerie cruelle',r=>[1+ce(r/2),6],'cha',1,(r,u,t)=>{if(!t.bf.moq){t.bf.moq=1;t.bf.atk=(t.bf.atk||0)-1}})}},
+  satire:{n:'Satire mordante',tab:0,row:1,col:0,lvl:6,req:['moq'],ic:'quill',d:'Une satire qui fait vraiment mal, sauvegarde pour moitié.',v:r=>`${2+r}d8 + CHA`,syn:[['moq',5]],act:{c:3,tag:'psy',f:SPL('Satire mordante',r=>[2+r,8],'cha',1)}},
+  caco:{n:'Cacophonie',tab:0,row:2,col:1,lvl:12,req:['satire'],ic:'thunder',d:'Un accord si faux qu\'il déchire les tympans de tous les ennemis. Capacité signature.',v:r=>`${4+r}d8 + CHA · tous`,syn:[['satire',6]],act:{c:4,sig:1,aoe:1,tag:'psy',f:SPL('Cacophonie',r=>[4+r,8],'cha',1)}},
+  rimes:{n:'Rimes cruelles',tab:0,row:3,col:2,lvl:18,ic:'mind',d:'Tes mots sont plus durs à esquiver.',v:r=>`DD des sorts +${ce(r/4)} · +${r} énergie`,pas:r=>({dc:ce(r/4),mp:r})},
+  virtuose:{n:'Virtuose',tab:0,row:5,col:1,lvl:30,req:['caco'],ic:'crown',d:'Ta musique tue.',v:r=>`+${10+5*r} % dégâts psychiques`,pas:r=>({mul:{psy:10+5*r}})},
+  chanson:{n:'Chanson de repos',tab:1,row:0,col:1,lvl:1,ic:'note',d:'Une mélodie apaisante.',v:r=>`${1+fl(r/3)}d8 + CHA + niveau`,act:{c:2,h:1,f:HEAL('Chanson de repos',(r,u)=>d(1+fl(r/3),8)+mod(u.st.cha)+u.lvl,'fredonne une mélodie apaisante')}},
+  voix:{n:'Voix apaisante',tab:1,row:1,col:0,lvl:6,ic:'hand',d:'Tes soins sont plus forts.',v:r=>`soins +${5*r} %`,pas:r=>({hb:5*r})},
+  refrain:{n:'Refrain',tab:1,row:2,col:2,lvl:12,ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  chaube:{n:"Chant de l'aube",tab:1,row:3,col:1,lvl:18,req:['chanson'],ic:'dawn',d:"Un chant de lever du jour qui soigne et galvanise. Capacité signature.",v:r=>`+${2+fl(r/3)} × niveau PV · +1 att.`,act:{c:3,sig:1,h:1,f:(r,m)=>(u,t,c)=>{if(!u.bf.chaube){u.bf.chaube=1;u.bf.atk=(u.bf.atk||0)+1}c.log(`<b>Chant de l'aube</b> — ${N(u)} chante comme on chante au lever du jour : +<b>${heal(u,Math.round((2+fl(r/3))*u.lvl*m))}</b> PV et +1 à l'attaque.`,'heal')}}},
+  serenade:{n:'Sérénade',tab:1,row:5,col:1,lvl:30,req:['chaube'],ic:'shield2',d:'Ta musique te protège.',v:r=>`sauvegardes +${r} · dégâts reçus −${ce(r/3)}`,pas:r=>({save:r,dr:ce(r/3)})},
+  inspi:{n:'Inspiration héroïque',tab:2,row:0,col:1,lvl:1,ic:'banner',d:'Un chant de guerre pour tout le combat.',v:r=>`+${2+fl(r/4)} att. · +1d${r>=5?8:6} dégâts`,act:{c:3,once:'insp',f:BUFF('Inspiration héroïque','insp',r=>({atk:2+fl(r/4),die:r>=5?8:6}),r=>`entonne un chant de guerre : +${2+fl(r/4)} à l'attaque et +1d${r>=5?8:6} dégâts`)}},
+  escrime:{n:'Escrime',tab:2,row:1,col:0,lvl:6,ic:'sword2',d:'La rapière comme une plume.',v:r=>`+${ce(r/3)} att. · +${fl(r/2)} dégâts`,pas:r=>({atk:ce(r/3),dmg:fl(r/2)})},
+  botte:{n:'Botte secrète',tab:2,row:2,col:1,lvl:12,req:['inspi'],ic:'rapier',d:"Attaque à +2 qui double les dés de l'arme. Capacité signature.",v:r=>`dés ×2 · +${2*r} dégâts`,syn:[['escrime',5]],act:{c:3,sig:1,tag:'arme',f:SWG('Botte secrète',{atk:()=>2,mult:()=>2,add:r=>2*r,verb:"exécute une feinte apprise d'un maître d'armes et touche {t}"})}},
+  panache:{n:'Panache',tab:2,row:3,col:2,lvl:18,ic:'cloak',d:'Le style, ça protège aussi.',v:r=>`+${ce(r/4)} CA${r>=5?' · critique 19-20':''}`,pas:r=>({ca:ce(r/4),crit:r>=5?1:0})},
+  duelliste:{n:'Maître duelliste',tab:2,row:5,col:1,lvl:30,req:['botte'],ic:'swords',d:'Quand on te rate, tu ripostes.',v:r=>`Riposte · +${5*r} % dégâts d'arme`,pas:r=>({pow:{riposte:1},mul:{arme:5*r}})}}},
+ druide:{tabs:[{n:'Épines',d:'La forêt qui mord.',c:'#6e1a10',ic:'thorn'},{n:'Lune',d:"L'ours avant le sage.",c:'#16305e',ic:'bear'},{n:'Croissance',d:'La vie qui repousse.',c:'#1d4a2a',ic:'leaf'}],sk:{
+  fouet:{n:'Fouet de lianes',tab:0,row:0,col:1,lvl:1,ic:'thorn',d:'Sort mineur, gratuit : un fouet épineux, sauvegarde pour moitié.',v:r=>`${1+ce(r/2)}d8 + SAG`,act:{c:0,tag:'nature',f:SPL('Fouet de lianes',r=>[1+ce(r/2),8],'sag',1)}},
+  ronces:{n:'Ronces',tab:0,row:1,col:0,lvl:6,req:['fouet'],ic:'bramble',d:'Des épines jaillissent sous tous les ennemis, sauvegarde pour moitié.',v:r=>`${1+fl(r/2)}d6 · tous`,syn:[['fouet',5]],act:{c:3,aoe:1,tag:'nature',f:SPL('Ronces',r=>[1+fl(r/2),6],0,1)}},
+  sol:{n:'Sol hostile',tab:0,row:2,col:2,lvl:12,ic:'mind',d:'Tes sorts sont plus durs à esquiver.',v:r=>`DD des sorts +${ce(r/4)} · +${r} énergie`,pas:r=>({dc:ce(r/4),mp:r})},
+  tempete:{n:'Tempête de la nature',tab:0,row:3,col:1,lvl:18,req:['ronces'],ic:'storm',d:'Vent, grêle et épines sur tous les ennemis, sauvegarde pour moitié. Capacité signature.',v:r=>`${4+r}d8 + SAG · tous`,syn:[['ronces',6],['fouet',3]],act:{c:4,sig:1,aoe:1,tag:'nature',f:SPL('Tempête de la nature',r=>[4+r,8],'sag',1)}},
+  colere:{n:'Colère de la forêt',tab:0,row:5,col:1,lvl:30,req:['tempete'],ic:'crown',d:'La forêt frappe plus fort.',v:r=>`+${10+5*r} % dégâts de nature`,pas:r=>({mul:{nature:10+5*r}})},
+  ours:{n:"Forme d'ours",tab:1,row:0,col:1,lvl:1,ic:'bear',d:'Tu deviens un ours pour le combat : dégâts 2d8, plus de CA, et quelques PV. Capacité signature.',v:r=>`+${2+fl(r/4)} CA · +${2+fl(r/3)} × niveau PV`,act:{c:4,sig:1,once:'ours',f:BUFF("Forme d'ours",'ours',(r,u)=>({dmg:[2,8],ca:2+fl(r/4),heal:(2+fl(r/3))*u.lvl}),r=>`se couvre de fourrure : un ours immense se dresse en rugissant ! Dégâts 2d8, +${2+fl(r/4)} CA,`)}},
+  bestial:{n:'Fureur bestiale',tab:1,row:1,col:0,lvl:6,ic:'fang',d:'La bête en toi frappe plus fort.',v:r=>`+${ce(r/2)} dégâts · +${fl(r/4)} att.`,pas:r=>({dmg:ce(r/2),atk:fl(r/4)})},
+  primitive:{n:'Bête primitive',tab:1,row:2,col:2,lvl:12,ic:'skin',d:'Plus de PV à chaque niveau.',v:r=>`+${ce(r/3)} PV par niveau`,pas:r=>({pvl:ce(r/3)})},
+  ruee:{n:"Ruée de l'ours",tab:1,row:3,col:1,lvl:18,req:['ours'],ic:'claw',d:'Une charge brutale.',v:r=>`+${2+r}d8`,syn:[['bestial',5]],act:{c:3,tag:'arme',f:SWG("Ruée de l'ours",{extra:r=>[2+r,8],verb:'charge {t} de tout son poids'})}},
+  predateur:{n:'Prédateur',tab:1,row:5,col:1,lvl:30,req:['ruee'],ic:'crown',d:'La mort des autres te nourrit.',v:r=>`Soif · +${ce(r/3)} PV par tour`,pas:r=>({pow:{soif:1},regen:ce(r/3)})},
+  baies:{n:'Baies régénératrices',tab:2,row:0,col:1,lvl:1,ic:'leaf',d:'Une poignée de baies luisantes.',v:r=>`${1+fl(r/3)}d8 + SAG + niveau`,act:{c:2,h:1,f:HEAL('Baies régénératrices',(r,u)=>d(1+fl(r/3),8)+mod(u.st.sag)+u.lvl,'croque une poignée de baies luisantes')}},
+  seve:{n:'Sève',tab:2,row:1,col:0,lvl:6,ic:'hand',d:'Tes soins sont plus forts.',v:r=>`soins +${5*r} %`,pas:r=>({hb:5*r})},
+  racines:{n:'Racines',tab:2,row:2,col:2,lvl:12,ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  floraison:{n:'Floraison',tab:2,row:3,col:1,lvl:18,req:['baies'],ic:'flower',d:'Des fleurs éclosent sur tes plaies. Capacité signature.',v:r=>`+${3+fl(r/2)} × niveau PV`,act:{c:2,sig:1,h:1,f:HEAL('Floraison',(r,u)=>(3+fl(r/2))*u.lvl,'se couvre de fleurs qui éclosent sur ses plaies')}},
+  ecorce:{n:'Écorce',tab:2,row:5,col:1,lvl:30,req:['floraison'],ic:'shield2',d:'Ta peau devient écorce.',v:r=>`+${ce(r/4)} CA · sauvegardes +${r} · dégâts reçus −${ce(r/4)}`,pas:r=>({ca:ce(r/4),save:r,dr:ce(r/4)})}}},
+ barbare:{tabs:[{n:'Furie',d:'La rage, encore plus de rage.',c:'#6e1a10',ic:'rage'},{n:'Endurance',d:'Encaisser et rester debout.',c:'#16305e',ic:'armor'},{n:'Chef de guerre',d:'Le cri qui fait reculer.',c:'#1d4a2a',ic:'horn'}],sk:{
+  rage:{n:'Rage',tab:0,row:0,col:1,lvl:1,ic:'rage',d:'Tu entres en rage pour tout le combat : tu frappes plus fort et tu sens moins les coups.',v:r=>`+${1+fl(r/4)} att. · +1d${r>=10?10:r>=7?8:r>=4?6:4} dégâts · coups reçus −${1+fl(r/3)}`,act:{c:2,once:'rage',f:BUFF('Rage','rage',r=>({atk:1+fl(r/4),die:r>=10?10:r>=7?8:r>=4?6:4,dr:1+fl(r/3)}),r=>`pousse un hurlement, les yeux injectés de sang : +${1+fl(r/4)} à l'attaque, +1d${r>=10?10:r>=7?8:r>=4?6:4} dégâts et coups reçus −${1+fl(r/3)}`)}},
+  temer:{n:'Frappe téméraire',tab:0,row:1,col:0,lvl:6,req:['rage'],ic:'axe',d:"Une attaque sans retenue, mais −1 CA jusqu'à la prochaine attaque ennemie.",v:r=>`+${1+fl(r/2)}d8`,act:{c:1,tag:'arme',f:(r,m)=>(u,t,c)=>{if(!u.bf.tem){u.bf.ca=(u.bf.ca||0)-1;u.bf.tem=1}swing(u,t,c,{mul:m,extra:[1+fl(r/2),8],ab:'Frappe téméraire',verb:'abandonne toute prudence et se jette sur {t}'});c.log(`La garde de ${N(u)} est grande ouverte : <b>−1 CA</b> jusqu'à la prochaine attaque ennemie.`,'bad')}}},
+  brutal:{n:'Brutalité',tab:0,row:2,col:2,lvl:12,ic:'fist',d:'Tu frappes pour tuer.',v:r=>`+${r} dégâts${r>=5?' · critique 19-20':''}`,pas:r=>({dmg:r,crit:r>=5?1:0})},
+  colere:{n:'Coup de colère',tab:0,row:3,col:1,lvl:18,req:['temer'],ic:'hammer',d:"Attaque à +1 qui double les dés de l'arme. Capacité signature.",v:r=>`dés ×2 · +${3*r} dégâts`,syn:[['temer',5]],act:{c:2,sig:1,tag:'arme',f:SWG('Coup de colère',{atk:()=>1,mult:()=>2,add:r=>3*r,verb:'pousse un rugissement et fracasse {t}'})}},
+  frenesie:{n:'Frénésie',tab:0,row:5,col:1,lvl:30,req:['colere'],ic:'crown',d:'Le sang appelle le sang.',v:r=>`+${ce(r/3)} att. · vol de vie ${r} % · +${5*r} % dégâts d'arme`,pas:r=>({atk:ce(r/3),ls:r,mul:{arme:5*r}})},
+  epais:{n:'Cuir épais',tab:1,row:0,col:1,lvl:1,ic:'skin',d:'Plus de PV à chaque niveau.',v:r=>`+${ce(r/3)} PV par niveau`,pas:r=>({pvl:ce(r/3)})},
+  insens:{n:'Insensible',tab:1,row:1,col:0,lvl:6,ic:'armor',d:'Tu ne sens plus les coups.',v:r=>`dégâts reçus −${ce(r/4)} · sauvegardes +${fl(r/3)}`,pas:r=>({dr:ce(r/4),save:fl(r/3)})},
+  recup:{n:'Récupération',tab:1,row:2,col:2,lvl:12,ic:'plus',d:'Tes blessures se referment en combat.',v:r=>`+${ce(r/2)} PV par tour`,pas:r=>({regen:ce(r/2)})},
+  indompt:{n:'Indomptable',tab:1,row:3,col:1,lvl:18,req:['epais'],ic:'counter',d:'Rien ne te fait plier.',v:r=>`sauvegardes +${ce(r/2)} · +${ce(r/5)} CA`,pas:r=>({save:ce(r/2),ca:ce(r/5)})},
+  rageind:{n:'Rage indomptable',tab:1,row:5,col:1,lvl:30,req:['indompt'],ic:'crown',d:'Tu survis une fois à un coup mortel.',v:r=>`Phénix · +${ce(r/3)} PV par niveau`,pas:r=>({pow:{phenix:1},pvl:ce(r/3)})},
+  cri:{n:'Cri de guerre',tab:2,row:0,col:1,lvl:1,ic:'horn',d:'Tous les ennemis reculent pour le combat. Capacité signature.',v:r=>`ennemis ${-(2+fl(r/4))} att. · −1 CA`,act:{c:3,sig:1,aoe:1,f:DEB('Cri de guerre','cri',r=>({atk:-(2+fl(r/4)),ca:-1}),"pousse un hurlement qui fait reculer {t}")}},
+  presence:{n:'Présence',tab:2,row:1,col:0,lvl:6,ic:'banner',d:'Ta seule présence galvanise.',v:r=>`+${ce(r/4)} att. · +${r} énergie`,pas:r=>({atk:ce(r/4),mp:r})},
+  ardeur:{n:'Ardeur',tab:2,row:2,col:2,lvl:12,ic:'mind',d:"Plus d'énergie.",v:r=>`+${2*r} énergie${r>=5?' · +1 par tour':''}`,pas:r=>({mp:2*r,mpr:r>=5?1:0})},
+  tourb:{n:'Tourbillon sauvage',tab:2,row:3,col:1,lvl:18,req:['cri'],ic:'whirl',d:'Une attaque contre chaque ennemi. Capacité signature.',v:r=>`+${1+fl(r/2)}d6 · tous`,act:{c:4,sig:1,aoe:1,tag:'arme',f:SWG('Tourbillon sauvage',{extra:r=>[1+fl(r/2),6],verb:'tournoie en hurlant et fauche {t}'})}},
+  seigneur:{n:'Seigneur de guerre',tab:2,row:5,col:1,lvl:30,req:['tourb'],ic:'crown',d:'Chaque ennemi abattu te rend plus fort.',v:r=>`Fureur · +${ce(r/2)} dégâts`,pas:r=>({pow:{fureur:1},dmg:ce(r/2)})}}},
+ necromancien:{tabs:[{n:'Mort',d:"L'ombre qui tue.",c:'#6e1a10',ic:'skull'},{n:'Os',d:'Les os obéissent.',c:'#16305e',ic:'bones'},{n:'Sang',d:'La vie des autres.',c:'#4a1d3a',ic:'blood'}],sk:{
+  traitn:{n:'Trait nécrotique',tab:0,row:0,col:1,lvl:1,ic:'bolt',d:"Sort mineur, gratuit : énergie de mort, sauvegarde pour moitié.",v:r=>`${1+ce(r/2)}d8 + INT`,act:{c:0,tag:'ombre',f:SPL('Trait nécrotique',r=>[1+ce(r/2),8],'int',1)}},
+  drain:{n:'Drain de vie',tab:0,row:1,col:0,lvl:6,req:['traitn'],ic:'blood',d:'Tu voles la vie de ta cible : la moitié des dégâts te soigne.',v:r=>`${2+r}d8 · vole la moitié`,syn:[['traitn',5]],act:{c:2,tag:'ombre',f:(r,m)=>(u,t,c)=>{const[mu,mn]=dmult(t,'ombre',c),x=Math.max(1,Math.round((d(2+r,8)+(u.bf.aig?2:0))*m*mu));t.hp=Math.max(0,t.hp-x);c.log(`${mn?mn+' ':''}<b>Drain de vie</b> — ${N(u)} tend une main griffue vers ${N(t)} et aspire sa force vitale. ${dg(x)}, +<b>${heal(u,Math.ceil(x/2))}</b> PV volés.`,'heal');killed(t,c)}}},
+  terreur:{n:'Terreur',tab:0,row:2,col:2,lvl:12,ic:'mind',d:'Tes sorts sont plus durs à esquiver.',v:r=>`DD des sorts +${ce(r/4)} · +${r} énergie`,pas:r=>({dc:ce(r/4),mp:r})},
+  doigt:{n:'Doigt de mort',tab:0,row:3,col:1,lvl:18,req:['drain'],ic:'skull',d:"Ta cible se flétrit. Capacité signature.",v:r=>`${3+r}d8 + INT`,syn:[['traitn',5],['drain',3]],act:{c:4,sig:1,tag:'ombre',f:SPL('Doigt de mort',r=>[3+r,8],'int',0)}},
+  faucheur:{n:'Faucheur',tab:0,row:5,col:1,lvl:30,req:['doigt'],ic:'crown',d:"L'ombre frappe plus fort.",v:r=>`+${10+5*r} % dégâts d'ombre`,pas:r=>({mul:{ombre:10+5*r}})},
+  squel:{n:'Squelette serviteur',tab:1,row:0,col:1,lvl:1,ic:'bones',d:'Un squelette se relève et frappe.',v:r=>`2d8 + niveau/2 + ${2*r}`,syn:[['ossolides',8]],act:{c:3,tag:'mort',f:PET('Squelette serviteur','Squelette',[2,8],(r,u)=>fl(u.lvl/2)+2*r,1,"se hisse hors du sol et abat son épée rouillée sur {t}")}},
+  ossolides:{n:'Os solides',tab:1,row:1,col:0,lvl:6,ic:'skin',d:'Tes morts frappent plus fort (synergie) et te protègent.',v:r=>`squelettes +${8*r} % · dégâts reçus −${fl(r/4)}`,pas:r=>({dr:fl(r/4)})},
+  ossuaire:{n:'Ossuaire',tab:1,row:2,col:2,lvl:12,ic:'armor',d:'Plus de PV à chaque niveau.',v:r=>`+${ce(r/3)} PV par niveau`,pas:r=>({pvl:ce(r/3)})},
+  armee:{n:'Armée des morts',tab:1,row:3,col:1,lvl:18,req:['squel'],ic:'bones2',d:'Trois squelettes se relèvent et frappent. Capacité signature.',v:r=>`3 × (2d8 + niveau/2 + ${r})`,syn:[['ossolides',8]],act:{c:5,sig:1,tag:'mort',f:PET('Armée des morts','Squelette',[2,8],(r,u)=>fl(u.lvl/2)+r,3,'se hisse hors du sol et frappe {t}')}},
+  sos:{n:'Seigneur des os',tab:1,row:5,col:1,lvl:30,req:['armee'],ic:'crown',d:'Une armure d\'os te couvre.',v:r=>`dégâts reçus −${ce(r/3)} · +${ce(r/4)} CA`,pas:r=>({dr:ce(r/3),ca:ce(r/4)})},
+  soifv:{n:'Soif de vie',tab:2,row:0,col:1,lvl:1,ic:'drop',d:'Tes soins et tes vols de vie sont plus forts.',v:r=>`soins +${5*r} %`,pas:r=>({hb:5*r})},
+  chair:{n:'Chair morte',tab:2,row:1,col:0,lvl:6,ic:'skin',d:'Plus de PV à chaque niveau.',v:r=>`+${ce(r/3)} PV par niveau`,pas:r=>({pvl:ce(r/3)})},
+  pacte:{n:'Pacte de sang',tab:2,row:2,col:2,lvl:12,ic:'mind',d:"Plus d'énergie.",v:r=>`+${3*r} énergie${r>=5?' · +1 par tour':''}`,pas:r=>({mp:3*r,mpr:r>=5?1:0})},
+  transf:{n:'Transfusion',tab:2,row:3,col:1,lvl:18,req:['soifv'],ic:'blood',d:"Tu aspires la vie de tous les ennemis et récupères la moitié des dégâts. Capacité signature.",v:r=>`${2+r}d6 · tous · vole la moitié`,syn:[['soifv',5]],act:{c:4,sig:1,aoe:1,tag:'ombre',f:(r,m)=>(u,t,c)=>{const[mu,mn]=dmult(t,'ombre',c),x=Math.max(1,Math.round(d(2+r,6)*m*mu));t.hp=Math.max(0,t.hp-x);c.log(`${mn?mn+' ':''}<b>Transfusion</b> — ${N(u)} aspire la vie ${de(t)} : ${dg(x)}, +<b>${heal(u,Math.ceil(x/2))}</b> PV.`,'heal');killed(t,c)}}},
+  ssang:{n:'Seigneur du sang',tab:2,row:5,col:1,lvl:30,req:['transf'],ic:'crown',d:'La mort des autres te nourrit.',v:r=>`Soif · +${ce(r/3)} PV par tour`,pas:r=>({pow:{soif:1},regen:ce(r/3)})}}}
+};
 const hasSK=h=>!!(h&&SKT[h.cls]&&!h.npc);
 const skSpent=h=>Object.values(h.sk||{}).reduce((a,b)=>a+b,0);
 const skPts=h=>Math.max(0,h.lvl-skSpent(h));
 const skCap=(h,s)=>Math.min(SK_MAX,h.lvl-s.lvl+1);
-const skCan=(h,id)=>{const s=SKT[h.cls].sk[id];return skPts(h)>0&&h.lvl>=s.lvl&&(s.req||[]).every(q=>skR(h,q)>0)&&skR(h,id)<skCap(h,s)};
+const skCan=(h,id)=>{const s=SKT[h.cls].sk[id];return !!s&&skPts(h)>0&&h.lvl>=s.lvl&&(s.req||[]).every(q=>skR(h,q)>0)&&skR(h,id)<skCap(h,s)};
 const skSyn=(h,s)=>(s.syn||[]).reduce((t,[q,p])=>t+p*skR(h,q),0);
-/* multiplicateur total d'un sort (synergies + maîtrise du feu) */
-const skMul=(h,s)=>1+skSyn(h,s)/100+(s.act&&s.act.dt==='feu'&&skR(h,'mfeu')?(10+5*skR(h,'mfeu'))/100:0);
-/* les passifs, au format de talFx */
-function skFx(h){const o={st:{},abd:{},abx:{},chg:{},cost:{},abf:{},pow:{},ab:[],dc:0,hb:0,pvl:0};if(!hasSK(h))return o;const r=id=>skR(h,id);
- if(r('esprit')){o.mp=3*r('esprit');o.mpr=r('esprit')>=10?2:r('esprit')>=5?1:0}
- if(r('garde'))o.dr=Math.floor((r('garde')+2)/3);
- if(r('contre'))o.save=Math.ceil(r('contre')/2);
- if(r('march'))o.dc=Math.ceil(r('march')/3);
- if(r('egide')){o.pow.egide=1;o.regen=Math.floor((r('egide')+1)/2)}
+function skFx(h){const o={st:{},abd:{},abx:{},chg:{},cost:{},abf:{},pow:{},ab:[],dc:0,hb:0,pvl:0,mul:{}};if(!hasSK(h))return o;
+ for(const[id,s]of Object.entries(SKT[h.cls].sk)){const r=skR(h,id);if(!r||!s.pas)continue;const e=s.pas(r);
+  for(const[k,v]of Object.entries(e)){if(k==='pow')Object.assign(o.pow,v);else if(k==='mul')for(const[t,p]of Object.entries(v))o.mul[t]=(o.mul[t]||0)+p;else o[k]=(o[k]||0)+v}}
  return o}
-/* capacités actives apprises, prêtes pour le combat */
-function skAbs(h){const T=SKT[h.cls],out=[];for(const[id,s]of Object.entries(T.sk)){const r=skR(h,id);if(!r||!s.act)continue;const m=skMul(h,s),a=s.act,pct=Math.round((m-1)*100);
- const ab={n:s.n,l:0,sk:id,rank:r,c:a.c,sig:a.sig,aoe:a.aoe,once:a.once,d:`${s.d} Rang ${r} : ${s.v(r)}${pct?` (+${pct} %)`:''}.`,sh:()=>`${s.v(r)}${pct?` · +${pct} %`:''}`};
- if(id==='trait')ab.f=(u,t,c)=>spell(u,t,c,'Trait de feu',[1+Math.floor(r/2),8],mod(u.st.int),1,m);
- if(id==='rayon')ab.f=(u,t,c)=>spell(u,t,c,'Rayon ardent',[2+r,8],mod(u.st.int),1,m);
- if(id==='boule')ab.f=(u,t,c)=>spell(u,t,c,'Boule de feu',[4+r,8],0,1,m);
- if(id==='meteore')ab.f=(u,t,c)=>spell(u,t,c,'Météore',[6+2*r,8],0,1,m);
- if(id==='rarc')ab.f=(u,t,c)=>spell(u,t,c,'Rayon arcanique',[3+r,8],0,0,m);
- if(id==='nova')ab.f=(u,t,c)=>{spell(u,t,c,'Nova de givre',[1+r,6],0,1,m);if(t.hp>0&&!t.bf.nova){t.bf.nova=1;t.bf.atk=(t.bf.atk||0)-1}};
- if(id==='proj')ab.f=(u,t,c)=>{const k=Math.min(7,2+Math.floor(r/2));let x=u.bf.aig?2:0;for(let i=0;i<k;i++)x+=d(1,4)+1;t.hp=Math.max(0,t.hp-x);c.log(`<b>Projectiles magiques</b> — ${N(u)} tend la main : ${k} traits de lumière bleue filent droit sur ${N(t)}, impossibles à esquiver. ${dg(x)}.`,'hit');killed(t,c)};
- if(id==='temps')ab.f=(u,t,c)=>{const dc=u.dc+Math.floor(r/2),sv=1+R(20)+Math.floor(t.lvl/2);if(sv<dc){t.bf.stun=1;if(t.charge)t.charge=0;c.log(`<b>Arrêt du temps</b> — Le temps se fige autour ${de(t)} <span class="dim small">(sauvegarde ${sv} contre DD ${dc})</span> : il perdra son prochain tour.`,'sys')}else c.log(`<b>Arrêt du temps</b> — ${N(t)} s'arrache à l'emprise du temps <span class="dim small">(sauvegarde ${sv} contre DD ${dc})</span>.`,'miss')};
- if(id==='armure'){const ca=2+Math.floor(r/3);ab.f=(u,t,c)=>{if(!u.bf.arm){u.bf.arm=1;u.bf.ca=(u.bf.ca||0)+ca}c.log(`<b>Armure du mage</b> — Un voile de force translucide se tisse autour de ${N(u)} : +${ca} CA pour le combat.`,'heal')}}
- out.push(ab)}
+const skMul=(h,s,f)=>1+skSyn(h,s)/100+((s.act&&s.act.tag&&(f||skFx(h)).mul[s.act.tag])||0)/100;
+function skAbs(h){const T=SKT[h.cls],out=[],fx=skFx(h);for(const[id,s]of Object.entries(T.sk)){const r=skR(h,id);if(!r||!s.act)continue;const m=skMul(h,s,fx),a=s.act,pct=Math.round((m-1)*100);
+ out.push({n:s.n,l:0,sk:id,ic:s.ic,rank:r,c:a.c,sig:a.sig,aoe:a.aoe,once:a.once,h:a.h,deb:a.deb,d:`${s.d} Rang ${r} : ${s.v(r)}${pct?` (+${pct} %)`:''}.`,sh:()=>`${s.v(r)}${pct?` · +${pct} %`:''}`,f:a.f(r,m)})}
  return out}
-/* répartition automatique (simulation) */
-const SK_BUILDS={mage:[[['trait',1],['armure',1],['rayon',10],['boule',10],['meteore',10],['garde',4],['mfeu',10],['esprit',10],['contre',10],['nova',10]],[['proj',10],['armure',1],['rarc',10],['temps',3],['garde',4],['esprit',10],['march',10],['contre',10],['nova',10]]]};
-function skAuto(h,b){h.sk={};const B=SK_BUILDS[h.cls],L=B[b??R(B.length)];let g=300;
- while(skPts(h)>0&&g--){const p=L.find(([id,t])=>skR(h,id)<t&&skCan(h,id));if(!p)break;h.sk[p[0]]=skR(h,p[0])+1}}
+/* point de départ : 1 point dans la première compétence active du niveau 1 */
+const skStart=cls=>{const T=SKT[cls];const id=Object.keys(T.sk).find(k=>T.sk[k].lvl===1&&T.sk[k].act&&T.sk[k].tab===0)||Object.keys(T.sk).find(k=>T.sk[k].lvl===1&&T.sk[k].act);return id?{[id]:1}:{}};
+/* répartition automatique (simulation) : une branche principale, une secondaire */
+function skAuto(h,main,sec){h.sk={};const T=SKT[h.cls],ids=Object.keys(T.sk);main=main??R(3);sec=sec??[0,1,2].filter(x=>x!==main)[R(2)];let g=400;
+ const synSrc=new Set(ids.filter(id=>T.sk[id].tab===main&&T.sk[id].act).flatMap(id=>(T.sk[id].syn||[]).map(x=>x[0])));
+ const sc=id=>{const s=T.sk[id],r=skR(h,id),a=s.act;let w=s.tab===main?3:s.tab===sec?1.5:.25;
+  if(a){if(a.once||a.deb)w*=r?0.1:1.4;else if(a.h)w*=r>=3?0.5:1.1;else w*=a.sig?1.8:2}else w*=synSrc.has(id)?1.5:0.8;if(r===0)w*=1.2;return w*(1-r/14)+Math.random()*.05};
+ for(const[id]of Object.entries(skStart(h.cls)))h.sk[id]=1;
+ while(skPts(h)>0&&g--){const c=ids.filter(id=>skCan(h,id));if(!c.length)break;c.sort((a,b)=>sc(b)-sc(a));h.sk[c[0]]=skR(h,c[0])+1}}
 
 /* total des effets de l'équipement, des panoplies, des dons et des talents */
 function heroFx(h){const f={st:{},atk:0,dmg:0,ca:0,pv:0,mp:0,crit:0,ls:0,regen:0,init:0,save:0,dr:0,gold:0,pot:0,pow:{},sets:{}},sc={};
@@ -921,7 +1117,7 @@ function asi(h){const k=CL[h.cls].main;h.stats[k]=Math.min(STCAP,h.stats[k]+2)}
 function newHero(name,race,cls,av,rolls,sx){
  const h={name,race,cls,av,sx:sx||'m',feats:{},pts:0,lvl:1,xp:0,stats:baseStats(rolls,cls,race),eq:{},inv:[],gold:30,pots:{min:3,std:0,sup:0},w:0,l:0,kills:0,honor:0,guild:null,quests:{},clears:{},created:Date.now()};
  h.eq.arme=makeItem('arme',1,0,cls);h.eq.armure=makeItem('armure',1,0,cls);if(CL[cls].sh)h.eq.bouclier=makeItem('bouclier',1,0,cls);
- if(SKT[cls])h.sk={proj:1};
+ if(SKT[cls])h.sk=skStart(cls);
  h.hp=maxHP(h);h.mp=maxMP(h);return h;
 }
 function genNPC([name,race,cls,lvl,guild]){
@@ -967,7 +1163,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-15 19h30';
+const GAME_VERSION='2026-12-15 21h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1119,7 +1315,7 @@ const today=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth
 function dly(){const h=S.hero;if(!h.daily||h.daily.date!==today())h.daily={date:today(),k:0,d:0,g:0,ok:false};return h.daily}
 const DGOAL={k:[8,'Vaincre des monstres'],d:[1,"Remporter un duel d'arène"],g:[1,'Fermer une brèche']};
 const PLACES=['du Vieux Moulin','du cimetière de Haute-Lande','de la mine abandonnée','du Pont des Soupirs','du Bois-Sombre','du marché aux grains','des ruines de Valrose','du lac gelé',"de la carrière de l'Est",'de la tour effondrée','des égouts de Brumefosse','du monastère muet'];
-const BAL={monHp:.22,monAtk:1.8,monDb:1.2,monCa:4,bossHp:1.65,bossHpRk:.08,bossAtk:0,bossDb:1,spDiv:5,roomsBase:3,roomsDiv:3,campHeal:.35,abPer:2,abBoss:1.4,abMajor:2,abXp:.5,abGold:1.5,abRec:5,abFight:92,abUniq:35,abSpread:2,curio:20,sealedHp:2.9,sealedChance:3,roomMp:2,roomHp:.08};
+const BAL={monHp:.14,monAtk:2,monDb:1.5,monCa:4,bossHp:1.65,bossHpRk:.08,bossAtk:0,bossDb:1,spDiv:5,roomsBase:3,roomsDiv:3,campHeal:.35,abPer:2,abBoss:1.4,abMajor:2,abXp:.5,abGold:1.5,abRec:5,abFight:92,abUniq:35,abSpread:2,curio:20,sealedHp:2.9,sealedChance:3,roomMp:2,roomHp:.08};
 function genGates(){setTimeout(()=>hist(`Nouvelles brèches : ${S.gates.list.map(g=>`${g.rank}${g.sealed?' (scellée)':''}`).join(', ')}`),0);
  const h=S.hero,i=rIdx(h.lvl),rs=[Math.max(0,i-1),i,i,Math.min(5,i+1)],names=Object.keys(MON);
  S.gates={until:Date.now()+4*3600e3,list:rs.map(r=>{
@@ -1308,33 +1504,94 @@ const SKI={
  arcray:'<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 3"/>',
  clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',
- armor:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 15.2l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor"/>',
+ armor:'<path d="M8 3l4 2 4-2 4 3-2 4v10H6V10L4 6z" fill="currentColor" opacity=".9"/><path d="M9 11h6M9 15h6" stroke="#2a1d12" stroke-width="1.4"/>',
  bubble:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9a5 5 0 014-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="3" fill="currentColor"/>',
  counter:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 6l12 12" stroke="currentColor" stroke-width="2.2"/>',
  frost:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
  sun:'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8L7 17M17 7l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
- arcane:'<path d="M12 2l2.5 7.5H22l-6 4.5 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.5h7.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
- ward:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor" opacity=".85"/>'};
+ arcane:'<path d="M12 2l2.5 7.5H22l-6 4.5 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.5h7.5z" fill="currentColor" opacity=".9"/>',
+ ward:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor" opacity=".85"/>',
+ sword:'<path d="M15 3h6v6L9.5 20.5 7 18l-3.5 3.5-1-1L6 17l-2.5-2.5z" fill="currentColor"/>',
+ sword2:'<path d="M4 20L18 6M15 3h6v6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M6 14l4 4" stroke="currentColor" stroke-width="2.4"/>',
+ swords:'<path d="M4 3l10 10M3 4l1-1M20 3L10 13M21 4l-1-1M6 15l-3 3 3 3 3-3M18 15l3 3-3 3-3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ whirl:'<path d="M12 12c0-2 2-3 4-2 3 1 3 5 1 7-3 3-8 2-10-1-3-4-1-10 4-11 5-1 9 2 10 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ axe:'<path d="M5 21L15 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 3c4 0 8 3 8 8-3 0-5-1-7-3l-3-1z" fill="currentColor"/>',
+ heart:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z" fill="currentColor"/>',
+ skin:'<path d="M5 4c3 1 4 1 7 0 3 1 4 1 7 0v8c0 5-3 8-7 10-4-2-7-5-7-10z" fill="currentColor" opacity=".9"/><path d="M8 9h8M8 13h8" stroke="#2a1d12" stroke-width="1.5"/>',
+ wall:'<path d="M3 6h18v14H3z" fill="currentColor"/><path d="M3 10h18M3 15h18M8 6v4M15 6v4M11 10v5M18 10v5M6 15v5M13 15v5" stroke="#2a1d12" stroke-width="1.4"/>',
+ anvil:'<path d="M3 7h13c0 3 3 4 5 4v2h-6l-1 2h2v3H6v-3h2l-1-2C4 13 3 10 3 7z" fill="currentColor"/>',
+ blood:'<path d="M12 2s7 8 7 13a7 7 0 01-14 0c0-5 7-13 7-13z" fill="currentColor"/>',
+ drop:'<path d="M12 2s6 7 6 12a6 6 0 01-12 0c0-5 6-12 6-12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="2.5" fill="currentColor"/>',
+ plus:'<path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+ double:'<path d="M3 20L13 6M9 20L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 3h4v4M17 3h4v4" fill="none" stroke="currentColor" stroke-width="2"/>',
+ banner:'<path d="M5 2v20" stroke="currentColor" stroke-width="2"/><path d="M6 3h13l-3 5 3 5H6z" fill="currentColor"/>',
+ cross:'<path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z" fill="currentColor"/>',
+ halo:'<ellipse cx="12" cy="5" rx="7" ry="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" fill="currentColor"/><path d="M5 22c1-4 4-5 7-5s6 1 7 5" fill="currentColor"/>',
+ shield2:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor" opacity=".9"/><path d="M12 6v12M7 10h10" stroke="#2a1d12" stroke-width="2"/>',
+ hand:'<path d="M8 13V5a1.5 1.5 0 013 0v6V3.5a1.5 1.5 0 013 0V11V5a1.5 1.5 0 013 0v9c0 4-3 8-7 8-3 0-5-2-6-5l-1.5-4a1.4 1.4 0 012.5-1z" fill="currentColor"/>',
+ dagger:'<path d="M18 2l4 4-11 11-4-4z" fill="currentColor"/><path d="M6 12l6 6M8 16l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ target:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>',
+ skull:'<path d="M12 2a8 8 0 00-8 8c0 3 1 5 3 6v4h10v-4c2-1 3-3 3-6a8 8 0 00-8-8z" fill="currentColor"/><circle cx="9" cy="11" r="2" fill="#2a1d12"/><circle cx="15" cy="11" r="2" fill="#2a1d12"/><path d="M10 20v-3M14 20v-3" stroke="#2a1d12" stroke-width="1.4"/>',
+ cloak:'<path d="M8 3h8l1 3c2 5 3 10 3 15-3-1-5-1-8 0-3-1-5-1-8 0 0-5 1-10 3-15z" fill="currentColor"/><circle cx="12" cy="6" r="2" fill="#2a1d12"/>',
+ boot:'<path d="M8 3h6v9l5 3c1.5.8 2 2 2 3.5V20H5v-5c1-1 2-2 2-4z" fill="currentColor"/>',
+ boot2:'<path d="M3 14l8-1 4-9 3 1-2 9 4 3-1 4H3z" fill="currentColor"/>',
+ cloud:'<path d="M6 18a4 4 0 010-8 6 6 0 0111-1 4.5 4.5 0 011 9z" fill="currentColor"/><path d="M7 21l1-2M12 21l1-2M17 21l1-2" stroke="currentColor" stroke-width="1.6"/>',
+ coin:'<circle cx="12" cy="12" r="9" fill="currentColor"/><circle cx="12" cy="12" r="6" fill="none" stroke="#2a1d12" stroke-width="1.5"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4" stroke="#2a1d12" stroke-width="1.4" fill="none"/>',
+ flask:'<path d="M9 2h6M10 2v6L4.5 18a2.5 2.5 0 002.2 3.7h10.6a2.5 2.5 0 002.2-3.7L14 8V2" fill="currentColor"/>',
+ bow:'<path d="M6 3c8 2 13 7 15 15" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 3L21 18M3 21l9-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ rain:'<path d="M4 3l3 6M10 3l3 6M16 3l3 6M5 11l3 6M11 11l3 6M17 11l3 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 21h20" stroke="currentColor" stroke-width="2"/>',
+ arrow:'<path d="M3 21L19 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 4h8v8z" fill="currentColor"/><path d="M3 16l2 3 3 2" stroke="currentColor" stroke-width="2" fill="none"/>',
+ wolf:'<path d="M4 3l4 5h8l4-5v9l-3 4-2 5h-6l-2-5-3-4z" fill="currentColor"/><circle cx="9.5" cy="11" r="1.3" fill="#2a1d12"/><circle cx="14.5" cy="11" r="1.3" fill="#2a1d12"/>',
+ wolf2:'<path d="M2 5l3 3h5l3-3v6l-2 3-1 3H6l-1-3-3-3z" fill="currentColor"/><path d="M11 9l3 3h5l3-3v6l-2 3-1 3h-4l-1-3-3-3z" fill="currentColor" opacity=".7"/>',
+ fang:'<path d="M4 4c3 1 5 1 8 0 3 1 5 1 8 0-1 4-2 6-4 7l-1 9-3-7-3 7-1-9C6 10 5 8 4 4z" fill="currentColor"/>',
+ track:'<ellipse cx="8" cy="15" rx="3" ry="4" fill="currentColor"/><ellipse cx="16" cy="8" rx="3" ry="4" fill="currentColor"/><circle cx="5" cy="9" r="1.5" fill="currentColor"/><circle cx="13" cy="2.5" r="1.5" fill="currentColor"/>',
+ trap:'<path d="M3 15h18M5 15l2-6 2 6 2-6 2 6 2-6 2 6 2-6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="19" r="2" fill="currentColor"/>',
+ quill:'<path d="M20 3c-7 1-12 6-14 13l-2 5 5-2c7-2 11-8 11-16z" fill="currentColor"/>',
+ thunder:'<path d="M11 2L4 14h6l-2 8 10-13h-6l3-7z" fill="currentColor"/>',
+ leaf:'<path d="M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-1 4-1c7 0 11-6 11-15z" fill="currentColor"/><path d="M5 20L15 9" stroke="#2a1d12" stroke-width="1.5"/>',
+ palm:'<path d="M7 21v-8l-3-4 2-1 3 3V4a1.5 1.5 0 013 0v7V3a1.5 1.5 0 013 0v8V5a1.5 1.5 0 013 0v10c0 3-2 6-5 6z" fill="currentColor"/><circle cx="20" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+ lotus:'<path d="M12 4c2 3 3 6 0 12-3-6-2-9 0-12zM3 9c4 0 7 3 9 7-5 0-8-3-9-7zM21 9c-4 0-7 3-9 7 5 0 8-3 9-7z" fill="currentColor"/><path d="M4 19h16" stroke="currentColor" stroke-width="2"/>',
+ gem:'<path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12" stroke="#2a1d12" stroke-width="1.2" fill="none"/>',
+ wind:'<path d="M3 8h12a3 3 0 10-3-3M3 13h16a3 3 0 11-3 3M3 18h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ mask:'<path d="M3 5c6 2 12 2 18 0 0 9-4 15-9 15S3 14 3 5z" fill="currentColor"/><path d="M7 10c1-1 2-1 3 0M14 10c1-1 2-1 3 0M9 15c2 1 4 1 6 0" stroke="#2a1d12" stroke-width="1.6" fill="none"/>',
+ note:'<path d="M9 18V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="15" r="3" fill="currentColor"/>',
+ rapier:'<path d="M3 21L20 4" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 15l6 6" stroke="currentColor" stroke-width="2"/>',
+ thorn:'<path d="M4 20C8 14 12 10 20 4" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M8 15l-3-1M11 11l-1-3M14 9l3 1M16 7l0-3M10 13l3 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ bramble:'<path d="M3 20c3-6 5-6 9 0M10 20c3-7 6-7 11 0M6 14l-2-3M8 14l1-3M15 13l-1-3M18 13l2-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ storm:'<path d="M6 13a4 4 0 010-8 6 6 0 0111-1 4.5 4.5 0 011 9z" fill="currentColor"/><path d="M12 13l-3 5h4l-2 5" stroke="currentColor" stroke-width="2" fill="none"/>',
+ bear:'<circle cx="6" cy="6" r="3" fill="currentColor"/><circle cx="18" cy="6" r="3" fill="currentColor"/><path d="M12 5c5 0 8 4 8 9s-4 8-8 8-8-3-8-8 3-9 8-9z" fill="currentColor"/><circle cx="9" cy="12" r="1.3" fill="#2a1d12"/><circle cx="15" cy="12" r="1.3" fill="#2a1d12"/><ellipse cx="12" cy="16" rx="2.5" ry="1.8" fill="#2a1d12"/>',
+ claw:'<path d="M5 21C6 13 9 7 14 3M10 21c1-7 3-12 8-16M15 21c0-5 2-9 6-12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+ flower:'<circle cx="12" cy="8" r="3.5" fill="currentColor"/><circle cx="7.5" cy="11" r="3.5" fill="currentColor"/><circle cx="16.5" cy="11" r="3.5" fill="currentColor"/><circle cx="12" cy="10.5" r="2" fill="#2a1d12"/><path d="M12 14v8" stroke="currentColor" stroke-width="2"/>',
+ rage:'<path d="M4 6l4 4M20 6l-4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 7c5 0 8 4 8 8s-3 7-8 7-8-3-8-7 3-8 8-8z" fill="currentColor"/><path d="M8 16h8l-2 3h-4z" fill="#2a1d12"/>',
+ horn:'<path d="M3 9c6 0 12-3 18-7v20c-6-4-12-7-18-7z" fill="currentColor"/>',
+ hammer:'<path d="M3 21l9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 6l5-5 8 8-5 5z" fill="currentColor"/>',
+ bones:'<path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="5.5" cy="5.5" r="2" fill="currentColor"/><circle cx="18.5" cy="18.5" r="2" fill="currentColor"/><circle cx="18.5" cy="5.5" r="2" fill="currentColor"/><circle cx="5.5" cy="18.5" r="2" fill="currentColor"/>',
+ bones2:'<path d="M8 3a5 5 0 00-5 5c0 2 1 3 2 4v3h6v-3c1-1 2-2 2-4a5 5 0 00-5-5zM16 9a5 5 0 00-5 5c0 2 1 3 2 4v3h6v-3c1-1 2-2 2-4a5 5 0 00-5-5z" fill="currentColor"/>',
+ book:'<path d="M4 4h7c1 0 1 1 1 1v15s0-1-1-1H4zM20 4h-7c-1 0-1 1-1 1v15s0-1 1-1h7z" fill="currentColor"/>',
+ dawn:'<path d="M2 18h20" stroke="currentColor" stroke-width="2"/><path d="M6 18a6 6 0 0112 0z" fill="currentColor"/><path d="M12 4v4M4.5 8.5l2.5 2.5M19.5 8.5L17 11M2 14h3M19 14h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 const ski=(k,sz=30)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">${SKI[k]||SKI.arcane}</svg>`;
 let skSel=null,skTab=0;
-function skDetail(h,id){const T=SKT[h.cls],s=T.sk[id],r=skR(h,id),cap=skCap(h,s),miss=(s.req||[]).filter(q=>!skR(h,q));
- const st=r?'':h.lvl<s.lvl?`<p class="skwarn">Niveau ${s.lvl} requis.</p>`:miss.length?`<p class="skwarn">Il faut d'abord ${miss.map(q=>T.sk[q].n).join(', ')}.</p>`:'';
- const cn=skCan(h,id),capm=r>=cap&&r<SK_MAX&&h.lvl>=s.lvl?`<p class="small" style="color:#d8c9a6">Rang max pour ton niveau : ${cap}. Prochain rang au niveau ${s.lvl+r}.</p>`:'';
- return `<div class="skdi">${ski(s.ic,46)}</div><h4>${s.n}</h4><div class="skrk">${s.pas?'Passif':'Actif'} · rang ${r} / ${SK_MAX}</div><p>${s.d}</p>
- ${r?`<div class="skln"><span>Actuel</span><b>${s.v(r)}</b></div>`:''}${r<SK_MAX?`<div class="skln"><span>${r?'Rang suivant':'Rang 1'}</span><b>${s.v(r+1)}</b></div>`:''}
- ${s.act?`<div class="skln"><span>Coût</span><b>${s.act.c?s.act.c+' énergie':'gratuit'}${s.act.sig?' · charges par repos':''}</b></div>`:''}
- ${s.syn?`<div class="sksyn"><b>Synergies</b>${s.syn.map(([q,p])=>`<div>${T.sk[q].n} : +${p} % par point <span>(${skR(h,q)} pt${skR(h,q)>1?'s':''})</span></div>`).join('')}</div>`:''}
- <div class="skln"><span>Niveau requis</span><b>${s.lvl}</b></div>${(s.req||[]).length?`<div class="skln"><span>Prérequis</span><b>${s.req.map(q=>T.sk[q].n).join(', ')}</b></div>`:''}
- ${st}${capm}<button class="skbtn" data-a="sklearn" data-v="${id}" ${cn?'':'disabled'}>✚ Apprendre</button>`}
-function skHtml(h){const T=SKT[h.cls],pts=skPts(h),ids=Object.keys(T.sk);if(!skSel||!T.sk[skSel])skSel=ids[0];const cost=respecCost(h);
+function skDetail(h,id){const T=SKT[h.cls],s=T.sk[id],r=skR(h,id),cap=skCap(h,s),miss=(s.req||[]).filter(q=>!skR(h,q)),tc=T.tabs[s.tab].c;
+ const cn=skCan(h,id),warn=r?'':h.lvl<s.lvl?`Niveau ${s.lvl} requis.`:miss.length?`Il faut d'abord ${miss.map(q=>T.sk[q].n).join(', ')}.`:'';
+ const capm=r>=cap&&r<SK_MAX&&h.lvl>=s.lvl?`Rang max pour ton niveau : ${cap}. Prochain rang au niveau ${s.lvl+r}.`:'';
+ return `<div class="skdi" style="--tc:${tc}">${ski(s.ic,52)}</div><h4>${s.n}</h4><div class="skrk">${s.pas?'Passif':'Actif'} · Rang ${r} / ${SK_MAX}</div><div class="skdiv"></div><p>${s.d}</p><div class="skdiv"></div>
+ ${r?`<p class="sksub">Rang actuel :</p><p class="skval">${s.v(r)}</p>`:''}${r<SK_MAX?`<p class="sksub">${r?'Au rang suivant :':'Au rang 1 :'}</p><p class="skval">${s.v(r+1)}</p>`:''}
+ ${s.act?`<p class="sksub">Coût :</p><p class="skval">${s.act.c?s.act.c+' énergie':'gratuit'}${s.act.sig?' · charges par repos':''}</p>`:''}
+ ${s.syn?`<div class="sksyn"><b>Synergies</b>${s.syn.map(([q,p])=>`<div>${T.sk[q].n} : +${p} % par point <span>(${skR(h,q)})</span></div>`).join('')}</div>`:''}
+ ${(s.req||[]).length?`<p class="sksub">Prérequis :</p><p class="skval">${s.req.map(q=>T.sk[q].n).join(', ')}</p>`:''}
+ <div class="skreq"><span>Niveau requis :</span><b>${s.lvl}</b></div>${warn?`<p class="skwarn">${warn}</p>`:''}${capm?`<p class="skwarn" style="color:#d8c9a6!important;font-weight:400">${capm}</p>`:''}
+ <button class="skbtn" data-a="sklearn" data-v="${id}" ${cn?'':'disabled'}><span>✚</span> Apprendre</button>`}
+function skHtml(h){const T=SKT[h.cls],pts=skPts(h),ids=Object.keys(T.sk);if(!skSel||!T.sk[skSel])skSel=ids[0];const cost=respecCost(h),cu=C&&!C.over?C.a:null,hp=cu?cu.hp:h.hp,mp=cu?cu.mp:h.mp;
  const col=(tab,i)=>{const mine=ids.filter(id=>T.sk[id].tab===i),tp=mine.reduce((a,id)=>a+skR(h,id),0);
-  const arrows=mine.flatMap(id=>(T.sk[id].req||[]).filter(q=>T.sk[q].tab===i).map(q=>{const a=T.sk[q],b=T.sk[id],x1=a.col*100+50,y1=a.row*100+82,x2=b.col*100+50,y2=b.row*100+18;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x2}" cy="${y2}" r="7"/>`})).join('');
-  return `<div class="skcol${i===skTab?' skon':''}" style="--tc:${tab.c}"><div class="skth">${ski(tab.ic,26)}<b>${tab.n}</b><span>${tp}</span></div><div class="skgrid"><svg class="skarr" viewBox="0 0 300 600" preserveAspectRatio="none">${arrows}</svg>${mine.map(id=>{const s=T.sk[id],r=skR(h,id),lock=h.lvl<s.lvl||(s.req||[]).some(q=>!skR(h,q)),cn=skCan(h,id);
-   return `<button class="sktile${r?' skhas':''}${lock&&!r?' sklock':''}${cn?' skcan':''}${skSel===id?' sksel':''}" style="left:${(s.col+.5)/3*100}%;top:${(s.row+.5)/6*100}%" data-a="sksel" data-v="${id}" aria-label="${esc(s.n)}, rang ${r}">${ski(s.ic)}<span class="skn">${r}</span><span class="sklv">${s.lvl}</span></button>`}).join('')}</div></div>`};
- return `<div class="skwin" id="talents"><div class="skhead"><h3>Arbre de compétences</h3><div class="skcx"><span class="cx">[ CODEX ]</span> ${pts?`Tu as <b>${pts}</b> point${pts>1?'s':''} de compétence à placer.`:'Aucun point à placer.'} Un point par niveau. Une compétence s'ouvre à son niveau (petit chiffre en haut) si ses prérequis ont au moins un point. Dix rangs au maximum, un rang de plus par niveau gagné.</div></div>
+  const arrows=mine.flatMap(id=>(T.sk[id].req||[]).filter(q=>T.sk[q].tab===i).map(q=>{const a=T.sk[q],b=T.sk[id],x1=a.col*100+50,y1=a.row*100+64,x2=b.col*100+50,y2=b.row*100+8;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><polygon points="${x2-9},${y2-12} ${x2+9},${y2-12} ${x2},${y2}"/>`})).join('');
+  return `<div class="skcol${i===skTab?' skon':''}" style="--tc:${tab.c}"><div class="skth"><span class="skem">${ski(tab.ic,40)}</span><b>${tab.n}</b><span class="skpt">${tp}</span></div><div class="skgrid"><svg class="skarr" viewBox="0 0 300 600" preserveAspectRatio="none">${arrows}</svg>${mine.map(id=>{const s=T.sk[id],r=skR(h,id),lock=h.lvl<s.lvl||(s.req||[]).some(q=>!skR(h,q)),cn=skCan(h,id);
+   return `<button class="sktile${r?' skhas':''}${lock&&!r?' sklock':''}${cn?' skcan':''}${skSel===id?' sksel':''}" style="left:${(s.col+.5)/3*100}%;top:${(s.row*100+36)/6}%" data-a="sksel" data-v="${id}" aria-label="${esc(s.n)}, rang ${r} sur ${SK_MAX}"><span class="skic">${ski(s.ic,32)}</span><span class="skn">${r}/${SK_MAX}</span><span class="sklv">${s.lvl}</span><span class="sklb">${s.n}</span></button>`}).join('')}</div></div>`};
+ const orb=(cls,v,m,l)=>`<div class="skorb ${cls}" title="${l}"><i style="height:${clamp(v/m*100,0,100)}%"></i><span>${v}<small>/${m}</small></span></div>`;
+ return `<div class="skwin" id="talents"><div class="skhead"><div class="skplaque"><span class="skorn">❦</span><h3>Arbre de compétences</h3><span class="skorn">❦</span></div><div class="skcx"><span class="cx">[ CODEX ]</span> ${pts?`Tu as <b>${pts}</b> point${pts>1?'s':''} de compétence à placer.`:'Aucun point à placer.'} Tu en gagnes un à chaque niveau. Une compétence s'ouvre à son niveau (petit chiffre) si ses prérequis ont au moins un point. Dix rangs au maximum, et un rang de plus par niveau gagné.</div></div>
  <div class="sktabs">${T.tabs.map((t,i)=>`<button data-a="sktab" data-v="${i}" class="${i===skTab?'on':''}" style="--tc:${t.c}">${t.n}</button>`).join('')}</div>
  <div class="skbody"><div class="skcols">${T.tabs.map(col).join('')}</div><div class="skdet">${skDetail(h,skSel)}</div></div>
- <div class="skfoot"><span>${pts} point${pts>1?'s':''} restant${pts>1?'s':''}</span>${skSpent(h)?`<button data-a="skreset" ${h.gold<cost?'disabled':''}>Réapprendre · ${cost} or</button>`:''}</div></div>`}
+ <div class="skfoot">${orb('skred',hp,maxHP(h),'PV')}<div class="skmid"><b>${pts}</b> point${pts>1?'s':''} restant${pts>1?'s':''}${skSpent(h)?`<button data-a="skreset" ${h.gold<cost?'disabled':''}>Réapprendre · ${cost} or</button>`:''}</div>${orb('skblue',mp,maxMP(h),'Énergie')}</div></div>`}
+
 function talHtml(h){if(hasSK(h))return skHtml(h);const T=TREES[h.cls],tl=talOf(h),pts=talPts(h),cost=respecCost(h);
  return `<h3 id="talents" style="margin-top:22px">Arbre de talents</h3><div class="codex" style="margin:0 0 10px"><span class="cx">[ CODEX ]</span> ${pts?`Tu as <b>${pts}</b> point${pts>1?'s':''} de talent à placer.`:'Aucun point de talent à placer.'} Tu en gagnes un à chaque niveau. Chaque palier s'ouvre quand tu as mis ${TAL_GATE} points dans les paliers précédents de la même branche. Tu ne pourras jamais tout prendre : choisis.</div>
  <div class="ttree">${T.map((br,b)=>{const bp=talBr(h,b);return `<div class="tbr"><div class="tbh"><b>${br.n}</b> <span class="tag">${bp} pt${bp>1?'s':''}</span><div class="small dim">${br.d}</div></div>${br.t.map((nd,t)=>{const mx=TAL_RK[t],r=tl[b+''+t]||0,need=talReq(t),pre=[0,1,2,3].slice(0,t).reduce((q,i)=>q+(tl[b+''+i]||0),0),open=pre>=need,can=open&&pts>0&&r<mx;
@@ -1474,7 +1731,7 @@ const CI={
  crossed:'<path d="M4 3l9 9M3 4l1-1M20 3l-9 9M21 4l-1-1M6.5 14.5l-3 3 3 3 3-3M17.5 14.5l3 3-3 3-3-3M8 13l3 3M16 13l-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'};
 const ci=(k,sz=22)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true" class="ci">${CI[k]}</svg>`;
 const abIco=x=>x.h?'heal':x.once?'star':x.aoe?'burst':(x.c===0||/sort|Sort|\+ (INT|SAG|CHA)/.test(x.d))?'swirl':'sword';
-const cbtn=(attrs,icon,title,sub,cls='')=>`<button ${attrs} class="cb ${cls}"><span class="cbi">${ci(icon)}</span><span class="cbt">${title}${sub?`<small>${sub}</small>`:''}</span></button>`;
+const cbtn=(attrs,icon,title,sub,cls='')=>`<button ${attrs} class="cb ${cls}"><span class="cbi">${icon.startsWith('<')?icon:ci(icon)}</span><span class="cbt">${title}${sub?`<small>${sub}</small>`:''}</span></button>`;
 V.combat=()=>{
  const{a}=C,cur=C.over?null:C.b,card=(x,f)=>{const dead=x.hp<=0,sel=f&&x===cur&&C.foes.length>1,me=x===C.a&&x.isH&&!f,im=me?{src:esc(S.hero.portrait||'hero.jpg'),pos:'50% 15%'}:!x.av&&monImg(x.name);
   const art=im?`<img src="${im.src}" alt="${esc(x.name)}" style="object-position:${im.pos}">`:`<div class="fcph">${x.av?avSvg(x.av,96):'<span aria-hidden="true">☠</span>'}</div>`;
@@ -1484,7 +1741,7 @@ V.combat=()=>{
  else{const D=C.busy?'disabled':'';const ab=a.abs.filter(x=>x.l<=a.lvl);
   acts=cbtn(`data-a="act" data-v="atk" ${D}`,'sword','Attaquer',`${a.dmg.join('d')}${sg(a.db)} dmg${a.bf.die?' +1d'+a.bf.die:''} · ${sg(a.atk+(a.bf.atk||0))} att.`,'main')
   +`<div class="cgrp">${ab.map(x=>{const i=a.abs.indexOf(x),ac=abCost(a,x),sig=x.sig?chgLeft(h,x):-1,mx=x.sig?chgMax(h,x):0,off=a.mp<ac||(x.once&&a.bf[x.once])||sig===0;
-   return cbtn(`data-a="act" data-v="ab${i}" ${off?'disabled':D} title="${esc(x.d)}"`,abIco(x),`${x.n}${x.once&&a.bf[x.once]?' (actif)':''}${x.sig?` <span class="pips" aria-label="${sig} charge${sig>1?'s':''} sur ${mx}">${'●'.repeat(sig)}${'○'.repeat(mx-sig)}</span>`:''}`,`${(x.sh||SH[x.n]||(()=>''))(a)}${ac?` · ${ac} én.`:' · gratuit'}`)}).join('')}</div>`
+   return cbtn(`data-a="act" data-v="ab${i}" ${off?'disabled':D} title="${esc(x.d)}"`,x.ic?ski(x.ic,22):abIco(x),`${x.n}${x.once&&a.bf[x.once]?' (actif)':''}${x.sig?` <span class="pips" aria-label="${sig} charge${sig>1?'s':''} sur ${mx}">${'●'.repeat(sig)}${'○'.repeat(mx-sig)}</span>`:''}`,`${(x.sh||SH[x.n]||(()=>''))(a)}${ac?` · ${ac} én.`:' · gratuit'}`)}).join('')}</div>`
   +`<div class="cutil">${POTS.filter(([k])=>h.pots[k]>0).map(([k,l])=>cbtn(`data-a="act" data-v="pot${k}" ${D}`,'flask',l,`×${h.pots[k]}`)).join('')}${cbtn(`data-a="act" data-v="def" ${D}`,'shield','Se défendre',`½ dégâts${CASTERS.includes(a.cls)?'':' · +2 én.'}`)}${C.o.noFlee?'':cbtn(`data-a="act" data-v="flee" ${D}`,'flee',C.o.kind==='pvp'?'Abandonner':'Fuir','')}</div>`}
  const bgi=(C.foes.find(f=>f.hp>0&&!f.av&&monImg(f.name))||C.foes.find(f=>!f.av&&monImg(f.name)));
  return `<div class="ctop"><div class="cturn">${ci('crossed',26)}<span>Tour ${C.turn}</span></div><button data-a="sidetog" class="sidetog" aria-pressed="${document.body.classList.contains('sideopen')}">☰ ${document.body.classList.contains('sideopen')?'Masquer le menu':'Menu'}</button></div>${heroPanel()}<div class="fight${C.foes.length===1?' fn1':''}" style="--bg:url('${bgi?monImg(bgi.name).src:'banner2.jpg'}');--fw:${[0,250,225,205,180,160][Math.min(5,C.foes.length)]}px;--n:${Math.min(3,C.foes.length)}"><div class="hcard">${card(a)}</div><div class="vs" aria-label="contre"><span>VS</span></div><div class="grid foes" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${C.foes.map(x=>card(x,1)).join('')}</div></div><div class="log" id="log">${C.logs.join('')}</div><div class="cside">${chg?`<div class="alert${C.alarm?' alnew':''}" role="alert"><div class="alt">⚠ DANGER — ${esc(chg.sn||chg.name)} prépare ${spName(chg)} !</div><div>${esc(chg.sn||chg.name)} ${TELE[spName(chg)]||'rassemble ses forces…'}</div></div>`:''}<div class="acts">${acts}</div></div>`;

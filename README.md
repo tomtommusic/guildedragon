@@ -27,7 +27,7 @@ node abyss.js '{}' 8      # étage atteint dans l'Abîme selon le niveau
 ```
 
 ## Réglages d'équilibre (objet `BAL` dans index.html)
-monHp .22 · monAtk 1.8 · monDb 1.2 (relevés avec les talents) · monCa 4 · bossHp 1.65 (−0.08 par rang) · spDiv 5 · salles 3 + rang/3 · camp 35 % PV ·
+monHp .14 · monAtk 2 · monDb 1.5 · monCa 4 · bossHp 1.65 (−0.08 par rang) · spDiv 5 · salles 3 + rang/3 · camp 35 % PV ·
 abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · curios 20 % (brèches) · curios de l'Abîme 8 % (abFight 92) · butin unique 35 % (abUniq) · brèches scellées 3 % (PV ×2.9).
 
 ## Décisions prises
@@ -46,8 +46,8 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Sorts : les sorts de base des lanceurs (Projectiles magiques, Flamme sacrée, Moquerie cruelle, Trait nécrotique, Mot blessant, Fouet de lianes) sont des sorts mineurs gratuits, qui gagnent un dé aux niveaux 5, 11, 17 et 24.
 - Capacités signature (Boule de feu, Tourbillon d'acier, Imposition des mains, Compagnon loup, Verbe de pouvoir, Plénitude du corps, Forme d'ours, Cri de guerre, Squelette serviteur et les capacités ultimes des talents) : 2 charges par repos (3 au niveau 15), rechargées au camp, à l'auberge (payant) ou à l'écurie. Monter de niveau ne les recharge pas.
 - Défense ne rend plus d'énergie aux lanceurs de sorts.
-- Mage : arbre de compétences façon Diablo 2 (essai avant les autres classes) : 3 onglets (Feu, Arcanes, Abjuration), 15 compétences, 1 point par niveau dès le niveau 1, compétence ouverte à son niveau si les prérequis ont 1 point, 10 rangs max et rang ≤ niveau − requis + 1, synergies en % par point. Habillage gothique. Réapprendre : 25 × niveau² or.
-- Arbres de talents (autres classes, en attendant) : 12 classes × 3 branches × 5 paliers (rangs 3-3-3-3-1, palier suivant ouvert à 3 points dans la branche). 1 point par niveau dès le niveau 2 (29 au niveau 30 pour 39 possibles). Réapprendre : 25 × niveau² pièces d'or.
+- Compétences façon Diablo 2 pour les 12 classes (remplacent les arbres de talents) : 3 onglets × 5 compétences, 1 point par niveau dès le niveau 1, ouverture au niveau 1/6/12/18/24/30 si les prérequis ont 1 point, 10 rangs max et rang ≤ niveau − requis + 1, synergies (% par point) et maîtrises (% par type de dégâts : feu, sacré, ombre, nature, psy, arcane, arme). Habillage gothique (bannière, colonnes rouge/bleu/vert, panneau de détail, orbes PV et énergie). Réapprendre : 25 × niveau² or. Moteur générique : SPL (sort), SWG (attaque), HEAL, BUFF, DEB (malus), PET (familier), passifs.
+- Sorts mineurs : (1 + rang/2 arrondi au-dessus)d8 + caractéristique. Rage du barbare : réduit aussi les dégâts reçus. Les morts-vivants résistent à l'ombre de 25 % (au lieu de 50 %).
 - Mage : nouveau sort Rayon ardent (niv. 3) ; Sage : Mot blessant ; Druide : Fouet de lianes.
 - Barrières de l'Abîme aux étages 13, 23, 33… (5 barrières en rotation) : 3 épreuves, d20 + caractéristique + maîtrise contre DD 12 + 0,27 × étage, 2 réussites requises ; 2 échecs = retour à la surface. Une barrière franchie reste ouverte pour ce héros.
 - Design (maquettes de l'utilisateur) : combat en scène (décor flou tiré de l'illustration ennemie, « Tour N », VS, journal parchemin à icônes, boutons sombres à icônes) ; inventaire en lignes (icône, badge de rareté, niveau, bouton à icône).

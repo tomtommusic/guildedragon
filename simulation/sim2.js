@@ -22,7 +22,7 @@ function heroTurn(){
  const sig=of.filter(x=>x.sig),aoeS=sig.filter(x=>x.aoe);
  if(aoeS.length&&(n>=2||boss)){useAb(a,aoeS[0],C.b);return}
  if(sig.length&&boss){useAb(a,sig[R(sig.length)],C.b);return}
- const en=of.filter(x=>!x.sig&&x.c>0&&!(x.aoe&&n<2));if(en.length&&R(10)<6){useAb(a,en[R(en.length)],C.b);return}
+ const en=of.filter(x=>!x.sig&&x.c>0&&!(x.aoe&&n<2)&&!x.deb);if(en.length&&R(10)<6){useAb(a,en[R(en.length)],C.b);return}
  const can=of.find(x=>x.c===0&&!x.sig);if(can){useAb(a,can,C.b);return}
  G.swing(a,C.b,C);
 }
