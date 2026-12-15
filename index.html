@@ -77,6 +77,13 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
  .msheet button{background:#1f2638;color:#efe2c6;font-size:13px;text-align:center;min-height:64px}
  .msheet button.on{background:#8c6a2c;color:#fff}
 }
+
+#pcov{position:fixed;inset:0;z-index:100;background:#000b;display:grid;place-items:center;padding:12px}
+.pcbox{background:var(--card,#efe3c6);border:2px solid #8f6d36;border-radius:8px;padding:16px;width:min(360px,100%);max-height:100%;overflow:auto;color:#2a1f14}
+.pcvp{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;background:#24303f;border:2px solid #8f6d36;border-radius:4px;touch-action:none;cursor:grab;user-select:none}
+.pcvp:active{cursor:grabbing}
+.pcvp img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none}
+.pcgrid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fff3 1px,transparent 1px) 0 33.33%/100% 33.33%,linear-gradient(90deg,#fff3 1px,transparent 1px) 33.33% 0/33.33% 100%}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -392,7 +399,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost)=>{const h=S.hero;return makeItem(pick(['arme','armure','anneau',CL[h.cls].sh?'bouclier':'armure']),h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-15 08h10';
+const GAME_VERSION='2026-12-15 08h50';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];S.hist.push({ts:Date.now(),t:strip(t).slice(0,4000)});if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -710,7 +717,7 @@ V.fiche=()=>{
  <h3 style="margin-top:18px">Équipement</h3><table class="stack"><thead><tr><th>Emplacement</th><th>Objet</th><th></th></tr></thead><tbody>${slot('arme','Arme')}${slot('armure','Armure')}${c.sh?slot('bouclier','Bouclier'):''}${slot('anneau','Anneau')}</tbody></table>
  <h3 style="margin-top:18px">Sac (${h.inv.length})</h3>${h.inv.length?`<table class="stack"><thead><tr><th>Objet</th><th></th></tr></thead><tbody>${h.inv.map(i=>`<tr><td>${itemHtml(i)}</td><td>${i.slot==='bouclier'&&!c.sh?'<span class="dim small">Inutilisable</span>':`<button data-a="equip" data-v="${i.id}">Équiper</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="dim">Vide. Les monstres finiront bien par lâcher quelque chose.</p>'}
  <h3 id="apparence" style="margin-top:18px">Apparence</h3><div class="row" style="align-items:flex-start;gap:18px">
- <div style="width:150px"><img src="${esc(h.portrait||'hero.jpg')}" alt="Portrait de ton héros" style="width:150px;height:200px;object-fit:cover;object-position:50% 15%;border:2px solid #8f6d36;border-radius:4px;display:block"><label class="small" style="display:block;margin-top:8px"><b>Changer le portrait</b><input id="pfile" type="file" accept="image/*" style="margin-top:4px;font-size:14px;padding:6px"></label>${h.portrait?'<button data-a="pdef" style="margin-top:6px;width:100%">Portrait par défaut</button>':''}<p id="perr" class="small" style="color:#a02a1e;margin:4px 0 0"></p></div>
+ <div style="width:150px"><img src="${esc(h.portrait||'hero.jpg')}" alt="Portrait de ton héros" style="width:150px;height:200px;object-fit:cover;object-position:50% 15%;border:2px solid #8f6d36;border-radius:4px;display:block"><label class="small" style="display:block;margin-top:8px"><b>Changer le portrait</b><input id="pfile" type="file" accept="image/*" style="margin-top:4px;font-size:14px;padding:6px"></label><button data-a="pcrop" style="margin-top:6px;width:100%">Recadrer</button>${h.portrait?'<button data-a="pdef" style="margin-top:6px;width:100%">Portrait par défaut</button>':''}<p id="perr" class="small" style="color:#a02a1e;margin:4px 0 0"></p></div>
  <div style="flex:1;min-width:220px"><b>Blason</b><div class="row" style="align-items:flex-start;gap:12px;margin-top:6px">${avSvg(h.av,56)}<div style="flex:1">${blasonPick(h.av.g,h.av.c,'hglyph','hcol')}</div></div></div></div>
  <div class="note"><button data-a="export" class="main">Copier mon journal pour Claude</button> <span class="small dim">Copie un résumé de ta partie et tes 150 dernières actions, à coller dans la conversation.</span><div id="expz"></div></div>
  <div class="note"><span id="delz"><button data-a="del">Renoncer à ce héros</button></span></div>`;
@@ -900,7 +907,8 @@ const H={
  inext:()=>{if((S.ii||0)<INTRO.length-1){S.ii=(S.ii||0)+1;render()}else{S.seen=1;S.ii=0;save();go(S.hero?'accueil':'creation')}},
  iskip:()=>{S.ii=INTRO.length-1;render()},
  hglyph:v=>{S.hero.av.g=+v;save();render()},hcol:v=>{S.hero.av.c=+v;save();render()},
- pdef:()=>{delete S.hero.portrait;save();render()},
+ pdef:()=>{delete S.hero.portrait;delete S.hero.psrc;delete S.hero.pframe;save();render()},
+  pcrop:()=>{const h=S.hero;if(h.portrait&&!h.psrc){pcOpen(h.portrait,{fx:.5,fy:.5,z:1},true);return}pcOpen(h.psrc||'hero.jpg',h.pframe||{fx:.5,fy:.15,z:1},false)},
  apparence:()=>{go('fiche');const a=$('#apparence');if(a)a.scrollIntoView({block:'start'})},
  quick:()=>{const h=S.hero;let k=0;ZONES.forEach((z,i)=>{if(h.lvl>=z.min)k=i});H.hunt(k)},
  dleave:()=>{hist('Rebrousse chemin / remonte à la surface');S.run=null;save();go('donjons')},
@@ -932,9 +940,40 @@ const H={
 document.addEventListener('pointerdown',()=>{if(!mGo){mGo=true;musSync()}},{once:false});
 document.addEventListener('click',e=>{if(!mGo){mGo=true;musSync()}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=H[b.dataset.a];if(f)f(b.dataset.v,b)});
 document.addEventListener('change',e=>{if(e.target.id!=='pfile'||!e.target.files[0])return;const f=e.target.files[0],img=new Image(),u=URL.createObjectURL(f);
- img.onload=()=>{const W=300,Hh=400,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const k=Math.max(W/img.width,Hh/img.height),w=img.width*k,hh=img.height*k;cv.getContext('2d').drawImage(img,(W-w)/2,(Hh-hh)/2,w,hh);URL.revokeObjectURL(u);
-  const old=S.hero.portrait;S.hero.portrait=cv.toDataURL('image/jpeg',.82);try{localStorage.setItem(KEY,JSON.stringify(S));render()}catch(x){S.hero.portrait=old;$('#perr').textContent="Image trop lourde pour la sauvegarde du navigateur."}};
- img.onerror=()=>{$('#perr').textContent="Ce fichier n'est pas une image lisible."};img.src=u});
+ img.onload=()=>{const M=1200,k=Math.min(1,M/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);e.target.value='';pcOpen(cv.toDataURL('image/jpeg',.85),{fx:.5,fy:.5,z:1},true)};
+ img.onerror=()=>{const pe=$('#perr');if(pe)pe.textContent="Ce fichier n'est pas une image lisible."};img.src=u});
+/* --- éditeur de cadrage du portrait --- */
+let PC=null;
+function pcOpen(src,fr,isNew){
+ const ov=document.createElement('div');ov.id='pcov';ov.innerHTML=`<div class="pcbox" role="dialog" aria-label="Cadrer le portrait"><h3 style="margin:0 0 4px">Cadrer le portrait</h3><p class="small dim" style="margin:0 0 10px">Glisse la photo pour la déplacer. Zoome avec le curseur, la molette ou en pinçant.</p><div class="pcvp" id="pcvp"><img id="pcimg" alt="" draggable="false"><div class="pcgrid"></div></div><label class="small" style="display:flex;align-items:center;gap:10px;margin-top:10px"><span>Zoom</span><input id="pcz" type="range" min="1" max="4" step="0.01" style="flex:1;padding:0;accent-color:#c9962f"></label><p id="pcerr" class="small" style="color:#a02a1e;margin:4px 0 0"></p><div class="acts" style="margin-top:8px"><button class="main" id="pcok">Enregistrer</button><button id="pcctr">Recentrer</button><button id="pcno">Annuler</button></div></div>`;
+ document.body.appendChild(ov);
+ const vp=$('#pcvp'),im=$('#pcimg'),zr=$('#pcz');
+ PC={src,isNew,fx:fr.fx,fy:fr.fy,z:fr.z,iw:0,ih:0,ptr:new Map(),pd:0,pz:1};
+ const geo=()=>{const VW=vp.clientWidth,VH=vp.clientHeight,s0=Math.max(VW/PC.iw,VH/PC.ih),sc=s0*PC.z,w=PC.iw*sc,h=PC.ih*sc;return{VW,VH,w,h,x:(VW-w)*PC.fx,y:(VH-h)*PC.fy}};
+ const draw=()=>{if(!PC.iw)return;const g=geo();im.style.width=g.w+'px';im.style.height=g.h+'px';im.style.transform=`translate(${g.x}px,${g.y}px)`;zr.value=PC.z};
+ PC.draw=draw;PC.geo=geo;
+ im.onload=()=>{PC.iw=im.naturalWidth;PC.ih=im.naturalHeight;draw()};im.src=src;
+ zr.oninput=()=>{PC.z=+zr.value;draw()};
+ vp.addEventListener('wheel',e=>{e.preventDefault();PC.z=clamp(PC.z*(e.deltaY<0?1.08:1/1.08),1,4);draw()},{passive:false});
+ vp.addEventListener('pointerdown',e=>{vp.setPointerCapture(e.pointerId);PC.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(PC.ptr.size===2){const[a,b]=[...PC.ptr.values()];PC.pd=Math.hypot(a.x-b.x,a.y-b.y);PC.pz=PC.z}});
+ vp.addEventListener('pointermove',e=>{const o=PC.ptr.get(e.pointerId);if(!o)return;const n={x:e.clientX,y:e.clientY};PC.ptr.set(e.pointerId,n);
+  if(PC.ptr.size===2){const[a,b]=[...PC.ptr.values()],dd=Math.hypot(a.x-b.x,a.y-b.y);if(PC.pd)PC.z=clamp(PC.pz*dd/PC.pd,1,4);draw();return}
+  const g=geo();if(g.w>g.VW)PC.fx=clamp(PC.fx-(n.x-o.x)/(g.w-g.VW),0,1);if(g.h>g.VH)PC.fy=clamp(PC.fy-(n.y-o.y)/(g.h-g.VH),0,1);draw()});
+ const up=e=>{PC.ptr.delete(e.pointerId);if(PC.ptr.size<2)PC.pd=0};vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+ $('#pcctr').onclick=()=>{PC.fx=.5;PC.fy=.5;PC.z=1;draw()};
+ $('#pcno').onclick=pcClose;ov.addEventListener('click',e=>{if(e.target===ov)pcClose()});
+ $('#pcok').onclick=pcSave;
+ window.addEventListener('resize',draw);
+}
+function pcClose(){const ov=$('#pcov');if(ov)ov.remove();window.removeEventListener('resize',PC&&PC.draw);PC=null}
+function pcSave(){
+ if(!PC||!PC.iw)return;const g=PC.geo(),W=300,Hh=400,k=W/g.VW,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;
+ cv.getContext('2d').drawImage($('#pcimg'),g.x*k,g.y*k,g.w*k,g.h*k);
+ const h=S.hero,old={p:h.portrait,s:h.psrc,f:h.pframe};
+ h.portrait=cv.toDataURL('image/jpeg',.85);h.pframe={fx:PC.fx,fy:PC.fy,z:PC.z};if(PC.isNew)h.psrc=PC.src;else if(PC.src==='hero.jpg')delete h.psrc;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){h.portrait=old.p;h.psrc=old.s;h.pframe=old.f;$('#pcerr').textContent="Image trop lourde pour la sauvegarde du navigateur. Essaie une photo plus petite.";return}
+ pcClose();render();
+}
 document.addEventListener('toggle',e=>{if(e.target.id==='hst')hstOpen=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.id==='mvol'){mVol=+e.target.value;if(mAud)mAud.volume=mVol;mSave();return}if(e.target.id==='cname')CR.name=e.target.value;if(e.target.id==='msg')draft=e.target.value;if(e.target.id==='ttitle')dtitle=e.target.value});
 
