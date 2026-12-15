@@ -27,7 +27,7 @@ node abyss.js '{}' 8      # étage atteint dans l'Abîme selon le niveau
 ```
 
 ## Réglages d'équilibre (objet `BAL` dans index.html)
-monHp .12 · monAtk 2 · monDb 1.5 · monCa 4 · bossHp 1.65 (−0.08 par rang) · spDiv 5 · salles 3 + rang/3 · camp 35 % PV ·
+monHp .22 · monAtk 1.8 · monDb 1.2 (relevés avec les talents) · monCa 4 · bossHp 1.65 (−0.08 par rang) · spDiv 5 · salles 3 + rang/3 · camp 35 % PV ·
 abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · curios 20 % (brèches) · curios de l'Abîme 8 % (abFight 92) · butin unique 35 % (abUniq) · brèches scellées 3 % (PV ×2.9).
 
 ## Décisions prises
@@ -43,10 +43,18 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Attaques spéciales des boss : alerte visible, mais sans conseil ni dégâts annoncés.
 - Abîme : point de passage tous les 10 étages ; gardien tous les 5, gardien majeur tous les 10.
 - Version mobile (≤ 700 px) : navigation en bas, combat empilé ; l'ordinateur reste inchangé.
+- Sorts : les sorts de base des lanceurs (Projectiles magiques, Flamme sacrée, Moquerie cruelle, Trait nécrotique, Mot blessant, Fouet de lianes) sont des sorts mineurs gratuits, qui gagnent un dé aux niveaux 5, 11, 17 et 24.
+- Capacités signature (Boule de feu, Tourbillon d'acier, Imposition des mains, Compagnon loup, Verbe de pouvoir, Plénitude du corps, Forme d'ours, Cri de guerre, Squelette serviteur et les capacités ultimes des talents) : 2 charges par repos (3 au niveau 15), rechargées au camp, à l'auberge (payant) ou à l'écurie. Monter de niveau ne les recharge pas.
+- Défense ne rend plus d'énergie aux lanceurs de sorts.
+- Arbres de talents : 12 classes × 3 branches × 5 paliers (rangs 3-3-3-3-1, palier suivant ouvert à 3 points dans la branche). 1 point par niveau dès le niveau 2 (29 au niveau 30 pour 39 possibles). Réapprendre : 25 × niveau² pièces d'or.
+- Mage : nouveau sort Rayon ardent (niv. 3) ; Sage : Mot blessant ; Druide : Fouet de lianes.
+- Combat : illustrations en grand format portrait, nom en surimpression, cible et danger soulignés. Pendant un combat, le menu permet de consulter, pas de lancer une autre activité.
 
 ## À revoir / prochaines étapes
 - Plafond au niveau 50, courbe d'XP qui s'accélère, capacités aux niveaux 15, 25 et 40.
 - Forge / amélioration d'objets (dépense d'or), objets uniques pour les gardiens ordinaires.
 - Écart entre classes : la simulation joue mal les capacités (ex. Rage) ; à améliorer avant de rééquilibrer les classes.
 - Export / import de sauvegarde.
-- Illustrations manquantes : squelette, orque, gnoll, ogre, golem, manticore, jeune dragon, Sombrécaille, Chevalier sans visage, Écho d'Aurvandel, cadavre (curio).
+- Barrières de l'Abîme (curios bloquants à des étages fixes) : discutées, à faire.
+- Plafond 50 : prévoir un 6e palier ou plus de rangs dans les arbres (49 points).
+- Illustrations manquantes : squelette, orque, golem, manticore, jeune dragon, Sombrécaille, Chevalier sans visage, Écho d'Aurvandel, cadavre (curio).

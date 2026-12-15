@@ -4,17 +4,27 @@ function mkHero(cls,lvl){
  h.lvl=lvl;const main=G.CL[cls].main;h.stats[main]=Math.min(25,h.stats[main]+2*Math.floor(lvl/4));
  const rr=()=>lvl<5?1:lvl<10?1+R(2):1+R(3),n=Math.min(10,3+Math.floor(lvl/2));
  for(const sl of ['arme','armure','bouclier','tete','pieds','amulette','anneau','mains','cape','anneau2'].slice(0,n))h.eq[sl]=G.makeItem(sl,lvl,rr(),cls);
- h.pots={min:3,std:lvl>=5?2:0,sup:lvl>=12?1:0};h.hp=G.maxHP(h);h.mp=G.maxMP(h);return h;
+ h.pots={min:3,std:lvl>=5?2:0,sup:lvl>=12?1:0};allocTal(h,process.env.TAL);h.chg={};h.hp=G.maxHP(h);h.mp=G.maxMP(h);return h;
 }
+function allocTal(h,mode){h.tal={};const T=G.TREES[h.cls];if(!T||mode==='none')return;let pts=h.lvl-1;const order=[0,1,2].sort(()=>Math.random()-.5);
+ for(const b of order){for(let t=0;t<5&&pts>0;t++){const mx=t<4?3:1;while(pts>0&&(h.tal[b+''+t]||0)<mx){h.tal[b+''+t]=(h.tal[b+''+t]||0)+1;pts--}}}h.hp=G.maxHP(h);h.mp=G.maxMP(h)}
+function useAb(a,ab,t){const C=G.C,h=G.S.hero;if(ab.sig){h.chg=h.chg||{};h.chg[ab.n]=(h.chg[ab.n]||0)+1}a.mp-=G.abCost(a,ab);const fresh=ab.once&&!a.bf[ab.once];a._hb=a.fx&&a.fx.tal?a.fx.tal.hb:0;if(ab.aoe)for(const f of G.alive())ab.f(a,f,C);else ab.f(a,t,C);a._hb=0;if(ab.once)a.bf[ab.once]=1;
+ const bf=a.fx&&a.fx.tal&&a.fx.tal.abf[ab.n];if(bf&&(fresh||!ab.once)){if(bf.atk)a.bf.atk=(a.bf.atk||0)+bf.atk;if(bf.ca)a.bf.ca=(a.bf.ca||0)+bf.ca;if(bf.db)a.db+=bf.db}}
 function heroTurn(){
  const C=G.C,a=C.a,h=G.S.hero;
- if(a.hp<a.maxhp*.3){for(const k of ['sup','std','min'])if(h.pots[k]>0){h.pots[k]--;G.heal(a,G.potRoll(k));return}}
+ const ok=x=>x.l<=a.lvl&&G.abCost(a,x)<=a.mp&&!(x.once&&a.bf[x.once])&&!(x.sig&&!G.chgLeft(h,x));
+ const abs=a.abs.filter(ok),boss=G.alive().some(f=>f.boss),n=G.alive().length;
+ if(a.hp<a.maxhp*.35){const hs=abs.filter(x=>x.h);if(hs.length){useAb(a,hs[0],C.b);return}for(const k of ['sup','std','min'])if(h.pots[k]>0){h.pots[k]--;G.heal(a,G.potRoll(k));return}}
  const ch=G.alive().find(f=>f.charge);
- if(ch){const st=G.CL[a.cls].ab.find(x=>(x.n==='Frappe étourdissante'||x.n==='Verbe de pouvoir')&&x.l<=a.lvl&&x.c<=a.mp);if(st){a.mp-=st.c;st.f(a,ch,C);return}G.doDefend(a);return}
- const abs=G.CL[a.cls].ab.filter(x=>x.l<=a.lvl&&x.c<=a.mp&&!(x.once&&a.bf[x.once]));
- const he=abs.filter(x=>x.h),of=abs.filter(x=>!x.h);
- let ab=null;if(a.hp<a.maxhp*.45&&he.length)ab=he[0];else if(of.length&&R(10)<6)ab=of[R(of.length)];
- if(ab){a.mp-=ab.c;if(ab.aoe)for(const f of G.alive())ab.f(a,f,C);else ab.f(a,C.b,C)}else G.swing(a,C.b,C);
+ if(ch){const st=abs.find(x=>['Frappe étourdissante','Verbe de pouvoir','Arrêt du temps','Piège à mâchoires'].includes(x.n));if(st){useAb(a,st,ch);return}G.doDefend(a);return}
+ const buff=abs.find(x=>x.once&&(n>1||boss));if(buff&&(boss||R(2))){useAb(a,buff,C.b);return}
+ const of=abs.filter(x=>!x.h&&!x.once);
+ const sig=of.filter(x=>x.sig),aoeS=sig.filter(x=>x.aoe);
+ if(aoeS.length&&(n>=2||boss)){useAb(a,aoeS[0],C.b);return}
+ if(sig.length&&boss){useAb(a,sig[R(sig.length)],C.b);return}
+ const en=of.filter(x=>!x.sig&&x.c>0&&!(x.aoe&&n<2));if(en.length&&R(10)<6){useAb(a,en[R(en.length)],C.b);return}
+ const can=of.find(x=>x.c===0&&!x.sig);if(can){useAb(a,can,C.b);return}
+ G.swing(a,C.b,C);
 }
 function fight(foes,setup){let won=null;G.startFight(foes,{kind:'pve',noFlee:1,setup,win:()=>{won=true;return[]},lose:()=>{won=false;return[]}});
  let n=0;while(!G.C.over&&n++<300){heroTurn();if(G.check())break;G.enemyTurn()}return won===true}

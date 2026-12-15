@@ -1,0 +1,18 @@
+P='/home/claude/guildedragon/index.html'
+s=open(P).read()
+def rep(a,b,n=1):
+    global s
+    c=s.count(a);assert c==n,(c,a[:90]);s=s.replace(a,b)
+rep(""" <h3 style="margin-top:18px">Capacités</h3><table><tbody>${c.ab.map(a=>`<tr><td><b>${a.n}</b>${a.l>h.lvl?` <span class="tag">niveau ${a.l}</span>`:''}</td><td class="small">${a.d}</td><td class="small dim">${a.c} én.</td></tr>`).join('')}</tbody></table>`;""",
+""" <h3 style="margin-top:18px">Capacités</h3><p class="small dim" style="margin:0 0 6px">Les sorts mineurs sont gratuits. Les capacités <b>signature</b> ont des charges (●) qui reviennent seulement au repos : camp, auberge ou écurie.</p><table class="stack"><tbody>${abList(h).map(a=>`<tr><td><b>${a.n}</b>${a.l>h.lvl?` <span class="tag">niveau ${a.l}</span>`:''}${a.tal?' <span class="tag" style="color:#5c2a6b;border-color:#a98bc0">talent</span>':''}${a.sig?` <span class="tag" style="color:#8a5a0a;border-color:#c38a24">signature ${'●'.repeat(chgLeft(h,a))}${'○'.repeat(chgMax(h,a)-chgLeft(h,a))}</span>`:''}</td><td class="small">${a.d}</td><td class="small dim">${a.c?a.c+' én.':'gratuit'}</td></tr>`).join('')}</tbody></table>
+ ${talHtml(h)}`;""")
+# tree renderer
+rep("V.fiche=()=>{","""function talHtml(h){const T=TREES[h.cls],tl=talOf(h),pts=talPts(h),cost=respecCost(h);
+ return `<h3 id="talents" style="margin-top:22px">Arbre de talents</h3><div class="codex" style="margin:0 0 10px"><span class="cx">[ CODEX ]</span> ${pts?`Tu as <b>${pts}</b> point${pts>1?'s':''} de talent à placer.`:'Aucun point de talent à placer.'} Tu en gagnes un à chaque niveau. Chaque palier s'ouvre quand tu as mis ${TAL_GATE} points dans les paliers précédents de la même branche. Tu ne pourras jamais tout prendre : choisis.</div>
+ <div class="ttree">${T.map((br,b)=>{const bp=talBr(h,b);return `<div class="tbr"><div class="tbh"><b>${br.n}</b> <span class="tag">${bp} pt${bp>1?'s':''}</span><div class="small dim">${br.d}</div></div>${br.t.map((nd,t)=>{const mx=TAL_RK[t],r=tl[b+''+t]||0,need=talReq(t),pre=[0,1,2,3].slice(0,t).reduce((q,i)=>q+(tl[b+''+i]||0),0),open=pre>=need,can=open&&pts>0&&r<mx;
+  return `<div class="tnode${r?' ton':''}${open?'':' tlock'}${t===4?' tcap':''}"><div class="row" style="justify-content:space-between;gap:6px;flex-wrap:nowrap"><b>${nd.n}</b><span class="tag">${r}/${mx}</span></div><div class="small">${r?talTxt(nd,r):talTxt(nd,1)}</div>${r&&r<mx?`<div class="small dim">Rang suivant : ${talTxt(nd,r+1)}</div>`:''}${open?'':`<div class="small dim">🔒 ${need} points requis dans cette branche</div>`}${can?`<button data-a="tal" data-v="${b}${t}" style="min-height:34px;margin-top:6px">+ Apprendre</button>`:''}</div>`}).join('')}</div>`}).join('')}</div>
+ ${talSpent(h)?`<p class="small" style="margin-top:10px">Le Bureau des Éveillés peut effacer tes talents pour que tu les replaces autrement : <button data-a="talreset" ${h.gold<cost?'disabled':''} style="min-height:34px">Réapprendre · ${cost} or</button></p>`:''}`}
+V.fiche=()=>{""")
+# actions
+rep(" tgt:v=>{if(!C||C.over)return;"," tal:v=>{const h=S.hero,b=+v[0],t=+v[1],tl=h.tal=h.tal||{},r=tl[v]||0,pre=[0,1,2,3].slice(0,t).reduce((q,i)=>q+(tl[b+''+i]||0),0);if(talPts(h)<1||r>=TAL_RK[t]||pre<talReq(t))return;const mh=maxHP(h),mm0=maxMP(h);tl[v]=r+1;h.hp+=Math.max(0,maxHP(h)-mh);h.mp+=Math.max(0,maxMP(h)-mm0);hist(`Talent : ${TREES[h.cls][b].t[t].n} rang ${r+1}`);save();render()},\n talreset:()=>{const h=S.hero,c=respecCost(h);if(h.gold<c||!talSpent(h)||!confirm(`Effacer tous tes talents pour ${c} pièces d'or ?`))return;h.gold-=c;h.tal={};h.chg={};h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h));hist(`Talents effacés (${c} or)`);save();render()},\n tgt:v=>{if(!C||C.over)return;")
+open(P,'w').write(s);print('ok')
