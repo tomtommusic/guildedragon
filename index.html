@@ -304,6 +304,26 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
 .skorb span{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;font-size:15px;line-height:1}.skorb small{font-size:11px;opacity:.85}
 @media(max-width:1250px){.skbody{grid-template-columns:1fr}.skdet{position:static}}
 @media(max-width:700px){.skplaque h3{font-size:22px;white-space:normal}.skplaque{padding:6px 12px}.sktabs{display:flex;gap:4px;margin-bottom:8px}.sktabs button{flex:1;background:#1a120c;color:#d8c9a6;border-color:#5a4630;min-height:40px;font-family:Georgia,serif}.sktabs button.on{background:color-mix(in srgb,var(--tc) 75%,#120c08);color:#f6dc9a;border-color:#c9a25a}.skcols{grid-template-columns:1fr}.skcol{display:none}.skcol.skon{display:block}.skgrid{margin:0 26px}.skorb{width:62px;height:62px}.skmid{font-size:15px}.skwin{padding:12px}}
+
+/* inventaire mobile : comparaison repliable */
+.icmp{display:none}
+@media(max-width:700px){
+ .irow .cmpw{display:none!important}
+ .icmp{display:block;grid-column:1/-1;margin-top:2px}
+ .icmp summary{cursor:pointer;font-size:14px;font-weight:700;color:#6b4a22;padding:6px 10px;border:1px solid #b9965a;border-radius:8px;background:#f6ecd5;list-style:none}
+ .icmp summary::-webkit-details-marker{display:none}
+ .icmp[open] summary{border-radius:8px 8px 0 0}
+ .icmp .cmpb{display:block!important;position:static!important;transform:none!important;min-width:0;max-width:none;margin:0;background:#fbf4e3;color:#2a1f14;border:1px solid #b9965a;border-top:0;border-radius:0 0 8px 8px;box-shadow:none;font-size:13.5px;padding:8px 10px}
+ .icmp .cmpb::before{display:none}
+ .icmp .cmpb .tipl b{color:#2a1f14} .icmp .cmpb .cup{color:#2e6b2a}.icmp .cmpb .cdn{color:#a02a1e}.icmp .cmpb .dim{color:#6b5a40}
+ .icmp .cmpb .r0{color:#4a3f33}.icmp .cmpb .r1{color:#2f6b1f}.icmp .cmpb .r2{color:#1f5296}.icmp .cmpb .r3{color:#6d2c8f}.icmp .cmpb .r4{color:#a3530a}.icmp .cmpb .r5{color:#8a6a12}
+ .irow{grid-template-columns:48px minmax(0,1fr) auto!important;row-gap:8px}
+ .irow .iinfo{grid-column:2/-1}
+ .irow .iqty{grid-column:1/3;justify-self:start;align-self:center}
+ .irow .iact{grid-column:3;justify-content:flex-end}
+ .irow.iempty{grid-template-columns:48px minmax(0,1fr)!important}
+ .ib{min-height:40px;padding:6px 12px!important}
+}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1622,7 +1642,7 @@ const WICO={lame:'sword',dague:'dagger',baton:'staff',arc:'bow',masse:'mace',poi
 const SICO={tete:'helm',armure:'armor',mains:'glove',pieds:'boot',cape:'cape',amulette:'amulet',anneau:'ring',anneau2:'ring'};
 const itIco=(it,h)=>it.slot==='arme'?WICO[CL[h.cls].fam[0]]||'sword':it.slot==='bouclier'?(it.kind==='talisman'?'orb':'shield'):SICO[it.slot]||'bag';
 const ibtn=(attrs,icon,label,gold)=>`<button ${attrs} class="ib${gold?' gold':''}">${ii(icon,20)}<span>${label}</span></button>`;
-const irow=(it,h,acts,extra='')=>`<div class="irow" style="--rc:${['#8a7d6a','#3f8a2a','#2f6fc0','#8a43b5','#d06a14','#d9a520'][it.r]}"><div class="iico">${ii(itIco(it,h))}</div><div class="iinfo"><div class="inm"><b class="r${it.r}">${esc(it.n)}</b> <span class="rbadge" style="background:${['#6b5f50','#2f6b1f','#1f5296','#6d2c8f','#b35400','#9a7413'][it.r]}">${STAR[it.r]} ${RAR[it.r]}</span></div><div class="idesc">${itemTxt(it)}</div>${extra}</div><div class="iqty">niv. ${it.lvl}</div><div class="iact">${acts}</div></div>`;
+const irow=(it,h,acts,extra='',cmp='')=>`<div class="irow" style="--rc:${['#8a7d6a','#3f8a2a','#2f6fc0','#8a43b5','#d06a14','#d9a520'][it.r]}"><div class="iico">${ii(itIco(it,h))}</div><div class="iinfo"><div class="inm"><b class="r${it.r}">${esc(it.n)}</b> <span class="rbadge" style="background:${['#6b5f50','#2f6b1f','#1f5296','#6d2c8f','#b35400','#9a7413'][it.r]}">${STAR[it.r]} ${RAR[it.r]}</span></div><div class="idesc">${itemTxt(it)}</div>${extra}</div><div class="iqty">niv. ${it.lvl}</div><div class="iact">${acts}</div>${cmp?`<details class="icmp"><summary>⇄ Comparer avec ce que tu portes</summary>${cmp}</details>`:''}</div>`;
 V.fiche=()=>{
  const h=S.hero,e=eff(h),c=CL[h.cls];
  const dupP=k=>{const it=h.eq[k];if(!it||!it.pow)return '';const o=SLOTS.map(x=>x[0]).filter(q=>q!==k&&h.eq[q]&&h.eq[q].pow===it.pow);const tf=talFx(h).pow[it.pow];return o.length&&SLOTS.findIndex(x=>x[0]===o[0])<SLOTS.findIndex(x=>x[0]===k)||tf?`<div class="small" style="color:#8a5a0a">${POW[it.pow][0]} est déjà actif ${tf?'grâce à tes talents':'sur un autre objet'} : il ne se cumule pas.</div>`:''};
@@ -1632,7 +1652,7 @@ V.fiche=()=>{
  ${h.pts?`<div class="codex" style="margin:0 0 14px"><span class="cx">[ CODEX ]</span> Tu as <b>${h.pts}</b> point${h.pts>1?'s':''} à dépenser. <button data-a="nav" data-v="perso" style="margin-left:8px;min-height:34px">Aller à Personnage</button></div>`:''}
  <h3 id="potions" class="ish">Potions <span class="dim small">(${np})</span></h3>${POTS.map(([k,n,ef],i)=>`<div class="irow" style="--rc:${['#8a7d6a','#2f6fc0','#8a43b5'][i]}"><div class="iico">${ii('flask')}</div><div class="iinfo"><div class="inm"><b>${n}</b></div><div class="idesc">Rend ${ef} PV${h.race==='xiongmao'?' (+25 % pour toi)':''}.</div></div><div class="iqty">× ${h.pots[k]}</div><div class="iact">${ibtn(`data-a="drink" data-v="${k}" ${!h.pots[k]||h.hp>=maxHP(h)?'disabled':''}`,'hand',!h.pots[k]?'Aucune':h.hp>=maxHP(h)?'PV au max':'Boire')}</div></div>`).join('')}<p id="pmsg" class="small" style="color:#2e6b2a;font-weight:700;margin:4px 0 0"></p>
  <h3 class="ish">Équipé <span class="dim small">(${eqn} / ${SLOTS.length})</span></h3>${SLOTS.map(([k,l])=>slot(k,k==='bouclier'?(c.sh?'Bouclier':'Main secondaire (talisman)'):l)).join('')}${Object.entries(UNIQ).filter(([k])=>Object.values(h.eq).some(i=>i&&i.set===k)).map(([k,u])=>`<p class="small" style="margin:6px 0 0"><span class="r5"><b>${u.set}</b></span> (${Object.values(h.eq).filter(i=>i&&i.set===k).length}/2) — ${u.bonus}</p>`).join('')}
- <h3 class="ish">Sac <span class="dim small">(${h.inv.length})</span></h3>${h.inv.length?h.inv.map(i=>irow(i,h,`${cmpBtn(h,i)}${i.slot==='anneau'?ibtn(`data-a="equip" data-v="${i.id}" data-s="anneau" title="Équiper à la main gauche"`,'ring','Gauche',1)+ibtn(`data-a="equip" data-v="${i.id}" data-s="anneau2" title="Équiper à la main droite"`,'ring','Droite',1):ibtn(`data-a="equip" data-v="${i.id}"`,'bag','Équiper',1)}`,`${i.pow&&heroFx(h).pow[i.pow]?`<div class="small" style="color:#8a5a0a">Tu as déjà ${POW[i.pow][0]} : ce pouvoir ne se cumule pas.</div>`:''}${i.lore?`<div class="small dim"><i>${esc(i.lore)}</i></div>`:''}`)).join(''):'<p class="dim">Vide. Les monstres finiront bien par lâcher quelque chose.</p>'}
+ <h3 class="ish">Sac <span class="dim small">(${h.inv.length})</span></h3>${h.inv.length?h.inv.map(i=>irow(i,h,`${cmpBtn(h,i)}${i.slot==='anneau'?ibtn(`data-a="equip" data-v="${i.id}" data-s="anneau" title="Équiper à la main gauche"`,'ring','Gauche',1)+ibtn(`data-a="equip" data-v="${i.id}" data-s="anneau2" title="Équiper à la main droite"`,'ring','Droite',1):ibtn(`data-a="equip" data-v="${i.id}"`,'bag','Équiper',1)}`,`${i.pow&&heroFx(h).pow[i.pow]?`<div class="small" style="color:#8a5a0a">Tu as déjà ${POW[i.pow][0]} : ce pouvoir ne se cumule pas.</div>`:''}${i.lore?`<div class="small dim"><i>${esc(i.lore)}</i></div>`:''}`,cmpHtml(h,i))).join(''):'<p class="dim">Vide. Les monstres finiront bien par lâcher quelque chose.</p>'}
  <h3 id="apparence" style="margin-top:18px">Apparence</h3><div class="row" style="align-items:flex-start;gap:18px">
  <div style="width:150px"><img src="${esc(h.portrait||'hero.jpg')}" alt="Portrait de ton héros" style="width:150px;height:200px;object-fit:cover;object-position:50% 15%;border:2px solid #8f6d36;border-radius:4px;display:block"><label class="small" style="display:block;margin-top:8px"><b>Changer le portrait</b><input id="pfile" type="file" accept="image/*" style="margin-top:4px;font-size:14px;padding:6px"></label><button data-a="pcrop" style="margin-top:6px;width:100%">Recadrer</button>${h.portrait?'<button data-a="pdef" style="margin-top:6px;width:100%">Portrait par défaut</button>':''}<p id="perr" class="small" style="color:#a02a1e;margin:4px 0 0"></p></div>
  <div style="flex:1;min-width:220px"><b>Blason</b><div class="row" style="align-items:flex-start;gap:12px;margin-top:6px">${avSvg(h.av,56)}<div style="flex:1">${blasonPick(h.av.g,h.av.c,'hglyph','hcol')}</div></div></div></div>
