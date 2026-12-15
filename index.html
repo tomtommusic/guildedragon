@@ -44,9 +44,10 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
  #main.vcombat{display:flex;flex-direction:column}
  #main.vcombat>details{order:9;margin-top:12px}
  #main.vcombat>.fight{order:1}
- #main.vcombat>.alert{order:2;margin-top:0;margin-bottom:10px}
- #main.vcombat>.log{order:3;height:150px;font-size:15px;margin-bottom:10px}
- #main.vcombat>.acts{order:4;margin-top:0}
+ #main.vcombat>.cside{order:2}
+ #main.vcombat .cside>.alert{margin-top:0;margin-bottom:10px}
+ #main.vcombat>.log{order:3;height:150px;font-size:15px;margin-top:10px}
+ #main.vcombat .cside>.acts{margin-top:0}
  .fight .card .lbl{font-size:13px}
  .fight .card .bar{height:9px;margin:1px 0 4px}
  .fight .who b{font-size:16px}
@@ -65,8 +66,8 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
  .fight .card:has(>.monimg)>*:not(.monimg){grid-column:2}
  .fight .monimg{grid-row:1/span 8;width:84px;height:84px!important;margin:0}
  .fight .who{gap:8px}
- #main.vcombat .acts button{flex:1 1 calc(50% - 8px);min-width:0}
- #main.vcombat .acts button.main:first-child{flex-basis:100%}
+ #main.vcombat .cside .acts button{flex:1 1 calc(50% - 8px);min-width:0}
+ #main.vcombat .cside .acts button.main:first-child{flex-basis:100%}
  #mnav{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50}
  .mbar{display:grid!important;grid-template-columns:repeat(5,1fr);background:#121827;border-top:2px solid #8c6a2c;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
  .mbar button,.msheet button{background:transparent;border:0;color:#c9b896;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;min-height:52px;padding:4px 0;border-radius:8px;box-shadow:none}
@@ -89,17 +90,23 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
 @media(min-width:901px){
  body.cview .wrap{grid-template-columns:220px minmax(0,1fr)}
  body.cview #acts{display:none}
- #main.vcombat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:0 14px;align-items:start}
+ #main.vcombat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:0 14px;align-items:start;align-content:start}
  #main.vcombat>details{grid-column:1/-1;grid-row:1}
  #main.vcombat>.fight{grid-column:1/-1;grid-row:2}
- #main.vcombat>.alert{grid-column:2;grid-row:3;margin:0 0 10px;font-size:16px;padding:10px 14px}
- #main.vcombat>.alert .alt{font-size:19px}
- #main.vcombat>.log{grid-column:1;grid-row:3/span 2;resize:vertical;min-height:140px;max-height:85vh;height:var(--logh,300px)}
- #main.vcombat>.acts{grid-column:2;grid-row:4;margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
- #main.vcombat>.acts>button{min-width:0;margin:0}
- #main.vcombat>.acts>button.main:first-child{grid-column:1/-1}
- #main.vcombat>.acts>div{grid-column:1/-1}
+ #main.vcombat>.cside{grid-column:2;grid-row:3;align-self:start}
+ #main.vcombat .cside>.alert{margin:0 0 10px;font-size:16px;padding:10px 14px}
+ #main.vcombat .cside>.alert .alt{font-size:19px}
+ #main.vcombat>.log{grid-column:1;grid-row:3;resize:vertical;min-height:140px;max-height:85vh;height:var(--logh,300px)}
+ #main.vcombat .cside>.acts{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+ #main.vcombat .cside>.acts>button{min-width:0;margin:0}
+ #main.vcombat .cside>.acts>button.main:first-child{grid-column:1/-1}
+ #main.vcombat .cside>.acts>div{grid-column:1/-1}
+ #main.vcombat .cside>.acts>div h3{margin:0 0 4px}
  .logtip{grid-column:1;font-size:13px;color:var(--dim);margin:2px 0 0}
+ .fight .hcard .cbars{display:none}
+ #main.vcombat>.fight{grid-template-columns:minmax(200px,.7fr) auto minmax(0,2fr)!important}
+ #main.vcombat .fight .foes{grid-template-columns:repeat(auto-fill,minmax(220px,270px))!important}
+ .fight .hcard .card{padding:10px 12px}
 }
 @media(min-width:901px) and (max-height:900px){
  header{min-height:110px}
@@ -505,14 +512,14 @@ function reward({xp=0,gold=0,item=null,pot=null},label){
  if(pot){h.pots[pot]++;out.push('une potion de soins')}
  if(label)addAct('win',label,[xp?`+${xp} XP`:'',gold?`+${gold} or`:''].filter(Boolean).join(' · '));
  if(item){h.inv.push(item);out.push('butin : '+itemHtml(item));addAct('loot','Tu as trouvé '+item.n,STAR[item.r]+' '+RAR[item.r])}
- while(h.lvl<30&&h.xp>=xpNext(h.lvl)){h.xp-=xpNext(h.lvl);h.lvl++;if(ASI_LV(h.lvl))h.pts=(h.pts||0)+2;h.hp=maxHP(h);h.mp=maxMP(h);out.push(`<b class="r4">[CODEX] NIVEAU ${h.lvl} !</b> PV et énergie restaurés.${ASI_LV(h.lvl)?' <b>Le Codex t\'offre un choix : 2 points de caractéristique ou un don</b> (Inventaire).':''}`);if(rIdx(h.lvl)>rIdx(h.lvl-1)){out.push(`<b class="r4">[CODEX] Ton aura a changé. Le Bureau des Éveillés te reclasse au rang ${RK[rIdx(h.lvl)]}.</b>`);news(`Stupeur au Bureau des Éveillés : ${h.name} passe au rang ${RK[rIdx(h.lvl)]}.`)}news(`${h.name} atteint le niveau ${h.lvl}.`);addAct('lvl',`Niveau ${h.lvl} atteint !`,'PV et énergie restaurés');const nab=CL[h.cls].ab.find(a=>a.l===h.lvl);if(nab)out.push(`Nouvelle capacité : <b>${nab.n}</b>.`)}
+ while(h.lvl<30&&h.xp>=xpNext(h.lvl)){h.xp-=xpNext(h.lvl);h.lvl++;if(ASI_LV(h.lvl))h.pts=(h.pts||0)+2;h.hp=maxHP(h);h.mp=maxMP(h);out.push(`<b class="r4">[CODEX] NIVEAU ${h.lvl} !</b> PV et énergie restaurés.${ASI_LV(h.lvl)?' <b>Le Codex t\'offre un choix : 2 points de caractéristique ou un don</b> (onglet Personnage).':''}`);if(rIdx(h.lvl)>rIdx(h.lvl-1)){out.push(`<b class="r4">[CODEX] Ton aura a changé. Le Bureau des Éveillés te reclasse au rang ${RK[rIdx(h.lvl)]}.</b>`);news(`Stupeur au Bureau des Éveillés : ${h.name} passe au rang ${RK[rIdx(h.lvl)]}.`)}news(`${h.name} atteint le niveau ${h.lvl}.`);addAct('lvl',`Niveau ${h.lvl} atteint !`,'PV et énergie restaurés');const nab=CL[h.cls].ab.find(a=>a.l===h.lvl);if(nab)out.push(`Nouvelle capacité : <b>${nab.n}</b>.`)}
  return out;
 }
 const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x>=965?3:x>=860?2:x>=560?1:0;if(l<10)r=Math.min(r,3);if(l<5)r=Math.min(r,2);return r};
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-15 12h50';
+const GAME_VERSION='2026-12-15 13h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -655,7 +662,7 @@ function npcReply(th){
 
 /* --- vues --- */
 let CR={name:'',race:'humain',cls:'guerrier',g:0,c:0,rolls:roll6()};
-const IC={accueil:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',aventure:'M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 17l-3 3M17 17l3 3',donjons:'M5 21V10a7 7 0 0114 0v11M3 21h18M12 13v3',arene:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',fiche:'M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2',marche:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 6v12M15 9c0-1.4-1.3-2-3-2s-3 .6-3 2 1.3 2 3 2 3 .8 3 2.2-1.3 2-3 2-3-.6-3-2',auberge:'M3 19V7M3 14h18v5M21 14v-1a3 3 0 00-3-3h-8v4M6.5 11.5h.01',guilde:'M6 21V3M6 4h12l-3 4 3 4H6',taverne:'M4 5h16v11H9l-5 4z',lore:'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7M8 11h7',classement:'M8 4h8v5a4 4 0 01-8 0zM8 6H4a4 4 0 004 4M16 6h4a4 4 0 01-4 4M12 13v4M8 21h8M10 17h4'};
+const IC={perso:'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5M18 3l.8 1.7 1.7.3-1.3 1.2.3 1.8-1.5-.8-1.5.8.3-1.8L15.5 5l1.7-.3z',accueil:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',aventure:'M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 17l-3 3M17 17l3 3',donjons:'M5 21V10a7 7 0 0114 0v11M3 21h18M12 13v3',arene:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',fiche:'M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2',marche:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 6v12M15 9c0-1.4-1.3-2-3-2s-3 .6-3 2 1.3 2 3 2 3 .8 3 2.2-1.3 2-3 2-3-.6-3-2',auberge:'M3 19V7M3 14h18v5M21 14v-1a3 3 0 00-3-3h-8v4M6.5 11.5h.01',guilde:'M6 21V3M6 4h12l-3 4 3 4H6',taverne:'M4 5h16v11H9l-5 4z',lore:'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7M8 11h7',classement:'M8 4h8v5a4 4 0 01-8 0zM8 6H4a4 4 0 004 4M16 6h4a4 4 0 01-4 4M12 13v4M8 21h8M10 17h4'};
 const svgI=(d,c='')=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true"><path d="${d}"/></svg>`;
 const RK=['E','D','C','B','A','S'],RKMIN=[1,5,10,15,20,25];
 const rIdx=l=>RKMIN.filter(m=>l>=m).length-1;
@@ -734,7 +741,7 @@ const LORE=[
  ['Brumefosse et ses factions',"Brumefosse est la dernière ville franche avant les pics de Sombrécaille. On y trouve la taverne du Dragon Ivre, le marché, l'arène, et trois factions qui se disputent les brèches : l'Ordre de l'Aube, qui veut les sceller à jamais ; la Main Grise, qui veut en piller les trésors ; et les Veilleurs du Bois-Sombre, qui veulent comprendre ce qu'elles sont. Aucune ne sait encore ce que tu portes."]
 ];
 const INTRO=["Il y a vingt ans, le ciel s'est fendu.<br>Des brèches se sont ouvertes partout dans le royaume, et des monstres en sont sortis.","Cette nuit-là, certains se sont éveillés avec des pouvoirs.<br>On les a classés, de E à S. Pour toujours, disait-on.","Toi, tu étais de rang E. Le plus faible du registre.<br>Puis, au fond d'une brèche qui n'aurait pas dû exister, un dragon de pierre a ouvert les yeux.","<span class=\"cx\">[ CODEX ]</span><br>Le Pacte est scellé. Tu as été choisi pour refonder la Guilde du Dragon.<br>Désormais, tu peux grandir. Les autres, non."];
-const NAV=[['accueil','Accueil'],['aventure','Combats et quêtes'],['donjons','Brèches'],['arene','Arène'],['fiche','Inventaire'],['marche','Boutique'],['auberge','Auberge'],['guilde','Guilde'],['taverne','Taverne (forum)'],['classement','Classement'],['lore','Lore et Codex']];
+const NAV=[['accueil','Accueil'],['aventure','Combats et quêtes'],['donjons','Brèches'],['arene','Arène'],['perso','Personnage'],['fiche','Inventaire'],['marche','Boutique'],['auberge','Auberge'],['guilde','Guilde'],['taverne','Taverne (forum)'],['classement','Classement'],['lore','Lore et Codex']];
 const barH=(l,v,m,c)=>`<div class="lbl"><span>${l}</span><span>${v} / ${m}</span></div><div class="bar"><i style="width:${clamp(v/m*100,0,100)}%;background:${c}"></i></div>`;
 const MUS={general:['music/general1.mp3','music/general2.mp3'],battle:['music/battle1.mp3','music/battle2.mp3','music/battle3.mp3'],tavern:['music/tavern.mp3']};
 let mCat=null,mAud=null,mOn=true,mVol=.15,mGo=false;
@@ -822,16 +829,22 @@ V.accueil=()=>{
  <section class="pan" style="background:linear-gradient(#2a2420,#14110f);color:#f3e7cc;border-color:#7a5a2a"><h3 style="color:#f3e3bf">${I('M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z','#e2a92b')}Boutique</h3><div style="display:flex;gap:10px;align-items:center"><p style="flex:1;margin:0">Améliore ton héros avec des objets puissants !</p><img src="chest.jpg" alt="" style="width:110px;height:auto;border-radius:4px"></div><button class="main" style="width:100%;margin-top:12px" data-a="nav" data-v="marche">Voir la boutique</button></section>
  </div>`;
 };
+V.perso=()=>{
+ const h=S.hero,e=eff(h),c=CL[h.cls];
+ const slot=(k,l)=>`<tr><td>${l}</td><td>${h.eq[k]?itemHtml(h.eq[k]):'<span class="dim">—</span>'}</td><td>${h.eq[k]?`<button data-a="unequip" data-v="${k}">Retirer</button>`:''}</td></tr>`;
+ return `<div class="row" style="gap:16px">${avSvg(h.av,84)}<div><h2 style="margin:0">${esc(h.name)}</h2>${(h.titles||[]).map(t=>`<div><span class="tag" style="color:#8a5a0a;border-color:#c38a24">✦ ${esc(t)}</span></div>`).join('')}<div class="dim">${rk(h.lvl)} ${raceN(h)} ${clsN(h).toLowerCase()} de niveau ${h.lvl}${h.guild?' · '+GU[h.guild].n:''}</div></div></div>
+ ${h.pts?`<div class="codex" style="margin-top:14px"><span class="cx">[ CODEX ]</span> Tu as <b>${h.pts}</b> point${h.pts>1?'s':''} à dépenser. Ajoute-les à tes caractéristiques (plafond ${STCAP} sans équipement)${h.pts>=2?', ou échange 2 points contre un don ci-dessous':''}.</div>`:`<p class="small dim" style="margin:12px 0 0">Tous les 4 niveaux, le Codex t'offre 2 points de caractéristique ou un don. Prochain choix au niveau ${Math.ceil((h.lvl+1)/4)*4}.</p>`}
+ <div class="stats" style="margin:16px 0">${ST.map(k=>`<div><span>${STN[k]}</span><b>${e[k]}</b><span>${sg(mod(e[k]))}</span>${e[k]!==h.stats[k]?`<span class="small dim">base ${h.stats[k]}</span>`:''}${h.pts&&h.stats[k]<STCAP?`<button data-a="pt" data-v="${k}" aria-label="Ajouter un point en ${STN[k]}" style="min-height:34px;padding:2px 10px;margin-top:4px">+</button>`:''}</div>`).join('')}</div>
+ <h3 style="margin-top:6px">Dons</h3>${Object.keys(h.feats||{}).length?`<div class="row" style="gap:6px;margin-bottom:14px">${Object.keys(h.feats).map(k=>`<span class="tag" title="${esc(FEATS[k][1])}" style="color:#2e6b2a;border-color:#8fb98a">${FEATS[k][0]} : ${FEATS[k][1]}</span>`).join('')}</div>`:'<p class="small dim" style="margin:0 0 14px">Aucun don pour l\'instant.</p>'}
+ ${h.pts>=2?`<details style="margin-top:8px" open><summary><b>Choisir un don</b> (coûte 2 points)</summary><div class="grid" style="margin-top:8px">${Object.entries(FEATS).filter(([k])=>!(h.feats||{})[k]).map(([k,[n,d]])=>`<div class="card"><b>${n}</b><div class="small dim">${d}</div><button data-a="feat" data-v="${k}">Choisir</button></div>`).join('')}</div></details>`:''}
+ <div class="grid"><div class="card"><b>Combat</b><div class="small">PV ${h.hp}/${maxHP(h)} · Énergie ${h.mp}/${maxMP(h)}<br>Classe d'armure ${CA(h)}${h.eq.armure&&h.eq.armure.w==='lourd'?' <span class="dim">(armure lourde : DEX max +1)</span>':''}<br>Attaque ${sg(ATK(h))} · Dégâts ${h.eq.arme?h.eq.arme.dmg.join('d'):'1d4'} ${sg(DB(h))}<br>Maîtrise ${sg(prof(h.lvl))}${(()=>{const f=heroFx(h),x=[];if(f.crit)x.push(`critique sur ${20-f.crit}-20`);if(f.ls)x.push(`vol de vie ${f.ls} %`);if(f.regen)x.push(`régénération ${f.regen} PV/tour`);if(f.dr)x.push(`dégâts reçus −${f.dr}`);if(f.init)x.push(`initiative ${sg(f.init)}`);if(f.save)x.push(`sauvegarde ${sg(f.save)}`);if(f.gold)x.push(`or +${f.gold} %`);if(f.pot)x.push(`potions +${f.pot} %`);Object.keys(f.pow).forEach(k=>POW[k]&&x.push(POW[k][0]));Object.keys(f.sets).forEach(k=>x.push(UNIQ[k].set));return x.length?'<br>'+x.join(' · '):''})()}</div></div><div class="card"><b>Exploits</b><div class="small">Monstres vaincus ${h.kills}<br>Arène ${h.w} victoires · ${h.l} défaites<br>Honneur ${h.honor}<br>Donjons achevés ${Object.keys(h.clears).length} / ${DJ.length}<br>Quêtes ${Object.keys(h.quests).length} / ${Q.length}</div></div></div>
+ <h3 style="margin-top:18px">Capacités</h3><table><tbody>${c.ab.map(a=>`<tr><td><b>${a.n}</b>${a.l>h.lvl?` <span class="tag">niveau ${a.l}</span>`:''}</td><td class="small">${a.d}</td><td class="small dim">${a.c} én.</td></tr>`).join('')}</tbody></table>`;
+};
 V.fiche=()=>{
  const h=S.hero,e=eff(h),c=CL[h.cls];
  const slot=(k,l)=>`<tr><td>${l}</td><td>${h.eq[k]?itemHtml(h.eq[k]):'<span class="dim">—</span>'}</td><td>${h.eq[k]?`<button data-a="unequip" data-v="${k}">Retirer</button>`:''}</td></tr>`;
- return `<div class="row" style="gap:16px">${avSvg(h.av,84)}<div><h2 style="margin:0">${esc(h.name)}</h2>${(h.titles||[]).map(t=>`<div><span class="tag" style="color:#8a5a0a;border-color:#c38a24">✦ ${esc(t)}</span></div>`).join('')}<div class="dim">${rk(h.lvl)} ${raceN(h)} ${c.n.toLowerCase()} de niveau ${h.lvl}${h.guild?' · '+GU[h.guild].n:''}</div></div></div>
- ${h.pts?`<div class="codex" style="margin-top:14px"><span class="cx">[ CODEX ]</span> Tu as <b>${h.pts}</b> point${h.pts>1?'s':''} à dépenser. Ajoute-les à tes caractéristiques (plafond ${STCAP} sans équipement)${h.pts>=2?', ou échange 2 points contre un don ci-dessous':''}.</div>`:`<p class="small dim" style="margin:12px 0 0">Tous les 4 niveaux, le Codex t'offre 2 points de caractéristique ou un don. Prochain choix au niveau ${Math.ceil((h.lvl+1)/4)*4}.</p>`}
- <div class="stats" style="margin:16px 0">${ST.map(k=>`<div><span>${STN[k]}</span><b>${e[k]}</b><span>${sg(mod(e[k]))}</span>${e[k]!==h.stats[k]?`<span class="small dim">base ${h.stats[k]}</span>`:''}${h.pts&&h.stats[k]<STCAP?`<button data-a="pt" data-v="${k}" aria-label="Ajouter un point en ${STN[k]}" style="min-height:34px;padding:2px 10px;margin-top:4px">+</button>`:''}</div>`).join('')}</div>
- <h3 style="margin-top:6px">Dons</h3>${Object.keys(h.feats||{}).length?`<div class="row" style="gap:6px">${Object.keys(h.feats).map(k=>`<span class="tag" title="${esc(FEATS[k][1])}" style="color:#2e6b2a;border-color:#8fb98a">${FEATS[k][0]} : ${FEATS[k][1]}</span>`).join('')}</div>`:'<p class="small dim" style="margin:0">Aucun don pour l\'instant.</p>'}
- ${h.pts>=2?`<details style="margin-top:8px" open><summary><b>Choisir un don</b> (coûte 2 points)</summary><div class="grid" style="margin-top:8px">${Object.entries(FEATS).filter(([k])=>!(h.feats||{})[k]).map(([k,[n,d]])=>`<div class="card"><b>${n}</b><div class="small dim">${d}</div><button data-a="feat" data-v="${k}">Choisir</button></div>`).join('')}</div></details>`:''}
- <div class="grid"><div class="card"><b>Combat</b><div class="small">PV ${h.hp}/${maxHP(h)} · Énergie ${h.mp}/${maxMP(h)}<br>Classe d'armure ${CA(h)}${h.eq.armure&&h.eq.armure.w==='lourd'?' <span class="dim">(armure lourde : DEX max +1)</span>':''}<br>Attaque ${sg(ATK(h))} · Dégâts ${h.eq.arme?h.eq.arme.dmg.join('d'):'1d4'} ${sg(DB(h))}<br>Maîtrise ${sg(prof(h.lvl))}${(()=>{const f=heroFx(h),x=[];if(f.crit)x.push(`critique sur ${20-f.crit}-20`);if(f.ls)x.push(`vol de vie ${f.ls} %`);if(f.regen)x.push(`régénération ${f.regen} PV/tour`);if(f.dr)x.push(`dégâts reçus −${f.dr}`);if(f.init)x.push(`initiative ${sg(f.init)}`);if(f.save)x.push(`sauvegarde ${sg(f.save)}`);if(f.gold)x.push(`or +${f.gold} %`);if(f.pot)x.push(`potions +${f.pot} %`);Object.keys(f.pow).forEach(k=>POW[k]&&x.push(POW[k][0]));Object.keys(f.sets).forEach(k=>x.push(UNIQ[k].set));return x.length?'<br>'+x.join(' · '):''})()}</div></div><div class="card"><b>Exploits</b><div class="small">Monstres vaincus ${h.kills}<br>Arène ${h.w} victoires · ${h.l} défaites<br>Honneur ${h.honor}<br>Donjons achevés ${Object.keys(h.clears).length} / ${DJ.length}<br>Quêtes ${Object.keys(h.quests).length} / ${Q.length}</div></div></div>
- <h3 style="margin-top:18px">Capacités</h3><table><tbody>${c.ab.map(a=>`<tr><td><b>${a.n}</b>${a.l>h.lvl?` <span class="tag">niveau ${a.l}</span>`:''}</td><td class="small">${a.d}</td><td class="small dim">${a.c} én.</td></tr>`).join('')}</tbody></table>
+ return `<div class="row" style="gap:16px">${avSvg(h.av,84)}<div><h2 style="margin:0">${esc(h.name)}</h2>${(h.titles||[]).map(t=>`<div><span class="tag" style="color:#8a5a0a;border-color:#c38a24">✦ ${esc(t)}</span></div>`).join('')}<div class="dim">${rk(h.lvl)} ${raceN(h)} ${clsN(h).toLowerCase()} de niveau ${h.lvl}${h.guild?' · '+GU[h.guild].n:''}</div></div></div>
+ ${h.pts?`<div class="codex" style="margin-top:14px"><span class="cx">[ CODEX ]</span> Tu as <b>${h.pts}</b> point${h.pts>1?'s':''} à dépenser. <button data-a="nav" data-v="perso" style="margin-left:8px;min-height:34px">Aller à Personnage</button></div>`:''}
  <h3 id="potions" style="margin-top:18px">Potions</h3><div class="grid">${POTS.map(([k,n,e])=>`<div class="card"><b>${n}</b> <span class="tag">×${h.pots[k]}</span><div class="small dim">Rend ${e} PV${h.race==='xiongmao'?' (+25 % pour toi)':''}</div><button data-a="drink" data-v="${k}" ${!h.pots[k]||h.hp>=maxHP(h)?'disabled':''}>${!h.pots[k]?'Aucune':h.hp>=maxHP(h)?'PV au maximum':'Boire'}</button></div>`).join('')}</div><p id="pmsg" class="small" style="color:#2e6b2a;font-weight:700;margin:8px 0 0"></p>
  <h3 style="margin-top:18px">Équipement</h3><table class="stack"><thead><tr><th>Emplacement</th><th>Objet</th><th></th></tr></thead><tbody>${SLOTS.map(([k,l])=>slot(k,k==='bouclier'?(c.sh?'Bouclier':'Main secondaire (talisman)'):l)).join('')}</tbody></table>${Object.entries(UNIQ).filter(([k])=>Object.values(h.eq).some(i=>i&&i.set===k)).map(([k,u])=>`<p class="small" style="margin:6px 0 0"><span class="r5"><b>${u.set}</b></span> (${Object.values(h.eq).filter(i=>i&&i.set===k).length}/2) — ${u.bonus}</p>`).join('')}
  <h3 style="margin-top:18px">Sac (${h.inv.length})</h3>${h.inv.length?`<table class="stack"><thead><tr><th>Objet</th><th></th></tr></thead><tbody>${h.inv.map(i=>`<tr><td>${itemHtml(i)}${i.lore?`<div class="small dim"><i>${esc(i.lore)}</i></div>`:''}</td><td>${i.slot==='anneau'?`<button data-a="equip" data-v="${i.id}" data-s="anneau">Main gauche</button> <button data-a="equip" data-v="${i.id}" data-s="anneau2">Main droite</button>`:`<button data-a="equip" data-v="${i.id}">Équiper</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="dim">Vide. Les monstres finiront bien par lâcher quelque chose.</p>'}
@@ -908,7 +921,7 @@ V.combat=()=>{
  const h=S.hero,chg=C.over?null:alive().find(f=>f.charge);let acts='';
  if(C.over)acts=`<div style="width:100%">${C.res}</div><button class="main" data-a="cont">Continuer</button>`;
  else{const D=C.busy?'disabled':'';acts=`<button class="main" data-a="act" data-v="atk" ${D} style="text-align:left;line-height:1.2">Attaquer<span style="display:block;font-size:13px;font-weight:400;margin-top:2px">${a.dmg.join('d')}${sg(a.db)} dmg${a.bf.die?' +1d'+a.bf.die:''} · ${sg(a.atk+(a.bf.atk||0))} att.</span></button>`+CL[a.cls].ab.filter(x=>x.l<=a.lvl).map(x=>`<button data-a="act" data-v="ab${CL[a.cls].ab.indexOf(x)}" ${a.mp<abCost(a,x)||(x.once&&a.bf[x.once])?'disabled':D} title="${esc(x.d)}" style="text-align:left;line-height:1.2">${x.n}${x.once&&a.bf[x.once]?' (actif)':''}<span style="display:block;font-size:13px;font-weight:400;margin-top:2px">${SH[x.n]?SH[x.n](a):''} · ${abCost(a,x)} én.</span></button>`).join('')+`<button data-a="act" data-v="def" ${D} style="text-align:left;line-height:1.2">Se défendre<span style="display:block;font-size:13px;font-weight:400;margin-top:2px">½ dégâts ce tour · +2 én.</span></button>`+POTS.filter(([k])=>h.pots[k]>0).map(([k,l])=>`<button data-a="act" data-v="pot${k}" ${D}>${l} <span class="tag">×${h.pots[k]}</span></button>`).join('')+(C.o.noFlee?'':`<button data-a="act" data-v="flee" ${D}>${C.o.kind==='pvp'?'Abandonner':'Fuir'}</button>`)}
- return `${heroPanel()}<div class="fight" style="grid-template-columns:minmax(0,1fr) auto minmax(0,${C.foes.length>1?2:1}fr)"><div class="hcard">${card(a)}</div><div class="vs">contre</div><div class="grid foes" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${C.foes.map(x=>card(x,1)).join('')}</div></div><div class="log" id="log">${C.logs.join('')}</div>${chg?`<div class="alert${C.alarm?' alnew':''}" role="alert"><div class="alt">⚠ DANGER — ${esc(chg.name)} prépare ${spName(chg)} !</div><div>${esc(chg.name)} ${TELE[spName(chg)]||'rassemble ses forces…'}</div></div>`:''}<div class="acts">${acts}</div>`;
+ return `${heroPanel()}<div class="fight" style="grid-template-columns:minmax(0,1fr) auto minmax(0,${C.foes.length>1?2:1}fr)"><div class="hcard">${card(a)}</div><div class="vs">contre</div><div class="grid foes" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${C.foes.map(x=>card(x,1)).join('')}</div></div><div class="log" id="log">${C.logs.join('')}</div><div class="cside">${chg?`<div class="alert${C.alarm?' alnew':''}" role="alert"><div class="alt">⚠ DANGER — ${esc(chg.name)} prépare ${spName(chg)} !</div><div>${esc(chg.name)} ${TELE[spName(chg)]||'rassemble ses forces…'}</div></div>`:''}<div class="acts">${acts}</div></div>`;
 };
 V.arene=()=>{
  drift();const h=S.hero,opp=S.npcs.filter(n=>Math.abs(n.lvl-h.lvl)<=3).sort((x,y)=>x.lvl-y.lvl);
