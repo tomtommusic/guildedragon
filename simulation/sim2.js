@@ -1,8 +1,9 @@
-require('./game.js');const G=globalThis.G;const {R,d,clamp,mod}=G;
+require('./game.js');const G=globalThis.G;if(process.env.BAL)Object.assign(G.BAL,JSON.parse(process.env.BAL));const {R,d,clamp,mod}=G;
 function mkHero(cls,lvl){
  const h=G.newHero('Sim','humain',cls,{g:0,c:0},Array.from({length:6},()=>{const r=[d(1,6),d(1,6),d(1,6),d(1,6)].sort((a,b)=>a-b);return r[1]+r[2]+r[3]}));
- h.lvl=lvl;const main=G.CL[cls].main;h.stats[main]=Math.min(30,h.stats[main]+(lvl-1));
- for(const sl of ['arme','armure','bouclier'])if(h.eq[sl])h.eq[sl]=G.makeItem(sl,lvl,1,cls);
+ h.lvl=lvl;const main=G.CL[cls].main;h.stats[main]=Math.min(25,h.stats[main]+2*Math.floor(lvl/4));
+ const rr=()=>lvl<5?1:lvl<10?1+R(2):1+R(3),n=Math.min(10,3+Math.floor(lvl/2));
+ for(const sl of ['arme','armure','bouclier','tete','pieds','amulette','anneau','mains','cape','anneau2'].slice(0,n))h.eq[sl]=G.makeItem(sl,lvl,rr(),cls);
  h.pots={min:3,std:lvl>=5?2:0,sup:lvl>=12?1:0};h.hp=G.maxHP(h);h.mp=G.maxMP(h);return h;
 }
 function heroTurn(){

@@ -27,10 +27,15 @@ node abyss.js '{}' 8      # étage atteint dans l'Abîme selon le niveau
 ```
 
 ## Réglages d'équilibre (objet `BAL` dans index.html)
-monHp .04 · monAtk 3 · monDb 2 · monCa 5 · bossHp 1.65 (−0.08 par rang) · spDiv 5 · salles 3 + rang/3 · camp 35 % PV ·
-abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · curios 20 % · brèches scellées 3 % (PV ×2.9).
+monHp .12 · monAtk 2 · monDb 1.5 · monCa 4 · bossHp 1.65 (−0.08 par rang) · spDiv 5 · salles 3 + rang/3 · camp 35 % PV ·
+abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · curios 20 % (brèches) · curios de l'Abîme 8 % (abFight 92) · butin unique 35 % (abUniq) · brèches scellées 3 % (PV ×2.9).
 
 ## Décisions prises
+- Sauvegarde v2 (clé guilde-dragon-v2) : les anciens héros ont été remis à zéro.
+- Genre du héros au choix (textes, race et classe accordés).
+- Caractéristiques : plafond 25 sans équipement ; tous les 4 niveaux, 2 points OU un don (12 dons). Plus de points à chaque niveau ni de points par la quête quotidienne.
+- Équipement : 10 emplacements (arme, main secondaire, tête, torse, mains, pieds, cape, amulette, 2 anneaux), 6 raretés (Commun, Magique, Rare, Épique, Légendaire, Unique), affixes selon le niveau d'objet, 8 pouvoirs légendaires. Armure lourde : DEX limitée à +1.
+- Abîme : téléportation au début de chaque tranche de 10 étages déjà ouverte ; chaque gardien majeur a 2 objets uniques formant une panoplie (bonus 2 pièces) ; 7 curios propres à l'Abîme, rares, sans doublon par descente.
 - Courbe d'XP : combats par niveau ≈ 4 + niv + 0,06·niv² (≈ 165 brèches jusqu'au niv. 30, ≈ 590 jusqu'au niv. 50). Gardiens ×2,5. XP plafonnée à niv. héros + 3 ; −20 % par niveau quand l'ennemi a 2 niveaux ou plus de moins.
 - Barbare : CA = meilleur entre l'armure et la CON (plus d'addition). Défense et sauvegarde ne se cumulent plus.
 - Arène : pas d'XP. Frappe téméraire : +1d4, −1 CA pour un tour.
@@ -40,9 +45,7 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 
 ## À revoir / prochaines étapes
 - Plafond au niveau 50, courbe d'XP qui s'accélère, capacités aux niveaux 15, 25 et 40.
-- Fin de jeu axée sur l'équipement : affixes, pièces de classe, panoplies, forge.
-- Boss uniques de l'Abîme, étages-énigmes, curios sans doublon.
+- Forge / amélioration d'objets (dépense d'or), objets uniques pour les gardiens ordinaires.
 - Écart entre classes : la simulation joue mal les capacités (ex. Rage) ; à améliorer avant de rééquilibrer les classes.
-- Points de caractéristique : une seule stat peut monter à 30 (CA très élevée en fin de jeu) ; à revoir.
 - Export / import de sauvegarde.
 - Illustrations manquantes : squelette, orque, gnoll, ogre, golem, manticore, jeune dragon, Sombrécaille, Chevalier sans visage, Écho d'Aurvandel, cadavre (curio).
