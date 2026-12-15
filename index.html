@@ -246,6 +246,45 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
 .ib:hover:not([disabled]){border-color:#f2c55a!important;box-shadow:0 0 8px #e9b54e66}
 .ib[disabled]{opacity:.45}
 @media(max-width:700px){.irow{grid-template-columns:48px minmax(0,1fr);gap:8px 10px;padding:8px 10px}.iico{width:46px;height:46px}.iico svg{width:26px;height:26px}.iqty{grid-column:1;justify-self:start;font-size:13px;padding:2px 8px}.iact{grid-column:2}.ihead h2{font-size:26px}.inm b{font-size:16px}}
+
+/* ===== arbre de compétences : habillage gothique ===== */
+.skwin{margin-top:22px;background:radial-gradient(ellipse at 50% 0%,#2a1f17,#0f0b08 70%);border:3px solid #5a4630;outline:1px solid #b8862f;outline-offset:-7px;border-radius:6px;padding:16px;color:#e9dcc0;box-shadow:0 8px 24px #0008,inset 0 0 40px #000}
+.skhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.skhead h3{margin:0;font-family:Georgia,'Times New Roman',serif;font-variant:small-caps;letter-spacing:.08em;font-size:30px;color:#e9c77a;text-shadow:0 2px 0 #000,0 0 12px #e9b54e44;padding:6px 18px;border:1px solid #6b5333;background:linear-gradient(#2b2017,#17110c)}
+.skcx{flex:1;min-width:240px;font-size:14px;line-height:1.45;padding:8px 12px;border:1px solid #6b5333;background:#120d09;color:#d8c9a6}
+.sktabs{display:none}
+.skbody{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px}
+.skcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skcol{border:1px solid #5a4630;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 55%,#120c08) 0,#16100b 110px,#120d09);border-radius:4px;padding:8px;box-shadow:inset 0 0 18px #000}
+.skth{display:flex;align-items:center;gap:8px;padding:4px 6px 8px;border-bottom:1px solid #6b5333;color:#e9c77a}
+.skth b{font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.04em;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.skth span{border:1px solid #8c5d17;background:#0d0906;padding:1px 8px;font-weight:700;color:#f2c55a}
+.skgrid{position:relative;height:500px;margin-top:6px}
+.skarr{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.skarr line{stroke:#5a5048;stroke-width:6;vector-effect:non-scaling-stroke}
+.skarr circle{fill:#5a5048}
+.sktile{position:absolute;transform:translate(-50%,-50%);width:60px;height:60px;min-height:0!important;padding:0!important;display:grid;place-items:center;border-radius:3px!important;background:linear-gradient(#4a3524,#2a1d12)!important;border:2px solid #7a5a32!important;color:#a8916c;box-shadow:inset 0 0 0 2px #00000088,0 3px 6px #000c;cursor:pointer;margin:0!important}
+.sktile .skn{position:absolute;right:-14px;bottom:-6px;min-width:22px;height:22px;line-height:20px;background:#0d0906;border:1px solid #8a7a60;color:#f3e9d8;font-size:13px;font-weight:700;text-align:center}
+.sktile .sklv{position:absolute;left:-6px;top:-8px;font-size:10px;color:#a8916c;background:#0d0906;border:1px solid #4a3a26;padding:0 3px;line-height:14px}
+.sktile.skhas{color:#f6dc9a;background:linear-gradient(#7a5530,#3a2614)!important;border-color:#c9a25a!important}
+.sktile.sklock{filter:grayscale(1) brightness(.6)}
+.sktile.skcan{border-color:#e9b54e!important;box-shadow:inset 0 0 0 2px #00000088,0 0 10px #e9b54e99}
+.sktile.sksel{outline:3px solid #f2c55a;outline-offset:3px}
+.skdet{border:1px solid #6b5333;background:linear-gradient(#1b140e,#110c08);padding:14px;text-align:center;box-shadow:inset 0 0 16px #000;align-self:start;position:sticky;top:10px}
+.skdi{width:72px;height:72px;margin:0 auto 8px;display:grid;place-items:center;border:2px solid #c9a25a;background:radial-gradient(#7a3a1a,#2a1408);color:#f6dc9a;box-shadow:0 0 16px #e9b54e44}
+.skdet h4{margin:0;font-family:Georgia,serif;font-size:22px;color:#e9c77a}
+.skrk{font-size:13px;color:#c9b896;margin:2px 0 8px}
+.skdet p{font-size:14px;margin:6px 0;color:#e0d2b4}
+.skln{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;border-top:1px dotted #4a3a26;padding:5px 0;text-align:left}
+.skln span{color:#a8916c}.skln b{color:#f3e9d8;text-align:right}
+.sksyn{font-size:13px;text-align:left;border:1px solid #3a2e22;padding:6px 8px;margin:8px 0;background:#0d0906}.sksyn b{color:#e9c77a}.sksyn span{color:#a8916c}
+.skwarn{color:#ff9b8f!important;font-weight:700}
+.skbtn{width:100%;margin-top:10px;background:linear-gradient(#7a2216,#3a0d08)!important;color:#f3e3bf!important;border:1px solid #c9a25a!important;font-family:Georgia,serif;font-variant:small-caps;letter-spacing:.08em;font-size:18px}
+.skbtn[disabled]{opacity:.4}
+.skfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;border:1px solid #5a4630;background:#0d0906;color:#d8c9a6;font-size:15px}
+.skfoot button{min-height:34px;background:#2a1d12;color:#f3e9d8;border-color:#8c5d17}
+@media(max-width:1180px){.skbody{grid-template-columns:1fr}.skdet{position:static}}
+@media(max-width:700px){.sktabs{display:flex;gap:4px;margin-bottom:8px}.sktabs button{flex:1;background:#1a120c;color:#d8c9a6;border-color:#5a4630;min-height:38px}.sktabs button.on{background:color-mix(in srgb,var(--tc) 70%,#120c08);color:#f6dc9a;border-color:#c9a25a}.skcols{grid-template-columns:1fr}.skcol{display:none}.skcol.skon{display:block}.skgrid{height:460px;margin:6px 24px}.skhead h3{font-size:22px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -406,15 +445,15 @@ function swing(u,t,c,o={}){
  c.log(txt+` <span class="c-${crit?'c':'h'}${side}">${crit?'<b>COUP CRITIQUE !</b> '+pick(CRITT):pick(HITT)} ${dg(dmg)}</span> <span class="dim small">(${parts.join(' · ')})</span>.${mn}`,'hit');killed(t,c);heroAfter(u,t,c,dmg,o);return true;
 }
 const SPF={'Hache tournoyante':'fait tournoyer sa hache dans un cercle mortel','Rayon nécrotique':'pointe son sceptre et libère un rayon de mort verdâtre','Souffle de feu':'gonfle sa poitrine et crache un torrent de flammes','Onde de la brèche':'libère une onde de choc bleutée qui fait vibrer la pierre'};
-const SPT={'Flamme sacrée':"fait descendre une colonne de feu divin sur {t}",'Boule de feu':"lance une sphère de flammes qui explose sur {t}",'Ronces':"fait jaillir des ronces acérées sous les pieds de {t}",'Moquerie cruelle':"lance à {t} une remarque si cinglante que son esprit vacille",'Verbe de pouvoir':"prononce un mot ancien qui frappe {t} comme un coup de tonnerre",'Rayon ardent':"projette un rayon de feu blanc sur {t}",'Mot blessant':"prononce un mot qui entaille l'esprit de {t}",'Fouet de lianes':"fait claquer un fouet de lianes épineuses sur {t}","Lumière de l'aube":"fait se lever une aube aveuglante sur {t}",'Colonne de lumière':"fait tomber une colonne de lumière sur {t}",'Météore':"fait s'écraser un météore enflammé sur {t}",'Mot de fin':"prononce un mot terrible devant {t}",'Cacophonie':"joue un accord si faux qu'il déchire les tympans de {t}",'Tempête de la nature':"déchaîne vent, grêle et épines sur {t}",'Doigt de mort':"pointe un doigt vers {t} ; sa chair se flétrit",'Trait nécrotique':"projette un trait d'énergie noire sur {t}"};
+const SPT={'Flamme sacrée':"fait descendre une colonne de feu divin sur {t}",'Boule de feu':"lance une sphère de flammes qui explose sur {t}",'Ronces':"fait jaillir des ronces acérées sous les pieds de {t}",'Moquerie cruelle':"lance à {t} une remarque si cinglante que son esprit vacille",'Verbe de pouvoir':"prononce un mot ancien qui frappe {t} comme un coup de tonnerre",'Rayon ardent':"projette un rayon de feu blanc sur {t}",'Trait de feu':"lance un trait de feu sur {t}",'Rayon arcanique':"libère un rayon d'énergie pure sur {t}",'Nova de givre':"libère une onde de glace qui fige {t}",'Mot blessant':"prononce un mot qui entaille l'esprit de {t}",'Fouet de lianes':"fait claquer un fouet de lianes épineuses sur {t}","Lumière de l'aube":"fait se lever une aube aveuglante sur {t}",'Colonne de lumière':"fait tomber une colonne de lumière sur {t}",'Météore':"fait s'écraser un météore enflammé sur {t}",'Mot de fin':"prononce un mot terrible devant {t}",'Cacophonie':"joue un accord si faux qu'il déchire les tympans de {t}",'Tempête de la nature':"déchaîne vent, grêle et épines sur {t}",'Doigt de mort':"pointe un doigt vers {t} ; sa chair se flétrit",'Trait nécrotique':"projette un trait d'énergie noire sur {t}"};
 const TAGK={mort:['Squelette','Goule','Ombre','Liche','Ysmaël','Chevalier sans visage'],regen:['Troll']};
 const tagsFor=n=>Object.keys(TAGK).filter(k=>TAGK[k].some(x=>n.includes(x)));
-const SPDT={'Rayon ardent':'feu','Météore':'feu',"Lumière de l'aube":'sacré','Colonne de lumière':'sacré','Doigt de mort':'ombre','Fouet de lianes':'nature','Tempête de la nature':'nature','Cacophonie':'psy','Mot blessant':'arcane','Mot de fin':'arcane','Flamme sacrée':'sacré','Boule de feu':'feu','Ronces':'nature','Trait nécrotique':'ombre','Moquerie cruelle':'psy','Verbe de pouvoir':'arcane'};
+const SPDT={'Trait de feu':'feu','Nova de givre':'froid','Rayon arcanique':'arcane','Rayon ardent':'feu','Météore':'feu',"Lumière de l'aube":'sacré','Colonne de lumière':'sacré','Doigt de mort':'ombre','Fouet de lianes':'nature','Tempête de la nature':'nature','Cacophonie':'psy','Mot blessant':'arcane','Mot de fin':'arcane','Flamme sacrée':'sacré','Boule de feu':'feu','Ronces':'nature','Trait nécrotique':'ombre','Moquerie cruelle':'psy','Verbe de pouvoir':'arcane'};
 function dmult(t,dt,c){if(!dt||!t.tags)return[1,''];if(dt==='feu'&&t.tags.includes('regen')){t.bf.burn=2;return[1,` <b>Les brûlures empêcheront ${t.name} de se régénérer.</b>`]}
  if(t.tags.includes('mort')){if(dt==='sacré')return[1.5,' <b>Vulnérable : ×1,5 !</b>'];if(dt==='ombre')return[.5,' <i>Les morts résistent à l\'ombre : ½.</i>']}return[1,'']}
 function defd(t,dmg){return t.bf&&t.bf.def?Math.ceil(dmg/2):dmg}
-function spell(u,t,c,name,dice,bonus,saveHalf){
- let dmg=d(dice[0]+tdx(u,name),dice[1])+bonus+tdb(u,name)+(u.bf&&u.bf.aig?2:0),note='';
+function spell(u,t,c,name,dice,bonus,saveHalf,mul){
+ let dmg=d(dice[0]+tdx(u,name),dice[1])+bonus+tdb(u,name)+(u.bf&&u.bf.aig?2:0),note='';if(mul&&mul!==1)dmg=Math.round(dmg*mul);
  if(saveHalf){const s=1+R(20)+Math.floor(t.lvl/2);if(s>=u.dc){dmg=Math.floor(dmg/2);note=` ${N(t)} se protège en partie <span class="dim small">(sauvegarde ${s} contre DD ${u.dc})</span>.`}}
  const [mu,mn]=dmult(t,SPDT[name],c);dmg=Math.max(1,Math.round(dmg*mu));t.hp=Math.max(0,t.hp-dmg);c.log(`<b>${name}</b> — ${N(u)} ${fill(SPT[name]||'vise {t}',u,t)}.${note} <span class="c-hp">${dg(dmg)}</span>.${mn}`,'hit');killed(t,c);
 }
@@ -739,7 +778,7 @@ const talSpent=h=>Object.values(talOf(h)).reduce((s,v)=>s+v,0);
 const talPts=h=>Math.max(0,(h.lvl-1)-talSpent(h));
 const talReq=t=>t*TAL_GATE;
 /* tout ce que les talents ajoutent */
-function talFx(h){const o={st:{},abd:{},abx:{},chg:{},cost:{},abf:{},pow:{},ab:[],dc:0,hb:0,pvl:0},T=TREES[h.cls];if(!T||!h.tal)return o;
+function talFx(h){if(hasSK(h))return skFx(h);const o={st:{},abd:{},abx:{},chg:{},cost:{},abf:{},pow:{},ab:[],dc:0,hb:0,pvl:0},T=TREES[h.cls];if(!T||!h.tal)return o;
  const add=(dst,k,v)=>{dst[k]=(dst[k]||0)+v};
  for(const[id,r]of Object.entries(h.tal)){if(!r)continue;const nd=T[+id[0]]&&T[+id[0]].t[+id[1]];if(!nd)continue;
   if(nd.pow)o.pow[nd.pow]=1;if(nd.ab)o.ab.push(nd.ab);
@@ -749,7 +788,7 @@ function talFx(h){const o={st:{},abd:{},abx:{},chg:{},cost:{},abf:{},pow:{},ab:[
    else if(['abd','abx','chg','cost'].includes(k))for(const[n,x]of Object.entries(v))add(o[k],n,tv(x,r));
    else add(o,k,tv(v,r))}}
  return o}
-const abList=h=>CL[h.cls].ab.concat(h.isH||!h.npc?talFx(h).ab.map(k=>({...TAB[k],l:0,tal:1})):[]);
+const abList=h=>hasSK(h)?skAbs(h):CL[h.cls].ab.concat(h.isH||!h.npc?talFx(h).ab.map(k=>({...TAB[k],l:0,tal:1})):[]);
 /* charges des capacités signature (par repos) */
 const chgMax=(h,ab)=>2+(h.lvl>=15?1:0)+(talFx(h).chg[ab.n]||0);
 const chgLeft=(h,ab)=>Math.max(0,chgMax(h,ab)-((h.chg||{})[ab.n]||0));
@@ -768,6 +807,69 @@ function talTxt(nd,r){if(nd.ab){const a=TAB[nd.ab];return `Nouvelle capacité : 
   else if(k==='abf'){for(const[n,m]of Object.entries(v)){const q=Object.entries(m).filter(([,x])=>tv(x,r)).map(([s,x])=>s==='db'?`+${tv(x,r)} dégâts`:`${sg(tv(x,r))} ${s==='ca'?'CA':'attaque'}`);if(q.length)p.push(`${n} donne aussi ${q.join(' et ')}`)}}
   else{const x=tv(v,r);if(!x)continue;p.push(k==='crit'?'critique élargi d\'un cran':k==='ls'?`vol de vie ${x} %`:k==='regen'?`+${x} PV régénéré${x>1?'s':''} par tour`:k==='dr'?`dégâts reçus −${x}`:k==='dc'?`DD des sorts ${sg(x)}`:k==='hb'?`soins +${x} %`:k==='pvl'?`+${x} PV par niveau`:k==='gold'?`or trouvé +${x} %`:k==='pot'?`potions +${x} %`:`${sg(x)} ${TALK[k]||k}`)}}
  return p.join(' · ')||'—'}
+
+/* ===== compétences façon Diablo 2 (mage pour l'instant) =====
+   - 1 point par niveau (dès le niveau 1)
+   - une compétence s'ouvre au niveau requis, si ses prérequis ont au moins 1 point
+   - 10 rangs max ; rang max actuel = niveau du héros − niveau requis + 1
+   - synergies : un point dans une compétence renforce une autre */
+const SK_MAX=10,SK_ROWS=[1,6,12,18,24,30];
+const skR=(h,id)=>(h.sk||{})[id]||0;
+const SKT={
+ mage:{tabs:[
+  {n:'Feu',d:'Brûler tout ce qui bouge.',c:'#7a1f12',ic:'flame'},
+  {n:'Arcanes',d:"L'énergie pure et le temps.",c:'#1f3466',ic:'arcane'},
+  {n:'Abjuration',d:'Survivre au prochain coup.',c:'#1f4a2e',ic:'ward'}],
+ sk:{
+  trait:{n:'Trait de feu',tab:0,row:0,col:0,lvl:1,ic:'bolt',act:{c:0,dt:'feu'},d:'Sort mineur, gratuit : un trait de feu sur un ennemi, sauvegarde pour moitié.',v:r=>`${1+Math.floor(r/2)}d8 + INT`},
+  rayon:{n:'Rayon ardent',tab:0,row:1,col:0,lvl:6,req:['trait'],ic:'ray',act:{c:3,dt:'feu'},d:'Un rayon de feu blanc sur un ennemi, sauvegarde pour moitié.',v:r=>`${2+r}d8 + INT`,syn:[['trait',5]]},
+  boule:{n:'Boule de feu',tab:0,row:2,col:1,lvl:12,req:['rayon'],ic:'ball',act:{c:4,sig:1,aoe:1,dt:'feu'},d:'Explose sur tous les ennemis, sauvegarde pour moitié. Capacité signature.',v:r=>`${4+r}d8 · tous`,syn:[['rayon',6],['meteore',4]]},
+  meteore:{n:'Météore',tab:0,row:4,col:1,lvl:24,req:['boule'],ic:'meteor',act:{c:5,sig:1,aoe:1,dt:'feu'},d:"Un météore s'écrase sur tous les ennemis, sauvegarde pour moitié. Capacité signature.",v:r=>`${6+2*r}d8 · tous`,syn:[['boule',5]]},
+  mfeu:{n:'Maîtrise du feu',tab:0,row:5,col:2,lvl:30,ic:'crown',pas:1,d:'Tous tes sorts de feu font plus de dégâts.',v:r=>`+${10+5*r} % dégâts de feu`},
+  proj:{n:'Projectiles magiques',tab:1,row:0,col:1,lvl:1,ic:'missile',act:{c:0},d:'Sort mineur, gratuit : des projectiles qui touchent toujours, 1d4+1 chacun.',v:r=>`${Math.min(7,2+Math.floor(r/2))} projectiles`},
+  esprit:{n:'Esprit vif',tab:1,row:1,col:0,lvl:6,ic:'mind',pas:1,d:"Plus d'énergie, et de l'énergie qui revient en combat.",v:r=>`+${3*r} énergie max${r>=10?' · +2':r>=5?' · +1':''}${r>=5?' énergie par tour':''}`},
+  rarc:{n:'Rayon arcanique',tab:1,row:2,col:1,lvl:12,req:['proj'],ic:'arcray',act:{c:3,dt:'arcane'},d:'Un rayon d\'énergie pure sur un ennemi. Aucune sauvegarde possible.',v:r=>`${3+r}d8`,syn:[['proj',5]]},
+  temps:{n:'Arrêt du temps',tab:1,row:3,col:2,lvl:18,req:['rarc'],ic:'clock',act:{c:4,sig:1,aoe:1},d:'Chaque ennemi qui rate sa sauvegarde perd son prochain tour. Capacité signature.',v:r=>`DD des sorts +${Math.floor(r/2)}`},
+  march:{n:'Maîtrise des arcanes',tab:1,row:5,col:1,lvl:30,ic:'eye',pas:1,d:'Tes sorts sont plus difficiles à esquiver.',v:r=>`DD des sorts +${Math.ceil(r/3)}`},
+  armure:{n:'Armure du mage',tab:2,row:0,col:0,lvl:1,ic:'armor',act:{c:2,once:'arm'},d:'Un voile de force pour tout le combat.',v:r=>`+${2+Math.floor(r/3)} CA`},
+  garde:{n:'Garde arcanique',tab:2,row:1,col:1,lvl:6,req:['armure'],ic:'bubble',pas:1,d:'Une barrière permanente amortit chaque coup.',v:r=>`dégâts reçus −${Math.floor((r+2)/3)}`},
+  contre:{n:'Contresort',tab:2,row:2,col:2,lvl:12,ic:'counter',pas:1,d:'Tu résistes mieux aux attaques spéciales.',v:r=>`sauvegardes +${Math.ceil(r/2)}`},
+  nova:{n:'Nova de givre',tab:2,row:3,col:0,lvl:18,req:['armure'],ic:'frost',act:{c:4,aoe:1,dt:'froid'},d:"Une onde de glace frappe tous les ennemis (sauvegarde pour moitié) et les ralentit : −1 à l'attaque.",v:r=>`${1+r}d6 · tous`,syn:[['armure',5]]},
+  egide:{n:"Barrière d'Égide",tab:2,row:5,col:1,lvl:30,req:['garde'],ic:'sun',pas:1,d:"Pouvoir Égide (attaques spéciales −25 %) et régénération.",v:r=>`Égide · +${Math.floor((r+1)/2)} PV par tour`}}}};
+const hasSK=h=>!!(h&&SKT[h.cls]&&!h.npc);
+const skSpent=h=>Object.values(h.sk||{}).reduce((a,b)=>a+b,0);
+const skPts=h=>Math.max(0,h.lvl-skSpent(h));
+const skCap=(h,s)=>Math.min(SK_MAX,h.lvl-s.lvl+1);
+const skCan=(h,id)=>{const s=SKT[h.cls].sk[id];return skPts(h)>0&&h.lvl>=s.lvl&&(s.req||[]).every(q=>skR(h,q)>0)&&skR(h,id)<skCap(h,s)};
+const skSyn=(h,s)=>(s.syn||[]).reduce((t,[q,p])=>t+p*skR(h,q),0);
+/* multiplicateur total d'un sort (synergies + maîtrise du feu) */
+const skMul=(h,s)=>1+skSyn(h,s)/100+(s.act&&s.act.dt==='feu'&&skR(h,'mfeu')?(10+5*skR(h,'mfeu'))/100:0);
+/* les passifs, au format de talFx */
+function skFx(h){const o={st:{},abd:{},abx:{},chg:{},cost:{},abf:{},pow:{},ab:[],dc:0,hb:0,pvl:0};if(!hasSK(h))return o;const r=id=>skR(h,id);
+ if(r('esprit')){o.mp=3*r('esprit');o.mpr=r('esprit')>=10?2:r('esprit')>=5?1:0}
+ if(r('garde'))o.dr=Math.floor((r('garde')+2)/3);
+ if(r('contre'))o.save=Math.ceil(r('contre')/2);
+ if(r('march'))o.dc=Math.ceil(r('march')/3);
+ if(r('egide')){o.pow.egide=1;o.regen=Math.floor((r('egide')+1)/2)}
+ return o}
+/* capacités actives apprises, prêtes pour le combat */
+function skAbs(h){const T=SKT[h.cls],out=[];for(const[id,s]of Object.entries(T.sk)){const r=skR(h,id);if(!r||!s.act)continue;const m=skMul(h,s),a=s.act,pct=Math.round((m-1)*100);
+ const ab={n:s.n,l:0,sk:id,rank:r,c:a.c,sig:a.sig,aoe:a.aoe,once:a.once,d:`${s.d} Rang ${r} : ${s.v(r)}${pct?` (+${pct} %)`:''}.`,sh:()=>`${s.v(r)}${pct?` · +${pct} %`:''}`};
+ if(id==='trait')ab.f=(u,t,c)=>spell(u,t,c,'Trait de feu',[1+Math.floor(r/2),8],mod(u.st.int),1,m);
+ if(id==='rayon')ab.f=(u,t,c)=>spell(u,t,c,'Rayon ardent',[2+r,8],mod(u.st.int),1,m);
+ if(id==='boule')ab.f=(u,t,c)=>spell(u,t,c,'Boule de feu',[4+r,8],0,1,m);
+ if(id==='meteore')ab.f=(u,t,c)=>spell(u,t,c,'Météore',[6+2*r,8],0,1,m);
+ if(id==='rarc')ab.f=(u,t,c)=>spell(u,t,c,'Rayon arcanique',[3+r,8],0,0,m);
+ if(id==='nova')ab.f=(u,t,c)=>{spell(u,t,c,'Nova de givre',[1+r,6],0,1,m);if(t.hp>0&&!t.bf.nova){t.bf.nova=1;t.bf.atk=(t.bf.atk||0)-1}};
+ if(id==='proj')ab.f=(u,t,c)=>{const k=Math.min(7,2+Math.floor(r/2));let x=u.bf.aig?2:0;for(let i=0;i<k;i++)x+=d(1,4)+1;t.hp=Math.max(0,t.hp-x);c.log(`<b>Projectiles magiques</b> — ${N(u)} tend la main : ${k} traits de lumière bleue filent droit sur ${N(t)}, impossibles à esquiver. ${dg(x)}.`,'hit');killed(t,c)};
+ if(id==='temps')ab.f=(u,t,c)=>{const dc=u.dc+Math.floor(r/2),sv=1+R(20)+Math.floor(t.lvl/2);if(sv<dc){t.bf.stun=1;if(t.charge)t.charge=0;c.log(`<b>Arrêt du temps</b> — Le temps se fige autour ${de(t)} <span class="dim small">(sauvegarde ${sv} contre DD ${dc})</span> : il perdra son prochain tour.`,'sys')}else c.log(`<b>Arrêt du temps</b> — ${N(t)} s'arrache à l'emprise du temps <span class="dim small">(sauvegarde ${sv} contre DD ${dc})</span>.`,'miss')};
+ if(id==='armure'){const ca=2+Math.floor(r/3);ab.f=(u,t,c)=>{if(!u.bf.arm){u.bf.arm=1;u.bf.ca=(u.bf.ca||0)+ca}c.log(`<b>Armure du mage</b> — Un voile de force translucide se tisse autour de ${N(u)} : +${ca} CA pour le combat.`,'heal')}}
+ out.push(ab)}
+ return out}
+/* répartition automatique (simulation) */
+const SK_BUILDS={mage:[[['trait',1],['armure',1],['rayon',10],['boule',10],['meteore',10],['garde',4],['mfeu',10],['esprit',10],['contre',10],['nova',10]],[['proj',10],['armure',1],['rarc',10],['temps',3],['garde',4],['esprit',10],['march',10],['contre',10],['nova',10]]]};
+function skAuto(h,b){h.sk={};const B=SK_BUILDS[h.cls],L=B[b??R(B.length)];let g=300;
+ while(skPts(h)>0&&g--){const p=L.find(([id,t])=>skR(h,id)<t&&skCan(h,id));if(!p)break;h.sk[p[0]]=skR(h,p[0])+1}}
 
 /* total des effets de l'équipement, des panoplies, des dons et des talents */
 function heroFx(h){const f={st:{},atk:0,dmg:0,ca:0,pv:0,mp:0,crit:0,ls:0,regen:0,init:0,save:0,dr:0,gold:0,pot:0,pow:{},sets:{}},sc={};
@@ -819,6 +921,7 @@ function asi(h){const k=CL[h.cls].main;h.stats[k]=Math.min(STCAP,h.stats[k]+2)}
 function newHero(name,race,cls,av,rolls,sx){
  const h={name,race,cls,av,sx:sx||'m',feats:{},pts:0,lvl:1,xp:0,stats:baseStats(rolls,cls,race),eq:{},inv:[],gold:30,pots:{min:3,std:0,sup:0},w:0,l:0,kills:0,honor:0,guild:null,quests:{},clears:{},created:Date.now()};
  h.eq.arme=makeItem('arme',1,0,cls);h.eq.armure=makeItem('armure',1,0,cls);if(CL[cls].sh)h.eq.bouclier=makeItem('bouclier',1,0,cls);
+ if(SKT[cls])h.sk={proj:1};
  h.hp=maxHP(h);h.mp=maxMP(h);return h;
 }
 function genNPC([name,race,cls,lvl,guild]){
@@ -857,14 +960,14 @@ function reward({xp=0,gold=0,item=null,pot=null},label){
  if(pot){h.pots[pot]++;out.push('une potion de soins')}
  if(label)addAct('win',label,[xp?`+${xp} XP`:'',gold?`+${gold} or`:''].filter(Boolean).join(' · '));
  if(item){h.inv.push(item);out.push('butin : '+itemHtml(item));addAct('loot','Tu as trouvé '+item.n,STAR[item.r]+' '+RAR[item.r])}
- while(h.lvl<30&&h.xp>=xpNext(h.lvl)){h.xp-=xpNext(h.lvl);h.lvl++;if(ASI_LV(h.lvl))h.pts=(h.pts||0)+2;h.hp=maxHP(h);h.mp=maxMP(h);out.push(`<b class="r4">[CODEX] NIVEAU ${h.lvl} !</b> PV et énergie restaurés. <b>+1 point de talent</b> (onglet Personnage).${ASI_LV(h.lvl)?' <b>Le Codex t\'offre aussi un choix : 2 points de caractéristique ou un don.</b>':''}`);if(rIdx(h.lvl)>rIdx(h.lvl-1)){out.push(`<b class="r4">[CODEX] Ton aura a changé. Le Bureau des Éveillés te reclasse au rang ${RK[rIdx(h.lvl)]}.</b>`);news(`Stupeur au Bureau des Éveillés : ${h.name} passe au rang ${RK[rIdx(h.lvl)]}.`)}news(`${h.name} atteint le niveau ${h.lvl}.`);addAct('lvl',`Niveau ${h.lvl} atteint !`,'PV et énergie restaurés');const nab=CL[h.cls].ab.find(a=>a.l===h.lvl);if(nab)out.push(`Nouvelle capacité : <b>${nab.n}</b>.`)}
+ while(h.lvl<30&&h.xp>=xpNext(h.lvl)){h.xp-=xpNext(h.lvl);h.lvl++;if(ASI_LV(h.lvl))h.pts=(h.pts||0)+2;h.hp=maxHP(h);h.mp=maxMP(h);out.push(`<b class="r4">[CODEX] NIVEAU ${h.lvl} !</b> PV et énergie restaurés. <b>+1 point de ${hasSK(h)?'compétence':'talent'}</b> (onglet Personnage).${ASI_LV(h.lvl)?' <b>Le Codex t\'offre aussi un choix : 2 points de caractéristique ou un don.</b>':''}`);if(rIdx(h.lvl)>rIdx(h.lvl-1)){out.push(`<b class="r4">[CODEX] Ton aura a changé. Le Bureau des Éveillés te reclasse au rang ${RK[rIdx(h.lvl)]}.</b>`);news(`Stupeur au Bureau des Éveillés : ${h.name} passe au rang ${RK[rIdx(h.lvl)]}.`)}news(`${h.name} atteint le niveau ${h.lvl}.`);addAct('lvl',`Niveau ${h.lvl} atteint !`,'PV et énergie restaurés');const nab=CL[h.cls].ab.find(a=>a.l===h.lvl);if(nab)out.push(`Nouvelle capacité : <b>${nab.n}</b>.`)}
  return out;
 }
 const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x>=965?3:x>=860?2:x>=560?1:0;if(l<10)r=Math.min(r,3);if(l<5)r=Math.min(r,2);return r};
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-15 18h30';
+const GAME_VERSION='2026-12-15 19h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1115,7 +1218,7 @@ function side(){
  const cu=C&&!C.over&&C.a&&C.a.isH&&C.a.name===h.name?C.a:null;
  const on=k=>view===k||(view==='thread'&&k==='taverne')||(view==='quete'&&k==='aventure')||(view==='donjon'&&k==='donjons');
  const nav=C&&!C.over&&view==='combat'?'<p style="padding:0 16px;color:#c9b896">Combat en cours…</p>':`<nav>${NAV.map(([k,l])=>`<button data-a="nav" data-v="${k}" class="${on(k)?'on':''}">${svgI(IC[k])}${l}</button>`).join('')}</nav>`;
- return `<div class="who">${avSvg(h.av,44)}<div><b>${esc(h.name)}</b><br><span class="small" style="color:#c9b896">${raceN(h)} ${clsN(h).toLowerCase()} · niv. ${h.lvl} ${rk(h.lvl)}</span></div></div><div class="sstat" style="padding:8px 14px 0"><div class="sbars"><div>${barH('PV',cu?cu.hp:h.hp,maxHP(h),'var(--hp)')}</div><div>${barH('Énergie',cu?cu.mp:h.mp,maxMP(h),'#4f8fe0')}</div></div><div class="row small"><span class="tag">${h.gold} or</span><button data-a="potnav" class="tag" style="min-height:30px;padding:0 9px;background:transparent;font-weight:400" title="Voir et boire tes potions">Potions ${h.pots.min}/${h.pots.std}/${h.pots.sup}</button></div></div>${nav}`+musCtl();
+ return `<div class="who">${avSvg(h.av,44)}<div><b>${esc(h.name)}</b><br><span class="small" style="color:#c9b896">${raceN(h)} ${clsN(h).toLowerCase()} · niv. ${h.lvl} ${rk(h.lvl)}</span></div></div><div class="sstat" style="padding:8px 14px 0"><div class="sbars"><div>${barH('PV',cu?cu.hp:h.hp,maxHP(h),'var(--hp)')}</div><div>${barH('Énergie',cu?cu.mp:h.mp,maxMP(h),'#4f8fe0')}</div></div><div class="row small"><span class="tag">${h.gold} or</span><button data-a="potnav" class="tag" style="min-height:30px;padding:0 9px;background:transparent;font-weight:400" title="Voir et boire tes potions">Potions ${h.pots.min}/${h.pots.std}/${h.pots.sup}</button></div>${(()=>{const n=hasSK(h)?skPts(h):talPts(h);return n&&!(C&&!C.over)?`<button data-a="nav" data-v="perso" class="tag" style="min-height:30px;margin-top:6px;padding:0 9px;background:#3a2810;color:#f2c55a;border-color:#e9b54e">✦ ${n} point${n>1?'s':''} de ${hasSK(h)?'compétence':'talent'}</button>`:''})()}</div>${nav}`+musCtl();
 }
 const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?"À l'instant":m<60?`Il y a ${m} min`:m<1440?`Il y a ${Math.round(m/60)} h`:`Il y a ${Math.round(m/1440)} j`};
 const AIC={win:'M4 20l12-12M14 4h6v6M6 14l4 4',loot:'M9 3h6M10 3v5l-5 9a3 3 0 003 4h8a3 3 0 003-4l-5-9V3',lvl:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z'};
@@ -1192,7 +1295,47 @@ V.perso=()=>{
  <h3 style="margin-top:18px">Capacités</h3><p class="small dim" style="margin:0 0 6px">Les sorts mineurs sont gratuits. Les capacités <b>signature</b> ont des charges (●) qui reviennent seulement au repos : camp, auberge ou écurie.</p><table class="stack"><tbody>${abList(h).map(a=>`<tr><td><b>${a.n}</b>${a.l>h.lvl?` <span class="tag">niveau ${a.l}</span>`:''}${a.tal?' <span class="tag" style="color:#5c2a6b;border-color:#a98bc0">talent</span>':''}${a.sig?` <span class="tag" style="color:#8a5a0a;border-color:#c38a24">signature ${'●'.repeat(chgLeft(h,a))}${'○'.repeat(chgMax(h,a)-chgLeft(h,a))}</span>`:''}</td><td class="small">${a.d}</td><td class="small dim">${a.c?a.c+' én.':'gratuit'}</td></tr>`).join('')}</tbody></table>
  ${talHtml(h)}`;
 };
-function talHtml(h){const T=TREES[h.cls],tl=talOf(h),pts=talPts(h),cost=respecCost(h);
+/* fenêtre des compétences (règles Diablo 2, habillage gothique) */
+const SKI={
+ bolt:'<path d="M13 2L5 13h6l-2 9 9-12h-6z" fill="currentColor"/>',
+ ray:'<path d="M3 21L21 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2.5" fill="currentColor"/>',
+ ball:'<circle cx="13" cy="11" r="6" fill="currentColor"/><path d="M8 15c-3 2-5 4-6 7 3-1 5-3 7-6M7 10C5 9 3 9 2 10M12 17c0 2 0 4-1 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+ meteor:'<circle cx="16" cy="16" r="5" fill="currentColor"/><path d="M12 12L3 3M14 9L8 3M9 14L3 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ crown:'<path d="M3 18l2-10 4 4 3-7 3 7 4-4 2 10z" fill="currentColor"/><path d="M3 21h18" stroke="currentColor" stroke-width="2"/>',
+ flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="currentColor"/>',
+ missile:'<path d="M3 7h11M3 12h14M3 17h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 4l4 3-4 3M17 9l4 3-4 3M14 14l4 3-4 3" fill="currentColor"/>',
+ mind:'<path d="M12 2l7 7-7 13L5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 9h14M12 2v20" stroke="currentColor" stroke-width="1.3"/>',
+ arcray:'<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 3"/>',
+ clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',
+ armor:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7l1.6 3.3 3.6.5-2.6 2.5.6 3.6L12 15.2l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor"/>',
+ bubble:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9a5 5 0 014-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="3" fill="currentColor"/>',
+ counter:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 6l12 12" stroke="currentColor" stroke-width="2.2"/>',
+ frost:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ sun:'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8L7 17M17 7l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ arcane:'<path d="M12 2l2.5 7.5H22l-6 4.5 2.3 7.5L12 17l-6.3 4.5L8 14 2 9.5h7.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ ward:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor" opacity=".85"/>'};
+const ski=(k,sz=30)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">${SKI[k]||SKI.arcane}</svg>`;
+let skSel=null,skTab=0;
+function skDetail(h,id){const T=SKT[h.cls],s=T.sk[id],r=skR(h,id),cap=skCap(h,s),miss=(s.req||[]).filter(q=>!skR(h,q));
+ const st=r?'':h.lvl<s.lvl?`<p class="skwarn">Niveau ${s.lvl} requis.</p>`:miss.length?`<p class="skwarn">Il faut d'abord ${miss.map(q=>T.sk[q].n).join(', ')}.</p>`:'';
+ const cn=skCan(h,id),capm=r>=cap&&r<SK_MAX&&h.lvl>=s.lvl?`<p class="small" style="color:#d8c9a6">Rang max pour ton niveau : ${cap}. Prochain rang au niveau ${s.lvl+r}.</p>`:'';
+ return `<div class="skdi">${ski(s.ic,46)}</div><h4>${s.n}</h4><div class="skrk">${s.pas?'Passif':'Actif'} · rang ${r} / ${SK_MAX}</div><p>${s.d}</p>
+ ${r?`<div class="skln"><span>Actuel</span><b>${s.v(r)}</b></div>`:''}${r<SK_MAX?`<div class="skln"><span>${r?'Rang suivant':'Rang 1'}</span><b>${s.v(r+1)}</b></div>`:''}
+ ${s.act?`<div class="skln"><span>Coût</span><b>${s.act.c?s.act.c+' énergie':'gratuit'}${s.act.sig?' · charges par repos':''}</b></div>`:''}
+ ${s.syn?`<div class="sksyn"><b>Synergies</b>${s.syn.map(([q,p])=>`<div>${T.sk[q].n} : +${p} % par point <span>(${skR(h,q)} pt${skR(h,q)>1?'s':''})</span></div>`).join('')}</div>`:''}
+ <div class="skln"><span>Niveau requis</span><b>${s.lvl}</b></div>${(s.req||[]).length?`<div class="skln"><span>Prérequis</span><b>${s.req.map(q=>T.sk[q].n).join(', ')}</b></div>`:''}
+ ${st}${capm}<button class="skbtn" data-a="sklearn" data-v="${id}" ${cn?'':'disabled'}>✚ Apprendre</button>`}
+function skHtml(h){const T=SKT[h.cls],pts=skPts(h),ids=Object.keys(T.sk);if(!skSel||!T.sk[skSel])skSel=ids[0];const cost=respecCost(h);
+ const col=(tab,i)=>{const mine=ids.filter(id=>T.sk[id].tab===i),tp=mine.reduce((a,id)=>a+skR(h,id),0);
+  const arrows=mine.flatMap(id=>(T.sk[id].req||[]).filter(q=>T.sk[q].tab===i).map(q=>{const a=T.sk[q],b=T.sk[id],x1=a.col*100+50,y1=a.row*100+82,x2=b.col*100+50,y2=b.row*100+18;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x2}" cy="${y2}" r="7"/>`})).join('');
+  return `<div class="skcol${i===skTab?' skon':''}" style="--tc:${tab.c}"><div class="skth">${ski(tab.ic,26)}<b>${tab.n}</b><span>${tp}</span></div><div class="skgrid"><svg class="skarr" viewBox="0 0 300 600" preserveAspectRatio="none">${arrows}</svg>${mine.map(id=>{const s=T.sk[id],r=skR(h,id),lock=h.lvl<s.lvl||(s.req||[]).some(q=>!skR(h,q)),cn=skCan(h,id);
+   return `<button class="sktile${r?' skhas':''}${lock&&!r?' sklock':''}${cn?' skcan':''}${skSel===id?' sksel':''}" style="left:${(s.col+.5)/3*100}%;top:${(s.row+.5)/6*100}%" data-a="sksel" data-v="${id}" aria-label="${esc(s.n)}, rang ${r}">${ski(s.ic)}<span class="skn">${r}</span><span class="sklv">${s.lvl}</span></button>`}).join('')}</div></div>`};
+ return `<div class="skwin" id="talents"><div class="skhead"><h3>Arbre de compétences</h3><div class="skcx"><span class="cx">[ CODEX ]</span> ${pts?`Tu as <b>${pts}</b> point${pts>1?'s':''} de compétence à placer.`:'Aucun point à placer.'} Un point par niveau. Une compétence s'ouvre à son niveau (petit chiffre en haut) si ses prérequis ont au moins un point. Dix rangs au maximum, un rang de plus par niveau gagné.</div></div>
+ <div class="sktabs">${T.tabs.map((t,i)=>`<button data-a="sktab" data-v="${i}" class="${i===skTab?'on':''}" style="--tc:${t.c}">${t.n}</button>`).join('')}</div>
+ <div class="skbody"><div class="skcols">${T.tabs.map(col).join('')}</div><div class="skdet">${skDetail(h,skSel)}</div></div>
+ <div class="skfoot"><span>${pts} point${pts>1?'s':''} restant${pts>1?'s':''}</span>${skSpent(h)?`<button data-a="skreset" ${h.gold<cost?'disabled':''}>Réapprendre · ${cost} or</button>`:''}</div></div>`}
+function talHtml(h){if(hasSK(h))return skHtml(h);const T=TREES[h.cls],tl=talOf(h),pts=talPts(h),cost=respecCost(h);
  return `<h3 id="talents" style="margin-top:22px">Arbre de talents</h3><div class="codex" style="margin:0 0 10px"><span class="cx">[ CODEX ]</span> ${pts?`Tu as <b>${pts}</b> point${pts>1?'s':''} de talent à placer.`:'Aucun point de talent à placer.'} Tu en gagnes un à chaque niveau. Chaque palier s'ouvre quand tu as mis ${TAL_GATE} points dans les paliers précédents de la même branche. Tu ne pourras jamais tout prendre : choisis.</div>
  <div class="ttree">${T.map((br,b)=>{const bp=talBr(h,b);return `<div class="tbr"><div class="tbh"><b>${br.n}</b> <span class="tag">${bp} pt${bp>1?'s':''}</span><div class="small dim">${br.d}</div></div>${br.t.map((nd,t)=>{const mx=TAL_RK[t],r=tl[b+''+t]||0,need=talReq(t),pre=[0,1,2,3].slice(0,t).reduce((q,i)=>q+(tl[b+''+i]||0),0),open=pre>=need,can=open&&pts>0&&r<mx;
   return `<div class="tnode${r?' ton':''}${open?'':' tlock'}${t===4?' tcap':''}"><div class="row" style="justify-content:space-between;gap:6px;flex-wrap:nowrap"><b>${nd.n}</b><span class="tag">${r}/${mx}</span></div><div class="small">${r?'':'Rang 1 : '}${r?talTxt(nd,r):talTxt(nd,1)}</div>${r<mx&&mx>1?`<div class="small dim">Au rang ${mx} : ${talTxt(nd,mx)}</div>`:''}${open?'':`<div class="small dim">🔒 ${need} points requis dans cette branche</div>`}${can?`<button data-a="tal" data-v="${b}${t}" style="min-height:34px;margin-top:6px">+ Apprendre</button>`:''}</div>`}).join('')}</div>`}).join('')}</div>
@@ -1563,6 +1706,9 @@ const H={
  dleave:()=>{hist('Rebrousse chemin / remonte à la surface');S.run=null;save();go('donjons')},
  duel:v=>{const n=S.npcs.find(x=>x.name===v),o=combatant(n),h=S.hero;
   startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre ${esc(n.name)} !`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor+=hon;h.w++;n.l++;n.honor=Math.max(0,n.honor-1);news(`${h.name} a battu ${n.name} dans l'arène.`);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre '+n.name))},lose:()=>{h.l++;n.w++;n.honor+=2;h.honor=Math.max(0,h.honor-1);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
+ sksel:v=>{skSel=v;const y=window.scrollY;render();window.scrollTo(0,y)},sktab:v=>{skTab=+v;const y=window.scrollY;render();window.scrollTo(0,y)},
+ sklearn:v=>{const h=S.hero;if(!hasSK(h)||!skCan(h,v))return;const mh=maxHP(h),m0=maxMP(h);h.sk=h.sk||{};h.sk[v]=skR(h,v)+1;h.mp+=Math.max(0,maxMP(h)-m0);hist(`Compétence : ${SKT[h.cls].sk[v].n} rang ${h.sk[v]}`);save();const y=window.scrollY;render();window.scrollTo(0,y)},
+ skreset:()=>{const h=S.hero,c=respecCost(h);if(h.gold<c||!skSpent(h)||!confirm(`Effacer toutes tes compétences pour ${c} pièces d'or ?`))return;h.gold-=c;h.sk={};h.chg={};h.mp=Math.min(h.mp,maxMP(h));hist(`Compétences effacées (${c} or)`);save();render()},
  tal:v=>{const h=S.hero,b=+v[0],t=+v[1],tl=h.tal=h.tal||{},r=tl[v]||0,pre=[0,1,2,3].slice(0,t).reduce((q,i)=>q+(tl[b+''+i]||0),0);if(talPts(h)<1||r>=TAL_RK[t]||pre<talReq(t))return;const mh=maxHP(h),mm0=maxMP(h);tl[v]=r+1;h.hp+=Math.max(0,maxHP(h)-mh);h.mp+=Math.max(0,maxMP(h)-mm0);hist(`Talent : ${TREES[h.cls][b].t[t].n} rang ${r+1}`);save();render()},
  talreset:()=>{const h=S.hero,c=respecCost(h);if(h.gold<c||!talSpent(h)||!confirm(`Effacer tous tes talents pour ${c} pièces d'or ?`))return;h.gold-=c;h.tal={};h.chg={};h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h));hist(`Talents effacés (${c} or)`);save();render()},
  tgt:v=>{if(!C||C.over)return;const f=C.foes[+v];if(f&&f.hp>0){C.tgt=+v;render()}},
@@ -1591,7 +1737,7 @@ const H={
 };
 document.addEventListener('pointerdown',()=>{if(!mGo){mGo=true;musSync()}},{once:false});
 document.addEventListener('click',e=>{if(!mGo){mGo=true;musSync()}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(C&&!C.over&&CBLOCK.includes(b.dataset.a)){go('combat');return}const f=H[b.dataset.a];if(f)f(b.dataset.v,b)});
-const CBLOCK=['bar','barx','hunt','quick','quest','choice','dungeon','abyss','acur','dnext','dleave','campo','camp','curio','duel','sleep','stable','buy','sell','equip','unequip','drink','bpot','claim','qdone','gjoin','gleave','dbreak','del','delyes','talreset','tal','pt','feat','create'];
+const CBLOCK=['sklearn','skreset','bar','barx','hunt','quick','quest','choice','dungeon','abyss','acur','dnext','dleave','campo','camp','curio','duel','sleep','stable','buy','sell','equip','unequip','drink','bpot','claim','qdone','gjoin','gleave','dbreak','del','delyes','talreset','tal','pt','feat','create'];
 document.addEventListener('change',e=>{if(e.target.id!=='pfile'||!e.target.files[0])return;const f=e.target.files[0],img=new Image(),u=URL.createObjectURL(f);
  img.onload=()=>{const M=1200,k=Math.min(1,M/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);e.target.value='';pcOpen(cv.toDataURL('image/jpeg',.85),{fx:.5,fy:.5,z:1},true)};
  img.onerror=()=>{const pe=$('#perr');if(pe)pe.textContent="Ce fichier n'est pas une image lisible."};img.src=u});

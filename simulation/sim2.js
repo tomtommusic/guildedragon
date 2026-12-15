@@ -6,7 +6,7 @@ function mkHero(cls,lvl){
  for(const sl of ['arme','armure','bouclier','tete','pieds','amulette','anneau','mains','cape','anneau2'].slice(0,n))h.eq[sl]=G.makeItem(sl,lvl,rr(),cls);
  h.pots={min:3,std:lvl>=5?2:0,sup:lvl>=12?1:0};allocTal(h,process.env.TAL);h.chg={};h.hp=G.maxHP(h);h.mp=G.maxMP(h);return h;
 }
-function allocTal(h,mode){h.tal={};const T=G.TREES[h.cls];if(!T||mode==='none')return;let pts=h.lvl-1;const order=[0,1,2].sort(()=>Math.random()-.5);
+function allocTal(h,mode){h.tal={};if(G.SKT[h.cls]){G.skAuto(h);h.hp=G.maxHP(h);h.mp=G.maxMP(h);return}const T=G.TREES[h.cls];if(!T||mode==='none')return;let pts=h.lvl-1;const order=[0,1,2].sort(()=>Math.random()-.5);
  for(const b of order){for(let t=0;t<5&&pts>0;t++){const mx=t<4?3:1;while(pts>0&&(h.tal[b+''+t]||0)<mx){h.tal[b+''+t]=(h.tal[b+''+t]||0)+1;pts--}}}h.hp=G.maxHP(h);h.mp=G.maxMP(h)}
 function useAb(a,ab,t){const C=G.C,h=G.S.hero;if(ab.sig){h.chg=h.chg||{};h.chg[ab.n]=(h.chg[ab.n]||0)+1}a.mp-=G.abCost(a,ab);const fresh=ab.once&&!a.bf[ab.once];a._hb=a.fx&&a.fx.tal?a.fx.tal.hb:0;if(ab.aoe)for(const f of G.alive())ab.f(a,f,C);else ab.f(a,t,C);a._hb=0;if(ab.once)a.bf[ab.once]=1;
  const bf=a.fx&&a.fx.tal&&a.fx.tal.abf[ab.n];if(bf&&(fresh||!ab.once)){if(bf.atk)a.bf.atk=(a.bf.atk||0)+bf.atk;if(bf.ca)a.bf.ca=(a.bf.ca||0)+bf.ca;if(bf.db)a.db+=bf.db}}
