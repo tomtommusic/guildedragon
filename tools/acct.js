@@ -1,0 +1,33 @@
+/* ===== comptes joueurs (Supabase) : pseudo + mot de passe, sauvegarde dans le nuage ===== */
+const SB_URL='https://vbevuavhwcoewtlwtsai.supabase.co',SB_KEY='sb_publishable_EqLhAcUaNU_pvsvCPKJvVA_ASbqatwN',AKEY='gdd-auth';
+let AU=null;try{AU=JSON.parse(localStorage.getItem(AKEY))}catch(e){}
+let acctMsg='',acctBusy=false,cloudAt=0,cloudErr='',cloudTimer=null;
+const auSave=()=>{try{AU?localStorage.setItem(AKEY,JSON.stringify(AU)):localStorage.removeItem(AKEY)}catch(e){}};
+const pseudoOk=p=>/^[A-Za-z0-9_-]{3,20}$/.test(p);
+const pMail=p=>p.toLowerCase()+'@joueurs.guildedragon.app';
+async function sbFetch(path,o={}){const r=await fetch(SB_URL+path,{...o,headers:{apikey:SB_KEY,'Content-Type':'application/json',...(o.headers||{})}});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const m=(j&&(j.msg||j.message||j.error_description||j.error))||('erreur '+r.status);const e=new Error(m);e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}return j}
+const auSet=(j,pseudo)=>{AU={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:j.user.id,pseudo:pseudo||(AU&&AU.pseudo)};auSave()};
+async function auToken(){if(!AU)return null;if(Date.now()<AU.exp)return AU.at;const j=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:AU.rt})});auSet(j);return AU.at}
+const frErr=e=>{const m=(e&&e.message||'')+'';if(e instanceof TypeError||/fetch|network|Load failed/i.test(m))return "Impossible de joindre le serveur des comptes. Vérifie ta connexion Internet. (Les comptes ne fonctionnent pas dans l'aperçu de Claude : utilise le lien GitHub.)";if(/already registered|already exists|user_already_exists/i.test(m)||e.code==='user_already_exists')return 'Ce pseudo est déjà pris.';if(/invalid login|invalid_credentials/i.test(m)||e.code==='invalid_credentials')return 'Pseudo ou mot de passe incorrect.';if(/password/i.test(m))return 'Mot de passe refusé : il faut au moins 6 caractères.';if(/rate|too many/i.test(m))return 'Trop de tentatives. Attends une minute et réessaie.';return 'Erreur : '+m}
+async function cloudPull(){const tk=await auToken();const r=await sbFetch(`/rest/v1/saves?select=data,updated_at&user_id=eq.${AU.uid}`,{headers:{Authorization:'Bearer '+tk}});return r&&r[0]||null}
+async function cloudPush(){if(!AU||!S||!S.hero)return;try{const tk=await auToken();S._t=S._t||Date.now();await sbFetch('/rest/v1/saves?on_conflict=user_id',{method:'POST',headers:{Authorization:'Bearer '+tk,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,pseudo:AU.pseudo,data:S,updated_at:new Date().toISOString()})});cloudAt=Date.now();cloudErr=''}catch(e){cloudErr=frErr(e)}}
+const cloudSoon=()=>{if(!AU)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPush,2500)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&AU&&cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;cloudPush()}});
+const hDesc=d=>d&&d.hero?`${esc(d.hero.name)}, niveau ${d.hero.lvl}`:'aucun héros';
+/* au démarrage ou à la connexion : garder la partie la plus récente */
+async function cloudSync(ask){const c=await cloudPull();if(!c){if(S.hero)await cloudPush();return 'Aucune partie en ligne : celle de cet appareil a été envoyée.'}
+ const d=c.data,lt=S._t||0,ct=d&&d._t||Date.parse(c.updated_at)||0;
+ if(!S.hero||(!ask&&ct>lt)){S=d;C=null;save(true);load();view='accueil';return `Partie en ligne chargée : ${hDesc(d)}.`}
+ if(ask&&S.hero&&JSON.stringify(d.hero)!==JSON.stringify(S.hero)){if(confirm(`Ta partie en ligne : ${d.hero.name}, niveau ${d.hero.lvl}.\nSur cet appareil : ${S.hero.name}, niveau ${S.hero.lvl}.\n\nOK = charger la partie en ligne ici.\nAnnuler = garder celle de cet appareil et l'envoyer en ligne.`)){S=d;C=null;save(true);load();view='accueil';return `Partie en ligne chargée : ${hDesc(d)}.`}await cloudPush();return 'La partie de cet appareil a remplacé celle en ligne.'}
+ if(ct<lt)await cloudPush();return 'Partie synchronisée.'}
+async function acctDo(kind){const p=($('#apseudo')||{}).value||'',w=($('#apass')||{}).value||'';if(!pseudoOk(p)){acctMsg='Pseudo : 3 à 20 caractères, lettres sans accents, chiffres, - ou _.';render();return}if(w.length<6){acctMsg='Mot de passe : au moins 6 caractères.';render();return}
+ acctBusy=true;acctMsg='Un instant…';render();
+ try{if(kind==='up'){const j=await sbFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:pMail(p),password:w,data:{pseudo:p}})});if(!j||!j.access_token)throw new Error("Le compte a été créé, mais Supabase demande une confirmation par courriel. Il faut désactiver « Confirm email » dans Supabase.");auSet(j,p);await cloudPush();acctMsg=S.hero?`Compte créé ! ${hDesc(S)} est maintenant sauvegardé en ligne.`:'Compte créé ! Ton héros sera sauvegardé en ligne dès sa création.'}
+  else{const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:pMail(p),password:w})});auSet(j,p);acctMsg=await cloudSync(true)}}
+ catch(e){acctMsg=frErr(e)}acctBusy=false;render()}
+const acctBox=()=>AU?`<div class="note" id="acctbox"><b>Compte : ${esc(AU.pseudo)}</b> <span class="small dim">${cloudErr?`<span style="color:#a02a1e">${cloudErr}</span>`:cloudAt?`Sauvegardé en ligne à ${new Date(cloudAt).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})}.`:'Ta partie se sauvegarde en ligne automatiquement.'}</span>
+ <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button data-a="acsync" class="main" ${acctBusy?'disabled':''}>Synchroniser maintenant</button><button data-a="acout">Se déconnecter</button></div>${acctMsg?`<p class="small" style="margin:6px 0 0">${acctMsg}</p>`:''}</div>`
+ :`<div class="note" id="acctbox"><b>Compte en ligne</b> <span class="small dim">Un pseudo et un mot de passe, sans courriel. Ta partie se sauvegarde en ligne et tu la retrouves sur n'importe quel appareil. Note bien ton mot de passe : sans courriel, il ne peut pas être récupéré.</span>
+ <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><input id="apseudo" autocomplete="username" autocapitalize="off" placeholder="Pseudo" style="flex:1;min-width:140px"><input id="apass" type="password" autocomplete="current-password" placeholder="Mot de passe" style="flex:1;min-width:140px"></div>
+ <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button data-a="acin" class="main" ${acctBusy?'disabled':''}>Se connecter</button><button data-a="acup" ${acctBusy?'disabled':''}>Créer un compte</button></div>${acctMsg?`<p class="small" style="margin:6px 0 0">${acctMsg}</p>`:''}</div>`;
+V.compte=()=>`<h2>Compte</h2>${acctBox()}${saveBox(0)}`;

@@ -1163,7 +1163,7 @@ function seedForum(){
  ];
 }
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.npcs){S={hero:null,npcs:SEED.map(genNPC),news:[],tid:10,drift:Date.now()};seedForum()}S.act=S.act||[];for(const sd of SEED)if(!S.npcs.some(n=>n.name===sd[0]))S.npcs.push(genNPC(sd))}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(keep){if(S&&!keep)S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!keep&&typeof cloudSoon==='function')cloudSoon()}
 function news(t){S.news.unshift({t,ts:Date.now()});S.news=S.news.slice(0,25)}
 function drift(){if(Date.now()-S.drift<90000)return;S.drift=Date.now();for(let i=0;i<3;i++){const n=pick(S.npcs);if(n.lvl<30&&R(3)===0){n.lvl++;if(n.lvl%4===0)asi(n);news(`${n.name} atteint le niveau ${n.lvl}.`)}n.honor+=R(3)}}
 
@@ -1183,7 +1183,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-15 21h00';
+const GAME_VERSION='2026-12-16 09h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1326,7 +1326,7 @@ function npcReply(th){
 
 /* --- vues --- */
 let CR={name:'',race:'humain',cls:'guerrier',g:0,c:0,rolls:roll6()};
-const IC={perso:'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5M18 3l.8 1.7 1.7.3-1.3 1.2.3 1.8-1.5-.8-1.5.8.3-1.8L15.5 5l1.7-.3z',accueil:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',aventure:'M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 17l-3 3M17 17l3 3',donjons:'M5 21V10a7 7 0 0114 0v11M3 21h18M12 13v3',arene:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',fiche:'M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2',marche:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 6v12M15 9c0-1.4-1.3-2-3-2s-3 .6-3 2 1.3 2 3 2 3 .8 3 2.2-1.3 2-3 2-3-.6-3-2',auberge:'M3 19V7M3 14h18v5M21 14v-1a3 3 0 00-3-3h-8v4M6.5 11.5h.01',guilde:'M6 21V3M6 4h12l-3 4 3 4H6',taverne:'M4 5h16v11H9l-5 4z',lore:'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7M8 11h7',classement:'M8 4h8v5a4 4 0 01-8 0zM8 6H4a4 4 0 004 4M16 6h4a4 4 0 01-4 4M12 13v4M8 21h8M10 17h4'};
+const IC={compte:'M7 18a4.5 4.5 0 01-.6-9 6 6 0 0111.4 1.5A4 4 0 0118 18zM12 11v5M9.5 13.5L12 16l2.5-2.5',perso:'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5M18 3l.8 1.7 1.7.3-1.3 1.2.3 1.8-1.5-.8-1.5.8.3-1.8L15.5 5l1.7-.3z',accueil:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',aventure:'M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 17l-3 3M17 17l3 3',donjons:'M5 21V10a7 7 0 0114 0v11M3 21h18M12 13v3',arene:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',fiche:'M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2',marche:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 6v12M15 9c0-1.4-1.3-2-3-2s-3 .6-3 2 1.3 2 3 2 3 .8 3 2.2-1.3 2-3 2-3-.6-3-2',auberge:'M3 19V7M3 14h18v5M21 14v-1a3 3 0 00-3-3h-8v4M6.5 11.5h.01',guilde:'M6 21V3M6 4h12l-3 4 3 4H6',taverne:'M4 5h16v11H9l-5 4z',lore:'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7M8 11h7',classement:'M8 4h8v5a4 4 0 01-8 0zM8 6H4a4 4 0 004 4M16 6h4a4 4 0 01-4 4M12 13v4M8 21h8M10 17h4'};
 const svgI=(d,c='')=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true"><path d="${d}"/></svg>`;
 const RK=['E','D','C','B','A','S'],RKMIN=[1,5,10,15,20,25];
 const rIdx=l=>RKMIN.filter(m=>l>=m).length-1;
@@ -1410,7 +1410,7 @@ const LORE=[
  ['Brumefosse et ses factions',"Brumefosse est la dernière ville franche avant les pics de Sombrécaille. On y trouve la taverne du Dragon Ivre, le marché, l'arène, et trois factions qui se disputent les brèches : l'Ordre de l'Aube, qui veut les sceller à jamais ; la Main Grise, qui veut en piller les trésors ; et les Veilleurs du Bois-Sombre, qui veulent comprendre ce qu'elles sont. Aucune ne sait encore ce que tu portes."]
 ];
 const INTRO=["Il y a vingt ans, le ciel s'est fendu.<br>Des brèches se sont ouvertes partout dans le royaume, et des monstres en sont sortis.","Cette nuit-là, certains se sont éveillés avec des pouvoirs.<br>On les a classés, de E à S. Pour toujours, disait-on.","Toi, tu étais de rang E. Le plus faible du registre.<br>Puis, au fond d'une brèche qui n'aurait pas dû exister, un dragon de pierre a ouvert les yeux.","<span class=\"cx\">[ CODEX ]</span><br>Le Pacte est scellé. Tu as été choisi pour refonder la Guilde du Dragon.<br>Désormais, tu peux grandir. Les autres, non."];
-const NAV=[['accueil','Accueil'],['aventure','Combats et quêtes'],['donjons','Brèches'],['arene','Arène'],['perso','Personnage'],['fiche','Inventaire'],['marche','Boutique'],['auberge','Auberge'],['guilde','Guilde'],['taverne','Taverne (forum)'],['classement','Classement'],['lore','Lore et Codex']];
+const NAV=[['accueil','Accueil'],['aventure','Combats et quêtes'],['donjons','Brèches'],['arene','Arène'],['perso','Personnage'],['fiche','Inventaire'],['marche','Boutique'],['auberge','Auberge'],['guilde','Guilde'],['taverne','Taverne (forum)'],['classement','Classement'],['lore','Lore et Codex'],['compte','Compte']];
 const barH=(l,v,m,c)=>`<div class="lbl"><span>${l}</span><span>${v} / ${m}</span></div><div class="bar"><i style="width:${clamp(v/m*100,0,100)}%;background:${c}"></i></div>`;
 const MUS={general:['music/general1.mp3','music/general2.mp3'],battle:['music/battle1.mp3','music/battle2.mp3','music/battle3.mp3'],tavern:['music/tavern.mp3']};
 let mCat=null,mAud=null,mOn=true,mVol=.15,mGo=false;
@@ -1447,6 +1447,40 @@ const V={};
 const POTS=[['min','Potion mineure','2d4+2'],['std','Potion de soins','4d4+4'],['sup','Potion supérieure','8d4+8']];
 const potRoll=k=>{const a={min:d(2,4)+2,std:d(4,4)+4,sup:d(8,4)+8}[k];return Math.round(a*(S.hero.race==='xiongmao'?1.25:1)*(1+heroFx(S.hero).pot/100))};
 const blasonPick=(g,c,ag,ac)=>`<div class="pick">${AV.map((x,i)=>`<button data-a="${ag}" data-v="${i}" aria-pressed="${i===g}" ${i===g?'class="main"':''} style="font-variant-emoji:text">${x}</button>`).join('')}</div><div class="pick" style="margin-top:6px">${AVC.map((x,i)=>`<button data-a="${ac}" data-v="${i}" aria-label="Couleur ${i+1}" aria-pressed="${i===c}" style="background:${x};color:#fff;${i===c?'outline:3px solid #1f5296;outline-offset:2px':''}">${i===c?'✓':''}</button>`).join('')}</div>`;
+/* ===== comptes joueurs (Supabase) : pseudo + mot de passe, sauvegarde dans le nuage ===== */
+const SB_URL='https://vbevuavhwcoewtlwtsai.supabase.co',SB_KEY='sb_publishable_EqLhAcUaNU_pvsvCPKJvVA_ASbqatwN',AKEY='gdd-auth';
+let AU=null;try{AU=JSON.parse(localStorage.getItem(AKEY))}catch(e){}
+let acctMsg='',acctBusy=false,cloudAt=0,cloudErr='',cloudTimer=null;
+const auSave=()=>{try{AU?localStorage.setItem(AKEY,JSON.stringify(AU)):localStorage.removeItem(AKEY)}catch(e){}};
+const pseudoOk=p=>/^[A-Za-z0-9_-]{3,20}$/.test(p);
+const pMail=p=>p.toLowerCase()+'@joueurs.guildedragon.app';
+async function sbFetch(path,o={}){const r=await fetch(SB_URL+path,{...o,headers:{apikey:SB_KEY,'Content-Type':'application/json',...(o.headers||{})}});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const m=(j&&(j.msg||j.message||j.error_description||j.error))||('erreur '+r.status);const e=new Error(m);e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}return j}
+const auSet=(j,pseudo)=>{AU={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:j.user.id,pseudo:pseudo||(AU&&AU.pseudo)};auSave()};
+async function auToken(){if(!AU)return null;if(Date.now()<AU.exp)return AU.at;const j=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:AU.rt})});auSet(j);return AU.at}
+const frErr=e=>{const m=(e&&e.message||'')+'';if(e instanceof TypeError||/fetch|network|Load failed/i.test(m))return "Impossible de joindre le serveur des comptes. Vérifie ta connexion Internet. (Les comptes ne fonctionnent pas dans l'aperçu de Claude : utilise le lien GitHub.)";if(/already registered|already exists|user_already_exists/i.test(m)||e.code==='user_already_exists')return 'Ce pseudo est déjà pris.';if(/invalid login|invalid_credentials/i.test(m)||e.code==='invalid_credentials')return 'Pseudo ou mot de passe incorrect.';if(/password/i.test(m))return 'Mot de passe refusé : il faut au moins 6 caractères.';if(/rate|too many/i.test(m))return 'Trop de tentatives. Attends une minute et réessaie.';return 'Erreur : '+m}
+async function cloudPull(){const tk=await auToken();const r=await sbFetch(`/rest/v1/saves?select=data,updated_at&user_id=eq.${AU.uid}`,{headers:{Authorization:'Bearer '+tk}});return r&&r[0]||null}
+async function cloudPush(){if(!AU||!S||!S.hero)return;try{const tk=await auToken();S._t=S._t||Date.now();await sbFetch('/rest/v1/saves?on_conflict=user_id',{method:'POST',headers:{Authorization:'Bearer '+tk,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,pseudo:AU.pseudo,data:S,updated_at:new Date().toISOString()})});cloudAt=Date.now();cloudErr=''}catch(e){cloudErr=frErr(e)}}
+const cloudSoon=()=>{if(!AU)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPush,2500)};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&AU&&cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;cloudPush()}});
+const hDesc=d=>d&&d.hero?`${esc(d.hero.name)}, niveau ${d.hero.lvl}`:'aucun héros';
+/* au démarrage ou à la connexion : garder la partie la plus récente */
+async function cloudSync(ask){const c=await cloudPull();if(!c){if(S.hero)await cloudPush();return 'Aucune partie en ligne : celle de cet appareil a été envoyée.'}
+ const d=c.data,lt=S._t||0,ct=d&&d._t||Date.parse(c.updated_at)||0;
+ if(!S.hero||(!ask&&ct>lt)){S=d;C=null;save(true);load();view='accueil';return `Partie en ligne chargée : ${hDesc(d)}.`}
+ if(ask&&S.hero&&JSON.stringify(d.hero)!==JSON.stringify(S.hero)){if(confirm(`Ta partie en ligne : ${d.hero.name}, niveau ${d.hero.lvl}.\nSur cet appareil : ${S.hero.name}, niveau ${S.hero.lvl}.\n\nOK = charger la partie en ligne ici.\nAnnuler = garder celle de cet appareil et l'envoyer en ligne.`)){S=d;C=null;save(true);load();view='accueil';return `Partie en ligne chargée : ${hDesc(d)}.`}await cloudPush();return 'La partie de cet appareil a remplacé celle en ligne.'}
+ if(ct<lt)await cloudPush();return 'Partie synchronisée.'}
+async function acctDo(kind){const p=($('#apseudo')||{}).value||'',w=($('#apass')||{}).value||'';if(!pseudoOk(p)){acctMsg='Pseudo : 3 à 20 caractères, lettres sans accents, chiffres, - ou _.';render();return}if(w.length<6){acctMsg='Mot de passe : au moins 6 caractères.';render();return}
+ acctBusy=true;acctMsg='Un instant…';render();
+ try{if(kind==='up'){const j=await sbFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:pMail(p),password:w,data:{pseudo:p}})});if(!j||!j.access_token)throw new Error("Le compte a été créé, mais Supabase demande une confirmation par courriel. Il faut désactiver « Confirm email » dans Supabase.");auSet(j,p);await cloudPush();acctMsg=S.hero?`Compte créé ! ${hDesc(S)} est maintenant sauvegardé en ligne.`:'Compte créé ! Ton héros sera sauvegardé en ligne dès sa création.'}
+  else{const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:pMail(p),password:w})});auSet(j,p);acctMsg=await cloudSync(true)}}
+ catch(e){acctMsg=frErr(e)}acctBusy=false;render()}
+const acctBox=()=>AU?`<div class="note" id="acctbox"><b>Compte : ${esc(AU.pseudo)}</b> <span class="small dim">${cloudErr?`<span style="color:#a02a1e">${cloudErr}</span>`:cloudAt?`Sauvegardé en ligne à ${new Date(cloudAt).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})}.`:'Ta partie se sauvegarde en ligne automatiquement.'}</span>
+ <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button data-a="acsync" class="main" ${acctBusy?'disabled':''}>Synchroniser maintenant</button><button data-a="acout">Se déconnecter</button></div>${acctMsg?`<p class="small" style="margin:6px 0 0">${acctMsg}</p>`:''}</div>`
+ :`<div class="note" id="acctbox"><b>Compte en ligne</b> <span class="small dim">Un pseudo et un mot de passe, sans courriel. Ta partie se sauvegarde en ligne et tu la retrouves sur n'importe quel appareil. Note bien ton mot de passe : sans courriel, il ne peut pas être récupéré.</span>
+ <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><input id="apseudo" autocomplete="username" autocapitalize="off" placeholder="Pseudo" style="flex:1;min-width:140px"><input id="apass" type="password" autocomplete="current-password" placeholder="Mot de passe" style="flex:1;min-width:140px"></div>
+ <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button data-a="acin" class="main" ${acctBusy?'disabled':''}>Se connecter</button><button data-a="acup" ${acctBusy?'disabled':''}>Créer un compte</button></div>${acctMsg?`<p class="small" style="margin:6px 0 0">${acctMsg}</p>`:''}</div>`;
+V.compte=()=>`<h2>Compte</h2>${acctBox()}${saveBox(0)}`;
+
 /* code de sauvegarde : transférer son héros d'un appareil ou d'un lien à l'autre */
 const b64e=u8=>{let x='';for(let i=0;i<u8.length;i+=8192)x+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(x)};
 const b64d=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
@@ -1457,7 +1491,7 @@ const saveBox=(first)=>`<div class="note" id="savebox"><b>Sauvegarde</b> <span c
  <textarea id="savein" rows="3" placeholder="Colle un code de sauvegarde (il commence par GDD)" style="margin-top:8px;font-size:13px"></textarea><div class="row" style="margin-top:6px"><button data-a="savei">Importer ce code</button></div><p id="saveimsg" class="small" style="margin:4px 0 0"></p></div>`;
 V.creation=()=>{
  CR.pb=CR.pb||pbSuggest(CR.cls);const st=baseStats(CR.pb,CR.cls,CR.race);
- return `<h2>Forge ton héros</h2><p class="dim">Comme à l'époque : un nom, un blason, une race, une classe, et les dés décident du reste.</p><details style="margin:0 0 14px"><summary style="cursor:pointer;font-weight:700">J'ai déjà un héros (importer une sauvegarde)</summary>${saveBox(1)}</details>
+ return `<h2>Forge ton héros</h2><p class="dim">Comme à l'époque : un nom, un blason, une race, une classe, et les dés décident du reste.</p><details style="margin:0 0 14px" ${AU||acctMsg?'open':''}><summary style="cursor:pointer;font-weight:700">J'ai déjà un héros (compte en ligne ou code de sauvegarde)</summary>${acctBox()}${saveBox(1)}</details>
  <label for="cname"><b>Nom du personnage</b></label><input id="cname" maxlength="28" value="${esc(CR.name)}" placeholder="Ex. : Kaelen Ombrelune">
  <h3 style="margin-top:18px">Genre</h3><div class="row"><button data-a="csx" data-v="m" aria-pressed="${CR.sx!=='f'}" ${CR.sx!=='f'?'class="main"':''}>Masculin</button><button data-a="csx" data-v="f" aria-pressed="${CR.sx==='f'}" ${CR.sx==='f'?'class="main"':''}>Féminin</button><span class="small dim">Accorde les textes du jeu (« un guerrier », « une guerrière »).</span></div>
  <h3 style="margin-top:18px">Blason</h3><div class="row" style="align-items:flex-start;gap:16px">${avSvg({g:CR.g,c:CR.c},64)}<div style="flex:1"><div class="pick">${AV.map((g,i)=>`<button data-a="glyph" data-v="${i}" aria-pressed="${i===CR.g}" ${i===CR.g?'class="main"':''} style="font-variant-emoji:text">${g}</button>`).join('')}</div><div class="pick" style="margin-top:6px">${AVC.map((c,i)=>`<button data-a="col" data-v="${i}" aria-label="Couleur ${i+1}" aria-pressed="${i===CR.c}" style="background:${c};${i===CR.c?'outline:3px solid var(--gold)':''}">${i===CR.c?'✓':''}</button>`).join('')}</div></div></div>
@@ -1970,6 +2004,7 @@ const H={
  hunt:v=>{const z=ZONES[+v],h=S.hero,L=clamp(h.lvl+R(3)-1,z.min,z.max),cand=z.p.filter(n=>MON[n][0]<=L+1),m=pack(pick(cand.length?cand:z.p),L,packSize());startFight(m,{kind:'pve',intro:`${z.n} : ${esc(gtxt(m))} (niveau ${m[0].lvl}) ${m.length>1?'te barrent':'te barre'} la route.`,win:monWin(m),back:'aventure'})},
  dungeon:v=>{const g=findDJ(v);hist(`Entre dans ${g.n}${g.sealed?' (SCELLÉE)':''} — niveaux ${g.min}-${g.max}`);S.run={id:v,room:0,log:[`Tu franchis ${g.n.replace(/^Brèche/,'la brèche')}. La lumière du jour disparaît derrière toi.`].concat(g.sealed?['Un grondement sourd. Derrière toi, la déchirure se referme comme une plaie qui cicatrise.']:[])};save();go('donjon')},
  dnext:()=>dRoom(),
+ acin:()=>acctDo('in'),acup:()=>acctDo('up'),acout:()=>{if(!confirm('Te déconnecter ? Ta partie reste sur cet appareil.'))return;AU=null;auSave();acctMsg='Déconnecté.';cloudAt=0;render()},acsync:async()=>{acctBusy=true;acctMsg='Un instant…';render();try{acctMsg=await cloudSync(true)}catch(e){acctMsg=frErr(e)}acctBusy=false;render()},
  savex:async()=>{const t=await saveCode(),z=$('#savexz');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}z.innerHTML=`<p class="small" style="margin:8px 0 4px;color:#2e6b2a;font-weight:700">${ok?'Code copié !':'Copie ce code :'} (${Math.round(t.length/1024)} Ko)</p>${ok?'':`<textarea rows="4" readonly style="font-size:12px">${esc(t)}</textarea>`}`},
  savei:async()=>{const m=$('#saveimsg'),v=$('#savein').value;let d;try{d=await readCode(v)}catch(e){m.textContent="Ce code n'est pas valide. Vérifie que tu l'as copié en entier.";m.style.color='#a02a1e';return}if(!d||!d.hero||!d.npcs){m.textContent='Ce code ne contient pas de héros.';m.style.color='#a02a1e';return}if(S.hero&&!confirm(`Remplacer ${S.hero.name} par ${d.hero.name} (niveau ${d.hero.lvl}) ? Le héros actuel sur cet appareil sera perdu.`))return;S=d;C=null;save();load();go('accueil')},
  export:()=>{const t=exportText(),z=$('#expz'),show=m=>{z.innerHTML=`<p class="small" style="margin:8px 0 4px">${m}</p><textarea id="expta" rows="6" readonly style="font-size:13px">${esc(t)}</textarea>`;const ta=$('#expta');ta.focus();ta.select()};
@@ -2070,6 +2105,7 @@ load();
 if(S.q&&!S.q.after)view='quete';else if(S.q)S.q=null;
 if(S.run&&view==='accueil')view='donjon';
 render();
+if(AU)cloudSync(false).then(m=>{if(/chargée/.test(m)){acctMsg=m;render()}}).catch(e=>{cloudErr=frErr(e);render()});
 }
 </script>
 </body>
