@@ -35,8 +35,8 @@ function run(dj){
  for(let room=1;room<=nR;room++){
   if(room>1)G.roomRegen();ooc();
   if(!r.camp&&h.hp<G.maxHP(h)*.5)G.campDo(r,'rest');
-  if(R(100)>=G.BAL.curio){const cd=dj.p.filter(n=>G.MON[n][0]<=L+1);if(!fight(G.pack(cd.length?cd[R(cd.length)]:dj.p[R(dj.p.length)],L,G.packSize()),G.gateSetup(r,0)))return 0}
-  else{const id=G.pickCurio(),c=G.CURIOS.find(x=>x.id===id);let k=-1;c.ch.forEach(([l,st,dc],i)=>{if(!st||mod(G.eff(h)[st])+10.5>=dc)k=i});G.curioDo(r,id,k)}
+  if(R(100)>=G.BAL.curio){const cd=dj.p.filter(n=>G.MON[n][0]<=L+1);if(!fight(G.enc(cd.length?cd:dj.p,L,G.packSize()),G.gateSetup(r,0)))return 0}
+  else{const id=G.pickCurio(),c=G.CURIOS.find(x=>x.id===id);let k=-1;c.ch.forEach(([l,st,dc],i)=>{if(!st||mod(G.eff(h)[st])+10.5>=dc)k=i});const res=G.curioDo(r,id,k);if(res&&res.ambush&&!fight(res.ambush,G.gateSetup(r,0)))return 0}
  }
  G.roomRegen();ooc();
  if(!r.camp){G.campDo(r,h.hp<G.maxHP(h)*.6?'rest':'sharp')}

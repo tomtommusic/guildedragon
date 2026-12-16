@@ -52,6 +52,11 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Barrières de l'Abîme aux étages 13, 23, 33… (5 barrières en rotation) : 3 épreuves, d20 + caractéristique + maîtrise contre DD 12 + 0,27 × étage, 2 réussites requises ; 2 échecs = retour à la surface. Une barrière franchie reste ouverte pour ce héros.
 - Design (maquettes de l'utilisateur) : combat en scène (décor flou tiré de l'illustration ennemie, « Tour N », VS, journal parchemin à icônes, boutons sombres à icônes) ; inventaire en lignes (icône, badge de rareté, niveau, bouton à icône).
 - Combat : illustrations en grand format portrait, nom en surimpression, cible et danger soulignés. Pendant un combat, le menu permet de consulter, pas de lancer une autre activité.
+- Bestiaire : 48 monstres (16 d'origine + 32 nouveaux, du niveau 1 au niveau 30), inspirés de D&D et du folklore. Chaque monstre a un trait de combat (venin, paralysie, drain de vie, meute, charge, attaques multiples, rage, insaisissable, carapace, intangible, antimagie, brasier, givre, scission, soigneur, chant, regard pétrifiant, toile, acide, maléfice, dévoreur d'énergie, terreur, rayons, engloutissement, chapardeur, coups écrasants), affiché sur sa carte avec une explication au survol. Résistances élémentaires : −50 % (jamais d'immunité totale). Les gardiens ne se divisent pas et régénèrent moins (5 %).
+- Statistiques des nouveaux monstres calibrées par simulation (tools/genmon.js, tools/calibrate.js) pour menacer autant que les anciens monstres du même niveau ; monstres de niveau 16+ ensuite réduits (PV ×0,88, dégâts ×0,92) pour garder les taux de réussite des brèches.
+- Rencontres : 30 % des groupes mélangent deux espèces ; 6 % des monstres sont « d'élite » (PV ×1,6, +1 CA, +1 attaque, +2 dégâts, XP et or ×2,5, objet garanti). Gardien de brèche tiré parmi les 3 monstres les plus forts du rang (plus toujours le même).
+- Zones de chasse : 6 zones (ajout des Terres de cendre 16–24 et du Gouffre d'Aurvandel 22–30). Donjons légendaires enrichis.
+- Curios de brèche : 15 (9 nouveaux : cocon, prisonnier, champignons, coffre luisant/mimique, nid, faille, feu de camp, stèle, Éveillée blessée), chaque choix a ses propres conséquences et certains mènent à un combat. Curios de l'Abîme : 10 (ajout du Chaudron froid, de la Bibliothèque engloutie, du Pacte de cendre).
 
 ## À revoir / prochaines étapes
 - Plafond au niveau 50, courbe d'XP qui s'accélère, capacités aux niveaux 15, 25 et 40.
@@ -59,4 +64,4 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Écart entre classes : la simulation joue mal les capacités (ex. Rage) ; à améliorer avant de rééquilibrer les classes.
 - Export / import de sauvegarde.
 - Plafond 50 : prévoir un 6e palier ou plus de rangs dans les arbres (49 points).
-- Illustrations manquantes : cadavre (curio).
+- Illustrations manquantes : cadavre (curio), les 9 nouveaux curios de brèche, et les 32 nouveaux monstres (Gobelin chaman utilise l'image du gobelin en attendant).
