@@ -72,4 +72,4 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Écart entre classes : la simulation joue mal les capacités (ex. Rage) ; à améliorer avant de rééquilibrer les classes.
 - Export / import de sauvegarde.
 - Plafond 50 : prévoir un 6e palier ou plus de rangs dans les arbres (49 points).
-- Illustrations manquantes : cadavre (curio), les 9 nouveaux curios de brèche, et les nouveaux monstres encore sans image (faits : gobelin chaman, araignée géante, chauve-souris géante, harpie, vase grise, cultiste du Dragon).
+- Illustrations manquantes : cadavre (curio), les 9 nouveaux curios de brèche, et les nouveaux monstres encore sans image (faits : gobelin chaman, araignée géante, chauve-souris géante, harpie, vase grise, cultiste du Dragon, hibours).
