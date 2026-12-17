@@ -1442,7 +1442,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 15h30';
+const GAME_VERSION='2026-12-17 16h10';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1989,7 +1989,7 @@ const itIco=(it,h)=>it.slot==='arme'?WICO[CL[h.cls].fam[0]]||'sword':it.slot==='
 const ibtn=(attrs,icon,label,gold)=>`<button ${attrs} class="ib${gold?' gold':''}">${ii(icon,20)}<span>${label}</span></button>`;
 const irow=(it,h,acts,extra='',cmp='')=>`<div class="irow" style="--rc:${['#8a7d6a','#3f8a2a','#2f6fc0','#8a43b5','#d06a14','#d9a520'][it.r]}"><div class="iico${itImg(it,h)?' hasimg':''}">${itVis(it,h,34)}</div><div class="iinfo"><div class="inm"><b class="r${it.r}">${esc(it.n)}</b> <span class="rbadge" style="background:${['#6b5f50','#2f6b1f','#1f5296','#6d2c8f','#b35400','#9a7413'][it.r]}">${STAR[it.r]} ${RAR[it.r]}</span></div><div class="idesc">${itemTxt(it)}</div>${extra}</div><div class="iqty">niv. ${it.lvl}</div><div class="iact">${acts}</div>${cmp?`<details class="icmp"><summary>⇄ Comparer avec ce que tu portes</summary>${cmp}</details>`:''}</div>`;
 /* illustrations d'objets : fichiers it/<clé>.jpg ; une clé absente de IIMG garde l'icône */
-const IIMG=new Set(["a_kimono", "a_leger", "a_lourd", "a_robe", "amulette", "anneau", "bouclier", "cape", "mains", "pieds", "talisman", "tete", "tete_l", "tete_m", "u_chevalier0", "u_chevalier1", "u_echo0", "u_echo1", "u_matriarche0", "u_matriarche1", "w_arc", "w_baton", "w_dague", "w_lame", "w_masse", "w_poings"]);
+const IIMG=new Set(["a_kimono", "a_leger", "a_lourd", "a_robe", "amulette", "anneau", "bouclier", "cape", "mains", "pieds", "talisman", "tete", "tete_l", "tete_m", "u_abime", "u_archiviste", "u_braco", "u_brasier", "u_cendre", "u_chevalier0", "u_chevalier1", "u_corbeau", "u_echo0", "u_echo1", "u_ettin", "u_fossoyeur", "u_geant", "u_givre", "u_gorgone", "u_loupgris", "u_matriarche0", "u_matriarche1", "u_messager", "u_pendu", "u_rakshasa", "u_serments", "u_taupe", "u_w_arc", "u_w_baton", "u_w_dague", "u_w_lame", "u_w_masse", "u_w_poings", "u_ysmael", "w_arc", "w_baton", "w_dague", "w_lame", "w_masse", "w_poings"]);
 function itKey(it,h){if(it.uq)return 'u_'+it.uq;if(it.lg)return 'l_'+it.lg;const c=CL[h.cls];
  if(it.slot==='arme')return 'w_'+c.fam[0];if(it.slot==='armure')return 'a_'+(it.w||c.fam[1]);if(it.slot==='bouclier')return it.kind==='talisman'?'talisman':'bouclier';
  if(it.slot==='tete')return c.fam[1]==='lourd'?'tete_l':c.fam[1]==='robe'||c.fam[1]==='kimono'?'tete_m':'tete';return it.slot==='anneau2'?'anneau':it.slot}
