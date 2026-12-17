@@ -89,3 +89,8 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - 24 nouveaux uniques (UNQI) : 3 par tranche de 5 niveaux (1-5 … 26-30) + 1 arme unique par famille d'armes, trouvable à tout niveau.
 - Très rares : 2 ‰ par butin, plus selon la qualité du butin (UNQ_PM : boss ≈ 4 ‰, coffres de brèche jusqu'à ≈ 14 ‰). Jamais un unique que tu possèdes déjà.
 - Collection affichée dans l'inventaire (✦ x / 30 uniques, en comptant les 6 uniques de l'Abîme).
+
+## 2026-12-17 (suite) — Premières illustrations d'objets
+- 26 images branchées (it/) : les 20 images générales et les 6 uniques de l'Abîme (générées dans ChatGPT).
+- Reste à illustrer : les 24 nouveaux uniques (lots 2 et 3 de PROMPTS_CHATGPT.md, sauf les 6 de l'Abîme déjà faits).
+- Les cases affichent la rareté en étoiles (★ à ★★★★, ✦ pour unique), en plus de la couleur du cadre.

@@ -396,6 +396,7 @@ body.vbr #main.vbreche{background:linear-gradient(180deg,#140b2299,#0d081866 30%
 .pdc.pde{cursor:default;color:transparent}
 .pdl,.pdq{position:absolute;right:3px;bottom:1px;font-style:normal;font-size:11px;font-weight:700;color:#e8dcc4;text-shadow:0 0 3px #000,0 0 3px #000}
 .pdk{font-size:26px;line-height:1}
+.pdr{position:absolute;left:3px;top:1px;font-style:normal;font-size:10px;letter-spacing:-1px;line-height:1.1;text-shadow:0 0 2px #000,0 0 3px #000,0 0 3px #000}
 .pdbag{border:2px solid #5a3f1f;border-radius:12px;box-shadow:inset 0 0 0 1px #000,inset 0 0 30px #000;background:#120e0b;padding:10px}
 .pdbh{font-family:'Cinzel',Georgia,serif;color:#f0d9a8;margin:0 0 8px;font-size:16px}.pdbh .pduq{float:right;color:#e8b730;font-size:12px}.pdbh span{font-family:Georgia,serif;font-size:13px;color:#9c8664;margin-left:6px}
 .pdgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:440px;overflow:auto;padding:2px}
@@ -1441,7 +1442,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 15h40';
+const GAME_VERSION='2026-12-17 15h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1988,7 +1989,7 @@ const itIco=(it,h)=>it.slot==='arme'?WICO[CL[h.cls].fam[0]]||'sword':it.slot==='
 const ibtn=(attrs,icon,label,gold)=>`<button ${attrs} class="ib${gold?' gold':''}">${ii(icon,20)}<span>${label}</span></button>`;
 const irow=(it,h,acts,extra='',cmp='')=>`<div class="irow" style="--rc:${['#8a7d6a','#3f8a2a','#2f6fc0','#8a43b5','#d06a14','#d9a520'][it.r]}"><div class="iico${itImg(it,h)?' hasimg':''}">${itVis(it,h,34)}</div><div class="iinfo"><div class="inm"><b class="r${it.r}">${esc(it.n)}</b> <span class="rbadge" style="background:${['#6b5f50','#2f6b1f','#1f5296','#6d2c8f','#b35400','#9a7413'][it.r]}">${STAR[it.r]} ${RAR[it.r]}</span></div><div class="idesc">${itemTxt(it)}</div>${extra}</div><div class="iqty">niv. ${it.lvl}</div><div class="iact">${acts}</div>${cmp?`<details class="icmp"><summary>⇄ Comparer avec ce que tu portes</summary>${cmp}</details>`:''}</div>`;
 /* illustrations d'objets : fichiers it/<clé>.jpg ; une clé absente de IIMG garde l'icône */
-const IIMG=new Set([]);
+const IIMG=new Set(["a_kimono", "a_leger", "a_lourd", "a_robe", "amulette", "anneau", "bouclier", "cape", "mains", "pieds", "talisman", "tete", "tete_l", "tete_m", "u_chevalier0", "u_chevalier1", "u_echo0", "u_echo1", "u_matriarche0", "u_matriarche1", "w_arc", "w_baton", "w_dague", "w_lame", "w_masse", "w_poings"]);
 function itKey(it,h){if(it.uq)return 'u_'+it.uq;if(it.lg)return 'l_'+it.lg;const c=CL[h.cls];
  if(it.slot==='arme')return 'w_'+c.fam[0];if(it.slot==='armure')return 'a_'+(it.w||c.fam[1]);if(it.slot==='bouclier')return it.kind==='talisman'?'talisman':'bouclier';
  if(it.slot==='tete')return c.fam[1]==='lourd'?'tete_l':c.fam[1]==='robe'||c.fam[1]==='kimono'?'tete_m':'tete';return it.slot==='anneau2'?'anneau':it.slot}
@@ -2016,9 +2017,10 @@ function invPanel(h,c,dupP){
  const emIco=k=>k==='arme'?WICO[c.fam[0]]||'sword':k==='bouclier'?(c.sh?'shield':'orb'):SICO[k]||'bag';
  const hov=matchMedia('(hover:hover)').matches;
  const cell=(sel,it,ico,lab,extra='')=>`<button class="pdc${it?' full':''}${it&&itImg(it,h)?' hasimg':''}${it&&it.r>=4?' leg':''}${invSel===sel?' sel':''}" data-a="isel" data-v="${sel}" ${hov?'aria-label':'title'}="${esc(lab)}" style="--rc:${it?RCOL[it.r]:'#5a4630'}">${it?itVis(it,h,30):ii(ico,30)}${extra}</button>`;
- const sl=([k,l])=>cell('eq:'+k,h.eq[k],h.eq[k]?itIco(h.eq[k],h):emIco(k),h.eq[k]?h.eq[k].n:l+' (libre)',h.eq[k]?`<i class="pdl">${h.eq[k].lvl}</i>`:'');
+ const rs=it=>it.r?`<i class="pdr" style="color:${RCOL[it.r]}">${STAR[it.r]}</i>`:'';
+ const sl=([k,l])=>cell('eq:'+k,h.eq[k],h.eq[k]?itIco(h.eq[k],h):emIco(k),h.eq[k]?h.eq[k].n:l+' (libre)',h.eq[k]?`<i class="pdl">${h.eq[k].lvl}</i>${rs(h.eq[k])}`:'');
  const n=Math.max(innerWidth<820?10:25,Math.ceil((h.inv.length+1)/5)*5);
- const bag=Array.from({length:n},(_,i)=>{const it=h.inv[i];return it?cell('inv:'+it.id,it,itIco(it,h),it.n,`<i class="pdl">${it.lvl}</i>`):'<div class="pdc pde"></div>'}).join('');
+ const bag=Array.from({length:n},(_,i)=>{const it=h.inv[i];return it?cell('inv:'+it.id,it,itIco(it,h),it.n,`<i class="pdl">${it.lvl}</i>${rs(it)}`):'<div class="pdc pde"></div>'}).join('');
  const belt=POTS.map(([k,nm],i)=>`<button class="pdc full${invSel==='pot:'+k?' sel':''}${h.pots[k]?'':' dim0'}" data-a="isel" data-v="pot:${k}" aria-label="${nm}" style="--rc:${['#c0392b','#3d86e0','#a95ad8'][i]}">${ii('flask',28)}<i class="pdq">${h.pots[k]}</i></button>`).join('')+Object.entries(KIT).map(([k,[nm]])=>`<button class="pdc full${invSel==='kit:'+k?' sel':''}${(h.kit&&h.kit[k])?'':' dim0'}" data-a="isel" data-v="kit:${k}" aria-label="${nm}" style="--rc:#b08a4a"><span class="pdk">${{torche:'🔥',cle:'🗝️',herbes:'🌿',eau:'💧',antidote:'🧪'}[k]}</span><i class="pdq">${(h.kit&&h.kit[k])||0}</i></button>`).join('');
  const mh=maxHP(h),mm=maxMP(h),xn=h.lvl<30?xpNext(h.lvl):parNeed(h);
  const bar=(cl,ic,v,m,t)=>`<div class="pdbar ${cl}"><span class="pdbi">${ic}</span><div class="pdbt"><i style="width:${clamp(v/m*100,0,100)}%"></i><span>${t}</span></div></div>`;
