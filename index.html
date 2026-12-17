@@ -212,23 +212,26 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
 
 
 /* --- page des Brèches : thème sombre et violet --- */
-#main.vbreche{background:radial-gradient(ellipse 70% 50% at 85% 30%,#6a2fb455,transparent 70%),radial-gradient(ellipse 60% 60% at 70% 90%,#4a1d8a44,transparent 70%),radial-gradient(circle at 15% 10%,#2a1446,transparent 50%),linear-gradient(180deg,#130b1f,#0b0713 60%,#0d0818);color:#e9ddff;border-radius:14px;padding:18px 16px 24px;box-shadow:inset 0 0 0 1px #3b2560,0 10px 40px #0008}
-#main.vbreche{position:relative;isolation:isolate;overflow:hidden}#main.vbreche::before{content:'';position:absolute;top:0;right:0;width:min(64%,760px);aspect-ratio:2/3;background:url(bg/abime.jpg) center top/cover no-repeat;z-index:-1;opacity:.9;-webkit-mask-image:linear-gradient(to left,#000 45%,transparent),linear-gradient(to bottom,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 45%,transparent),linear-gradient(to bottom,#000 55%,transparent);mask-composite:intersect}
-@media(max-width:600px){#main.vbreche::before{width:100%;opacity:.5}}
+#main.vbreche{color:#e9ddff;border-radius:14px;padding:18px 16px 24px;box-shadow:inset 0 0 0 1px #3b2560,0 10px 40px #0008}
+body.vbr{background:#0b0713}body.vbr::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0b071322,#0b071355 60%,#0b0713aa),url(bg/abime.jpg) 60% 30%/cover no-repeat}
+body.vbr #acts{visibility:hidden}@media(max-width:1180px){body.vbr #acts{display:none}}
+body.vbr #main.vbreche{background:linear-gradient(180deg,#140b2299,#0d081866 30%,#0d081840);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+@media(min-width:1100px){body.vbr::before{background:linear-gradient(90deg,#0b0713f2 0%,#0b0713aa 35%,#0b071322 70%,#0b071355),linear-gradient(180deg,transparent 60%,#0b0713dd),url(bg/abime.jpg) right 20%/auto 130% no-repeat}}
 #main.vbreche>h2{color:#efe3ff;font-family:'Cinzel',Georgia,serif;text-shadow:0 2px 10px #8a4dff66}
 #main.vbreche .bsub{color:#bca8df;font-style:italic;margin-top:-4px}
 #main.vbreche .bhead{display:flex;align-items:center;gap:14px;margin:0 0 12px}
 #main.vbreche .bhead svg{filter:drop-shadow(0 0 12px #9b5cff99);flex:0 0 auto}
 #main.vbreche .bhead h2{margin:0;font-size:clamp(28px,6vw,42px);color:#efe3ff;font-family:'Cinzel Decorative',Georgia,serif;letter-spacing:.02em;text-shadow:0 2px 14px #8a4dff88}
 #main.vbreche .bhead p{margin:2px 0 0;color:#cdbbef;font-style:italic}
-#main.vbreche .bcodex{background:#1b1030cc;border-color:#5b3a92;color:#e3d6fb}
+#main.vbreche .bcodex{background:#1b103088;border-color:#5b3a92;color:#e3d6fb}
 #main.vbreche .bcodex .cx{color:#c9a2ff}
 #main.vbreche .bempty{background:#f1e4c6}
 .glist{display:flex;flex-direction:column;gap:14px;margin-bottom:8px}
-.gcard{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:10px;background:linear-gradient(180deg,#f3e6c8,#e4d0a6);color:#2a1f12;border:2px solid #7b52b8;box-shadow:0 0 0 1px #2a1446,0 0 16px #8a4dff55,inset 0 0 18px #b08a5244}
+.gcard{position:relative;outline:1px solid #e8d3a066;outline-offset:-6px;display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:10px;background:linear-gradient(180deg,#f3e6c8,#e4d0a6);color:#2a1f12;border:2px solid #7b52b8;box-shadow:0 0 0 1px #2a1446,0 0 16px #8a4dff55,inset 0 0 18px #b08a5244}
 .gcard.hot{border-color:#a874ff;box-shadow:0 0 0 1px #2a1446,0 0 22px #a874ffaa,inset 0 0 18px #b08a5244}
 .gcard.sealed{border-color:#4a3a5a;box-shadow:0 0 0 1px #000,0 0 18px #000c,inset 0 0 30px #3a2a4a66}
 .gcard.leg{border-color:#b08a3a;box-shadow:0 0 0 1px #3a2a10,0 0 14px #d6a64e55,inset 0 0 18px #b08a5244}
+.gcard::before,.gcard::after{content:'';position:absolute;width:14px;height:14px;border:2px solid #c9a2ff;pointer-events:none}.gcard::before{top:3px;left:3px;border-right:0;border-bottom:0}.gcard::after{bottom:3px;right:3px;border-left:0;border-top:0}.gcard.red::before,.gcard.red::after{border-color:#ff8a7a}.gcard.leg::before,.gcard.leg::after{border-color:#e6c06a}
 .gcard.red{border-color:#e0453a;box-shadow:0 0 0 1px #4a0d0a,0 0 22px #ff3b2fbb,inset 0 0 18px #b04a3a33}
 .gthumb{position:relative;width:110px;height:110px;border-radius:6px;overflow:hidden;background:#1a0f28;border:1px solid #5b3a92;box-shadow:inset 0 0 12px #000a}
 .gthumb .gsp{width:100%;height:100%;display:block}.gthumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.05)}
@@ -1347,7 +1350,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 10h05';
+const GAME_VERSION='2026-12-17 10h25';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2062,7 +2065,7 @@ function render(){
  if(!S.hero&&view!=='creation'&&view!=='intro')view=S.seen?'accueil':'intro';
  $('#side').innerHTML=side();const m=$('#main');m.innerHTML=(C&&!C.over&&view!=='combat'?`<div class="codex" style="margin-bottom:14px;border-color:#ff6b5c"><span class="cx">[ CODEX ]</span> Un combat est en cours. Tu peux consulter tes menus, mais rien d'autre tant qu'il n'est pas terminé. <button class="main" data-a="nav" data-v="combat" style="margin-left:8px;min-height:34px">Retourner au combat</button></div>`:'')+(V[view]||V.accueil)();m.classList.toggle('dash',view==='accueil'&&!!S.hero);
  $('#acts').innerHTML=actsHtml();$('#chip').innerHTML=S.hero?`<svg viewBox="0 0 24 24" width="22" height="22" fill="#e9dcc0" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z"/></svg><span>${esc(S.hero.name)}</span>`:'';
- const fc=view==='combat'&&C&&!C.over;document.body.classList.toggle('incombat',!!fc);document.body.classList.toggle('cview',view==='combat');m.classList.toggle('vcombat',view==='combat');m.classList.toggle('vbreche',view==='donjons');
+ const fc=view==='combat'&&C&&!C.over;document.body.classList.toggle('incombat',!!fc);document.body.classList.toggle('cview',view==='combat');m.classList.toggle('vcombat',view==='combat');m.classList.toggle('vbreche',view==='donjons');document.body.classList.toggle('vbr',view==='donjons');
  $('#mnav').innerHTML=S.hero&&!fc&&view!=='creation'&&view!=='intro'?mnavHtml():'';
  const l=$('#log');if(l){try{const lh=+localStorage.getItem('gdd-logh');if(lh>=140)l.style.setProperty('--logh',lh+'px')}catch(e){}l.scrollTop=l.scrollHeight;if(window.ResizeObserver&&matchMedia('(min-width:901px)').matches){new ResizeObserver(en=>{const hh=Math.round(en[0].target.getBoundingClientRect().height);if(hh>=140)try{localStorage.setItem('gdd-logh',hh)}catch(e){}}).observe(l)}}if(C){C.shake=null;C.alarm=0}musSync();
  if(_same&&Math.abs(window.scrollY-_y)>1)window.scrollTo(0,_y);render._v=view;
