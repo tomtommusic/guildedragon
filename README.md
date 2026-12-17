@@ -73,3 +73,10 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Export / import de sauvegarde.
 - Plafond 50 : prévoir un 6e palier ou plus de rangs dans les arbres (49 points).
 - Illustrations manquantes : cadavre (curio), les 9 nouveaux curios de brèche, et les nouveaux monstres encore sans image (faits : gobelin chaman, araignée géante, chauve-souris géante, harpie, vase grise, cultiste du Dragon, hibours, basilic, panthère d'éclipse, spectre, mimique, minotaure, salamandre, ettin, élémentaire de feu, hydre, méduse, dévoreur d'esprit, géant du givre, fourmi-soldat, vampire, golem de fer, banshie, vrock, œil des profondeurs, dragon rouge adulte, liche ancienne, ver pourpre, horreur de l'Abîme, rakshasa, les six monstres uniques, pouding noir, chimère — reste : un ettin à deux têtes — aussi pour le curio Coffre luisant et Grimbald).
+
+## 2026-12-17 — Plus de faux joueurs, nouvel inventaire, icône
+- Les 36 faux profils (Aldric, Nyssa, etc.) sont retirés : plus de messages, de membres de guilde, de chroniques ou de rangs inventés. Les vieilles sauvegardes sont nettoyées au chargement (seuls tes propres messages restent).
+- Arène : 5 « Gladiateurs de l'arène » (PNJ clairement identifiés) autour de ton niveau, renouvelés à chaque niveau. Toujours aucune XP en JcJ.
+- Classements (héros et Abîme) : seulement ton héros, en attendant de vrais joueurs en ligne.
+- Inventaire refait d'après la maquette : poupée d'équipement (silhouette), grille du sac, ceinture (potions et objets de curio), jauges PV, énergie et XP, fiche de l'objet choisi.
+- Icône d'onglet et icône d'écran d'accueil : le blason du dragon (favicon.png, apple-touch-icon.png).
