@@ -96,3 +96,9 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Les cases affichent la rareté en étoiles (★ à ★★★★, ✦ pour unique), en plus de la couleur du cadre.
 
 - 24 illustrations des nouveaux uniques ajoutées : les 50 objets ont maintenant leur image.
+
+## 2026-12-17 (suite) — Comptes : connexion obligatoire, changement de compte
+- Sur le site (GitHub Pages), le jeu demande de se connecter ou de créer un compte avant d'entrer. L'aperçu de Claude reste jouable sans compte (le serveur des comptes y est inaccessible). Pour tester la page de connexion ailleurs : ajouter ?gate=1 à l'adresse.
+- La partie locale appartient à un compte (S._uid). Se déconnecter sauvegarde d'abord en ligne, puis vide l'appareil. Si la sauvegarde échoue, la déconnexion est annulée.
+- Se connecter à un autre compte ne lui envoie plus jamais le héros du compte précédent.
+- « Renoncer à ce héros » est aussi enregistré en ligne (avant, le héros revenait à la synchronisation suivante).

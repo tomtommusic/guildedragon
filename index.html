@@ -427,6 +427,10 @@ body.vbr #main.vbreche{background:linear-gradient(180deg,#140b2299,#0d081866 30%
 #pdtip .ttl{font-style:italic;color:#a8957a;margin-top:6px}
 #pdtip .ttc{margin-top:8px;padding-top:6px;border-top:1px solid #4a3620;font-size:13px}#pdtip .ttc .tipl{display:flex;justify-content:space-between;gap:8px}#pdtip .ttc .cup{color:#6fdc5a}#pdtip .ttc .cdn{color:#ff7a6a}#pdtip .ttc span[class^=r]{color:#f0d9a8}
 #pdtip .ttf{margin-top:8px;font-size:12px;color:#9c8664}
+
+body.gate #side,body.gate #acts,body.gate #chip{display:none!important}
+body.gate .wrap{display:block;max-width:560px;margin:0 auto}
+.gatebox{text-align:center}.gatebox .note{text-align:left}.gatelogo{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 3px #8c6a2c,0 8px 24px #0006;margin:4px auto 6px;display:block}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -515,7 +519,7 @@ button.hot{background:linear-gradient(#f6d06a,#d4952c);color:#2a1a08;border:2px 
 <div id="mnav"></div>
 
 <style>footer{background:#0b0e15;border-top:1px solid #3a3020;text-align:center;padding:18px 16px 26px}footer p{margin:0}footer .t{color:var(--goldb);font-style:italic;font-size:20px}footer .n{color:#a99a80;font-size:14px;margin-top:6px}</style>
-<footer><p class="t">— La Guilde du Dragon, une aventure sans fin t'attend… —</p><p class="n">Inspiré de La Dragonnerie, jeu de rôle web québécois du début des années 2000. Les noms, quêtes et personnages sont inventés. Ta partie est sauvegardée dans ce navigateur seulement.</p></footer>
+<footer><p class="t">— La Guilde du Dragon, une aventure sans fin t'attend… —</p><p class="n">Inspiré de La Dragonnerie, jeu de rôle web québécois du début des années 2000. Les noms, quêtes et personnages sont inventés. Ta partie est sauvegardée avec ton compte en ligne.</p></footer>
 
 <script>
 {
@@ -1442,7 +1446,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 16h10';
+const GAME_VERSION='2026-12-17 17h55';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1762,26 +1766,33 @@ const auSet=(j,pseudo)=>{AU={at:j.access_token,rt:j.refresh_token,exp:Date.now()
 async function auToken(){if(!AU)return null;if(Date.now()<AU.exp)return AU.at;const j=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:AU.rt})});auSet(j);return AU.at}
 const frErr=e=>{const m=(e&&e.message||'')+'';if(e instanceof TypeError||/fetch|network|Load failed/i.test(m))return "Impossible de joindre le serveur des comptes. Vérifie ta connexion Internet. (Les comptes ne fonctionnent pas dans l'aperçu de Claude : utilise le lien GitHub.)";if(/already registered|already exists|user_already_exists/i.test(m)||e.code==='user_already_exists')return 'Ce pseudo est déjà pris.';if(/invalid login|invalid_credentials/i.test(m)||e.code==='invalid_credentials')return 'Pseudo ou mot de passe incorrect.';if(/password/i.test(m))return 'Mot de passe refusé : il faut au moins 6 caractères.';if(/rate|too many/i.test(m))return 'Trop de tentatives. Attends une minute et réessaie.';return 'Erreur : '+m}
 async function cloudPull(){const tk=await auToken();const r=await sbFetch(`/rest/v1/saves?select=data,updated_at&user_id=eq.${AU.uid}`,{headers:{Authorization:'Bearer '+tk}});return r&&r[0]||null}
-async function cloudPush(){if(!AU||!S||!S.hero)return;try{const tk=await auToken();S._t=S._t||Date.now();await sbFetch('/rest/v1/saves?on_conflict=user_id',{method:'POST',headers:{Authorization:'Bearer '+tk,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,pseudo:AU.pseudo,data:S,updated_at:new Date().toISOString()})});cloudAt=Date.now();cloudErr=''}catch(e){cloudErr=frErr(e)}}
+const freshS=()=>({hero:null,npcs:[],news:[],forum:[],tid:10,drift:Date.now()});
+/* force : envoie aussi une partie sans héros (héros abandonné) */
+async function cloudPush(force){if(!AU||!S||(!S.hero&&!force))return;try{const tk=await auToken();S._t=S._t||Date.now();S._uid=AU.uid;await sbFetch('/rest/v1/saves?on_conflict=user_id',{method:'POST',headers:{Authorization:'Bearer '+tk,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,pseudo:AU.pseudo,data:S,updated_at:new Date().toISOString()})});cloudAt=Date.now();cloudErr='';return true}catch(e){cloudErr=frErr(e);return false}}
 const cloudSoon=()=>{if(!AU)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPush,2500)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&AU&&cloudTimer){clearTimeout(cloudTimer);cloudTimer=null;cloudPush()}});
 const hDesc=d=>d&&d.hero?`${esc(d.hero.name)}, niveau ${d.hero.lvl}`:'aucun héros';
 /* au démarrage ou à la connexion : garder la partie la plus récente */
-async function cloudSync(ask){const c=await cloudPull();if(!c){if(S.hero)await cloudPush();return 'Aucune partie en ligne : celle de cet appareil a été envoyée.'}
+async function cloudSync(ask){const c=await cloudPull();
+ if(S._uid&&S._uid!==AU.uid){S=c&&c.data?c.data:freshS();C=null;save(true);load();view=S.hero?'accueil':'creation';return S.hero?`Partie en ligne chargée : ${hDesc(S)}.`:'Ce compte n\'a pas encore de héros : crée-le !'}
+ if(!c){if(S.hero)await cloudPush();return S.hero?'Aucune partie en ligne : celle de cet appareil a été envoyée.':'Ce compte n\'a pas encore de héros : crée-le !'}
  const d=c.data,lt=S._t||0,ct=d&&d._t||Date.parse(c.updated_at)||0;
  if(!S.hero||(!ask&&ct>lt)){S=d;C=null;save(true);load();view='accueil';return `Partie en ligne chargée : ${hDesc(d)}.`}
  if(ask&&S.hero&&JSON.stringify(d.hero)!==JSON.stringify(S.hero)){if(confirm(`Ta partie en ligne : ${d.hero.name}, niveau ${d.hero.lvl}.\nSur cet appareil : ${S.hero.name}, niveau ${S.hero.lvl}.\n\nOK = charger la partie en ligne ici.\nAnnuler = garder celle de cet appareil et l'envoyer en ligne.`)){S=d;C=null;save(true);load();view='accueil';return `Partie en ligne chargée : ${hDesc(d)}.`}await cloudPush();return 'La partie de cet appareil a remplacé celle en ligne.'}
  if(ct<lt)await cloudPush();return 'Partie synchronisée.'}
 async function acctDo(kind){const p=($('#apseudo')||{}).value||'',w=($('#apass')||{}).value||'';if(!pseudoOk(p)){acctMsg='Pseudo : 3 à 20 caractères, lettres sans accents, chiffres, - ou _.';render();return}if(w.length<6){acctMsg='Mot de passe : au moins 6 caractères.';render();return}
  acctBusy=true;acctMsg='Un instant…';render();
- try{if(kind==='up'){const j=await sbFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:pMail(p),password:w,data:{pseudo:p}})});if(!j||!j.access_token)throw new Error("Le compte a été créé, mais Supabase demande une confirmation par courriel. Il faut désactiver « Confirm email » dans Supabase.");auSet(j,p);await cloudPush();acctMsg=S.hero?`Compte créé ! ${hDesc(S)} est maintenant sauvegardé en ligne.`:'Compte créé ! Ton héros sera sauvegardé en ligne dès sa création.'}
-  else{const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:pMail(p),password:w})});auSet(j,p);acctMsg=await cloudSync(true)}}
+ try{if(kind==='up'){const j=await sbFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:pMail(p),password:w,data:{pseudo:p}})});if(j&&j.user&&S._uid&&S._uid!==j.user.id){S=freshS();C=null;save(true);load();view='creation'}if(!j||!j.access_token)throw new Error("Le compte a été créé, mais Supabase demande une confirmation par courriel. Il faut désactiver « Confirm email » dans Supabase.");auSet(j,p);await cloudPush();acctMsg=S.hero?`Compte créé ! ${hDesc(S)} est maintenant sauvegardé en ligne.`:'Compte créé ! Ton héros sera sauvegardé en ligne dès sa création.'}
+  else{const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:pMail(p),password:w})});auSet(j,p);acctMsg=await cloudSync(true)}if(view==='connexion')view=S.hero?'accueil':S.seen?'creation':'intro'}
  catch(e){acctMsg=frErr(e)}acctBusy=false;render()}
 const acctBox=()=>AU?`<div class="note" id="acctbox"><b>Compte : ${esc(AU.pseudo)}</b> <span class="small dim">${cloudErr?`<span style="color:#a02a1e">${cloudErr}</span>`:cloudAt?`Sauvegardé en ligne à ${new Date(cloudAt).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})}.`:'Ta partie se sauvegarde en ligne automatiquement.'}</span>
  <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button data-a="acsync" class="main" ${acctBusy?'disabled':''}>Synchroniser maintenant</button><button data-a="acout">Se déconnecter</button></div>${acctMsg?`<p class="small" style="margin:6px 0 0">${acctMsg}</p>`:''}</div>`
  :`<div class="note" id="acctbox"><b>Compte en ligne</b> <span class="small dim">Un pseudo et un mot de passe, sans courriel. Ta partie se sauvegarde en ligne et tu la retrouves sur n'importe quel appareil. Note bien ton mot de passe : sans courriel, il ne peut pas être récupéré.</span>
  <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><input id="apseudo" autocomplete="username" autocapitalize="off" placeholder="Pseudo" style="flex:1;min-width:140px"><input id="apass" type="password" autocomplete="current-password" placeholder="Mot de passe" style="flex:1;min-width:140px"></div>
  <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button data-a="acin" class="main" ${acctBusy?'disabled':''}>Se connecter</button><button data-a="acup" ${acctBusy?'disabled':''}>Créer un compte</button></div>${acctMsg?`<p class="small" style="margin:6px 0 0">${acctMsg}</p>`:''}</div>`;
+/* connexion obligatoire sur le vrai site ; l'aperçu de Claude (et les fichiers locaux) restent jouables sans compte */
+const GATE=/[?&]gate=1/.test(location.search)||(/^https?:/.test(location.protocol)&&!/claude|anthropic|usercontent|localhost|127\.0\.0\.1/.test(location.hostname));
+V.connexion=()=>`<div class="gatebox"><img src="apple-touch-icon.png" alt="" class="gatelogo"><h2>La Guilde du Dragon</h2><p class="dim">Connecte-toi pour entrer dans le royaume. Ta partie est liée à ton compte : tu la retrouves sur n'importe quel appareil, et chaque compte a son propre héros.</p>${S.hero&&!S._uid?`<p class="small">Un héros sans compte est déjà sur cet appareil (${hDesc(S)}). Il sera relié au compte que tu crées ou auquel tu te connectes.</p>`:''}${acctBox()}</div>`;
 V.compte=()=>`<h2>Compte</h2>${acctBox()}${saveBox(0)}`;
 
 /* code de sauvegarde : transférer son héros d'un appareil ou d'un lien à l'autre */
@@ -2205,11 +2216,12 @@ function mnavHtml(){
 }
 function render(){
  const _y=window.scrollY,_same=render._v===view;if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))document.activeElement.blur();
- if(!S.hero&&view!=='creation'&&view!=='intro')view=S.seen?'accueil':'intro';
+ if(!S.hero&&view!=='creation'&&view!=='intro'&&view!=='connexion')view=S.seen?'accueil':'intro';
+ const gated=GATE&&!AU;if(gated)view='connexion';else if(view==='connexion')view=S.hero?'accueil':S.seen?'accueil':'intro';document.body.classList.toggle('gate',gated);
  $('#side').innerHTML=side();const m=$('#main');m.innerHTML=(C&&!C.over&&view!=='combat'?`<div class="codex" style="margin-bottom:14px;border-color:#ff6b5c"><span class="cx">[ CODEX ]</span> Un combat est en cours. Tu peux consulter tes menus, mais rien d'autre tant qu'il n'est pas terminé. <button class="main" data-a="nav" data-v="combat" style="margin-left:8px;min-height:34px">Retourner au combat</button></div>`:'')+(V[view]||V.accueil)();m.classList.toggle('dash',view==='accueil'&&!!S.hero);
  $('#acts').innerHTML=actsHtml();$('#chip').innerHTML=S.hero?`<svg viewBox="0 0 24 24" width="22" height="22" fill="#e9dcc0" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z"/></svg><span>${esc(S.hero.name)}</span>`:'';
  const fc=view==='combat'&&C&&!C.over;document.body.classList.toggle('incombat',!!fc);document.body.classList.toggle('cview',view==='combat');m.classList.toggle('vcombat',view==='combat');m.classList.toggle('vbreche',view==='donjons');document.body.classList.toggle('vbr',view==='donjons');
- $('#mnav').innerHTML=S.hero&&!fc&&view!=='creation'&&view!=='intro'?mnavHtml():'';
+ $('#mnav').innerHTML=S.hero&&!fc&&!gated&&view!=='creation'&&view!=='intro'?mnavHtml():'';
  const l=$('#log');if(l){try{const lh=+localStorage.getItem('gdd-logh');if(lh>=140)l.style.setProperty('--logh',lh+'px')}catch(e){}l.scrollTop=l.scrollHeight;if(window.ResizeObserver&&matchMedia('(min-width:901px)').matches){new ResizeObserver(en=>{const hh=Math.round(en[0].target.getBoundingClientRect().height);if(hh>=140)try{localStorage.setItem('gdd-logh',hh)}catch(e){}}).observe(l)}}if(C){C.shake=null;C.alarm=0}musSync();
  if(_same&&Math.abs(window.scrollY-_y)>1)window.scrollTo(0,_y);render._v=view;
 }
@@ -2384,7 +2396,7 @@ const H={
  feat:v=>{const h=S.hero;h.feats=h.feats||{};if((h.pts||0)<2||h.feats[v]||!FEATS[v])return;const ohp=maxHP(h);h.feats[v]=1;h.pts-=2;h.hp+=Math.max(0,maxHP(h)-ohp);addAct('lvl',`Nouveau don : ${FEATS[v][0]}`,FEATS[v][1]);save();render()},
  unequip:v=>{const h=S.hero;if(!h.eq[v])return;h.inv.push(h.eq[v]);delete h.eq[v];h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h));save();render()},
  del:()=>{$('#delz').innerHTML='Vraiment ? Ton héros sera perdu pour toujours. <button data-a="delyes">Oui, renoncer</button> <button data-a="nav" data-v="fiche">Non</button>'},
- delyes:()=>{news(`${S.hero.name} a quitté le royaume.`);S.hero=null;CR.name='';save();go('accueil')},
+ delyes:()=>{news(`${S.hero.name} a quitté le royaume.`);S.hero=null;CR.name='';save();if(AU)cloudPush(true);go('accueil')},
  quest:v=>{S.q={id:v,node:'start'};go('quete')},
  choice:v=>{const q=Q.find(x=>x.id===S.q.id),c=q.nodes[S.q.node].ch[+v],h=S.hero;
   if(c.go)return goNode(c.go);
@@ -2404,7 +2416,9 @@ const H={
  vleave:()=>{const r=S.run;if(!r||!r.vend)return;r.vend=null;r.log.push("Grimbald referme son couvercle. « Reviens quand tu veux ! Enfin, si tu es encore vivant. »");save();render()},
  vatk:()=>{const r=S.run,h=S.hero;if(!r||!r.vend)return;const L=findDJ('abyss').min,stock=r.vend.items,m=elite(mkMon('Mimique',L+3));m.name=m.base='Grimbald, la mimique marchande';m.hp=m.maxhp=m.maxhp*2;m.loot=1;m.tr=['charge','acide'];r.vend=null;
   startFight([m],{kind:'pve',back:'donjons',setup:gateSetup(r,0),intro:"« Un voleur ! » Grimbald claque son couvercle et montre toutes ses dents.",win:()=>{stock.forEach(it=>h.inv.push(it));r.log.push('Tu as vaincu Grimbald et pris son stock.');return monWin([m])().concat(stock.map(it=>'stock de Grimbald : '+itemHtml(it)))},lose:()=>{S.run=null;return["L'Abîme te recrache vers la surface. Ton record est conservé."]},flee:()=>{S.run=null}})},
- acin:()=>acctDo('in'),acup:()=>acctDo('up'),acout:()=>{if(!confirm('Te déconnecter ? Ta partie reste sur cet appareil.'))return;AU=null;auSave();acctMsg='Déconnecté.';cloudAt=0;render()},acsync:async()=>{acctBusy=true;acctMsg='Un instant…';render();try{acctMsg=await cloudSync(true)}catch(e){acctMsg=frErr(e)}acctBusy=false;render()},
+ acin:()=>acctDo('in'),acup:()=>acctDo('up'),acout:async()=>{if(!confirm("Te déconnecter ? Ta partie est d'abord sauvegardée en ligne, puis retirée de cet appareil. Tu la retrouveras en te reconnectant, et un autre compte pourra jouer ici."))return;acctBusy=true;acctMsg='Sauvegarde en ligne…';render();clearTimeout(cloudTimer);cloudTimer=null;
+ if(S.hero&&!(await cloudPush())){acctBusy=false;acctMsg='La sauvegarde en ligne a échoué, alors je ne t\'ai pas déconnecté (ta partie aurait pu être perdue). '+cloudErr;render();return}
+ AU=null;auSave();S=freshS();C=null;save(true);load();acctBusy=false;acctMsg='Déconnecté. Ta partie est en ligne : reconnecte-toi pour la retrouver.';cloudAt=0;view='creation';render()},acsync:async()=>{acctBusy=true;acctMsg='Un instant…';render();try{acctMsg=await cloudSync(true)}catch(e){acctMsg=frErr(e)}acctBusy=false;render()},
  savex:async()=>{const t=await saveCode(),z=$('#savexz');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}z.innerHTML=`<p class="small" style="margin:8px 0 4px;color:#2e6b2a;font-weight:700">${ok?'Code copié !':'Copie ce code :'} (${Math.round(t.length/1024)} Ko)</p>${ok?'':`<textarea rows="4" readonly style="font-size:12px">${esc(t)}</textarea>`}`},
  savei:async()=>{const m=$('#saveimsg'),v=$('#savein').value;let d;try{d=await readCode(v)}catch(e){m.textContent="Ce code n'est pas valide. Vérifie que tu l'as copié en entier.";m.style.color='#a02a1e';return}if(!d||!d.hero||!d.npcs){m.textContent='Ce code ne contient pas de héros.';m.style.color='#a02a1e';return}if(S.hero&&!confirm(`Remplacer ${S.hero.name} par ${d.hero.name} (niveau ${d.hero.lvl}) ? Le héros actuel sur cet appareil sera perdu.`))return;S=d;noFake();C=null;save();load();go('accueil')},
  export:()=>{const t=exportText(),z=$('#expz'),show=m=>{z.innerHTML=`<p class="small" style="margin:8px 0 4px">${m}</p><textarea id="expta" rows="6" readonly style="font-size:13px">${esc(t)}</textarea>`;const ta=$('#expta');ta.focus();ta.select()};
