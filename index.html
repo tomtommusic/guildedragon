@@ -431,6 +431,12 @@ body.vbr #main.vbreche{background:linear-gradient(180deg,#140b2299,#0d081866 30%
 body.gate #side,body.gate #acts,body.gate #chip{display:none!important}
 body.gate .wrap{display:block;max-width:560px;margin:0 auto}
 .gatebox{text-align:center}.gatebox .note{text-align:left}.gatelogo{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 3px #8c6a2c,0 8px 24px #0006;margin:4px auto 6px;display:block}
+
+.crimg{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 8%;border-radius:4px;border:1px solid #8f6d36;margin:-2px 0 8px}
+.ccimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:1px solid #8f6d36;margin:-2px 0 8px}
+.porgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px;max-height:300px;overflow:auto;padding:2px}
+.porpick{padding:0;min-height:0;aspect-ratio:2/3;overflow:hidden;border:2px solid #8f6d36;border-radius:4px;background:#24303f}.porpick img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.porpick.sel{outline:3px solid #f2c55a;outline-offset:1px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1446,7 +1452,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 17h55';
+const GAME_VERSION='2026-12-17 18h20';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1803,14 +1809,19 @@ async function readCode(t){t=(t||'').replace(/\s+/g,'');if(t.startsWith('GDD2:')
 const saveBox=(first)=>`<div class="note" id="savebox"><b>Sauvegarde</b> <span class="small dim">${first?"Tu as déjà un héros sur un autre appareil ou sur l'autre lien du jeu ? Colle son code ici.":"Pour continuer ta partie sur un autre appareil ou sur l'autre lien du jeu : copie le code, puis colle-le là-bas (dans Inventaire, ou à la création du héros)."}</span>
  <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">${first?'':'<button data-a="savex" class="main">Copier mon code de sauvegarde</button>'}</div><div id="savexz"></div>
  <textarea id="savein" rows="3" placeholder="Colle un code de sauvegarde (il commence par GDD)" style="margin-top:8px;font-size:13px"></textarea><div class="row" style="margin-top:6px"><button data-a="savei">Importer ce code</button></div><p id="saveimsg" class="small" style="margin:4px 0 0"></p></div>`;
+/* portraits de race (por/r_<race>_<m|f>.jpg) et illustrations de classe (cls/c_<classe>.jpg) */
+const PIMG=new Set(["r_demiorc_f", "r_demiorc_m", "r_drakeide_f", "r_drakeide_m", "r_elfenoir_f", "r_elfenoir_m", "r_felide_f", "r_felide_m", "r_gnome_f", "r_gnome_m", "r_halfelin_f", "r_halfelin_m", "r_lezard_f", "r_lezard_m", "r_tieffelin_f", "r_tieffelin_m", "r_xiongmao_f", "r_xiongmao_m"]),CIMGC=new Set(["c_barbare", "c_barde", "c_druide", "c_guerrier", "c_mage", "c_moine", "c_necromancien", "c_paladin", "c_pretre", "c_rodeur", "c_sage", "c_voleur"]);
+const racePor=(r,sx)=>PIMG.has(`r_${r}_${sx==='f'?'f':'m'}`)?`por/r_${r}_${sx==='f'?'f':'m'}.jpg`:null;
+const heroPor=h=>h.portrait||racePor(h.race,h.sx)||'hero.jpg';
+const clsImg=c=>CIMGC.has('c_'+c)?`cls/c_${c}.jpg`:null;
 V.creation=()=>{
  CR.pb=CR.pb||pbSuggest(CR.cls);const st=baseStats(CR.pb,CR.cls,CR.race);
  return `<h2>Forge ton héros</h2><p class="dim">Comme à l'époque : un nom, un blason, une race, une classe, et les dés décident du reste.</p><details style="margin:0 0 14px" ${AU||acctMsg?'open':''}><summary style="cursor:pointer;font-weight:700">J'ai déjà un héros (compte en ligne ou code de sauvegarde)</summary>${acctBox()}${saveBox(1)}</details>
  <label for="cname"><b>Nom du personnage</b></label><input id="cname" maxlength="28" value="${esc(CR.name)}" placeholder="Ex. : Kaelen Ombrelune">
  <h3 style="margin-top:18px">Genre</h3><div class="row"><button data-a="csx" data-v="m" aria-pressed="${CR.sx!=='f'}" ${CR.sx!=='f'?'class="main"':''}>Masculin</button><button data-a="csx" data-v="f" aria-pressed="${CR.sx==='f'}" ${CR.sx==='f'?'class="main"':''}>Féminin</button><span class="small dim">Accorde les textes du jeu (« un guerrier », « une guerrière »).</span></div>
  <h3 style="margin-top:18px">Blason</h3><div class="row" style="align-items:flex-start;gap:16px">${avSvg({g:CR.g,c:CR.c},64)}<div style="flex:1"><div class="pick">${AV.map((g,i)=>`<button data-a="glyph" data-v="${i}" aria-pressed="${i===CR.g}" ${i===CR.g?'class="main"':''} style="font-variant-emoji:text">${g}</button>`).join('')}</div><div class="pick" style="margin-top:6px">${AVC.map((c,i)=>`<button data-a="col" data-v="${i}" aria-label="Couleur ${i+1}" aria-pressed="${i===CR.c}" style="background:${c};${i===CR.c?'outline:3px solid var(--gold)':''}">${i===CR.c?'✓':''}</button>`).join('')}</div></div></div>
- <h3 style="margin-top:18px">Race</h3><div class="grid">${Object.entries(RACES).map(([k,r])=>`<div class="card ${k===CR.race?'sel':''}"><b>${r.n}</b><div class="small dim">${r.d}</div><button data-a="race" data-v="${k}">${k===CR.race?'Choisie':'Choisir'}</button></div>`).join('')}</div>
- <h3 style="margin-top:18px">Classe</h3><div class="grid">${Object.entries(CL).map(([k,c])=>`<div class="card ${k===CR.cls?'sel':''}"><b>${c.n}</b> <span class="tag">d${c.hd} PV</span><div class="small dim">${c.d}<br>Capacités : ${c.ab.map(a=>a.n).join(', ')}</div><button data-a="cls" data-v="${k}">${k===CR.cls?'Choisie':'Choisir'}</button></div>`).join('')}</div>
+ <h3 style="margin-top:18px">Race</h3><div class="grid">${Object.entries(RACES).map(([k,r])=>`<div class="card ${k===CR.race?'sel':''}">${racePor(k,CR.sx)?`<img class="crimg" src="${racePor(k,CR.sx)}" alt="" loading="lazy">`:''}<b>${r.n}</b><div class="small dim">${r.d}</div><button data-a="race" data-v="${k}">${k===CR.race?'Choisie':'Choisir'}</button></div>`).join('')}</div>
+ <h3 style="margin-top:18px">Classe</h3><div class="grid">${Object.entries(CL).map(([k,c])=>`<div class="card ${k===CR.cls?'sel':''}">${clsImg(k)?`<img class="ccimg" src="${clsImg(k)}" alt="" loading="lazy">`:''}<b>${c.n}</b> <span class="tag">d${c.hd} PV</span><div class="small dim">${c.d}<br>Capacités : ${c.ab.map(a=>a.n).join(', ')}</div><button data-a="cls" data-v="${k}">${k===CR.cls?'Choisie':'Choisir'}</button></div>`).join('')}</div>
  <h3 style="margin-top:18px">Caractéristiques</h3><p class="dim small">Achat de points, comme dans D&D 5e : chaque caractéristique part de 8 et monte jusqu'à 15. Tu as ${PB_TOTAL} points ; les scores élevés coûtent plus cher (14 coûte 7, 15 coûte 9). Les bonus de race s'ajoutent ensuite.</p>
  <div class="codex" style="margin:8px 0"><span class="cx">[ CODEX ]</span> Points restants : <b>${PB_TOTAL-pbSpent(CR.pb)}</b> / ${PB_TOTAL}</div>
  <div class="stats">${ST.map(k=>{const v=CR.pb[k],rb=RACES[CR.race].b[k]||0,nx=PB_COST[v+1]!==undefined?PB_COST[v+1]-PB_COST[v]:null;return `<div><span>${STN[k]}${CL[CR.cls].main===k?' ★':''}</span><b>${st[k]}</b><span>${sg(mod(st[k]))}</span><div class="small dim" style="margin-top:2px">achat ${v}${rb?` · race ${sg(rb)}`:''}</div><div class="row" style="gap:4px;justify-content:center;margin-top:4px"><button data-a="pb" data-v="${k}:-1" ${v<=8?'disabled':''} aria-label="Retirer un point en ${STN[k]}" style="min-height:34px;padding:2px 10px">−</button><button data-a="pb" data-v="${k}:1" ${nx===null||nx>PB_TOTAL-pbSpent(CR.pb)?'disabled':''} aria-label="Ajouter un point en ${STN[k]}" title="${nx===null?'Maximum 15':'Coûte '+nx+' point'+(nx>1?'s':'')}" style="min-height:34px;padding:2px 10px">+</button></div></div>`}).join('')}</div>
@@ -1840,7 +1851,7 @@ V.accueil=()=>{
  #main.dash{background:none;border:0;box-shadow:none;padding:0}
  </style>
  <section class="pan"><h3 class="rib">Mon Héros</h3><div class="hgrid">
- <div class="portrait"><img src="${esc(h.portrait||'hero.jpg')}" alt="Portrait d'un héros en armure, cape rouge, debout sur un rocher">${avSvg(h.av,38)}<button data-a="apparence" style="position:absolute;left:6px;bottom:6px;min-height:36px;padding:4px 10px;font-size:15px">Changer</button></div>
+ <div class="portrait"><img src="${esc(heroPor(h))}" alt="Portrait d'un héros en armure, cape rouge, debout sur un rocher">${avSvg(h.av,38)}<button data-a="apparence" style="position:absolute;left:6px;bottom:6px;min-height:36px;padding:4px 10px;font-size:15px">Changer</button></div>
  <div><h2 style="margin:0 0 6px">${esc(h.name)} <span style="font-weight:600;font-size:.75em">— Niveau ${h.lvl}</span> ${rk(h.lvl)}</h2>
  <div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1;height:16px;margin:0"><i style="width:${h.lvl<30?clamp(h.xp/xpNext(h.lvl)*100,0,100):clamp(h.xp/parNeed(h)*100,0,100)}%;background:linear-gradient(#5b9cf0,#2557a8)"></i></div><span class="small" style="white-space:nowrap">${h.lvl<30?`${h.xp} / ${xpNext(h.lvl)} XP`:`Parangon ${h.par||0} · ${h.xp} / ${parNeed(h)} XP`}</span></div>
  <table style="margin-top:8px"><tbody>${st(I('M12 20s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z','#b3261e'),'Vie',`${h.hp} / ${maxHP(h)}`)}${st(I('M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4'),'Attaque',sg(ATK(h)))}${st(I('M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z','#6b6b6b'),'Défense (CA)',CA(h))}${st(I('M13 2L4 14h7l-1 8 9-12h-7z','#3d7bd0'),'Énergie',`${h.mp} / ${maxMP(h)}`)}</tbody></table>
@@ -2057,7 +2068,8 @@ V.fiche=()=>{
  ${h.pts?`<div class="codex" style="margin:0 0 14px"><span class="cx">[ CODEX ]</span> Tu as <b>${h.pts}</b> point${h.pts>1?'s':''} à dépenser. <button data-a="nav" data-v="perso" style="margin-left:8px;min-height:34px">Aller à Personnage</button></div>`:''}
  ${invPanel(h,c,dupP)}
  <h3 id="apparence" style="margin-top:18px">Apparence</h3><div class="row" style="align-items:flex-start;gap:18px">
- <div style="width:150px"><img src="${esc(h.portrait||'hero.jpg')}" alt="Portrait de ton héros" style="width:150px;height:200px;object-fit:cover;object-position:50% 15%;border:2px solid #8f6d36;border-radius:4px;display:block"><label class="small" style="display:block;margin-top:8px"><b>Changer le portrait</b><input id="pfile" type="file" accept="image/*" style="margin-top:4px;font-size:14px;padding:6px"></label><button data-a="pcrop" style="margin-top:6px;width:100%">Recadrer</button>${h.portrait?'<button data-a="pdef" style="margin-top:6px;width:100%">Portrait par défaut</button>':''}<p id="perr" class="small" style="color:#a02a1e;margin:4px 0 0"></p></div>
+ <div style="width:150px"><img src="${esc(heroPor(h))}" alt="Portrait de ton héros" style="width:150px;height:200px;object-fit:cover;object-position:50% 15%;border:2px solid #8f6d36;border-radius:4px;display:block"><label class="small" style="display:block;margin-top:8px"><b>Changer le portrait</b><input id="pfile" type="file" accept="image/*" style="margin-top:4px;font-size:14px;padding:6px"></label><button data-a="pcrop" style="margin-top:6px;width:100%">Recadrer</button>${h.portrait?'<button data-a="pdef" style="margin-top:6px;width:100%">Portrait par défaut</button>':''}<p id="perr" class="small" style="color:#a02a1e;margin:4px 0 0"></p></div>
+ <div style="flex:1;min-width:220px"><b>Choisir un portrait</b><div class="small dim">Ton portrait par défaut suit ta race et ton genre. Tu peux en prendre un autre, ou importer ta propre image.</div><div class="porgal">${[...PIMG].sort((a,b)=>(b.startsWith('r_'+h.race+'_'))-(a.startsWith('r_'+h.race+'_'))).map(k=>`<button class="porpick${heroPor(h)==='por/'+k+'.jpg'?' sel':''}" data-a="ppick" data-v="${k}" aria-label="${RACES[k.split('_')[1]]?RACES[k.split('_')[1]].n:''} ${k.endsWith('_f')?'femme':'homme'}"><img src="por/${k}.jpg" alt="" loading="lazy"></button>`).join('')}</div></div>
  <div style="flex:1;min-width:220px"><b>Blason</b><div class="row" style="align-items:flex-start;gap:12px;margin-top:6px">${avSvg(h.av,56)}<div style="flex:1">${blasonPick(h.av.g,h.av.c,'hglyph','hcol')}</div></div></div></div>
  ${saveBox(0)}
  <div class="note"><button data-a="export" class="main">Copier mon journal pour Claude</button> <span class="small dim">Copie un résumé de ta partie et tes 150 dernières actions, à coller dans la conversation.</span><div id="expz"></div></div>
@@ -2162,7 +2174,7 @@ const ci=(k,sz=22)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-
 const abIco=x=>x.h?'heal':x.once?'star':x.aoe?'burst':(x.c===0||/sort|Sort|\+ (INT|SAG|CHA)/.test(x.d))?'swirl':'sword';
 const cbtn=(attrs,icon,title,sub,cls='')=>`<button ${attrs} class="cb ${cls}"><span class="cbi">${icon.startsWith('<')?icon:ci(icon)}</span><span class="cbt">${title}${sub?`<small>${sub}</small>`:''}</span></button>`;
 V.combat=()=>{
- const{a}=C,cur=C.over?null:C.b,card=(x,f)=>{const dead=x.hp<=0,sel=f&&x===cur&&C.foes.length>1,me=x===C.a&&x.isH&&!f,im=me?{src:esc(S.hero.portrait||'hero.jpg'),pos:'50% 15%'}:!x.av&&monImg(x.name);
+ const{a}=C,cur=C.over?null:C.b,card=(x,f)=>{const dead=x.hp<=0,sel=f&&x===cur&&C.foes.length>1,me=x===C.a&&x.isH&&!f,im=me?{src:esc(heroPor(S.hero)),pos:'50% 15%'}:!x.av&&monImg(x.name);
   const art=im?`<img src="${im.src}" alt="${esc(x.name)}" style="object-position:${im.pos}${im.z?`;transform:scale(${im.z});transform-origin:${im.pos}`:''}">`:`<div class="fcph">${x.av?avSvg(x.av,96):'<span aria-hidden="true">☠</span>'}</div>`;
   return `<div class="card fc${sel?' fsel':''}${x.charge&&!dead?' fchg':''}${dead?' fdead':''}${C.shake===x?' shk':''}"><div class="fcimg">${art}${sel?'<span class="fctgt">◎ Cible</span>':''}${dead?'<span class="fcdead">Vaincu</span>':''}<div class="fcname"><b>${esc(x.name)}</b><span>${x.race?raceN(x)+' '+clsN(x).toLowerCase()+' · ':''}niv. ${x.lvl} · ${me?tip('CA '+effCA(x),why(S.hero,'ca',x)):'CA '+effCA(x)}${x.bf.ca?` <b>(${sg(x.bf.ca)})</b>`:''}</span></div></div>${dead?'':fxTags(x)}${dead?'':'<div class="cbars"><div>'+barH('PV',x.hp,x.maxhp,'var(--hp)')+'</div>'+(x.maxmp?'<div>'+barH('Énergie',x.mp,x.maxmp,'var(--en)')+'</div>':'')+'</div>'}${f&&C.foes.length>1&&!dead&&!C.over&&!sel?`<button data-a="tgt" data-v="${C.foes.indexOf(x)}">Cibler</button>`:''}</div>`};
  const h=S.hero,chg=C.over?null:alive().find(f=>f.charge);let acts='';
@@ -2438,8 +2450,9 @@ const H={
  inext:()=>{if((S.ii||0)<INTRO.length-1){S.ii=(S.ii||0)+1;render()}else{S.seen=1;S.ii=0;save();go(S.hero?'accueil':'creation')}},
  iskip:()=>{S.ii=INTRO.length-1;render()},
  hglyph:v=>{S.hero.av.g=+v;save();render()},hcol:v=>{S.hero.av.c=+v;save();render()},
+ ppick:v=>{if(!PIMG.has(v))return;const h=S.hero;if(racePor(h.race,h.sx)==='por/'+v+'.jpg'){delete h.portrait}else h.portrait='por/'+v+'.jpg';delete h.psrc;delete h.pframe;save();render()},
  pdef:()=>{delete S.hero.portrait;delete S.hero.psrc;delete S.hero.pframe;save();render()},
-  pcrop:()=>{const h=S.hero;if(h.portrait&&!h.psrc){pcOpen(h.portrait,{fx:.5,fy:.5,z:1},true);return}pcOpen(h.psrc||'hero.jpg',h.pframe||{fx:.5,fy:.15,z:1},false)},
+  pcrop:()=>{const h=S.hero;if(h.portrait&&!h.psrc){pcOpen(h.portrait,{fx:.5,fy:.5,z:1},true);return}pcOpen(h.psrc||racePor(h.race,h.sx)||'hero.jpg',h.pframe||{fx:.5,fy:.15,z:1},false)},
  apparence:()=>{go('fiche');const a=$('#apparence');if(a)a.scrollIntoView({block:'start'})},
  quick:()=>{const h=S.hero;let k=0;ZONES.forEach((z,i)=>{if(h.lvl>=z.min)k=i});H.hunt(k)},
  dleave:()=>{hist('Rebrousse chemin / remonte à la surface');S.run=null;save();go('donjons')},
