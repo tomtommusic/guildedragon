@@ -106,4 +106,4 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 ## 2026-12-17 (suite) — Portraits de race, illustrations de classe
 - 18 portraits de race (por/r_<race>_<m|f>.jpg) : le portrait par défaut du héros suit sa race et son genre. Galerie dans Inventaire > Apparence pour en choisir un autre.
 - 12 illustrations de classe (cls/c_<classe>.jpg) sur les cartes de création.
-- Manquent : r_humain_m/f, r_elfe_m/f, r_nain_m/f (ces races gardent l'ancien portrait en attendant).
+- r_humain_m/f, r_elfe_m/f, r_nain_m/f : versions temporaires découpées de la planche (basse résolution), à remplacer par des images pleine taille.
