@@ -413,6 +413,19 @@ body.vbr #main.vbreche{background:linear-gradient(180deg,#140b2299,#0d081866 30%
 .pddet{margin-top:12px}.pdhint{color:#a8957a;font-style:italic;margin:4px 2px}.pdset{margin:6px 0 0;color:#cdbb98}
 @media(max-width:820px){.pdbody,.pdfoot{grid-template-columns:1fr}.pdc{width:58px;height:58px}.pddoll{min-height:380px}}
 @media(max-width:420px){.pdw{padding:8px}.pdc{width:52px;height:52px}.pdbelt .pdc{width:46px;height:46px}.pddoll{gap:4px;padding:8px}.pdtitle{font-size:17px;padding:8px 20px}}
+
+.pdc .pdimg{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
+.pdc.hasimg{padding:2px;overflow:hidden}
+.pdc.leg{box-shadow:inset 0 0 0 1px #000,0 0 0 1px #000,0 0 10px color-mix(in srgb,var(--rc) 55%,transparent)}
+.iico.hasimg{padding:0;overflow:hidden;border-style:solid}.iico .pdimg{width:100%;height:100%;object-fit:cover;display:block}
+#pdtip{position:fixed;z-index:9999;display:none;width:300px;max-width:calc(100vw - 16px);pointer-events:none;background:linear-gradient(#1e1711,#100c08);color:#e8dcc4;border:2px solid #8a6431;border-radius:8px;box-shadow:inset 0 0 0 1px #000,0 10px 30px #000c;padding:10px 12px;font-size:14px;line-height:1.4}
+#pdtip .ttimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;border:1px solid #5a3f1f;margin-bottom:8px;display:block}
+#pdtip .ttn{font-family:'Cinzel',Georgia,serif;font-size:17px;font-weight:700;color:#f0d9a8;text-shadow:0 1px 4px #000}
+#pdtip .ttr{font-size:12px;color:#b9a17a;margin:3px 0 6px}#pdtip .ttr span{border:1px solid;border-radius:99px;padding:0 7px;margin-right:4px;font-weight:700}
+#pdtip .ttd{color:#e8dcc4}#pdtip .ttd b{color:#ffd27a}#pdtip .ttd i{color:#cdb98f}
+#pdtip .ttl{font-style:italic;color:#a8957a;margin-top:6px}
+#pdtip .ttc{margin-top:8px;padding-top:6px;border-top:1px solid #4a3620;font-size:13px}#pdtip .ttc .tipl{display:flex;justify-content:space-between;gap:8px}#pdtip .ttc .cup{color:#6fdc5a}#pdtip .ttc .cdn{color:#ff7a6a}#pdtip .ttc span[class^=r]{color:#f0d9a8}
+#pdtip .ttf{margin-top:8px;font-size:12px;color:#9c8664}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1392,7 +1405,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 11h55';
+const GAME_VERSION='2026-12-17 15h10';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1937,21 +1950,44 @@ const WICO={lame:'sword',dague:'dagger',baton:'staff',arc:'bow',masse:'mace',poi
 const SICO={tete:'helm',armure:'armor',mains:'glove',pieds:'boot',cape:'cape',amulette:'amulet',anneau:'ring',anneau2:'ring'};
 const itIco=(it,h)=>it.slot==='arme'?WICO[CL[h.cls].fam[0]]||'sword':it.slot==='bouclier'?(it.kind==='talisman'?'orb':'shield'):SICO[it.slot]||'bag';
 const ibtn=(attrs,icon,label,gold)=>`<button ${attrs} class="ib${gold?' gold':''}">${ii(icon,20)}<span>${label}</span></button>`;
-const irow=(it,h,acts,extra='',cmp='')=>`<div class="irow" style="--rc:${['#8a7d6a','#3f8a2a','#2f6fc0','#8a43b5','#d06a14','#d9a520'][it.r]}"><div class="iico">${ii(itIco(it,h))}</div><div class="iinfo"><div class="inm"><b class="r${it.r}">${esc(it.n)}</b> <span class="rbadge" style="background:${['#6b5f50','#2f6b1f','#1f5296','#6d2c8f','#b35400','#9a7413'][it.r]}">${STAR[it.r]} ${RAR[it.r]}</span></div><div class="idesc">${itemTxt(it)}</div>${extra}</div><div class="iqty">niv. ${it.lvl}</div><div class="iact">${acts}</div>${cmp?`<details class="icmp"><summary>⇄ Comparer avec ce que tu portes</summary>${cmp}</details>`:''}</div>`;
+const irow=(it,h,acts,extra='',cmp='')=>`<div class="irow" style="--rc:${['#8a7d6a','#3f8a2a','#2f6fc0','#8a43b5','#d06a14','#d9a520'][it.r]}"><div class="iico${itImg(it,h)?' hasimg':''}">${itVis(it,h,34)}</div><div class="iinfo"><div class="inm"><b class="r${it.r}">${esc(it.n)}</b> <span class="rbadge" style="background:${['#6b5f50','#2f6b1f','#1f5296','#6d2c8f','#b35400','#9a7413'][it.r]}">${STAR[it.r]} ${RAR[it.r]}</span></div><div class="idesc">${itemTxt(it)}</div>${extra}</div><div class="iqty">niv. ${it.lvl}</div><div class="iact">${acts}</div>${cmp?`<details class="icmp"><summary>⇄ Comparer avec ce que tu portes</summary>${cmp}</details>`:''}</div>`;
+/* illustrations d'objets : fichiers it/<clé>.jpg ; une clé absente de IIMG garde l'icône */
+const IIMG=new Set([]);
+function itKey(it,h){if(it.uq)return 'u_'+it.uq;if(it.lg)return 'l_'+it.lg;const c=CL[h.cls];
+ if(it.slot==='arme')return 'w_'+c.fam[0];if(it.slot==='armure')return 'a_'+(it.w||c.fam[1]);if(it.slot==='bouclier')return it.kind==='talisman'?'talisman':'bouclier';
+ if(it.slot==='tete')return c.fam[1]==='lourd'?'tete_l':c.fam[1]==='robe'||c.fam[1]==='kimono'?'tete_m':'tete';return it.slot==='anneau2'?'anneau':it.slot}
+function itImg(it,h){const k=itKey(it,h);if(IIMG.has(k))return 'it/'+k+'.jpg';if(it.lg||it.uq){const g=itKey({...it,uq:0,lg:0},h);if(IIMG.has(g))return 'it/'+g+'.jpg'}return null}
+const itVis=(it,h,sz)=>{const p=itImg(it,h);return p?`<img class="pdimg" src="${p}" alt="" loading="lazy">`:ii(itIco(it,h),sz)};
+function invTip(h,key){const [k,v]=key.split(/:(.*)/s);let it=null,where='';
+ if(k==='eq'){it=h.eq[v];where='Équipé · '+((SLOTS.find(x=>x[0]===v)||[])[1]||'');if(!it)return `<div class="ttn">${where.replace('Équipé · ','')}</div><div class="ttd">Emplacement libre.</div>`}
+ else if(k==='inv'){it=h.inv.find(x=>String(x.id)===v);where='Dans le sac'}
+ else if(k==='pot'){const p=POTS.find(x=>x[0]===v);return p?`<div class="ttn">${p[1]}</div><div class="ttd">Rend ${p[2]} PV${h.race==='xiongmao'?' (+25 % pour toi)':''}.</div><div class="ttf">Tu en as ${h.pots[v]}. Clique pour la boire.</div>`:''}
+ else if(k==='kit'&&KIT[v]){return `<div class="ttn">${KIT[v][0]}</div><div class="ttd">${KIT[v][1]}</div><div class="ttf">Tu en as ${(h.kit&&h.kit[v])||0}. S'achète au marché.</div>`}
+ if(!it)return '';const img=itImg(it,h);
+ const cmp=k==='inv'?(()=>{if(it.slot==='bouclier'&&!CL[h.cls].sh&&it.kind==='bouclier')return '';const sls=it.slot==='anneau'?['anneau','anneau2']:[it.slot];return `<div class="ttc">${sls.map(sl=>cmpLine(h,it,sl)).join('')}</div>`})():'';
+ return `${img?`<img class="ttimg" src="${img}" alt="">`:''}<div class="ttn" style="color:${RCOL[it.r]}">${esc(it.n)}</div><div class="ttr"><span style="border-color:${RCOL[it.r]};color:${RCOL[it.r]}">${STAR[it.r]} ${RAR[it.r]}</span> niveau ${it.lvl} · ${where}</div><div class="ttd">${itemTxt(it)}</div>${it.lore?`<div class="ttl">${esc(it.lore)}</div>`:''}${it.set?`<div class="ttd">${UNIQ[it.set].bonus}</div>`:''}${cmp}<div class="ttf">${k==='inv'?'Clique pour l\'équiper.':'Clique pour le retirer.'}</div>`}
+let tipEl=null;
+function tipShow(btn){const h=S.hero;if(!h)return;const html=invTip(h,btn.dataset.v);if(!html)return;
+ if(!tipEl){tipEl=document.createElement('div');tipEl.id='pdtip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl)}
+ tipEl.innerHTML=html;tipEl.style.display='block';const r=btn.getBoundingClientRect(),w=tipEl.offsetWidth,hh=tipEl.offsetHeight;
+ let x=r.right+10;if(x+w>innerWidth-8)x=r.left-w-10;if(x<8)x=8;let y=r.top;if(y+hh>innerHeight-8)y=innerHeight-hh-8;if(y<8)y=8;tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
+function tipHide(){if(tipEl)tipEl.style.display='none'}
+if(matchMedia('(hover:hover)').matches){document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.pdw .pdc[data-v]');if(b)tipShow(b);else tipHide()});document.addEventListener('scroll',tipHide,true)}
 let invSel=null;
-const RCOL=['#8a7d6a','#4fae36','#3d86e0','#a95ad8','#e47c1c','#e8b730'];
+const RCOL=['#cfc2a8','#4fae36','#3d86e0','#a95ad8','#e47c1c','#e8b730'];
 function invPanel(h,c,dupP){
  const L=[['tete','Tête'],['armure','Torse'],['mains','Mains'],['pieds','Pieds'],['arme','Arme']],Rr=[['amulette','Amulette'],['anneau','Anneau gauche'],['anneau2','Anneau droit'],['cape','Cape'],['bouclier',c.sh?'Bouclier':'Main secondaire']];
  const emIco=k=>k==='arme'?WICO[c.fam[0]]||'sword':k==='bouclier'?(c.sh?'shield':'orb'):SICO[k]||'bag';
- const cell=(sel,it,ico,lab,extra='')=>`<button class="pdc${it?' full':''}${invSel===sel?' sel':''}" data-a="isel" data-v="${sel}" title="${esc(lab)}" style="--rc:${it?RCOL[it.r]:'#5a4630'}">${ii(ico,30)}${extra}</button>`;
+ const hov=matchMedia('(hover:hover)').matches;
+ const cell=(sel,it,ico,lab,extra='')=>`<button class="pdc${it?' full':''}${it&&itImg(it,h)?' hasimg':''}${it&&it.r>=4?' leg':''}${invSel===sel?' sel':''}" data-a="isel" data-v="${sel}" ${hov?'aria-label':'title'}="${esc(lab)}" style="--rc:${it?RCOL[it.r]:'#5a4630'}">${it?itVis(it,h,30):ii(ico,30)}${extra}</button>`;
  const sl=([k,l])=>cell('eq:'+k,h.eq[k],h.eq[k]?itIco(h.eq[k],h):emIco(k),h.eq[k]?h.eq[k].n:l+' (libre)',h.eq[k]?`<i class="pdl">${h.eq[k].lvl}</i>`:'');
  const n=Math.max(innerWidth<820?10:25,Math.ceil((h.inv.length+1)/5)*5);
  const bag=Array.from({length:n},(_,i)=>{const it=h.inv[i];return it?cell('inv:'+it.id,it,itIco(it,h),it.n,`<i class="pdl">${it.lvl}</i>`):'<div class="pdc pde"></div>'}).join('');
- const belt=POTS.map(([k,nm],i)=>`<button class="pdc full${invSel==='pot:'+k?' sel':''}${h.pots[k]?'':' dim0'}" data-a="isel" data-v="pot:${k}" title="${nm}" style="--rc:${['#c0392b','#3d86e0','#a95ad8'][i]}">${ii('flask',28)}<i class="pdq">${h.pots[k]}</i></button>`).join('')+Object.entries(KIT).map(([k,[nm]])=>`<button class="pdc full${invSel==='kit:'+k?' sel':''}${(h.kit&&h.kit[k])?'':' dim0'}" data-a="isel" data-v="kit:${k}" title="${nm}" style="--rc:#b08a4a"><span class="pdk">${{torche:'🔥',cle:'🗝️',herbes:'🌿',eau:'💧',antidote:'🧪'}[k]}</span><i class="pdq">${(h.kit&&h.kit[k])||0}</i></button>`).join('');
+ const belt=POTS.map(([k,nm],i)=>`<button class="pdc full${invSel==='pot:'+k?' sel':''}${h.pots[k]?'':' dim0'}" data-a="isel" data-v="pot:${k}" aria-label="${nm}" style="--rc:${['#c0392b','#3d86e0','#a95ad8'][i]}">${ii('flask',28)}<i class="pdq">${h.pots[k]}</i></button>`).join('')+Object.entries(KIT).map(([k,[nm]])=>`<button class="pdc full${invSel==='kit:'+k?' sel':''}${(h.kit&&h.kit[k])?'':' dim0'}" data-a="isel" data-v="kit:${k}" aria-label="${nm}" style="--rc:#b08a4a"><span class="pdk">${{torche:'🔥',cle:'🗝️',herbes:'🌿',eau:'💧',antidote:'🧪'}[k]}</span><i class="pdq">${(h.kit&&h.kit[k])||0}</i></button>`).join('');
  const mh=maxHP(h),mm=maxMP(h),xn=h.lvl<30?xpNext(h.lvl):parNeed(h);
  const bar=(cl,ic,v,m,t)=>`<div class="pdbar ${cl}"><span class="pdbi">${ic}</span><div class="pdbt"><i style="width:${clamp(v/m*100,0,100)}%"></i><span>${t}</span></div></div>`;
  // détail de la sélection
- let det='<p class="pdhint">Touche un objet pour voir ses détails.</p>';const [kd,vd]=(invSel||'').split(/:(.*)/s);
+ let det=`<p class="pdhint">${matchMedia('(hover:hover)').matches?'Survole un objet pour voir ses détails. Un clic l\'équipe, le retire ou boit la potion.':'Touche un objet pour voir ses détails.'}</p>`;const [kd,vd]=(invSel||'').split(/:(.*)/s);
  if(kd==='eq'){const it=h.eq[vd],l=[...L,...Rr].find(x=>x[0]===vd);det=it?irow(it,h,ibtn(`data-a="unequip" data-v="${vd}"`,'out','Retirer'),`<div class="small dim">${l?l[1]:''}</div>${dupP(vd)}`):`<p class="pdhint"><b>${l?l[1]:''}</b> : emplacement libre. Équipe un objet du sac.</p>`}
  else if(kd==='inv'){const i=h.inv.find(x=>String(x.id)===vd);if(i)det=irow(i,h,`${cmpBtn(h,i)}${i.slot==='anneau'?ibtn(`data-a="equip" data-v="${i.id}" data-s="anneau" title="Équiper à la main gauche"`,'ring','Gauche',1)+ibtn(`data-a="equip" data-v="${i.id}" data-s="anneau2" title="Équiper à la main droite"`,'ring','Droite',1):ibtn(`data-a="equip" data-v="${i.id}"`,'bag','Équiper',1)}`,`${i.pow&&heroFx(h).pow[i.pow]?`<div class="small" style="color:#8a5a0a">Tu as déjà ${POW[i.pow][0]} : ce pouvoir ne se cumule pas.</div>`:''}${i.lore?`<div class="small dim"><i>${esc(i.lore)}</i></div>`:''}`,cmpHtml(h,i))}
  else if(kd==='pot'){const p=POTS.find(x=>x[0]===vd);if(p){const [k,nm,ef]=p;det=`<div class="irow" style="--rc:#c0392b"><div class="iico">${ii('flask')}</div><div class="iinfo"><div class="inm"><b>${nm}</b></div><div class="idesc">Rend ${ef} PV${h.race==='xiongmao'?' (+25 % pour toi)':''}.</div></div><div class="iqty">× ${h.pots[k]}</div><div class="iact">${ibtn(`data-a="drink" data-v="${k}" ${!h.pots[k]||h.hp>=mh?'disabled':''}`,'hand',!h.pots[k]?'Aucune':h.hp>=mh?'PV au max':'Boire')}</div></div>`}}
@@ -2357,7 +2393,7 @@ const H={
  dleave:()=>{hist('Rebrousse chemin / remonte à la surface');S.run=null;save();go('donjons')},
  duel:v=>{const n=gladiators().find(x=>x.name===v);if(!n)return;const o=combatant(n),h=S.hero;
   startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre ${esc(n.name)} !`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor+=hon;h.w++;n.l++;n.honor=Math.max(0,n.honor-1);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre '+n.name))},lose:()=>{h.l++;n.w++;n.honor+=2;h.honor=Math.max(0,h.honor-1);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
- isel:v=>{invSel=invSel===v?null:v;const y=window.scrollY;render();window.scrollTo(0,y);const d=$('.pddet');if(invSel&&d&&innerWidth<820){const r=d.getBoundingClientRect();if(r.top>innerHeight-120)d.scrollIntoView({behavior:'smooth',block:'center'})}},
+ isel:v=>{tipHide();if(matchMedia('(hover:hover)').matches){const h=S.hero,[k,x]=v.split(/:(.*)/s);if(k==='inv'){const it=h.inv.find(i=>String(i.id)===x);if(it){invSel=null;return H.equip(x)}}if(k==='eq'&&h.eq[x]){invSel=null;return H.unequip(x)}if(k==='pot'&&h.pots[x]&&h.hp<maxHP(h)){return H.drink(x)}}invSel=invSel===v?null:v;const y=window.scrollY;render();window.scrollTo(0,y);const d=$('.pddet');if(invSel&&d&&innerWidth<820){const r=d.getBoundingClientRect();if(r.top>innerHeight-120)d.scrollIntoView({behavior:'smooth',block:'center'})}},
  sksel:v=>{skSel=v;const y=window.scrollY;render();window.scrollTo(0,y)},sktab:v=>{skTab=+v;const y=window.scrollY;render();window.scrollTo(0,y)},
  sklearn:v=>{const h=S.hero;if(!hasSK(h)||!skCan(h,v))return;const mh=maxHP(h),m0=maxMP(h);h.sk=h.sk||{};h.sk[v]=skR(h,v)+1;h.mp+=Math.max(0,maxMP(h)-m0);hist(`Compétence : ${SKT[h.cls].sk[v].n} rang ${h.sk[v]}`);save();const y=window.scrollY;render();window.scrollTo(0,y)},
  skreset:()=>{const h=S.hero,c=respecCost(h);if(h.gold<c||!skSpent(h)||!confirm(`Effacer toutes tes compétences pour ${c} pièces d'or ?`))return;h.gold-=c;h.sk={};h.chg={};h.mp=Math.min(h.mp,maxMP(h));hist(`Compétences effacées (${c} or)`);save();render()},

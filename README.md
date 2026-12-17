@@ -80,3 +80,7 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Classements (héros et Abîme) : seulement ton héros, en attendant de vrais joueurs en ligne.
 - Inventaire refait d'après la maquette : poupée d'équipement (silhouette), grille du sac, ceinture (potions et objets de curio), jauges PV, énergie et XP, fiche de l'objet choisi.
 - Icône d'onglet et icône d'écran d'accueil : le blason du dragon (favicon.png, apple-touch-icon.png).
+
+## 2026-12-17 (suite) — Bulles au survol, illustrations d'objets
+- Inventaire : les infos d'un objet s'affichent au survol (souris), avec la comparaison pour les objets du sac. Un clic équipe, retire ou boit directement. Sur écran tactile, toucher ouvre la fiche comme avant.
+- Illustrations d'objets prêtes à brancher : `it/<clé>.jpg`, liste dans `IIMG`. Clés et prompts Lumo dans PROMPTS_OBJETS.md. Sans image, l'icône reste.
