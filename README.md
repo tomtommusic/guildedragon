@@ -84,3 +84,8 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 ## 2026-12-17 (suite) — Bulles au survol, illustrations d'objets
 - Inventaire : les infos d'un objet s'affichent au survol (souris), avec la comparaison pour les objets du sac. Un clic équipe, retire ou boit directement. Sur écran tactile, toucher ouvre la fiche comme avant.
 - Illustrations d'objets prêtes à brancher : `it/<clé>.jpg`, liste dans `IIMG`. Clés et prompts Lumo dans PROMPTS_OBJETS.md. Sans image, l'icône reste.
+
+## 2026-12-17 (suite) — Objets uniques à tous les niveaux
+- 24 nouveaux uniques (UNQI) : 3 par tranche de 5 niveaux (1-5 … 26-30) + 1 arme unique par famille d'armes, trouvable à tout niveau.
+- Très rares : 2 ‰ par butin, plus selon la qualité du butin (UNQ_PM : boss ≈ 4 ‰, coffres de brèche jusqu'à ≈ 14 ‰). Jamais un unique que tu possèdes déjà.
+- Collection affichée dans l'inventaire (✦ x / 30 uniques, en comptant les 6 uniques de l'Abîme).

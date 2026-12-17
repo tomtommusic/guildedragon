@@ -397,7 +397,7 @@ body.vbr #main.vbreche{background:linear-gradient(180deg,#140b2299,#0d081866 30%
 .pdl,.pdq{position:absolute;right:3px;bottom:1px;font-style:normal;font-size:11px;font-weight:700;color:#e8dcc4;text-shadow:0 0 3px #000,0 0 3px #000}
 .pdk{font-size:26px;line-height:1}
 .pdbag{border:2px solid #5a3f1f;border-radius:12px;box-shadow:inset 0 0 0 1px #000,inset 0 0 30px #000;background:#120e0b;padding:10px}
-.pdbh{font-family:'Cinzel',Georgia,serif;color:#f0d9a8;margin:0 0 8px;font-size:16px}.pdbh span{font-family:Georgia,serif;font-size:13px;color:#9c8664;margin-left:6px}
+.pdbh{font-family:'Cinzel',Georgia,serif;color:#f0d9a8;margin:0 0 8px;font-size:16px}.pdbh .pduq{float:right;color:#e8b730;font-size:12px}.pdbh span{font-family:Georgia,serif;font-size:13px;color:#9c8664;margin-left:6px}
 .pdgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:440px;overflow:auto;padding:2px}
 .pdgrid .pdc{width:auto;height:auto;aspect-ratio:1}
 .pdfoot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-top:12px}
@@ -759,6 +759,42 @@ const UNIQ={
   {slot:'anneau',n:"Écaille d'Aurvandel",af:{main:2,atk:1,crit:1},pow:'premier',lore:"Une écaille bleue, tiède, qui bat doucement comme un cœur."},
   {slot:'armure',n:"Mue d'Aurvandel",af:{con:2,pv:3,regen:1},pow:'tempete',lore:"La lumière du dragon s'y est figée. Elle pèse moins qu'une plume."}]}};
 const UNQ_BOSS=['matriarche','chevalier','echo'];
+/* objets uniques des chasses et des brèches : 3 par tranche de 5 niveaux + 1 arme par famille (tous niveaux) */
+const UNQI=[
+ {id:'braco',lv:[1,5],slot:'tete',n:'Capuchon du Braconnier',af:{dex:1,init:2},pow:'premier',lore:"Il sent la fumée de bois et le lièvre volé. Son ancien propriétaire n'a jamais été pris."},
+ {id:'taupe',lv:[1,5],slot:'anneau',n:'Anneau de la Taupe',af:{gold:2,con:1},pow:'econome',lore:"Trouvé au fond d'un terrier de kobold. Il a un faible pour l'or enfoui."},
+ {id:'messager',lv:[1,5],slot:'pieds',n:'Bottes du Messager',af:{init:2,dex:1,pv:1},pow:'riposte',lore:"Le messager a livré sa dernière lettre. Les bottes, elles, n'ont jamais voulu s'arrêter."},
+ {id:'pendu',lv:[6,10],slot:'cape',n:'Cape du Pendu',af:{save:2,dex:1,regen:1},pow:'phenix',lore:"La corde a cassé. Le pendu est reparti à pied, sans un mot, en laissant sa cape au gibet."},
+ {id:'loupgris',lv:[6,10],slot:'amulette',n:'Dent du Loup gris',af:{atk:2,ls:1,for:1},pow:'fureur',lore:"Le croc d'un loup qui avait tué douze chasseurs. Il mord encore, parfois, quand on le serre trop fort."},
+ {id:'fossoyeur',lv:[6,10],slot:'mains',n:'Gants du Fossoyeur',af:{dmg:2,con:1},pow:'soif',lore:"Ils ont creusé mille tombes. Ils savent exactement où frapper pour en remplir une de plus."},
+ {id:'serments',lv:[11,15],slot:'armure',n:'Cotte des Sept Serments',af:{pv:2,ca:1,dr:1},pow:'egide',lore:"Sept chevaliers y ont gravé leur serment. Six les ont tenus."},
+ {id:'archiviste',lv:[11,15],slot:'anneau',n:"Sceau de l'Archiviste",af:{main:2,mp:2},pow:'econome',lore:"Il a scellé les grimoires interdits de Brumefosse. Il se souvient de chaque page."},
+ {id:'givre',lv:[11,15],slot:'tete',n:'Couronne de Givre',af:{save:2,mp:1,pv:1},pow:'phenix',lore:"Une reine l'a portée pendant cent hivers. Le froid ne l'a jamais quittée, ni la reine."},
+ {id:'cendre',lv:[16,20],slot:'pieds',n:'Pas de Cendre',af:{init:2,dr:1,gold:1},pow:'tempete',lore:"Elles laissent des empreintes fumantes, même sur la pierre mouillée."},
+ {id:'gorgone',lv:[16,20],slot:'amulette',n:'Œil de la Gorgone',af:{crit:1,atk:2,save:1},pow:'premier',lore:"Ne le regarde pas trop longtemps. Il te regarde, lui."},
+ {id:'corbeau',lv:[16,20],slot:'cape',n:'Manteau du Corbeau',af:{ca:1,init:2,pot:1},pow:'riposte',lore:"Cousu de plumes noires qui frémissent avant chaque coup."},
+ {id:'ettin',lv:[21,25],slot:'mains',n:"Poignes de l'Ettin",af:{dmg:2,atk:1,for:1},pow:'fureur',lore:"Les deux têtes de l'ettin se disputaient tout. Sauf qui frapperait le premier."},
+ {id:'geant',lv:[21,25],slot:'armure',n:'Plastron du Géant de givre',af:{pv:3,dr:1,con:1},pow:'phenix',lore:"Taillé dans une seule plaque de glace éternelle. Il ne fond pas, même près du feu."},
+ {id:'rakshasa',lv:[21,25],slot:'anneau',n:'Anneau du Rakshasa',af:{main:2,crit:1,ca:1},pow:'tempete',lore:"Un démon l'a perdu au jeu. Il le cherche encore, sous d'autres visages."},
+ {id:'ysmael',lv:[26,30],slot:'tete',n:"Couronne d'Ysmaël",af:{main:2,mp:2,save:1},pow:'soif',lore:"Le roi-liche est tombé. Sa couronne, elle, cherche une nouvelle tête."},
+ {id:'brasier',lv:[26,30],slot:'amulette',n:'Cœur de Brasier',af:{con:2,regen:2,pv:2},pow:'phenix',lore:"Il bat encore. Plus fort quand tu saignes."},
+ {id:'abime',lv:[26,30],slot:'pieds',n:"Bottes de l'Abîme",af:{init:2,dr:2,dex:1},pow:'riposte',lore:"Elles ont marché au fond du gouffre et en sont remontées. Leur porteur, non."},
+ {id:'w_lame',w:'lame',slot:'arme',n:'Brise-Serment',af:{main:2,atk:1,crit:1},pow:'fureur',lore:"L'épée d'un traître. Elle a appris à frapper dans le dos, puis de face."},
+ {id:'w_dague',w:'dague',slot:'arme',n:'Dernier Murmure',af:{main:2,crit:1,ls:1},pow:'premier',lore:"On n'entend jamais le premier coup. Seulement le dernier soupir."},
+ {id:'w_baton',w:'baton',slot:'arme',n:'Bâton des Mille Lunes',af:{main:2,atk:1,ls:1},pow:'econome',lore:"Chaque nuit, une nouvelle lune s'allume dans le cristal. Il en compte déjà neuf cent quatre-vingt-dix."},
+ {id:'w_arc',w:'arc',slot:'arme',n:"Arc du Chasseur d'Étoiles",af:{main:2,atk:2},pow:'tempete',lore:"Sa corde est tressée de lumière d'étoile filante. Ses flèches ne manquent que par politesse."},
+ {id:'w_masse',w:'masse',slot:'arme',n:"Marteau de l'Aube",af:{main:2,dmg:1,regen:1},pow:'soif',lore:"Forgé le jour où le soleil s'est levé deux fois."},
+ {id:'w_poings',w:'poings',slot:'arme',n:'Poings du Tonnerre',af:{main:2,dmg:2},pow:'riposte',lore:"Bandes de soie tressées par un moine qui avait frappé la foudre. Elle a reculé."}];
+const UNQ_TOT=UNQI.length+6;
+function mkUnq(u,lvl,cls){const c=CL[cls],it={id:uid++,slot:u.slot,r:5,lvl,uq:u.id,pow:u.pow,lore:u.lore};itemBase(it,c);
+ const T=itT(lvl),af={};for(const[a,m]of Object.entries(u.af)){const key=a==='main'?c.main:a,[lo,hi]=AFX[key][2](T);af[key]=key==='crit'?1:Math.max(af[key]||0,Math.max(1,Math.round(hi*m/2)+(m>1?1:0)))}it.af=af;it.n=u.n;it.v=Math.round((10+lvl*8)*30);return it}
+/* ‰ de chances qu'un butin soit unique : 2 de base, plus selon la qualité du butin (boss, coffres, brèches) */
+const UNQ_PM=b=>2+Math.floor(b/5);
+function uqRoll(boost,L){const h=S.hero;if(R(1000)>=UNQ_PM(boost||0))return null;
+ const own=new Set([...h.inv,...Object.values(h.eq)].filter(Boolean).map(i=>i.uq)),fam=CL[h.cls].fam[0];
+ const pool=UNQI.filter(u=>!own.has(u.id)&&(u.w?u.w===fam:L>=u.lv[0]&&L<=u.lv[1]));if(!pool.length)return null;
+ const it=mkUnq(pick(pool),L,h.cls);h.uqf=h.uqf||[];if(!h.uqf.includes(it.uq))h.uqf.push(it.uq);hist(`OBJET UNIQUE : ${it.n}`);news(`${h.name} a trouvé un objet unique : ${it.n} !`);return it}
+
 let uid=Date.now();
 const itT=lvl=>1+Math.floor(lvl/8);
 function baseName(slot,t,c){if(slot==='arme')return FAM[c.fam[0]][t];if(slot==='armure')return FAM[c.fam[1]][t];if(slot==='bouclier')return c.sh?SHN[t]:BASEN.talisman[t];if(slot==='anneau')return RGN[t];
@@ -776,7 +812,7 @@ function makeItem(slot,lvl,r,cls){
  const c=CL[cls];slot=slotOf(slot);r=Math.min(4,r);const it={id:uid++,slot,r,lvl};itemBase(it,c);
  const T=itT(lvl);it.af=rollAfx(slot,T,[0,1,2,3,3][r],r>=4,cls);if(r>=4)it.pow=pick(Object.keys(POW));
  it.n=baseName(slot,it.t,c)+pick(SUF[r]);it.v=Math.round((10+lvl*8)*(1+r*r*1.5));return it}
-function makeUnique(boss,k,lvl,cls){const u=UNIQ[boss].items[k],c=CL[cls],it={id:uid++,slot:u.slot,r:5,lvl,set:boss,uq:boss+k,pow:u.pow,lore:u.lore};itemBase(it,c);
+function makeUnique(boss,k,lvl,cls){{const h=S&&S.hero;if(h){h.uqf=h.uqf||[];if(!h.uqf.includes(boss+k))h.uqf.push(boss+k)}}const u=UNIQ[boss].items[k],c=CL[cls],it={id:uid++,slot:u.slot,r:5,lvl,set:boss,uq:boss+k,pow:u.pow,lore:u.lore};itemBase(it,c);
  const T=itT(lvl),af={};for(const[a,m]of Object.entries(u.af)){const key=a==='main'?c.main:a,[lo,hi]=AFX[key][2](T);af[key]=key==='crit'?1:Math.max(1,Math.round(hi*m/2)+(m>1?1:0))}it.af=af;it.n=u.n;it.v=Math.round((10+lvl*8)*40);return it}
 const itemTxt=i=>{const p=[];if(i.slot==='arme')p.push(`${i.dmg[0]}d${i.dmg[1]}`);if(i.b)p.push('CA '+sg(i.b));if(i.slot==='armure')p.push(i.w==='lourd'?'lourde : DEX max +1':'légère');
  for(const[k,v]of Object.entries(i.af||{}))p.push(AFXT(k,v));if(i.pow)p.push('<b>'+POW[i.pow][0]+'</b> : '+POW[i.pow][1]);if(i.set)p.push('<i>'+UNIQ[i.set].set+'</i>');return p.join(' · ')};
@@ -1402,10 +1438,10 @@ function reward({xp=0,gold=0,item=null,pot=null},label){{const h0=S.hero;if(h0&&
  return out;
 }
 const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x>=965?3:x>=860?2:x>=560?1:0;if(l<10)r=Math.min(r,3);if(l<5)r=Math.min(r,2);return r};
-const lootItem=(boost,L)=>{const h=S.hero;return makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
+const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 15h10';
+const GAME_VERSION='2026-12-17 15h40';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1965,7 +2001,7 @@ function invTip(h,key){const [k,v]=key.split(/:(.*)/s);let it=null,where='';
  else if(k==='kit'&&KIT[v]){return `<div class="ttn">${KIT[v][0]}</div><div class="ttd">${KIT[v][1]}</div><div class="ttf">Tu en as ${(h.kit&&h.kit[v])||0}. S'achète au marché.</div>`}
  if(!it)return '';const img=itImg(it,h);
  const cmp=k==='inv'?(()=>{if(it.slot==='bouclier'&&!CL[h.cls].sh&&it.kind==='bouclier')return '';const sls=it.slot==='anneau'?['anneau','anneau2']:[it.slot];return `<div class="ttc">${sls.map(sl=>cmpLine(h,it,sl)).join('')}</div>`})():'';
- return `${img?`<img class="ttimg" src="${img}" alt="">`:''}<div class="ttn" style="color:${RCOL[it.r]}">${esc(it.n)}</div><div class="ttr"><span style="border-color:${RCOL[it.r]};color:${RCOL[it.r]}">${STAR[it.r]} ${RAR[it.r]}</span> niveau ${it.lvl} · ${where}</div><div class="ttd">${itemTxt(it)}</div>${it.lore?`<div class="ttl">${esc(it.lore)}</div>`:''}${it.set?`<div class="ttd">${UNIQ[it.set].bonus}</div>`:''}${cmp}<div class="ttf">${k==='inv'?'Clique pour l\'équiper.':'Clique pour le retirer.'}</div>`}
+ return `${img?`<img class="ttimg" src="${img}" alt="">`:''}<div class="ttn" style="color:${RCOL[it.r]}">${esc(it.n)}</div><div class="ttr"><span style="border-color:${RCOL[it.r]};color:${RCOL[it.r]}">${STAR[it.r]} ${RAR[it.r]}</span> niveau ${it.lvl} · ${where}</div><div class="ttd">${itemTxt(it)}</div>${it.lore?`<div class="ttl">${esc(it.lore)}</div>`:''}${it.uq&&UNQI.find(u=>u.id===it.uq)?`<div class="ttf">${(u=>u.w?'Arme unique de ta famille d\'armes, trouvable à tout niveau.':`Unique des niveaux ${u.lv[0]} à ${u.lv[1]}.`)(UNQI.find(u=>u.id===it.uq))}</div>`:''}${it.set?`<div class="ttd">${UNIQ[it.set].bonus}</div>`:''}${cmp}<div class="ttf">${k==='inv'?'Clique pour l\'équiper.':'Clique pour le retirer.'}</div>`}
 let tipEl=null;
 function tipShow(btn){const h=S.hero;if(!h)return;const html=invTip(h,btn.dataset.v);if(!html)return;
  if(!tipEl){tipEl=document.createElement('div');tipEl.id='pdtip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl)}
@@ -1994,7 +2030,7 @@ function invPanel(h,c,dupP){
  else if(kd==='kit'&&KIT[vd]){const [nm,d]=KIT[vd];det=`<div class="irow" style="--rc:#b08a4a"><div class="iico" style="font-size:26px">${{torche:'🔥',cle:'🗝️',herbes:'🌿',eau:'💧',antidote:'🧪'}[vd]}</div><div class="iinfo"><div class="inm"><b>${nm}</b></div><div class="idesc">${d} S'achète au marché.</div></div><div class="iqty">× ${(h.kit&&h.kit[vd])||0}</div></div>`}
  return `<div class="pdw"><div class="pdtop"><div class="pdban"></div><div class="pdtitle">${esc(h.name)} <span>${raceN(h)} ${clsN(h).toLowerCase()} · niveau ${h.lvl}</span></div></div>
  <div class="pdbody"><div class="pddoll"><div class="pdcol">${L.map(sl).join('')}</div><div class="pdhero"></div><div class="pdcol">${Rr.map(sl).join('')}</div></div>
- <div class="pdbag"><div class="pdbh">Sac <span>${h.inv.length} objet${h.inv.length>1?'s':''}</span></div><div class="pdgrid">${bag}</div></div></div>
+ <div class="pdbag"><div class="pdbh">Sac <span>${h.inv.length} objet${h.inv.length>1?'s':''}</span><span class="pduq" title="Objets uniques déjà trouvés">✦ ${(h.uqf||[]).length} / ${UNQ_TOT} uniques</span></div><div class="pdgrid">${bag}</div></div></div>
  <div class="pdfoot"><div class="pdbelt" id="potions">${belt}</div><div class="pdbars">${bar('hp','❤',h.hp,mh,`${h.hp} / ${mh} PV`)}${bar('mp','◆',h.mp,mm,`${h.mp} / ${mm} énergie`)}${bar('xp','✦',h.xp,xn,h.lvl<30?`${h.xp} / ${xn} XP`:`Parangon ${h.par||0} · ${h.xp} / ${xn}`)}</div></div>
  <div class="pddet">${det}<p id="pmsg" class="small" style="color:#7fd06a;font-weight:700;margin:4px 0 0"></p></div>
  ${Object.entries(UNIQ).filter(([k])=>Object.values(h.eq).some(i=>i&&i.set===k)).map(([k,u])=>`<p class="small pdset"><span class="r5"><b>${u.set}</b></span> (${Object.values(h.eq).filter(i=>i&&i.set===k).length}/2) — ${u.bonus}</p>`).join('')}</div>`;
