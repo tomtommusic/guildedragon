@@ -451,6 +451,19 @@ body.gate .wrap{display:block;max-width:560px;margin:0 auto}
 .fnew summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;padding:4px 0}.fnew summary::-webkit-details-marker{display:none}
 .fnew[open] summary{margin-bottom:8px}.fpub{margin-top:8px}
 @media(max-width:600px){.ftabs{width:100%}.ftabs button{flex:1}.fpub{width:100%}}
+
+.post .ppor{width:100%;max-width:140px;aspect-ratio:3/4;object-fit:cover;object-position:50% 12%;border-radius:4px;border:2px solid #8f6d36;display:block;margin:0 0 8px}
+.post .pa{display:block}
+.plume{font-weight:700;color:#5a3d10}
+.edbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}.edbar button{min-width:44px;min-height:40px;padding:4px 10px;margin:0;font-size:17px}
+.edsep{flex:1}
+.edtip{font-size:13px;color:var(--dim);margin:6px 0 0}
+.ltbox{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid #8f6d36;border-radius:6px;background:#fffaf0;font-size:15px}
+.ltbox.ltok{border-left-color:#3f7a2a}
+.ltm{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.ltc{font-size:15px}.ltc mark{background:#ffe08a;color:#000;text-decoration:underline wavy #a02a1e;text-underline-offset:3px;font-weight:700;padding:0 2px}
+.ltr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ltr button{margin:0;min-height:36px;padding:4px 10px}
+.cxlink{background:none;border:0;padding:0;margin:0;min-height:0;color:inherit;text-decoration:underline;font:inherit;text-align:left;cursor:pointer}
+@media(max-width:560px){.post .pa{display:flex}.post .ppor{width:64px;max-width:64px;margin:0}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1466,7 +1479,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 04h30';
+const GAME_VERSION='2026-12-18 05h10';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1602,10 +1615,10 @@ const DJ=[
 
 /* --- forum --- */
 const REPL=["*{n} lève sa chope en direction de {h}.* Bien parlé ! Que les dieux guident ta lame.","*Depuis un coin sombre, {n} esquisse un sourire.* Beaucoup de mots pour un {c} de niveau {l}…","{h}, la Crypte d'Ysmaël cache bien plus que des os. Si tu cherches un compagnon, fais-moi signe.","*{n} pose une pièce sur la table.* Une tournée pour {h} !","HRP : haha bien joué ^^","*{n} hausse les épaules et retourne à son ragoût.*","*{n} plisse les yeux.* Je t'ai vu à l'arène, {h}. Pas mal. Mais pas assez pour moi.","Méfie-toi des routes du sud ces temps-ci, {h}. Les kobolds deviennent audacieux.","*{n} griffonne quelque chose sur un parchemin.* Intéressant. Très intéressant.","HRP : je dois aller souper, je reviens après ! ^^","*{n} éclate de rire.* Celle-là, je la raconterai à la prochaine veillée !","Par ma barbe… ou celle de mon cousin. {h}, tu as du cran."];
-const fmt=t=>esc(t).replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\n/g,'<br>');
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<u>$1</u>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\n/g,'<br>');
 const when=ts=>{const x=new Date(ts);return x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+' '+x.toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})};
 function author(w){if(w==='@h')return S.hero||{name:'Héros disparu',race:'humain',cls:'guerrier',lvl:1,av:{g:4,c:5}};return npc(w)||{name:w,race:'humain',cls:'guerrier',lvl:1,av:{g:0,c:5}}}
-function postHtml(p){const a=author(p.who);return `<div class="post"><div class="pa">${avSvg(a.av,40)}<div><b>${esc(a.name)}</b><br>${RACES[a.race].n} ${CL[a.cls].n.toLowerCase()}<br>niveau ${a.lvl}${a.guild?'<br><span class="dim">'+GU[a.guild].n+'</span>':''}</div></div><div class="pb"><div class="ts">${when(p.ts)}</div>${fmt(p.t)}</div></div>`}
+function postHtml(p){const a=author(p.who),por=p.who==='@h'&&S.hero?heroPor(S.hero):null;return `<div class="post"><div class="pa">${por?`<img class="ppor" src="${esc(por)}" alt="">`:avSvg(a.av,40)}<div><b>${esc(a.name)}</b><br>${RACES[a.race].n} ${CL[a.cls].n.toLowerCase()}<br>niveau ${a.lvl}${a.guild?'<br><span class="dim">'+GU[a.guild].n+'</span>':''}</div></div><div class="pb"><div class="ts">${when(p.ts)}${p.ok?' · <span class="plume" title="Relu par le correcteur, aucune faute trouvée">✒ Plume soignée</span>':''}</div>${fmt(p.t)}</div></div>`}
 function npcReply(th){
  const h=S.hero,pool=S.npcs.filter(n=>th.board==='taverne'||n.guild===th.board);
  const n=pick(pool.length?pool:S.npcs);
@@ -1624,6 +1637,9 @@ const rk=l=>`<span class="rk" title="Rang ${RK[rIdx(l)]}">${RK[rIdx(l)]}</span>`
 const today=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 function dly(){const h=S.hero;if(!h.daily||h.daily.date!==today())h.daily={date:today(),k:0,d:0,g:0,ok:false};return h.daily}
 const DGOAL={k:[8,'Vaincre des monstres'],d:[1,"Remporter un duel d'arène"],g:[1,'Fermer une brèche']};
+/* environ 2 jours sur 7 : le duel est remplacé par un message roleplay au forum (30 mots, sans faute) */
+const dayN=()=>{const t=today();let x=0;for(const c of t)x=(x*31+c.charCodeAt(0))>>>0;return x};
+const dgoal=()=>dayN()%7<2?{k:DGOAL.k,f:[1,'Écrire un message roleplay au forum (30 mots, sans faute)'],g:DGOAL.g}:DGOAL;
 const PLACES=['du Vieux Moulin','du cimetière de Haute-Lande','de la mine abandonnée','du Pont des Soupirs','du Bois-Sombre','du marché aux grains','des ruines de Valrose','du lac gelé',"de la carrière de l'Est",'de la tour effondrée','des égouts de Brumefosse','du monastère muet'];
 const BAL={monHp:.14,monAtk:2,monDb:1.5,monCa:4,bossHp:1.65,bossHpRk:.08,bossAtk:0,bossDb:1,spDiv:5,roomsBase:3,roomsDiv:3,campHeal:.35,abPer:2,abBoss:1.4,abMajor:2,abXp:.5,abGold:1.5,abRec:5,abFight:92,abUniq:35,abSpread:2,mix:30,elite:6,abShop:4,uniq:15,curio:20,sealedHp:2.9,sealedChance:3,roomMp:2,roomHp:.08};
 function genGates(){setTimeout(()=>hist(`Nouvelles brèches : ${S.gates.list.map(g=>`${g.rank}${g.sealed?' (scellée)':''}`).join(', ')}`),0);
@@ -1872,7 +1888,7 @@ V.accueil=()=>{
  <p style="margin:10px 0 2px;font-weight:700">★ Bonus actifs</p><div class="small">${bon.map(b=>esc(b)).join('<br>')}</div></div>
  <div class="fb"><button class="big" data-a="quick">${'<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#fff4dc" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="'+IC.aventure+'"/></svg>'}Combattre</button><span>Affronte un ennemi à ta mesure et gagne de l'XP !</span></div>
  </div></section>
- ${(()=>{const q=dly(),all=Object.keys(DGOAL).every(k=>q[k]>=DGOAL[k][0]);return `<section class="codex" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div class="cx">[ CODEX ] Quête quotidienne</div><span class="small">Renouvelée chaque jour à minuit</span></div>${Object.entries(DGOAL).map(([k,[n,l]])=>`<div class="lbl" style="color:#cfe6ff;margin-top:6px"><span>${l}</span><span>${Math.min(q[k],n)} / ${n}</span></div><div class="bar"><i style="width:${Math.min(100,q[k]/n*100)}%;background:#6cb8ff"></i></div>`).join('')}<div class="row" style="margin-top:8px">${q.ok?'<b>Accomplie. Reviens demain.</b>':`<button data-a="claim" ${all?'':'disabled'}>Recevoir la récompense</button><span class="small">Une potion de soins, un objet, de l'expérience et de l'or</span>`}</div></section>`})()}
+ ${(()=>{const q=dly(),all=Object.keys(dgoal()).every(k=>(q[k]||0)>=dgoal()[k][0]);return `<section class="codex" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div class="cx">[ CODEX ] Quête quotidienne</div><span class="small">Renouvelée chaque jour à minuit</span></div>${Object.entries(dgoal()).map(([k,[n,l]])=>`<div class="lbl" style="color:#cfe6ff;margin-top:6px"><span>${k==='f'?`<button class="cxlink" data-a="nav" data-v="taverne">${l}</button>`:l}</span><span>${Math.min(q[k]||0,n)} / ${n}</span></div><div class="bar"><i style="width:${Math.min(100,(q[k]||0)/n*100)}%;background:#6cb8ff"></i></div>`).join('')}<div class="row" style="margin-top:8px">${q.ok?'<b>Accomplie. Reviens demain.</b>':`<button data-a="claim" ${all?'':'disabled'}>Recevoir la récompense</button><span class="small">Une potion de soins, un objet, de l'expérience et de l'or</span>`}</div></section>`})()}
  <div class="tri">
  <section class="pan"><h3>${I('M3 8l4 4 5-7 5 7 4-4-2 11H5z','#e2a92b')}Ma progression</h3>${pg('Niveau',h.lvl,30,'linear-gradient(#5b9cf0,#2557a8)',h.lvl+' / 30')}${pg('Or',Math.min(h.gold,h.lvl*150),h.lvl*150,'linear-gradient(#f3c75c,#c98a1f)',h.gold)}${pg('Équipement',eqn,eqm,'linear-gradient(#9b6fd6,#5a3497)',eqn+' / '+eqm)}${pg('Quêtes',Object.keys(h.quests).length,Q.length,'linear-gradient(#6fb35a,#2f7a25)',Object.keys(h.quests).length+' / '+Q.length)}${pg('Brèches légendaires',Object.keys(h.clears).length,DJ.length,'linear-gradient(#d46a5a,#962b1e)',Object.keys(h.clears).length+' / '+DJ.length)}</section>
  <section class="pan"><h3>${I('M8 4h8v5a4 4 0 01-8 0zM8 6H4a4 4 0 004 4M16 6h4a4 4 0 01-4 4M12 13v4M8 21h8M10 17h4','#c38a24')}Quêtes en cours</h3>${nq?`<div style="display:flex;gap:12px"><img src="mon/gobelin.jpg" alt="" style="width:96px;height:106px;object-fit:cover;object-position:38% 35%;border:1px solid #8f6d36;border-radius:4px;flex:none"><div><b style="font-size:19px">${nq.n}</b><div class="small">${h.lvl>=nq.lvl?'Une nouvelle aventure t\'attend.':'Disponible au niveau '+nq.lvl+'.'}</div><div class="small dim" style="margin-top:4px">Niveau conseillé ${nq.lvl}</div></div></div>`:'<p>Toutes les quêtes sont accomplies. Les donjons t\'attendent.</p>'}<button style="width:100%;margin-top:12px" data-a="nav" data-v="aventure">Voir les quêtes</button></section>
@@ -2046,6 +2062,37 @@ function tipShow(btn){const h=S.hero;if(!h)return;const html=invTip(h,btn.datase
  let x=r.right+10;if(x+w>innerWidth-8)x=r.left-w-10;if(x<8)x=8;let y=r.top;if(y+hh>innerHeight-8)y=innerHeight-hh-8;if(y<8)y=8;tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
 function tipHide(){if(tipEl)tipEl.style.display='none'}
 if(matchMedia('(hover:hover)').matches){document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.pdw .pdc[data-v]');if(b)tipShow(b);else tipHide()});document.addEventListener('scroll',tipHide,true)}
+/* --- éditeur du forum : mise en forme et correcteur (LanguageTool, gratuit, sans clé) --- */
+let LT=null,ltBusy=false,ltPend=null;
+const edBar=()=>`<div class="edbar" role="toolbar" aria-label="Mise en forme"><button type="button" data-a="edfmt" data-v="**" title="Gras"><b>G</b></button><button type="button" data-a="edfmt" data-v="*" title="Italique (action)"><i>I</i></button><button type="button" data-a="edfmt" data-v="__" title="Souligné"><u>S</u></button><span class="edsep"></span><button type="button" data-a="ltcheck" ${ltBusy?'disabled':''}>✒ Vérifier mon texte</button></div>`;
+const edArea=(ph,rows)=>`${edBar()}<textarea id="msg" rows="${rows||5}" spellcheck="true" lang="fr" placeholder="${esc(ph)}">${esc(draft)}</textarea><div id="ltp">${ltPanel()}</div><p class="edtip">À la taverne, on soigne sa plume. Le correcteur relit ton message avant de l'afficher. Un message sans faute porte la marque « ✒ Plume soignée ».</p>`;
+function ltNames(){const n=new Set(['Brumefosse','Aurvandel','Sombrécaille','Ysmaël','Haute-Lande','Codex','Éveillé','Éveillés','Borin','Oswin','Rikkit','Grishnak','Anselme','Nyssa','Ysolde','Mordecai','Grimbald','HRP','Abîme','Guilde']);
+ if(S.hero)S.hero.name.split(/[\s-]+/).forEach(w=>n.add(w));Object.keys(MON).forEach(m=>m.split(/[\s']+/).forEach(w=>n.add(w)));return n}
+function ltPanel(){if(ltBusy)return '<div class="ltbox">Le correcteur relit ton texte…</div>';if(!LT)return '';
+ if(LT.err)return `<div class="ltbox">Le correcteur n'est pas joignable pour l'instant (${esc(LT.err)}). Relis-toi bien !${ltPend?` <button data-a="pubforce">Publier</button>`:''}</div>`;
+ if(!LT.m.length)return `<div class="ltbox ltok">✒ Aucune faute trouvée. Belle plume !</div>`;
+ return `<div class="ltbox"><b>${LT.m.length} faute${LT.m.length>1?'s':''} possible${LT.m.length>1?'s':''}.</b> Touche une suggestion pour corriger.${LT.m.map((m,i)=>{const t=LT.t,a=Math.max(0,m.offset-25),b=Math.min(t.length,m.offset+m.length+25);
+  return `<div class="ltm"><div class="ltc">${a?'…':''}${esc(t.slice(a,m.offset))}<mark>${esc(t.substr(m.offset,m.length))||'␣'}</mark>${esc(t.slice(m.offset+m.length,b))}${b<t.length?'…':''}</div><div class="small">${esc(m.message)}</div>${m.replacements.length?`<div class="ltr">${m.replacements.slice(0,4).map((r,j)=>`<button data-a="ltfix" data-v="${i}:${j}">${esc(r.value)||'(supprimer)'}</button>`).join('')}</div>`:''}</div>`}).join('')}
+  ${ltPend?`<div class="row" style="margin-top:8px"><button data-a="ltpost">Je corrige</button><button data-a="pubforce">Publier quand même</button></div><p class="small" style="margin:6px 0 0">Publié avec des fautes, le message ne porte pas la plume et ne compte pas pour la quête du Codex.</p>`:''}</div>`}
+function ltRedraw(){const p=$('#ltp');if(p)p.innerHTML=ltPanel();document.querySelectorAll('[data-a="ltcheck"]').forEach(b=>b.disabled=ltBusy)}
+async function ltRun(){const t=draft;if(!t.trim())return null;ltBusy=true;ltRedraw();
+ try{const masked=t.replace(/\*\*|__|\*/g,m=>' '.repeat(m.length));const body=new URLSearchParams({text:masked,language:'fr',disabledRules:'WHITESPACE_RULE,FRENCH_WHITESPACE,COMMA_PARENTHESIS_WHITESPACE'});
+  const r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!r.ok)throw new Error('erreur '+r.status);
+  const j=await r.json(),names=ltNames();const m=(j.matches||[]).filter(x=>{const w=t.substr(x.offset,x.length);return !(/^[A-ZÀ-Ý]/.test(w)&&names.has(w))});
+  LT={t,m}}catch(e){LT={t,m:[],err:/fetch|network|Failed/i.test(String(e))?'pas de connexion':String(e.message||e)}}
+ ltBusy=false;ltRedraw();return LT}
+function ltApply(i,j){if(!LT||LT.t!==draft)return;const m=LT.m[i],r=m&&m.replacements[j];if(!r)return;const d=r.value.length-m.length;
+ draft=draft.slice(0,m.offset)+r.value+draft.slice(m.offset+m.length);LT.t=draft;LT.m.splice(i,1);LT.m.forEach(x=>{if(x.offset>m.offset)x.offset+=d});const ta=$('#msg');if(ta)ta.value=draft;ltRedraw()}
+const wordsOf=t=>(t.replace(/\*\*|__|\*/g,' ').match(/[A-Za-zÀ-ÿ'’-]+/g)||[]).length;
+/* publication : le correcteur passe d'abord ; sans faute = plume, et compte pour la quête du Codex */
+async function pubGate(kind,force){if(!draft.trim())return;if(kind==='new'&&!dtitle.trim())return;
+ let ok=false;if(!force){const r=(LT&&LT.t===draft&&!LT.err)?LT:await ltRun();if(r&&!r.err&&r.m.length){ltPend=kind;ltRedraw();return}ok=!!(r&&!r.err)}
+ ltPend=null;const post={who:'@h',t:draft.trim(),ts:Date.now()};if(ok)post.ok=1;const h=S.hero;
+ if(ok){h.plume=(h.plume||0)+1;h.titles=h.titles||[];for(const [n,tt] of [[5,'Plume soignée'],[25,'Fine plume'],[100,'Barde du Dragon Ivre']])if(h.plume>=n&&!h.titles.includes(tt)){h.titles.push(tt);news(`${h.name} reçoit le titre « ${tt} » pour la qualité de sa plume.`)}}
+ const q=dly();if((ok||(LT&&LT.err))&&wordsOf(post.t)>=30&&dgoal().f)q.f=(q.f||0)+1;
+ if(kind==='new'){const th={id:S.tid++,board:S.board||'taverne',title:dtitle.trim(),posts:[post]};S.forum.push(th);S.cur=th.id;dtitle='';view='thread'}
+ else{const th=S.forum.find(x=>x.id===S.cur);th.posts.push(post)}
+ draft='';LT=null;save();render()}
 let invSel=null;
 const RCOL=['#cfc2a8','#4fae36','#3d86e0','#a95ad8','#e47c1c','#e8b730'];
 function invPanel(h,c,dupP){
@@ -2226,8 +2273,8 @@ V.taverne=()=>{const h=S.hero,B=S.board||'taverne',bn=B==='taverne'?'La Taverne 
  return `<h2>Forum</h2><div class="ftabs" role="tablist"><button role="tab" aria-selected="${B==='taverne'}" data-a="board" data-v="taverne" class="${B==='taverne'?'on':''}">Taverne</button>${h.guild?`<button role="tab" aria-selected="${B===h.guild}" data-a="board" data-v="${h.guild}" class="${B===h.guild?'on':''}">Salle de guilde</button>`:''}</div>
  <p class="fsub">${B==='taverne'?'La grande salle du Dragon Ivre. Tout le monde y passe.':`Réservée aux membres de ${esc(GU[B].n)}.`}${h.guild?'':' <span class="dim">Rejoins une guilde pour ouvrir sa salle.</span>'}</p>
  <div class="flist">${th.length?th.map(t=>{const l=t.posts.at(-1);return `<button class="ftopic" data-a="thread" data-v="${t.id}"><span class="ftt">${esc(t.title)}</span><span class="ftm">${nr(t)?`${nr(t)} réponse${nr(t)>1?'s':''}`:'Pas encore de réponse'} · ${esc(author(l.who).name)}, ${when(l.ts)}</span><span class="fgo" aria-hidden="true">›</span></button>`}).join(''):'<div class="fempty">Aucun sujet pour l\'instant. Lance la conversation !</div>'}</div>
- <details class="fnew"${th.length&&!draft&&!dtitle?'':' open'}><summary>✎ Nouveau sujet</summary><label class="small" for="ttitle">Titre</label><input id="ttitle" maxlength="70" placeholder="Titre du sujet" value="${esc(dtitle)}"><label class="small" for="msg" style="margin-top:8px;display:block">Message</label><textarea id="msg" rows="4" placeholder="Écris en roleplay. Mets les actions entre astérisques : *${esc(h.name)} pousse la porte de la taverne.*">${esc(draft)}</textarea><button class="main fpub" data-a="newthread">Publier</button></details>`};
-V.thread=()=>{const t=S.forum.find(x=>x.id===S.cur);return `<button data-a="nav" data-v="taverne">← Retour au forum</button><h2 style="margin-top:12px">${esc(t.title)}</h2><div id="posts">${t.posts.map(postHtml).join('')}</div><h3>Répondre</h3><textarea id="msg" rows="4" placeholder="*Ton personnage s'approche…*">${esc(draft)}</textarea><div class="row" style="margin-top:8px"><button class="main" data-a="reply">Répondre</button><span class="dim small">Astuce : *entre astérisques* = action en italique. Préfixe « HRP : » pour parler hors du jeu.</span></div>`};
+ <details class="fnew"${th.length&&!draft&&!dtitle?'':' open'}><summary>✎ Nouveau sujet</summary><label class="small" for="ttitle">Titre</label><input id="ttitle" maxlength="70" placeholder="Titre du sujet" value="${esc(dtitle)}"><label class="small" for="msg" style="margin-top:8px;display:block">Message</label>${edArea(`Écris en roleplay. Les actions se mettent en italique : *${h.name} pousse la porte de la taverne.*`)}<button class="main fpub" data-a="newthread">Publier</button></details>`};
+V.thread=()=>{const t=S.forum.find(x=>x.id===S.cur);return `<button data-a="nav" data-v="taverne">← Retour au forum</button><h2 style="margin-top:12px">${esc(t.title)}</h2><div id="posts">${t.posts.map(postHtml).join('')}</div><h3>Répondre</h3>${edArea(`*${S.hero.name} s'approche du comptoir…*`)}<div class="row" style="margin-top:8px"><button class="main" data-a="reply">Répondre</button><span class="dim small">Italique = action de ton personnage. Commence par « HRP : » pour parler hors du jeu.</span></div>`};
 V.classement=()=>{const h=S.hero,all=[h];return `<h2>Classement des héros</h2><p class="dim">Le classement réunira les vrais joueurs quand les comptes en ligne le permettront. Pour l'instant, il ne compte que ton héros.</p><table class="stack"><thead><tr><th>Rang</th><th>Héros</th><th>Race et classe</th><th>Niveau</th><th>Honneur</th></tr></thead><tbody>${all.map((n,i)=>`<tr ${n===h?'style="background:#3a2a14"':''}><td>${i+1}</td><td><b>${esc(n.name)}</b>${n.guild?'<br><span class="dim small">'+GU[n.guild].n+'</span>':''}</td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${rk(n.lvl)} ${n.lvl}</td><td>${n.honor||0}</td></tr>`).join('')}</tbody></table>`};
 
 V.lore=()=>`<h2>Le lore de la Guilde du Dragon</h2><p class="dim">Ce que l'on raconte à la taverne, ce que le Bureau des Éveillés consigne, et ce que seul le Codex sait.</p>${LORE.map(([t,x])=>`<h3 style="margin-top:18px">${t}</h3><p class="story">${x}</p>`).join('')}
@@ -2500,10 +2547,17 @@ const H={
  stable:()=>{const h=S.hero;h.hp=Math.max(h.hp,Math.ceil(maxHP(h)/2));h.mp=maxMP(h);restChg(h);save();render();$('#inn').textContent='Un cheval t\'a mâchouillé les cheveux toute la nuit, mais tu as dormi.'},
  gjoin:v=>{const h=S.hero;h.guild=v;news(`${h.name} rejoint ${GU[v].n}.`);const t=S.forum.find(x=>x.board===v);t.posts.push({who:GU[v].chef.split(' ')[0],t:`*${GU[v].chef.split(' ')[0]} accueille ${h.name} d'un signe de tête.* Bienvenue parmi nous. Fais honneur à notre nom.`,ts:Date.now()});save();render()},
  gleave:()=>{const h=S.hero;news(`${h.name} quitte ${GU[h.guild].n}.`);h.guild=null;S.board='taverne';save();render()},
- board:v=>{S.board=v;draft='';go('taverne')},
- thread:v=>{S.cur=+v;draft='';go('thread')},
- newthread:()=>{const t=dtitle.trim(),m=draft.trim();if(!t||!m)return;const th={id:S.tid++,board:S.board||'taverne',title:t,posts:[{who:'@h',t:m,ts:Date.now()}]};S.forum.push(th);draft='';dtitle='';S.cur=th.id;save();go('thread')},
- reply:()=>{const m=draft.trim();if(!m)return;const th=S.forum.find(x=>x.id===S.cur);th.posts.push({who:'@h',t:m,ts:Date.now()});draft='';save();render()}
+ board:v=>{S.board=v;draft='';LT=null;ltPend=null;go('taverne')},
+ thread:v=>{S.cur=+v;draft='';LT=null;ltPend=null;go('thread')},
+ newthread:()=>pubGate('new'),
+ _oldnew:()=>{const t=dtitle.trim(),m=draft.trim();if(!t||!m)return;const th={id:S.tid++,board:S.board||'taverne',title:t,posts:[{who:'@h',t:m,ts:Date.now()}]};S.forum.push(th);draft='';dtitle='';S.cur=th.id;save();go('thread')},
+ reply:()=>pubGate('reply'),
+ edfmt:v=>{const ta=$('#msg');if(!ta)return;const a=ta.selectionStart,b=ta.selectionEnd,sel=ta.value.slice(a,b)||'texte';ta.value=ta.value.slice(0,a)+v+sel+v+ta.value.slice(b);draft=ta.value;ta.focus();ta.setSelectionRange(a+v.length,a+v.length+sel.length)},
+ ltcheck:()=>{ltPend=null;ltRun()},
+ ltfix:v=>{const [i,j]=v.split(':').map(Number);ltApply(i,j)},
+ ltpost:()=>{ltPend=null;ltRedraw();const ta=$('#msg');if(ta)ta.focus()},
+ pubforce:()=>{const k=ltPend||'reply';pubGate(k,true)},
+ _oldreply:()=>{const m=draft.trim();if(!m)return;const th=S.forum.find(x=>x.id===S.cur);th.posts.push({who:'@h',t:m,ts:Date.now()});draft='';save();render()}
 };
 document.addEventListener('pointerdown',()=>{if(!mGo){mGo=true;musSync()}},{once:false});
 document.addEventListener('click',e=>{if(!mGo){mGo=true;musSync()}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(C&&!C.over&&CBLOCK.includes(b.dataset.a)){go('combat');return}const f=H[b.dataset.a];if(f)f(b.dataset.v,b)});
@@ -2544,7 +2598,7 @@ function pcSave(){
  pcClose();render();
 }
 document.addEventListener('toggle',e=>{if(e.target.id==='hst')hstOpen=e.target.open},true);
-document.addEventListener('input',e=>{if(e.target.id==='mvol'){mVol=+e.target.value;if(mAud)mAud.volume=mVol;mSave();return}if(e.target.id==='cname')CR.name=e.target.value;if(e.target.id==='msg')draft=e.target.value;if(e.target.id==='ttitle')dtitle=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='mvol'){mVol=+e.target.value;if(mAud)mAud.volume=mVol;mSave();return}if(e.target.id==='cname')CR.name=e.target.value;if(e.target.id==='msg'){draft=e.target.value;if(LT&&!ltBusy&&LT.t!==draft){LT=null;ltPend=null;ltRedraw()}}if(e.target.id==='ttitle')dtitle=e.target.value});
 
 load();
 if(S.q&&!S.q.after)view='quete';else if(S.q)S.q=null;

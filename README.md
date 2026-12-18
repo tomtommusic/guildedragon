@@ -112,3 +112,5 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 
 ## 2026-12-18 — Forum réorganisé
 - Liste des sujets en cartes (titre, nombre de réponses, dernier message), onglets Taverne / Salle de guilde, formulaire « Nouveau sujet » repliable.
+- Forum : barre G / I / S (**gras**, *italique*, __souligné__), correcteur français (LanguageTool) avant publication, marque « ✒ Plume soignée » et titres de plume, portraits des auteurs.
+- Quête du Codex : environ 2 jours sur 7, le duel est remplacé par un message roleplay de 30 mots sans faute au forum.
