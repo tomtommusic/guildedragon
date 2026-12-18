@@ -1571,7 +1571,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 12h55';
+const GAME_VERSION='2026-12-18 13h05';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3106,10 +3106,10 @@ const H={
     win:()=>{g.vdead=1;if(g.st!=='contrat'){g.st='contrat';g.amb=0}stock.forEach(it=>h.inv.push(it));return monWin([m])().concat(stock.map(it=>'stock de Vermeille : '+itemHtml(it)),["Il n'y aura plus de marchand dans l'Abîme. Et la Guilde des Coffres ne se contente plus d'enquêter.",CODX("Un <b>contrat</b> est ouvert sur ta tête : la Confrérie du Couvercle peut frapper à tout moment, et les marchands de Brumefosse te font payer 25 % de plus.")])},
     esc:()=>{g.clones++;return["Vermeille a disparu. Une flaque de ton sang, restée derrière elle, se lève et s'en va. Un Reflet de plus."]},
     lose:()=>{S.run=null;return["L'Abîme te recrache vers la surface. Vermeille a gardé un peu de ton sang en souvenir."].concat((g.clones++,[]))},flee:()=>{S.run=null}});return}
-  const m=elite(mkMon('Mimique',Math.max(h.lvl,AL)+3));m.name=m.base='Grimbald, la mimique marchande';m.hp=m.maxhp=Math.round(m.maxhp*3.5);m.loot=1;m.tr=['charge','acide','vol'];
-  startFight([m],{kind:'pve',back:'donjons',setup:gateSetup(r,0),maxTurns:8,tmsg:"<b>Grimbald</b> avale sa marchandise d'un coup et s'enfouit dans la pierre, avec tout l'or qu'il t'a arraché. « Plus jamais de crédit pour toi ! »",intro:"« Un voleur ! » Grimbald claque son couvercle et montre toutes ses dents. Il a l'air beaucoup moins aimable, tout à coup.",
+  const m=elite(mkMon('Mimique',Math.max(h.lvl,AL)+3));m.name=m.base='Grimbald, la mimique marchande';m.hp=m.maxhp=Math.round(m.maxhp*2.5);m.loot=1;m.tr=['charge','acide','vol'];
+  startFight([m],{kind:'pve',back:'donjons',setup:gateSetup(r,0),maxTurns:13,tmsg:"<b>Grimbald</b> ravale sa marchandise en catastrophe et s'enfouit dans la pierre, avec l'or qu'il t'a arraché. Dans sa hâte, il recrache quelque chose. « Plus jamais de crédit pour toi ! »",intro:"« Un voleur ! » Grimbald claque son couvercle et montre toutes ses dents. Il a l'air beaucoup moins aimable, tout à coup.",
    win:()=>{if(m.stolen)h.gold+=m.stolen;stock.forEach(it=>h.inv.push(it));grimSet(h);r.log.push('Tu as vaincu Grimbald et pris son stock.');hist('Grimbald est mort');return monWin([m])().concat(stock.map(it=>'stock de Grimbald : '+itemHtml(it)),m.stolen?[`Tu récupères les ${m.stolen} or qu'il t'avait arrachés.`]:[],["Dans la pénombre, quelque chose a tout vu. Un tabouret, peut-être."])},
-   esc:()=>["Grimbald s'est enfui avec son stock et ton or. Tu le recroiseras peut-être, s'il te pardonne."],
+   esc:()=>{const it=stock.length?stock[R(stock.length)]:null;if(it)h.inv.push(it);return(it?[`Grimbald a laissé tomber dans sa fuite : ${itemHtml(it)}`]:[]).concat(["Il s'est enfui avec le reste de son stock et ton or. Tu le recroiseras peut-être, s'il te pardonne."])},
    lose:()=>{S.run=null;return["L'Abîme te recrache vers la surface. Ton record est conservé."]},flee:()=>{S.run=null}})},
  gev:v=>gevDo(v),gevx:()=>{const e=S.gev;S.gev=null;go(e&&e.back||'aventure')},
  gbuyc:()=>{const h=S.hero,g=h.grim,x=grimBuy(h);if(!g||g.st!=='contrat'||h.gold<x)return;h.gold-=x;g.st='clos';g.end='rachete';hist(`Contrat racheté : ${x} or`);news(`${h.name} a racheté le contrat de la Confrérie du Couvercle. Cher.`);save();render()},
