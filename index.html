@@ -1414,7 +1414,7 @@ const parHtml=()=>{const h=S.hero;if(!h||h.lvl<30)return '';const pp=h.pp||{};re
 function vendGen(L){const h=S.hero,g=h.grim;const stash=(h.gstash||[]).splice(0);if(g&&g.dead)return{k:'v',items:stash.concat([0,1,2].map(()=>makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L+1,Math.max(2,lootRar(20)),h.cls))),kit:[],pot:0,blood:0};const it=[0,1,2].map(()=>makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L+1,Math.max(2,lootRar(15)),h.cls));return{items:stash.concat(it),kit:Object.keys(KIT).sort(()=>Math.random()-.5).slice(0,2),pot:2,blood:1}}
 const vendHtml=r=>{const v=r.vend,h=S.hero;if(v.k==='v')return vermHtml(r);return `<div class="card" style="background:linear-gradient(160deg,#2a2112,#120d06);color:#f3e7c9;border-color:#a8822f"><div class="small" style="color:#e9b54e;letter-spacing:.08em">RENCONTRE RARE</div><h3 style="margin:2px 0 6px;color:#f3e3bf">Grimbald, la mimique marchande</h3><p style="margin:0 0 10px">Un coffre ouvre un œil. Puis deux. Puis une bouche pleine de dents. « Un client ! Enfin ! » Grimbald déroule une langue chargée de marchandises. « Tout est à vendre. Sauf moi. Surtout pas moi. »</p><p class="small" style="margin:0 0 8px">Tu as <b>${h.gold}</b> pièces d'or.</p>
  <div class="vgrid">${v.items.map((i,k)=>`<div class="vit"><div class="vimg">${itVis(i,h,40)}</div><div class="vtx">${i.gst?'<div class="small" style="color:#ff9a8a">« Ça te dit quelque chose ? Pièce rare, ancien propriétaire très négligent. »</div>':''}${itemHtml(i)}</div><div class="vbuy"><b>${i.v*3} or</b><button data-a="vbuy" data-v="${k}" ${h.gold<i.v*3?'disabled':''}>Acheter</button></div></div>`).join('')}
- ${v.pot?`<div class="vit"><div class="vimg">🧪</div><div class="vtx"><b>Potion supérieure</b> <span class="dim small">${v.pot} en stock</span></div><div class="vbuy"><b>220 or</b><button data-a="vpot" ${h.gold<220?'disabled':''}>Acheter</button></div></div>`:''}${v.kit.map(k=>`<div class="vit"><div class="vimg">🎒</div><div class="vtx"><b>${KIT[k][0]}</b></div><div class="vbuy"><b>${kitP(k)*2} or</b><button data-a="vkit" data-v="${k}" ${h.gold<kitP(k)*2?'disabled':''}>Acheter</button></div></div>`).join('')}</div>
+ ${v.pot?`<div class="vit"><div class="vimg">🧪</div><div class="vtx"><b>Potion supérieure</b> <span class="dim small">${v.pot} en stock</span></div><div class="vbuy"><b>660 or</b><button data-a="vpot" ${h.gold<660?'disabled':''}>Acheter</button></div></div>`:''}${v.kit.map(k=>`<div class="vit"><div class="vimg">🎒</div><div class="vtx"><b>${KIT[k][0]}</b></div><div class="vbuy"><b>${kitP(k)*2} or</b><button data-a="vkit" data-v="${k}" ${h.gold<kitP(k)*2?'disabled':''}>Acheter</button></div></div>`).join('')}</div>
  <div class="acts" style="margin-top:10px">${v.blood?`<button data-a="vblood">« Paie en sang » : −40 % de tes PV pour un objet épique ou mieux</button>`:''}<button data-a="vatk">Attaquer Grimbald et prendre son stock</button><button class="main" data-a="vleave">Le saluer et repartir</button></div></div>`};
 
 /* --- Grimbald : ce qu'il en coûte de le tuer --- */
@@ -1574,7 +1574,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 14h10';
+const GAME_VERSION='2026-12-18 14h15';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2855,7 +2855,7 @@ V.arene=()=>{
 };
 V.marche=()=>{
  const h=S.hero;if(!S.shop||S.shop.lvl!==h.lvl||S.shop.v!==3)S.shop={lvl:h.lvl,v:3,items:['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau'].map(k=>makeItem(k,h.lvl,R(3),h.cls))};
- const P=[['min','Potion mineure','2d4+2 PV',15],['std','Potion de soins','4d4+4 PV',50],['sup','Potion supérieure','8d4+8 PV',150]];
+ const P=[['min','Potion mineure','2d4+2 PV',45],['std','Potion de soins','4d4+4 PV',150],['sup','Potion supérieure','8d4+8 PV',450]];
  return `<h2>Le marché de Brumefosse</h2><p class="dim">L'étal se renouvelle à chaque niveau que tu gagnes. Tu as <b>${h.gold}</b> pièces d'or.</p>
  <h3>Potions</h3><div class="grid">${P.map(([k,n,e,p])=>`<div class="card"><b>${n}</b> <span class="dim small">${e}</span><div class="small">Tu en as ${h.pots[k]}</div><button data-a="bpot" data-v="${k}" ${h.gold<p?'disabled':''}>Acheter · ${p} or</button></div>`).join('')}</div>
  <h3 style="margin-top:18px">Étal du forgeron</h3><div class="vgrid">${S.shop.items.map(i=>shopCard(h,i,mkP(h,i),'buy','Acheter',1)).join('')}</div>
@@ -3098,7 +3098,7 @@ const H={
  parpt:v=>{const h=S.hero;if(!h.ppt||!PARK[v])return;h.pp=h.pp||{};if((h.pp[v]||0)>=PARMAX)return;h.pp[v]=(h.pp[v]||0)+1;h.ppt--;save();render()},
  bkit:v=>{const h=S.hero;if(!KIT[v]||h.gold<kitP(v))return;h.gold-=kitP(v);h.kit=h.kit||{};h.kit[v]=(h.kit[v]||0)+1;save();render()},
  vbuy:v=>{const r=S.run,h=S.hero;if(!r||!r.vend)return;const it=r.vend.items[+v];if(it&&r.vend.k==='v'){const c=bloodCost(h,it);if(h.hp<=c)return;h.hp-=c;h.grim.clones++;h.grim.vmet=1;h.inv.push(it);r.vend.items.splice(+v,1);r.log.push(`Vermeille recueille ${c} PV de ton sang dans un flacon et le berce. « Celui-là aura tes yeux. » Elle te donne ${itemHtml(it)}.`);hist(`Vermeille : ${c} PV contre ${strip(itemHtml(it))}`);save();render();return}if(!it||h.gold<it.v*3)return;h.gold-=it.v*3;h.inv.push(it);r.vend.items.splice(+v,1);r.log.push(`Grimbald te vend ${itemHtml(it)}. « Excellent choix ! Enfin, pour toi. »`);save();render()},
- vpot:()=>{const r=S.run,h=S.hero;if(!r||!r.vend||!r.vend.pot||h.gold<220)return;h.gold-=220;h.pots.sup++;r.vend.pot--;save();render()},
+ vpot:()=>{const r=S.run,h=S.hero;if(!r||!r.vend||!r.vend.pot||h.gold<660)return;h.gold-=660;h.pots.sup++;r.vend.pot--;save();render()},
  vkit:v=>{const r=S.run,h=S.hero;if(!r||!r.vend||!KIT[v]||h.gold<kitP(v)*2)return;h.gold-=kitP(v)*2;h.kit=h.kit||{};h.kit[v]=(h.kit[v]||0)+1;save();render()},
  vblood:()=>{const r=S.run,h=S.hero;if(!r||!r.vend||!r.vend.blood)return;const x=Math.round(h.hp*.4);h.hp=Math.max(1,h.hp-x);r.vend.blood=0;const it=makeItem(pick(['arme','armure','amulette','anneau','cape','tete']),findDJ('abyss').min+2,Math.max(3,lootRar(25)),h.cls);h.inv.push(it);r.log.push(`Grimbald lèche le sang sur ta paume (−${x} PV). « Délicieux. » Il crache ${itemHtml(it)}.`);save();render()},
  ifr:v=>{invF.r=+v;render()},ifs:v=>{invF.s=v;render()},ifo:()=>{invF.o=!invF.o;render()},ifx:()=>{invF.r=-1;invF.s='';render()},
@@ -3174,7 +3174,7 @@ const H={
   if(check()){render();return}
   C.busy=true;render();const C0=C;setTimeout(()=>{if(C!==C0||C.over)return;enemyTurn();C.busy=false;render()},420)},
  cont:()=>{const o=C.o;C=null;if(S.q&&S.q.after){const a=S.q.after;S.q.after=null;if(a==='fail'){S.q=null;save();return go('aventure')}return goNode(a)}if(S.run)return go('donjon');go(o.back||(S.run===null&&o.noFlee?'donjons':'aventure'))},
- bpot:v=>{const p={min:15,std:50,sup:150}[v],h=S.hero;if(h.gold<p)return;h.gold-=p;h.pots[v]++;save();render()},
+ bpot:v=>{const p={min:45,std:150,sup:450}[v],h=S.hero;if(h.gold<p)return;h.gold-=p;h.pots[v]++;save();render()},
  buy:v=>{const h=S.hero,i=S.shop.items.findIndex(x=>x.id==v),it=S.shop.items[i],p=mkP(h,it);if(h.gold<p)return;h.gold-=p;S.shop.items.splice(i,1);h.inv.push(it);save();render()},
  sell:v=>{const h=S.hero,i=h.inv.findIndex(x=>x.id==v);h.gold+=Math.round(h.inv[i].v*.6);h.inv.splice(i,1);save();render()},
  sleep:()=>{const h=S.hero,p=innCost(h).c;if(!p||h.gold<p)return;h.gold-=p;h.hp=maxHP(h);h.mp=maxMP(h);restChg(h);save();render();$('#inn').textContent='Tu te réveilles reposé, l\'odeur du pain chaud dans le nez.'},
