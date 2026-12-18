@@ -420,7 +420,7 @@ body.vbr #main.vbreche{background:linear-gradient(180deg,#140b2299,#0d081866 30%
 .pdc.leg{box-shadow:inset 0 0 0 1px #000,0 0 0 1px #000,0 0 10px color-mix(in srgb,var(--rc) 55%,transparent)}
 .iico.hasimg{padding:0;overflow:hidden;border-style:solid}.iico .pdimg{width:100%;height:100%;object-fit:cover;display:block}
 #pdtip{position:fixed;z-index:9999;display:none;width:300px;max-width:calc(100vw - 16px);pointer-events:none;background:linear-gradient(#1e1711,#100c08);color:#e8dcc4;border:2px solid #8a6431;border-radius:8px;box-shadow:inset 0 0 0 1px #000,0 10px 30px #000c;padding:10px 12px;font-size:14px;line-height:1.4}
-#pdtip .ttimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;border:1px solid #5a3f1f;margin-bottom:8px;display:block}
+#pdtip .tth{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}#pdtip .ttimg{width:64px;height:64px;flex:0 0 64px;object-fit:cover;border-radius:5px;border:1px solid #5a3f1f;display:block}#pdtip{max-height:calc(100vh - 16px);overflow:hidden}#pdtip:has(.ttc.two){width:560px}#pdtip .ttc.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:620px){#pdtip .ttc.two{grid-template-columns:1fr}}
 #pdtip .ttn{font-family:'Cinzel',Georgia,serif;font-size:17px;font-weight:700;color:#f0d9a8;text-shadow:0 1px 4px #000}
 #pdtip .ttr{font-size:12px;color:#b9a17a;margin:3px 0 6px}#pdtip .ttr span{border:1px solid;border-radius:99px;padding:0 7px;margin-right:4px;font-weight:700}
 #pdtip .ttd{color:#e8dcc4}#pdtip .ttd b{color:#ffd27a}#pdtip .ttd i{color:#cdb98f}
@@ -1509,7 +1509,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 11h35';
+const GAME_VERSION='2026-12-18 11h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2084,8 +2084,8 @@ function invTip(h,key){const [k,v]=key.split(/:(.*)/s);let it=null,where='';
  else if(k==='pot'){const p=POTS.find(x=>x[0]===v);return p?`<div class="ttn">${p[1]}</div><div class="ttd">Rend ${p[2]} PV${h.race==='xiongmao'?' (+25 % pour toi)':''}.</div><div class="ttf">Tu en as ${h.pots[v]}. Clique pour la boire.</div>`:''}
  else if(k==='kit'&&KIT[v]){return `<div class="ttn">${KIT[v][0]}</div><div class="ttd">${KIT[v][1]}</div><div class="ttf">Tu en as ${(h.kit&&h.kit[v])||0}. S'achète au marché.</div>`}
  if(!it)return '';const img=itImg(it,h);
- const cmp=k==='inv'?(()=>{if(it.slot==='bouclier'&&!CL[h.cls].sh&&it.kind==='bouclier')return '';const sls=it.slot==='anneau'?['anneau','anneau2']:[it.slot];return `<div class="ttc">${sls.map(sl=>cmpLine(h,it,sl)).join('')}</div>`})():'';
- return `${img?`<img class="ttimg" src="${img}" alt="">`:''}<div class="ttn" style="color:${RCOL[it.r]}">${esc(it.n)}</div><div class="ttr"><span style="border-color:${RCOL[it.r]};color:${RCOL[it.r]}">${STAR[it.r]} ${RAR[it.r]}</span> niveau ${it.lvl} · ${where}</div><div class="ttd">${itemTxt(it)}</div>${it.lore?`<div class="ttl">${esc(it.lore)}</div>`:''}${it.uq&&UNQI.find(u=>u.id===it.uq)?`<div class="ttf">${(u=>u.w?'Arme unique de ta famille d\'armes, trouvable à tout niveau.':`Unique des niveaux ${u.lv[0]} à ${u.lv[1]}.`)(UNQI.find(u=>u.id===it.uq))}</div>`:''}${it.set?`<div class="ttd">${UNIQ[it.set].bonus}</div>`:''}${cmp}<div class="ttf">${k==='inv'?'Clique pour l\'équiper.':'Clique pour le retirer.'}</div>`}
+ const cmp=k==='inv'?(()=>{if(it.slot==='bouclier'&&!CL[h.cls].sh&&it.kind==='bouclier')return '';const sls=it.slot==='anneau'?['anneau','anneau2']:[it.slot];return `<div class="ttc${sls.length>1?' two':''}">${sls.map(sl=>`<div>${cmpLine(h,it,sl)}</div>`).join('')}</div>`})():'';
+ return `<div class="tth">${img?`<img class="ttimg" src="${img}" alt="">`:''}<div><div class="ttn" style="color:${RCOL[it.r]}">${esc(it.n)}</div><div class="ttr"><span style="border-color:${RCOL[it.r]};color:${RCOL[it.r]}">${STAR[it.r]} ${RAR[it.r]}</span> niveau ${it.lvl} · ${where}</div></div></div><div class="ttd">${itemTxt(it)}</div>${it.lore?`<div class="ttl">${esc(it.lore)}</div>`:''}${it.uq&&UNQI.find(u=>u.id===it.uq)?`<div class="ttf">${(u=>u.w?'Arme unique de ta famille d\'armes, trouvable à tout niveau.':`Unique des niveaux ${u.lv[0]} à ${u.lv[1]}.`)(UNQI.find(u=>u.id===it.uq))}</div>`:''}${it.set?`<div class="ttd">${UNIQ[it.set].bonus}</div>`:''}${cmp}<div class="ttf">${k==='inv'?'Clique pour l\'équiper.':'Clique pour le retirer.'}</div>`}
 let tipEl=null;
 function tipShow(btn){const h=S.hero;if(!h)return;const html=invTip(h,btn.dataset.v);if(!html)return;
  if(!tipEl){tipEl=document.createElement('div');tipEl.id='pdtip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl)}
