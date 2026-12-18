@@ -8,5 +8,6 @@ stub='''const el=new Proxy({},{get:(t,k)=>k==='classList'?{toggle(){},contains()
 globalThis.document={body:el,querySelector:()=>el,querySelectorAll:()=>[],addEventListener(){},createElement:()=>el};
 globalThis.window={scrollTo(){},scrollY:0};globalThis.localStorage={getItem:()=>null,setItem(){}};
 globalThis.MutationObserver=class{observe(){}};
+globalThis.location={search:'',protocol:'file:',hostname:''};globalThis.matchMedia=()=>({matches:false});globalThis.innerWidth=1200;globalThis.innerHeight=900;
 '''
 open(os.path.join(H,'game.js'),'w').write(stub+js)

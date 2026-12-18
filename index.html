@@ -1413,7 +1413,7 @@ const monXp=L=>{const h=typeof S!=='undefined'&&S&&S.hero;if(!h)return xpFor(L);
 const prof=l=>2+Math.floor((l-1)/4);
 function mkMon(name,L){
  const b=MON[name],L2=Math.max(L||b[0],b[0]),k=L2-b[0];
- const hp=Math.round(b[1]*(1+BAL.monHp*k)),m={name,mk:name,lvl:L2,hp,maxhp:hp,ca:b[2]+Math.floor(k/BAL.monCa),atk:b[3]+Math.floor(k/BAL.monAtk),dmg:b[4],db:b[5]+Math.floor(k/BAL.monDb),bf:{},xp:monXp(L2),gold:d(1,L2*6)+L2*2};if(MSP[name])m.sp={n:MSP[name],every:4,dmg:[Math.max(2,Math.floor(L2/BAL.spDiv)),8],dc:10+Math.floor(L2/2)};return m;
+ const hp=Math.round(b[1]*(1+BAL.monHp*k)*BAL.monHpX),m={name,mk:name,lvl:L2,hp,maxhp:hp,ca:b[2]+Math.floor(k/BAL.monCa),atk:b[3]+Math.floor(k/BAL.monAtk),dmg:b[4],db:b[5]+Math.floor(k/BAL.monDb),bf:{},xp:monXp(L2),gold:Math.round((d(1,L2*6)+L2*2)*BAL.goldX)};if(MSP[name])m.sp={n:MSP[name],every:4,dmg:[Math.max(2,Math.floor(L2/BAL.spDiv)),8],dc:10+Math.floor(L2/2)};return m;
 }
 function mkBoss(o){return Object.assign({bf:{},boss:1,maxhp:o.hp,xp:Math.round(monXp(o.lvl)*2.5),gold:o.lvl*40},o)}
 
@@ -1487,7 +1487,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 06h30';
+const GAME_VERSION='2026-12-18 07h10';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1504,14 +1504,14 @@ function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>Stri
 function clog(t,c=''){t=t.replace(/(\+?<b>\d+<\/b> PV)/g,'<span class="c-heal">$1</span>');C.logs.push(`<div class="${c}">${t}</div>`)}
 const alive=()=>C.foes.filter(f=>f.hp>0);
 function curT(){let t=C.foes[C.tgt];if(!t||t.hp<=0){C.tgt=C.foes.findIndex(f=>f.hp>0);t=C.foes[C.tgt]}return t}
-function weak(m,n=2){const f=n>=3?[.4,1,0,.5,.5]:[.55,1,0,.65,.65];m.hp=m.maxhp=Math.max(3,Math.round(m.hp*f[0]));m.atk-=f[1];m.db=Math.max(0,m.db-f[2]);m.dm=f[4];m.xp=Math.round(m.xp*f[3]);m.gold=Math.round(m.gold*f[3]);return m}
+function weak(m,n=2){const f=n>=3?[.6,1,0,.6,.65]:[.75,1,0,.7,.75];m.hp=m.maxhp=Math.max(3,Math.round(m.hp*f[0]));m.atk-=f[1];m.db=Math.max(0,m.db-f[2]);m.dm=f[4];m.xp=Math.round(m.xp*f[3]);m.gold=Math.round(m.gold*f[3]);return m}
 function pack(name,L,n){const A=Array.from({length:n},()=>mkMon(name,L));if(n>1)A.forEach(m=>weak(m,n));return A}
 function elite(m){m.elite=1;m.name=m.base=m.name+" d'élite";m.hp=m.maxhp=Math.round(m.maxhp*1.6);m.ca++;m.atk++;m.db+=2;m.xp=Math.round(m.xp*2.5);m.gold=Math.round(m.gold*2.5);return m}
 function enc(pool,L,n,er){pool=pool.filter(x=>!MHIDE.includes(x));const nm=pick(pool),oth=pool.filter(x=>x!==nm);let A;
  if(n>=2&&oth.length&&R(100)<BAL.mix)A=[...Array.from({length:n-1},()=>mkMon(nm,L)),mkMon(pick(oth),L)];else A=Array.from({length:n},()=>mkMon(nm,L));
  if(n>1)A.forEach(m=>weak(m,n));if(S.hero&&S.hero.lvl>=3)A.forEach(m=>{if(R(100)<(er==null?BAL.elite:er))elite(m)});return A}
 function abPackSize(){const r=R(100);if(S.run&&S.run.f<=2)return r<60?1:2;return r<30?1:r<75?2:3}
-function packSize(){const l=S.hero.lvl,r=R(100);if(l<3)return r<25?2:1;if(l<6)return r<8?3:r<38?2:1;return r<15?3:r<45?2:1}
+function packSize(){const l=S.hero.lvl,r=R(100);if(l<3)return r<15?2:1;if(l<6)return r<4?3:r<25?2:1;return r<7?3:r<30?2:1}
 function mkFoes(spec){const A=[].concat(spec).map(x=>{if(typeof x==='string')return mkMon(x);const m=mkMon(x.n,x.L);if(x.name)m.name=x.name;if(x.hp)m.hp=m.maxhp=Math.round(m.hp*x.hp);if(x.lead)m.lead=1;return m});if(A.length>1)A.forEach(m=>{if(!m.lead)weak(m,A.length)});return A}
 const gtxt=A=>{A=[].concat(A);return A.length>1&&A.every(x=>x.name===A[0].name)?`${A.length} × ${A[0].name}`:A.map(x=>x.name).join(', ')};
 function startFight(enemy,o){
@@ -1649,7 +1649,7 @@ const DGOAL={k:[8,'Vaincre des monstres'],d:[1,"Remporter un duel d'arène"],g:[
 const dayN=()=>{const t=today();let x=0;for(const c of t)x=(x*31+c.charCodeAt(0))>>>0;return x};
 const dgoal=()=>dayN()%7<2?{k:DGOAL.k,f:[1,'Écrire un message roleplay au forum (30 mots, sans faute)'],g:DGOAL.g}:DGOAL;
 const PLACES=['du Vieux Moulin','du cimetière de Haute-Lande','de la mine abandonnée','du Pont des Soupirs','du Bois-Sombre','du marché aux grains','des ruines de Valrose','du lac gelé',"de la carrière de l'Est",'de la tour effondrée','des égouts de Brumefosse','du monastère muet'];
-const BAL={monHp:.14,monAtk:2,monDb:1.5,monCa:4,bossHp:1.65,bossHpRk:.08,bossAtk:0,bossDb:1,spDiv:5,roomsBase:3,roomsDiv:3,campHeal:.35,abPer:2,abBoss:1.4,abMajor:2,abXp:.5,abGold:1.5,abRec:5,abFight:92,abUniq:35,abSpread:2,mix:30,elite:6,abShop:4,uniq:15,curio:20,sealedHp:2.9,sealedChance:3,roomMp:2,roomHp:.08};
+const BAL={monHpX:1.05,goldX:.7,huntDay:20,monHp:.14,monAtk:2,monDb:1.5,monCa:4,bossHp:1.65,bossHpRk:.08,bossAtk:0,bossDb:1,spDiv:5,roomsBase:3,roomsDiv:3,campHeal:.35,abPer:2,abBoss:1.4,abMajor:2,abXp:.5,abGold:1.5,abRec:5,abFight:92,abUniq:35,abSpread:2,mix:30,elite:6,abShop:4,uniq:15,curio:20,sealedHp:2.9,sealedChance:3,roomMp:2,roomHp:.08};
 function genGates(){setTimeout(()=>hist(`Nouvelles brèches : ${S.gates.list.map(g=>g.rank).join(', ')}`),0);
  const h=S.hero,i=rIdx(h.lvl),rs=[Math.max(0,i-1),i,i,Math.min(5,i+1)],names=mpool();
  S.gates={until:Date.now()+4*3600e3,list:rs.map(r=>{
@@ -2293,6 +2293,7 @@ V.salle=()=>{const h=S.hero;SFL();return `<h2>La salle de la Guilde du Dragon</h
  <h3 style="margin-top:18px">Fragments de mémoire</h3>${h.mem.length?h.mem.map((m,i)=>`<p class="codex" style="margin:8px 0">[ CODEX ] Fragment ${i+1} : « ${esc(m)} »</p>`).join(''):'<p class="dim">Aucun fragment pour l\'instant.</p>'}
  <h3 style="margin-top:18px">Ce que la Guilde retient</h3>${STORY.filter(q=>sDone(q.id)&&h.sq[q.id].note).map(q=>`<p style="margin:6px 0"><b>${esc(q.n)}</b> — ${esc(h.sq[q.id].note)}</p>`).join('')||'<p class="dim">Rien encore.</p>'}`};
 
+const huntDay=()=>{const h=S.hero;if(!h.hd||h.hd.date!==today())h.hd={date:today(),n:0};return h.hd};
 const tleft=t=>{const m=Math.max(0,Math.round((t-Date.now())/60000));return m>=60?`encore ${Math.floor(m/60)} h ${m%60} min`:`encore ${m} min`};
 function sCard(q,main){const h=S.hero,x=h.sq[q.id],st=x&&x.st,cls=`card qc${main?' qmain':''}`;
  if(st==='task'){const t=x.task;return `<div class="${cls}"><b>${esc(q.n)}</b><div class="small" style="margin-top:4px">${esc(t.txt)}${t.k==='drop'?` (${Math.min(t.c||0,t.n)} / ${t.n})`:''}${t.dlt?` · ${tleft(t.dlt)}`:''}</div><div class="small dim" style="margin-top:4px">En cours</div></div>`}
@@ -2306,7 +2307,7 @@ V.aventure=()=>{
  ${m?(h.lvl>=m.lvl||started(m)?sCard(m,1):'<div class="card qc qmain"><div class="small">Le récit reprendra quand tu seras plus fort.</div></div>'):'<div class="card qc qmain"><div class="small">La suite du récit s\'écrit encore…</div></div>'}
  ${sides.length?`<h3 style="margin-top:18px">Rumeurs et requêtes</h3><div class="grid">${sides.map(q=>sCard(q,0)).join('')}</div>`:''}
  ${done.length?`<details class="qjour"><summary>Journal du récit (${done.length})</summary>${done.map(q=>`<p><b>${esc(q.n)}</b>${h.sq[q.id].note?' — '+esc(h.sq[q.id].note):''}</p>`).join('')}</details>`:''}
- <h2 style="margin-top:22px">Chasse dans les terres sauvages</h2><p class="dim">Une rencontre au hasard, à la mesure de ton niveau. Fuir est possible.</p><div class="grid">${ZONES.map((z,i)=>`<div class="card"><b>${z.n}</b><div class="small dim">Niveaux ${z.min} à ${z.max===30?'30':z.max}<br>${z.p.join(', ')}</div><button data-a="hunt" data-v="${i}" ${h.hp<=0?'disabled':''}>Chasser</button></div>`).join('')}</div>`;
+ <h2 style="margin-top:22px">Chasse dans les terres sauvages</h2><p class="dim">Une rencontre au hasard dans la zone choisie. La plupart des bêtes sont à ta mesure, mais tu peux croiser les plus dangereuses du coin. Fuir est possible.</p>${(()=>{const hd=huntDay(),left=BAL.huntDay-hd.n;return `<p class="small"><b>${left>0?`Encore ${left} chasse${left>1?'s':''} aujourd'hui.`:'Tu as assez chassé pour aujourd\'hui. Tes jambes refusent d\'aller plus loin : reviens demain.'}</b></p>`})()}<div class="grid">${ZONES.map((z,i)=>`<div class="card"><b>${z.n}</b><div class="small dim">Niveaux ${z.min} à ${z.max===30?'30':z.max}<br>${z.p.join(', ')}</div><button data-a="hunt" data-v="${i}" ${h.hp<=0||huntDay().n>=BAL.huntDay?'disabled':''}>Chasser</button></div>`).join('')}</div>`;
 };
 const sCh=n=>(n.ch||[]).filter(c=>!c.if||c.if(S.hero,SFL()));
 const fmtStory=t=>t.split(/\n\n+/).map(p=>/^\[ CODEX \]/.test(p)?`<p class="codex qcx">${esc(p)}</p>`:`<p class="story">${esc(p)}</p>`).join('');
@@ -2657,7 +2658,7 @@ const H={
   if(rw.title){h.titles=h.titles||[];if(!h.titles.includes(rw.title)){h.titles.push(rw.title);out.push(`<b>Titre obtenu : ${rw.title}</b>`)}}
   if(rw.unlock==='salle')out.push('<b>La salle de la Guilde est maintenant dans ton menu.</b>');
   if(q.endAct){h.act=q.endAct+1;news(`${h.name} a achevé l'acte ${q.endAct===1?'I':'II'} de son histoire.`)}else news(`${h.name} a accompli « ${q.n} ».`);S.q=null;save();view='aventure';render();$('#main').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:14px"><b>Quête accomplie : ${q.n}</b><ul>${out.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`)},
- hunt:v=>{const z=ZONES[+v],h=S.hero;if(h.lvl>=z.min&&R(1000)<BAL.uniq)return unqFight(+v);const L=clamp(h.lvl+R(3)-1,z.min,z.max),cand=z.p.filter(n=>MON[n][0]<=L+1),m=enc(cand.length?cand:z.p,L,packSize());startFight(m,{kind:'pve',intro:`${z.n} : ${esc(gtxt(m))} (niveau ${m[0].lvl}) ${m.length>1?'te barrent':'te barre'} la route.`,win:()=>monWin(m)().concat(sEvent('hunt',+v)),back:'aventure'})},
+ hunt:v=>{const z=ZONES[+v],h=S.hero,hd=huntDay();if(hd.n>=BAL.huntDay){view='aventure';render();return}hd.n++;if(h.lvl>=z.min&&R(1000)<BAL.uniq)return unqFight(+v);const rr=R(100),L=rr<10?clamp(z.max-R(3),z.min,z.max):rr<30?z.min+R(z.max-z.min+1):clamp(h.lvl+R(3)-1,z.min,z.max),cand=z.p.filter(n=>MON[n][0]<=L+1),m=enc(cand.length?cand:z.p,L,packSize());startFight(m,{kind:'pve',intro:`${z.n} : ${esc(gtxt(m))} (niveau ${m[0].lvl}) ${m.length>1?'te barrent':'te barre'} la route.`,win:()=>monWin(m)().concat(sEvent('hunt',+v)),back:'aventure'})},
  dungeon:v=>{const g=findDJ(v),sdj=secretDJ(g);hist(`Entre dans ${g.n} — niveaux ${g.min}-${g.max}`);S.run={id:v,room:0,log:[sdj?`Tu franchis la déchirure… et ce n'est pas une brèche ordinaire. L'air sent la pierre ancienne et la fumée. Tu reconnais l'endroit : ${sdj.n}.`:`Tu franchis ${g.n.replace(/^Brèche/,'la brèche')}. La lumière du jour disparaît derrière toi.`].concat(g.sealed?['Un grondement sourd. Derrière toi, la déchirure se referme comme une plaie qui cicatrise.']:[])};save();go('donjon')},
  dnext:()=>dRoom(),
  redgo:()=>{const h=S.hero,g=redGate();if(h.lvl<g.lo||h.lvl>g.hi||h.redT===g.week||S.run)return;h.redT=g.week;save();H.dungeon('red')},

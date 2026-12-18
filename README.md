@@ -121,3 +121,9 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Salle de la Guilde (débloquée par l'histoire) : fragments de mémoire du Codex et ce que la Guilde retient de tes choix.
 - Les brèches légendaires (Caves, Crypte, Antre) ne sont plus listées : elles se cachent dans les brèches ordinaires (3 %, 50 à 70 % quand une quête donne la piste). Les brèches scellées ne sont plus signalées dans la liste.
 - La page Quêtes ne montre que la quête en cours, les requêtes disponibles et le journal. Aucun niveau requis affiché.
+
+## 2026-12-18 — Combats plus durs, chasses limitées
+- Groupes plus rares (niveau 6+ : 2 monstres 23 %, 3 monstres 7 %, au lieu de 30 % et 15 %), mais chaque monstre d'un groupe garde plus de PV (75 % à deux, 60 % à trois, au lieu de 55 % et 40 %).
+- Monstres +5 % de PV (BAL.monHpX), or des monstres −30 % (BAL.goldX).
+- Chasses : 20 par jour (BAL.huntDay). Niveau des bêtes : 70 % autour du héros, 20 % n'importe où dans la zone, 10 % en haut de la zone.
+- Simulation (bot, équipement moyen) : réussite des brèches −5 à −10 points selon le rang.
