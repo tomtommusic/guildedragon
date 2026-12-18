@@ -544,13 +544,16 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
 </head>
 <body>
 <style>
-header{position:relative;border-bottom:2px solid #8c6a2c;background:linear-gradient(90deg,#121827 0%,#121827cc 32%,#12182700 62%),url(banner2.jpg) right center/cover no-repeat,#1c2233;min-height:clamp(140px,17vw,256px);display:flex;align-items:center}
+header{position:relative;border-bottom:2px solid #8c6a2c;background:url(banner3.jpg) center/100% 100% no-repeat,#efe2c2;aspect-ratio:2172/276;max-height:300px;width:100%;display:flex;align-items:center}
+@media(min-width:2400px){header{background-size:cover;aspect-ratio:auto;height:300px}}
+@media(max-width:700px){header{background-image:url(banner3m.jpg);aspect-ratio:1090/276}}
+header .tt{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 header .tt{padding:18px 24px;display:flex;align-items:center;gap:14px;max-width:62%}
 header .tt svg{width:clamp(60px,8vw,110px);flex:none}
 header h1{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(30px,4.6vw,62px);line-height:1;margin:0;background:linear-gradient(#fff3c8,#f2c55a 55%,#b9781e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #2a1406) drop-shadow(0 0 10px #0009)}
 header p{margin:8px 0 0;color:#f3e3bf;font-style:italic;font-size:clamp(15px,1.6vw,21px);text-shadow:0 1px 3px #000}
 @media(max-width:700px){header .tt{max-width:100%}}
-#chip{position:absolute;right:1.2%;top:76%;width:auto;min-width:13.2%;max-width:45%;height:20%;display:flex;align-items:center;gap:8px;padding:0 10px;background:#1b1a1a;border:1px solid #c79b45;border-radius:4px;color:#f6e9cc;font-weight:700;font-size:clamp(11px,1.3vw,19px);white-space:nowrap;overflow:hidden}
+#chip{position:absolute;right:1.2%;top:76%;width:auto;min-width:13.2%;max-width:45%;height:20%;display:flex;align-items:center;gap:8px;padding:0 10px;background:linear-gradient(#6e1a17,#3e0c0b);border:1.5px solid #c9a24f;border-radius:7px;box-shadow:0 2px 6px #0006,inset 0 1px 0 #fff2;color:#f6e9cc;font-weight:700;font-size:clamp(11px,1.3vw,19px);white-space:nowrap;overflow:hidden}
 #chip:empty{display:none}
 #chip span{overflow:hidden;text-overflow:ellipsis}
 #side .who b{overflow-wrap:anywhere}#main{container-type:inline-size}
@@ -1627,7 +1630,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 16h20';
+const GAME_VERSION='2026-12-18 16h35';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
