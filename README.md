@@ -127,3 +127,8 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Monstres +5 % de PV (BAL.monHpX), or des monstres −30 % (BAL.goldX).
 - Chasses : 20 par jour (BAL.huntDay). Niveau des bêtes : 70 % autour du héros, 20 % n'importe où dans la zone, 10 % en haut de la zone.
 - Simulation (bot, équipement moyen) : réussite des brèches −5 à −10 points selon le rang.
+
+## 2026-12-18 — Guider le joueur, ramifications
+- Les chasses demandées par une quête ne comptent pas dans la limite du jour (la zone ciblée reste ouverte tant que les objets ne sont pas trouvés).
+- Indicateurs : pastille « ! » sur Quêtes / Brèches (menu et barre mobile), bandeau d'objectif en haut des pages, zone de chasse ciblée encadrée, bouton « Aller chasser » / « Aller aux brèches » sur l'accueil.
+- Ramifications : « L'œil fermé » se règle par 3 chemins (quelqu'un qui s'y connaît → Nyssa, bibliothèque du Bureau, Main Grise → dette envers Mordecai) ; « Le roi des Caves » par 3 chemins (gobelin épargné, égouts, hasard des brèches), avec une piste plus ou moins bonne.
