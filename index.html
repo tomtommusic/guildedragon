@@ -22,7 +22,7 @@ input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;b
 .dim{color:var(--dim)}.small{font-size:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim)}.stack td:empty{display:none}.stack td[data-l=""]{padding-inline-start:0}.stack td[data-l=""]::before{display:none}}
 .monimg{display:block;width:100%;height:130px;object-fit:cover;border:1px solid #8f6d36;border-radius:4px;margin-bottom:8px}
 .curimg{display:block;width:100%;aspect-ratio:12/5;max-height:320px;object-fit:cover;border:1px solid #8f6d36;border-radius:4px;margin-bottom:10px}
 
@@ -486,7 +486,8 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
 .wbbar{position:relative;height:22px;margin-top:10px;border-radius:11px;background:#120a06;border:1px solid #6b4a22;overflow:hidden}
 .wbbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#ff6b5e,#8a1a12)}.wbbar span{position:relative;display:block;text-align:center;font-weight:800;font-size:13px;line-height:20px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 .wbtop{margin-top:8px}.wbtop summary{cursor:pointer;font-weight:700}.wbtop table{width:100%;margin-top:6px;font-size:14px}.wbtop tr.me{background:#3a2a1488;font-weight:700}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+.vgrid{display:grid;gap:8px}.vit{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:8px;border:1px solid #5a4520;border-radius:8px;background:#0006}.vimg{width:56px;height:56px;border-radius:6px;overflow:hidden;display:grid;place-items:center;font-size:26px;background:#1a130a}.vimg img{width:100%;height:100%;object-fit:cover}.vtx{min-width:0;line-height:1.35}.vtx .dim{color:#cbb98f}.vtx .tag{color:#f3e3bf;border-color:#a8822f}.vit+.vit{margin-top:0}@media(max-width:600px){.vbuy{margin-top:-2px}}.vbuy{display:grid;gap:5px;justify-items:end;white-space:nowrap}.vbuy b{color:#e9b54e}@media(max-width:600px){.vit{grid-template-columns:48px 1fr}.vimg{width:48px;height:48px}.vbuy{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;justify-items:stretch}.vbuy b{justify-self:start}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <style>
@@ -1405,8 +1406,8 @@ const parHtml=()=>{const h=S.hero;if(!h||h.lvl<30)return '';const pp=h.pp||{};re
 /* --- marchand de l'Abîme --- */
 function vendGen(L){const h=S.hero,it=[0,1,2].map(()=>makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L+1,Math.max(2,lootRar(15)),h.cls));return{items:it,kit:Object.keys(KIT).sort(()=>Math.random()-.5).slice(0,2),pot:2,blood:1}}
 const vendHtml=r=>{const v=r.vend,h=S.hero;return `<div class="card" style="background:linear-gradient(160deg,#2a2112,#120d06);color:#f3e7c9;border-color:#a8822f"><div class="small" style="color:#e9b54e;letter-spacing:.08em">RENCONTRE RARE</div><h3 style="margin:2px 0 6px;color:#f3e3bf">Grimbald, la mimique marchande</h3><p style="margin:0 0 10px">Un coffre ouvre un œil. Puis deux. Puis une bouche pleine de dents. « Un client ! Enfin ! » Grimbald déroule une langue chargée de marchandises. « Tout est à vendre. Sauf moi. Surtout pas moi. »</p><p class="small" style="margin:0 0 8px">Tu as <b>${h.gold}</b> pièces d'or.</p>
- <table class="stack"><tbody>${v.items.map((i,k)=>`<tr><td>${itemHtml(i)}</td><td>${i.v*3} or</td><td><button data-a="vbuy" data-v="${k}" ${h.gold<i.v*3?'disabled':''}>Acheter</button></td></tr>`).join('')}
- ${v.pot?`<tr><td>Potion supérieure (${v.pot} en stock)</td><td>220 or</td><td><button data-a="vpot" ${h.gold<220?'disabled':''}>Acheter</button></td></tr>`:''}${v.kit.map(k=>`<tr><td>${KIT[k][0]}</td><td>${kitP(k)*2} or</td><td><button data-a="vkit" data-v="${k}" ${h.gold<kitP(k)*2?'disabled':''}>Acheter</button></td></tr>`).join('')}</tbody></table>
+ <div class="vgrid">${v.items.map((i,k)=>`<div class="vit"><div class="vimg">${itVis(i,h,40)}</div><div class="vtx">${itemHtml(i)}</div><div class="vbuy"><b>${i.v*3} or</b><button data-a="vbuy" data-v="${k}" ${h.gold<i.v*3?'disabled':''}>Acheter</button></div></div>`).join('')}
+ ${v.pot?`<div class="vit"><div class="vimg">🧪</div><div class="vtx"><b>Potion supérieure</b> <span class="dim small">${v.pot} en stock</span></div><div class="vbuy"><b>220 or</b><button data-a="vpot" ${h.gold<220?'disabled':''}>Acheter</button></div></div>`:''}${v.kit.map(k=>`<div class="vit"><div class="vimg">🎒</div><div class="vtx"><b>${KIT[k][0]}</b></div><div class="vbuy"><b>${kitP(k)*2} or</b><button data-a="vkit" data-v="${k}" ${h.gold<kitP(k)*2?'disabled':''}>Acheter</button></div></div>`).join('')}</div>
  <div class="acts" style="margin-top:10px">${v.blood?`<button data-a="vblood">« Paie en sang » : −40 % de tes PV pour un objet épique ou mieux</button>`:''}<button data-a="vatk">Attaquer Grimbald et prendre son stock</button><button class="main" data-a="vleave">Le saluer et repartir</button></div></div>`};
 /* --- monstres uniques des terres sauvages --- */
 const UNQH=[
@@ -1501,7 +1502,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 10h20';
+const GAME_VERSION='2026-12-18 07h10';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
