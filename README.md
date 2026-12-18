@@ -114,3 +114,10 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Liste des sujets en cartes (titre, nombre de réponses, dernier message), onglets Taverne / Salle de guilde, formulaire « Nouveau sujet » repliable.
 - Forum : barre G / I / S (**gras**, *italique*, __souligné__), correcteur français (LanguageTool) avant publication, marque « ✒ Plume soignée » et titres de plume, portraits des auteurs.
 - Quête du Codex : environ 2 jours sur 7, le duel est remplacé par un message roleplay de 30 mots sans faute au forum.
+
+## 2026-12-18 — Le récit, acte I
+- Nouveau moteur de récit (STORY) : actes, quêtes principales et secondaires, choix retenus (h.fl), journal (h.sq), énigmes à réponse tapée, tests, duels, étapes « va jouer » (butin de chasse, brèche à fermer avec délai, brèche légendaire à trouver).
+- Acte I complet : 7 quêtes principales + 5 secondaires, et la wiverne en ouverture de l'acte II. Histoire complète : document « La Guilde du Dragon — L'histoire en trois actes ».
+- Salle de la Guilde (débloquée par l'histoire) : fragments de mémoire du Codex et ce que la Guilde retient de tes choix.
+- Les brèches légendaires (Caves, Crypte, Antre) ne sont plus listées : elles se cachent dans les brèches ordinaires (3 %, 50 à 70 % quand une quête donne la piste). Les brèches scellées ne sont plus signalées dans la liste.
+- La page Quêtes ne montre que la quête en cours, les requêtes disponibles et le journal. Aucun niveau requis affiché.
