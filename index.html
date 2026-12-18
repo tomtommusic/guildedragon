@@ -1506,10 +1506,10 @@ function reward({xp=0,gold=0,item=null,pot=null},label){{const h0=S.hero;if(h0&&
 }
 /* rareté : table de base, puis une chance de monter d'un cran (bonus de la source + Trouvaille) */
 const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960?3:x>=870?2:x>=600?1:0;const up=Math.min(50,boost*2+(heroFx(h).mf||0));if(r<4&&R(100)<up)r++;if(boost>=10)r=Math.max(r,1);if(l<10)r=Math.min(r,3);if(l<5)r=Math.min(r,2);return r};
-const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
+const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 11h55';
+const GAME_VERSION='2026-12-18 12h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2788,7 +2788,7 @@ V.arene=()=>{
  return `<h2>L'arène de Brumefosse</h2><p class="dim">Duels au tour par tour contre les gladiateurs de l'arène, des combattants de métier payés par la ville. Ils changent quand tu gagnes un niveau. Les guérisseurs de l'arène te remettent sur pied après chaque duel : on n'y perd que son honneur. Quand les comptes en ligne le permettront, tu pourras aussi y défier de vrais joueurs.</p><p class="small">Ton honneur : <b>${h.honor||0}</b> · ${h.w||0} victoire${(h.w||0)>1?'s':''}, ${h.l||0} défaite${(h.l||0)>1?'s':''}</p><table class="stack"><thead><tr><th>Gladiateur</th><th>Race et classe</th><th>Niveau</th><th></th></tr></thead><tbody>${opp.map(n=>`<tr><td><b>${esc(n.name)}</b> <span class="tag">PNJ</span></td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${rk(n.lvl)} ${n.lvl}</td><td><button data-a="duel" data-v="${esc(n.name)}">Défier</button></td></tr>`).join('')}</tbody></table>`;
 };
 V.marche=()=>{
- const h=S.hero;if(!S.shop||S.shop.lvl!==h.lvl||S.shop.v!==2)S.shop={lvl:h.lvl,v:2,items:['arme','arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau'].map(k=>makeItem(k,h.lvl,R(3),h.cls))};
+ const h=S.hero;if(!S.shop||S.shop.lvl!==h.lvl||S.shop.v!==3)S.shop={lvl:h.lvl,v:3,items:['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau'].map(k=>makeItem(k,h.lvl,R(3),h.cls))};
  const P=[['min','Potion mineure','2d4+2 PV',15],['std','Potion de soins','4d4+4 PV',50],['sup','Potion supérieure','8d4+8 PV',150]];
  return `<h2>Le marché de Brumefosse</h2><p class="dim">L'étal se renouvelle à chaque niveau que tu gagnes. Tu as <b>${h.gold}</b> pièces d'or.</p>
  <h3>Potions</h3><div class="grid">${P.map(([k,n,e,p])=>`<div class="card"><b>${n}</b> <span class="dim small">${e}</span><div class="small">Tu en as ${h.pots[k]}</div><button data-a="bpot" data-v="${k}" ${h.gold<p?'disabled':''}>Acheter · ${p} or</button></div>`).join('')}</div>
