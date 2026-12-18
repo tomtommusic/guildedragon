@@ -1433,6 +1433,8 @@ function grimBan(h){const g=h.grim;if(!g||!g.dead)return '';const p=[];
  if(g.clones>0)p.push(`<b>🩸 Reflets de sang en liberté : ${g.clones}</b> — ils portent ton visage et font des choses en ton nom.`);
  return p.length?`<div class="card" style="border-color:#9b2c2c;background:#2a1210;color:#f3e1d6;margin-bottom:14px">${p.join('<br>')}</div>`:''}
 const grimBuy=h=>h.lvl*350;
+/* Maître Serrure : très, très, très difficile */
+const SERR={lv:4,hp:7,ca:3,atk:4,db:6};
 const mkP=(h,i)=>Math.round(i.v*2*(h.grim&&h.grim.st==='contrat'?1.25:1));
 /* quand un événement se déclenche : true = il prend la main ; une chaîne = un méfait à raconter */
 function grimEv(where,r){const h=S.hero,g=h.grim;if(!g||!g.dead)return false;
@@ -1450,7 +1452,7 @@ function grimClone(where,r){const h=S.hero,g=h.grim,c=JSON.parse(JSON.stringify(
   win:()=>{g.clones=Math.max(0,g.clones-1);g.ck=(g.ck||0)+1;return reward({xp:Math.round(monXp(h.lvl)*2)},'Reflet dissous').concat([`Le reflet s'effondre en une flaque rouge qui s'infiltre entre les pierres. ${g.clones?`Il en reste ${g.clones}.`:'Plus aucun ne rôde, pour l\'instant.'}`])},
   lose:()=>{if(ab)S.run=null;return[ab?"L'Abîme te recrache vers la surface. Ton reflet, lui, reste en bas.":"Ton reflet s'éloigne en sifflotant ton air préféré."]},flee:()=>{if(ab)S.run=null}});return true}
 function grimAmbush(where,r){const h=S.hero,g=h.grim,L=h.lvl+1,ab=where==='abyss';let m,intro,boss=g.amb>=4;
- if(boss){const b=elite(mkMon('Mimique',L+2));b.name=b.base='Maître Serrure, chef de la Confrérie';b.hp=b.maxhp=b.maxhp*4;b.tr=['charge','vol','engloutir'];const k=['A','B'].map(()=>{const x=mkMon('Ombre',L);x.name=x.base='Coupe-gorge du Couvercle';return x});m=[b,...k];intro=`La porte d'une armoire grince derrière toi. L'armoire a des dents. « Quatre de mes meilleurs couvercles, refermés pour toujours. » Maître Serrure, chef de la Confrérie du Couvercle, sort en personne. « Je vais te ranger moi-même. »`}
+ if(boss){const S0=SERR,bm=mkMon('Mimique',h.lvl+S0.lv),nm='Maître Serrure, chef de la Confrérie';MV[nm]=MV[nm]||['abat son couvercle de fer sur {t}','mord {t} avec trois rangées de dents','fouette {t} de sa langue lestée de serrures'];TELE['Fermeture définitive']=TELE['Fermeture définitive']||"ouvre son couvercle en grand. À l'intérieur, il n'y a que du noir, et ça respire…";const b=mkBoss({name:nm,mk:'Mimique',lvl:bm.lvl,hp:Math.round(bm.maxhp*S0.hp),ca:bm.ca+S0.ca,atk:bm.atk+S0.atk,dmg:bm.dmg,db:bm.db+S0.db,sp:{n:'Fermeture définitive',every:3,dmg:[Math.max(3,Math.floor(bm.lvl/3)),10],dc:12+Math.floor(bm.lvl/2)}});b.tr=['charge','vol','engloutir','acide'];const k=[0,1,2].map(()=>{const x=mkMon('Ombre',h.lvl+2);x.name=x.base='Coupe-gorge du Couvercle';return x});const t=mkMon('Mimique',h.lvl+2);t.name=t.base="Tonneau qui n'en est pas un";m=[b,...k,t];intro=`La porte d'une armoire grince derrière toi. L'armoire a des dents. « Quatre de mes meilleurs couvercles, refermés pour toujours. » Maître Serrure, chef de la Confrérie du Couvercle, sort en personne. « Je vais te ranger moi-même. »`}
  else{m=[0,1].map(()=>{const x=mkMon('Ombre',L);x.name=x.base='Coupe-gorge du Couvercle';return x});if(g.amb>=2){const t=mkMon('Mimique',L);t.name=t.base="Tonneau qui n'en est pas un";m.push(t)}
   intro=`${pick(["Le tonneau sur lequel tu allais t'asseoir ouvre un œil.","Une malle abandonnée au bord du chemin se met à te suivre.","Une ombre se détache d'un buffet. Un buffet, ici ?"])} « Rien de personnel. C'est un contrat. »${g.amb?'':' '+CODX(`La Guilde des Coffres a confié ta tête à la Confrérie du Couvercle : des tueurs qui se cachent dans les meubles. Vaincs-en assez et leur maître viendra en personne. Tu peux aussi racheter le contrat depuis la page des quêtes.`)}`}
  startFight(m,{kind:'pve',back:ab?'donjons':'aventure',setup:(a,f)=>{if(ab&&r)gateSetup(r,0)(a,f);addTm(a,'ca',-2,1,'Pris par surprise')},intro,
@@ -1569,7 +1571,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 12h35';
+const GAME_VERSION='2026-12-18 12h55';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};

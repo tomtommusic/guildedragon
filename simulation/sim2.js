@@ -46,7 +46,7 @@ function gate(rank,lvl,cls,sealed){G.S={hero:mkHero(cls,lvl),npcs:[],news:[],act
 const classes=Object.keys(G.CL);
 function rate(rank,lvl,N,sealed,detail){let w=0;const per={};for(const c of classes){let k=0;for(let i=0;i<N;i++){const g=gate(rank,lvl,c,sealed);k+=run(g)}per[c]=Math.round(k/N*100);w+=k}return detail?{avg:Math.round(w/(N*classes.length)*100),per}:Math.round(w/(N*classes.length)*100)}
 function legRate(id,lvl,N){let w=0;for(const c of classes)for(let i=0;i<N;i++){G.S={hero:mkHero(c,lvl),npcs:[],news:[],act:[],forum:[],gates:{list:[]}};w+=run(G.DJ.find(x=>x.id===id))}return Math.round(w/(N*classes.length)*100)}
-module.exports={G,rate,legRate,classes,mkHero,fight,run,gate};
+module.exports={G,rate,legRate,classes,mkHero,fight,run,gate,heroTurn};
 if(require.main===module){
  const N=+process.argv[2]||40;
  const T=[['E',[1,3,4,5]],['D',[5,7,9]],['C',[10,12,14]],['B',[15,17,19]],['A',[20,22,24]],['S',[25,27,30]]];
