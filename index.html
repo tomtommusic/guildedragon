@@ -582,6 +582,7 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
 .zmon{font-size:13.5px;line-height:1.4;flex:1}.zb .qbtn{align-self:stretch;min-width:0}
 .zcard.qtarget{box-shadow:inset 0 0 0 2px #fbf1dc,inset 0 0 0 3px #b8913f,0 0 0 3px #e9b54e,0 0 14px #e9b54e88}
 @media(max-width:620px){.qhd h2{font-size:30px}.qorn img{width:40px;height:40px}.qcard,.qmain{flex-direction:column}.qimg,.qmain .qimg{flex-basis:auto;height:150px}.qmain .qimg::after,.qside .qimg::after{background:linear-gradient(0deg,#f6ead0,transparent 40%)}.qbtn{align-self:stretch}.qside{grid-template-columns:1fr}}
+.gpor{float:right!important;margin:0 0 10px 14px!important;width:150px!important;height:200px!important;object-fit:cover;object-position:50% 30%;border-radius:8px;border:1.5px solid #4d7a9b}@media(max-width:560px){.gpor{width:96px;height:128px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1596,7 +1597,7 @@ const grimevV=()=>{const h=S.hero,g=h.grim,e=S.gev;if(!e||!g){view='aventure';re
    <p><i>${e.clue}</i></p><p class="small">Indices contre toi : <b>${g.clues} / 3</b> · visite ${g.visits+1} sur 6</p>
    <div class="acts"><button data-a="gev" data-v="mentir">Mentir avec aplomb (Charisme, DD ${12+2*g.visits})</button><button data-a="gev" data-v="soudoyer" ${h.gold<grimBribe(h)?'disabled':''}>Glisser ${grimBribe(h)} or dans son chapeau</button><button data-a="gev" data-v="fuir">Prendre la fuite (Dextérité, DD 14)</button><button data-a="gev" data-v="avouer">Tout avouer et payer l'amende (${Math.round(h.gold*.25)} or)</button><button data-a="gev" data-v="tuer">Faire taire l'inspecteur</button></div>`}
  else body=`<p>${e.res}</p><div class="acts"><button class="main" data-a="gevx">Continuer</button></div>`;
- return `<div class="card" style="background:linear-gradient(160deg,#16202a,#0b1016);color:#e6eef3;border-color:#4d7a9b"><div class="small" style="color:#8fc6ea;letter-spacing:.08em">ENQUÊTE</div><h3 style="margin:2px 0 8px;color:#dff1fb">L'inspecteur Prunelle</h3>${body}</div>`};
+ return `<div class="card" style="background:linear-gradient(160deg,#16202a,#0b1016);color:#e6eef3;border-color:#4d7a9b"><img class="vpor gpor" src="mon/prunelle.jpg" alt="L'inspecteur Prunelle"><div class="small" style="color:#8fc6ea;letter-spacing:.08em">ENQUÊTE</div><h3 style="margin:2px 0 8px;color:#dff1fb">L'inspecteur Prunelle</h3>${body}</div>`};
 /* le joueur fuit après avoir attaqué : le marchand lui arrache un objet équipé (épique au plus) */
 function vendSteal(h,who){const sl=Object.keys(h.eq).filter(k=>h.eq[k]&&h.eq[k].r<=3&&!h.eq[k].uq);if(!sl.length)return[];const k=sl[R(sl.length)],x=h.eq[k];h.eq[k]=null;x.gst=1;(h.gstash=h.gstash||[]).push(x);h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h));hist(`${who} a volé ${strip(itemHtml(x))}`);return[who==='Grimbald'?`Tu détales, mais sa langue est plus rapide que toi. Elle s'enroule autour de ton équipement et arrache ${itemHtml(x)}. « Ça, c'est pour le dérangement. Je te le revendrai, promis ! »`:`Tu fuis. Derrière toi, un flacon se brise et une main rouge, la tienne, arrache ${itemHtml(x)}. « Je te le garde au chaud. Contre un peu de sang. »`]}
 const gChk=(h,k,dc)=>{const r=d(1,20),m=mod(eff(h)[k]),ok=r+m>=dc;return{ok,t:`<span class="small">(${STN[k]} : ${r} ${sg(m)} = ${r+m} contre DD ${dc})</span>`}};
@@ -1705,7 +1706,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 17h45';
+const GAME_VERSION='2026-12-18 17h50';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
