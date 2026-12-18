@@ -138,3 +138,10 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Nouveaux mécanismes : trouver une brèche légendaire précise (la quête s'ouvre à l'entrée), atteindre un étage de l'Abîme (fragments de mémoire tous les 5 étages), boss de quête (Ysmaël, Maudrel, Sombrécaille), DD et combats qui dépendent des choix passés (alliés au combat final), objets uniques d'histoire (SUQ), épilogue selon le sort de chaque personnage.
 - Forge de Hilda (débloquée par l'histoire) : renforcer un objet équipé jusqu'à +3 contre de l'or.
 - Correction : une brèche légendaire avec piste de quête passe avant les autres au tirage.
+
+## 2026-12-18 — La Brèche du Monde (titan commun)
+- Un titan par semaine (4 titans en rotation), commun à tous les joueurs connectés. 3 assauts par jour, 8 tours par assaut, aucune pénalité de mort. Les dégâts vont dans un tableau partagé.
+- Vie du titan : 12 000 + 6 000 par Éveillé qui l'a frappé cette semaine (WB.base, WB.per).
+- Butin réclamé par chaque joueur, selon sa part des dégâts (XP, or, objet rare / épique ≥ 3 % / légendaire ≥ 10 %) ; demi-butin si le titan n'est pas tombé à la fin de la semaine. Titre « Fléau des titans » pour le premier du tableau.
+- **À faire une seule fois** : coller supabase/breche_du_monde.sql dans Supabase (SQL Editor > New query > Run). Sans cette table, la carte affiche « pas encore ouverte ».
+- Limite anti-triche côté serveur : 3 000 dégâts maximum par assaut et 3 assauts par jour (heure du Québec).

@@ -481,6 +481,11 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
 .qgoal>div{flex:1}.qgoal button{margin:0}
 .qtarget{border:3px solid #c99a3a;box-shadow:0 0 0 2px #2a1d0c,0 0 16px #f2c55a88}
 .qtag{display:inline-block;margin:-2px 0 6px;padding:2px 8px;border-radius:6px;background:#f2c55a;color:#2a1d0c;font-weight:800;font-size:14px}
+
+.gcard.wbc{border-color:#c99a3a;box-shadow:0 0 0 1px #000,0 0 22px #c99a3a55,inset 0 0 30px #3a2a1466}
+.wbbar{position:relative;height:22px;margin-top:10px;border-radius:11px;background:#120a06;border:1px solid #6b4a22;overflow:hidden}
+.wbbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#ff6b5e,#8a1a12)}.wbbar span{position:relative;display:block;text-align:center;font-weight:800;font-size:13px;line-height:20px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.wbtop{margin-top:8px}.wbtop summary{cursor:pointer;font-weight:700}.wbtop table{width:100%;margin-top:6px;font-size:14px}.wbtop tr.me{background:#3a2a1488;font-weight:700}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1496,7 +1501,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 09h00';
+const GAME_VERSION='2026-12-18 10h20';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1575,13 +1580,13 @@ function enemyTurn(){
  if(a.bf.par&&a.hp>0){const n=a.bf.parN||'Paralysé';a.bf.par=0;a.bf.parI=C.turn;clog(`<b>${n}</b> — ${N(a)} ne peut pas bouger et perd son tour !`,'bad');enemyTurn()}
 }
 function doDefend(a){a.bf.def=1;const g=!CASTERS.includes(a.cls);if(g)a.mp=Math.min(a.maxmp,a.mp+2);clog(`<b>Défense</b> — ${N(a)} lève sa garde et attend le coup : dégâts reçus réduits de moitié ce tour${g?', +2 énergie':''}.`,'heal')}
-function check(){if(C.over)return true;for(const f of C.foes)if(f.hp<=0&&!f.dead){f.dead=1;clog(`${N(f)} est vaincu.`,'sys')}if(!alive().length){end(true);return true}if(C.a.hp<=0&&C.a.fx&&C.a.fx.pow.phenix&&!C.a.bf.phx){C.a.hp=1;C.a.bf.phx=1;clog(`<b>Seconde chance</b> — ${N(C.a)} refuse de tomber et se relève avec 1 PV !`,'heal')}if(C.a.hp<=0){end(false);return true}return false}
+function check(){if(C.over)return true;if(C.o.maxTurns&&C.turn>C.o.maxTurns&&C.a.hp>0){clog(`<b>Le titan</b> te repousse hors de la brèche d'un revers d'aile. L'assaut est terminé.`,'sys');end(true);return true}for(const f of C.foes)if(f.hp<=0&&!f.dead){f.dead=1;clog(`${N(f)} est vaincu.`,'sys')}if(!alive().length){end(true);return true}if(C.a.hp<=0&&C.a.fx&&C.a.fx.pow.phenix&&!C.a.bf.phx){C.a.hp=1;C.a.bf.phx=1;clog(`<b>Seconde chance</b> — ${N(C.a)} refuse de tomber et se relève avec 1 PV !`,'heal')}if(C.a.hp<=0){end(false);return true}return false}
 function end(win){
  const h=S.hero,{a,o}=C;C.over=true;
- if(o.kind==='pvp'){[h.hp,h.mp]=C.prev}else{h.hp=a.hp;h.mp=a.mp}
+ if(o.kind==='pvp'||o.titan){[h.hp,h.mp]=C.prev}else{h.hp=a.hp;h.mp=a.mp}
  let res=[];
- if(!win&&o.kind!=='pvp'){const lost=Math.floor(h.gold*.1);h.gold-=lost;h.hp=Math.ceil(maxHP(h)/2);h.l++;res.push(`Tu t'effondres… Les prêtres du temple de Brumefosse te ramènent à la vie, contre ${lost} pièces d'or.`)}
- if(win&&o.kind!=='pvp'){const n=C.foes.length;h.kills+=n;dly().k+=n}if(win&&o.kind==='pvp')dly().d++;
+ if(!win&&o.kind!=='pvp'&&!o.titan){const lost=Math.floor(h.gold*.1);h.gold-=lost;h.hp=Math.ceil(maxHP(h)/2);h.l++;res.push(`Tu t'effondres… Les prêtres du temple de Brumefosse te ramènent à la vie, contre ${lost} pièces d'or.`)}
+ if(win&&o.kind!=='pvp'&&!o.titan){const n=C.foes.length;h.kills+=n;dly().k+=n}if(win&&o.kind==='pvp')dly().d++;
  const r=win?o.win&&o.win():o.lose&&o.lose();if(r)res=res.concat(r);
  hist(`Déroulement du combat : ${C.logs.map(strip).join(' | ')}`);hist(`${win?'VICTOIRE':'DÉFAITE'} en ${C.turn} tours — PV restants ${C.a.hp}/${C.a.maxhp} — ${res.map(strip).join(' ; ')}`);
  C.res=`<h3>${win?'Victoire !':'Défaite…'}</h3>`+(res.length?'<ul>'+res.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');
@@ -2600,6 +2605,45 @@ const goalTo=k=>sGoals().some(g=>g.to===k);
 const qZone=z=>sGoals().find(g=>g.zone===z);
 const nBadge=k=>goalTo(k)?'<span class="nbadge" title="Une quête t\'attend ici">!</span>':'';
 const goalBar=to=>sGoals().filter(g=>g.to===to).map(g=>`<div class="qgoal"><span class="qgi" aria-hidden="true">!</span><div><b>Quête : ${esc(g.q.n)}</b><div>${esc(g.txt)}${g.prog?` · ${g.prog}`:''}</div></div>${g.to==='aventure'&&!g.zone?`<button class="main" data-a="quest" data-v="${g.q.id}">Reprendre</button>`:''}</div>`).join('');
+
+/* ===== La Brèche du Monde (titan commun, table Supabase world_hits / vue world_board) ===== */
+const WB={base:12000,per:6000,turns:8,perDay:3,cap:3000};
+/* la vie du titan grandit avec le nombre d'Éveillés qui l'ont frappé cette semaine */
+const wbHp=b=>WB.base+WB.per*Math.max(1,(b||[]).length);
+const pct=(a,t)=>(t?a/t*100:0).toLocaleString('fr-CA',{maximumFractionDigits:1})+' %';
+const TITANS=[
+ {n:'Le Colosse de cendre',base:'Golem de fer',d:"Un géant de fer rougi, haut comme une tour, qui marche dans sa propre fumée."},
+ {n:'La Mère des Brèches',base:'Œil des profondeurs',d:"Un œil immense, entouré de bouches, qui enfante de petites déchirures à chaque battement de paupière."},
+ {n:'Vorgath le Dévoreur',base:'Ver pourpre',d:"Un ver plus long qu'une rivière, qui creuse sous Brumefosse et fait trembler les caves."},
+ {n:"L'Aile de nuit",base:'Dragon rouge adulte',d:"Un dragon sans yeux, aux ailes d'ombre, qui ne chasse que les nuits sans lune."}];
+const wbWeek=w=>'s'+(w==null?weekId():w);
+const wbTitan=w=>TITANS[((w==null?weekId():w)%TITANS.length+TITANS.length)%TITANS.length];
+let WBS={st:'idle',cur:null,prev:null,today:0,err:'',at:0};
+const torDay=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'America/Toronto'})).toDateString();
+async function wbLoad(force){if(!AU||(!force&&WBS.st==='loading'))return;if(!force&&Date.now()-WBS.at<60000&&WBS.st==='ok')return;WBS.st='loading';
+ try{const w=weekId(),get=wk=>sbFetch(`/rest/v1/world_board?select=user_id,pseudo,dmg,coups&week=eq.${wbWeek(wk)}&order=dmg.desc`);const [c,p]=await Promise.all([get(w),get(w-1)]);
+  const tk=await auToken();const mine=await sbFetch(`/rest/v1/world_hits?select=at&user_id=eq.${AU.uid}&order=at.desc&limit=10`,{headers:{Authorization:'Bearer '+tk}});
+  WBS={st:'ok',cur:c||[],prev:p||[],today:(mine||[]).filter(x=>new Date(new Date(x.at).toLocaleString('en-US',{timeZone:'America/Toronto'})).toDateString()===torDay()).length,err:'',at:Date.now()}}
+ catch(e){WBS={st:'err',cur:null,prev:null,today:0,err:/relation|does not exist|42P01|404|schema cache/i.test(String(e.message)+e.code)?'nosrv':frErr(e),at:Date.now()}}
+ if(view==='donjons')render()}
+const wbTot=b=>(b||[]).reduce((t,x)=>t+(x.dmg||0),0);
+function wbReward(share,beaten){const h=S.hero,k=beaten?1:.5,r={xp:Math.round(xpNext(h.lvl)*(.15+Math.min(.45,share*3))*k),gold:Math.round((300+h.lvl*30)*(1+Math.min(3,share*20))*k)};
+ r.item=makeItem(pick(['arme','armure','amulette','anneau','cape','tete','pieds','mains']),h.lvl,beaten?(share>=.10?4:share>=.03?3:2):2,h.cls);return r}
+function wbCard(){const h=S.hero;if(!GATE&&!AU)return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde</h3><div class="gmeta">Une brèche géante, commune à tous les Éveillés du serveur. Elle se joue sur le site en ligne, avec ton compte.</div></div></div>`;
+ if(!AU)return '';if(WBS.st==='idle'){setTimeout(()=>wbLoad(),0);return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde</h3><div class="gmeta">Le Codex sonde la brèche…</div></div></div>`}
+ if(WBS.st==='err')return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde</h3><div class="gmeta">${WBS.err==='nosrv'?"La Brèche du Monde n'est pas encore ouverte sur ce serveur.":'Impossible de joindre la Brèche du Monde : '+esc(WBS.err)}</div></div><div class="gact"><button data-a="wbref">Réessayer</button></div></div>`;
+ if(WBS.st==='loading'&&!WBS.cur)return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde</h3><div class="gmeta">Le Codex sonde la brèche…</div></div></div>`;
+ const T=wbTitan(),HPW=wbHp(WBS.cur),tot=wbTot(WBS.cur),left=Math.max(0,HPW-tot),beaten=left<=0,me=(WBS.cur||[]).find(x=>x.user_id===AU.uid),myd=me?me.dmg:0,tries=Math.max(0,WB.perDay-WBS.today),wk=weekId(),h2=h.wb=h.wb||{};
+ const prevB=WBS.prev||[],pme=prevB.find(x=>x.user_id===AU.uid),pTot=wbTot(prevB),canPrev=pme&&!h2['c'+(wk-1)],canCur=beaten&&me&&!h2['c'+wk];
+ const daysLeft=Math.max(1,Math.ceil((RED0+(wk+1)*WK-Date.now())/864e5));
+ const top=(WBS.cur||[]).slice(0,10);
+ return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde : ${esc(T.n)}</h3>${WBS.msg?`<p class="small" style="margin:0 0 6px;font-weight:700">${WBS.msg}</p>`:''}<div class="gmeta">${esc(T.d)} Tous les Éveillés du serveur le combattent ensemble, cette semaine seulement.</div>
+ <div class="wbbar" role="img" aria-label="Vie du titan : ${left} sur ${HPW}"><i style="width:${left/HPW*100}%"></i><span>${beaten?'Le titan est tombé !':`${left.toLocaleString('fr-CA')} / ${HPW.toLocaleString('fr-CA')} PV`}</span></div>
+ <div class="small" style="margin-top:6px">${beaten?'La brèche se referme. Réclame ta part du butin.':`Se referme dans ${daysLeft} jour${daysLeft>1?'s':''}.`} Ta part : <b>${myd.toLocaleString('fr-CA')} dégâts${tot?` (${pct(myd,tot)})`:''}</b> · Assauts aujourd'hui : ${WB.perDay-tries} / ${WB.perDay}</div>
+ ${top.length?`<details class="wbtop"><summary>Tableau des dégâts (${(WBS.cur||[]).length} Éveillé${(WBS.cur||[]).length>1?'s':''})</summary><table><tbody>${top.map((x,i)=>`<tr${x.user_id===AU.uid?' class="me"':''}><td>${i+1}</td><td>${esc(x.pseudo)}</td><td style="text-align:right">${x.dmg.toLocaleString('fr-CA')}</td><td style="text-align:right">${pct(x.dmg,tot)}</td></tr>`).join('')}</tbody></table></details>`:''}
+ ${canPrev?`<p class="small" style="margin:8px 0 0"><b>Butin de la semaine dernière à réclamer</b> (${wbTitan(wk-1).n}${pTot>=wbHp(prevB)?', vaincu':', retiré avant sa chute'}).</p>`:''}</div>
+ <div class="gact">${canPrev?`<button class="genter" data-a="wbclaim" data-v="${wk-1}">Réclamer l'ancien butin</button>`:''}${canCur?`<button class="genter" data-a="wbclaim" data-v="${wk}">Réclamer ma part</button>`:''}${!beaten?`<button class="genter" data-a="wbgo" ${tries<=0||h.hp<=0?'disabled':''}>${tries<=0?'Reviens demain':'Affronter le titan <span aria-hidden="true">›</span>'}</button>`:''}<button data-a="wbref" title="Actualiser">↻</button></div></div>`}
+
 const tleft=t=>{const m=Math.max(0,Math.round((t-Date.now())/60000));return m>=60?`encore ${Math.floor(m/60)} h ${m%60} min`:`encore ${m} min`};
 function sCard(q,main){const h=S.hero,x=h.sq[q.id],st=x&&x.st,cls=`card qc${main?' qmain':''}`;
  if(st==='task'){const t=x.task;return `<div class="${cls}"><b>${esc(q.n)}</b><div class="small" style="margin-top:4px">${esc(t.txt)}${t.k==='drop'?` (${Math.min(t.c||0,t.n)} / ${t.n})`:''}${t.dlt?` · ${tleft(t.dlt)}`:''}</div><div class="small dim" style="margin-top:4px">En cours</div></div>`}
@@ -2928,7 +2972,7 @@ function dRoom(){
  const gm=gmods(dj);if(rr>=(gm.includes('calme')?40:BAL.curio)){const cd=dj.p.filter(n=>MON[n][0]<=L+1),m=enc(cd.length?cd:dj.p,L,gm.includes('horde')?Math.min(3,packSize()+1):packSize(),gm.includes('elites')?BAL.elite*4:null),gt=gtxt(m);startFight(m,{kind:'pve',back:'donjons',noFlee:dj.sealed||dj.red?1:0,setup:gateSetup(r,0),intro:`Salle ${r.room} : ${esc(gt)} (niveau ${m[0].lvl}) ${m.length>1?'surgissent':'surgit'} de l'ombre.`,win:()=>{r.log.push(`Salle ${r.room} : tu as vaincu ${esc(gt)}.`);return monWin(m)()},lose:()=>{S.run=null;return[]},flee:()=>{S.run=null}});return}
  r.cur=pickCurio();r.log.push(`Salle ${r.room} : ${CURIOS.find(c=>c.id===r.cur).n}.`);hist(`${dj.n}, salle ${r.room} : curio « ${CURIOS.find(c=>c.id===r.cur).n} »`);save();go('donjon');
 }
-{const _d=V.donjons;V.donjons=()=>{const o=_d(),k='<div class="glist">',i=o.indexOf(k);if(i<0)return o;const j=o.indexOf('</div>'+'\n',i);const e=o.indexOf('<h2',i);return o.slice(0,e)+`<div class="glist">${redCard()}</div>`+o.slice(e)}}
+{const _d=V.donjons;V.donjons=()=>{const o=_d(),k='<div class="glist">',i=o.indexOf(k);if(i<0)return o;const j=o.indexOf('</div>'+'\n',i);const e=o.indexOf('<h2',i);return o.slice(0,e)+`<div class="glist">${wbCard()}${redCard()}</div>`+o.slice(e)}}
 {const _l=V.lore;V.lore=()=>_l()+bestHtml()}
 {const _p=V.perso;V.perso=()=>_p()+parHtml()}
 {const _m=V.marche;V.marche=()=>{const h=S.hero,o=_m(),k='<h3 style="margin-top:18px">Étal du forgeron</h3>';return o.replace(k,`<h3 style="margin-top:18px">Fournitures d'expédition</h3><p class="dim small">Certains curios réagissent à ces objets. À toi de découvrir lesquels.</p><div class="grid">${Object.entries(KIT).map(([q,[n,d2]])=>`<div class="card"><b>${n}</b><div class="small dim">${d2}</div><div class="small">Tu en as ${(h.kit||{})[q]||0}</div><button data-a="bkit" data-v="${q}" ${h.gold<kitP(q)?'disabled':''}>Acheter · ${kitP(q)} or</button></div>`).join('')}</div>`+k)}}
@@ -3009,6 +3053,14 @@ const H={
  duel:v=>{const n=gladiators().find(x=>x.name===v);if(!n)return;const o=combatant(n),h=S.hero;
   startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre ${esc(n.name)} !`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor+=hon;h.w++;n.l++;n.honor=Math.max(0,n.honor-1);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre '+n.name))},lose:()=>{h.l++;n.w++;n.honor+=2;h.honor=Math.max(0,h.honor-1);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
  forgeup:v=>{const h=S.hero,it=h.eq[v];if(!it||(it.up||0)>=3)return;const c=forgeCost(it);if(h.gold<c)return;h.gold-=c;forgeUp(it,h);save();render();const m=$('#fmsg');if(m)m.textContent=`Hilda frappe, trempe, frappe encore. ${it.n} sort de la forge, plus solide qu'avant.`},
+ wbref:()=>{WBS.at=0;wbLoad(true);render()},
+ wbgo:async()=>{const h=S.hero;if(!AU||WBS.st!=='ok')return;await wbLoad(true);if(WBS.today>=WB.perDay)return render();const T=wbTitan(),HPW=wbHp(WBS.cur.some(x=>x.user_id===AU.uid)?WBS.cur:[...WBS.cur,{user_id:AU.uid}]),tot=wbTot(WBS.cur),left=Math.max(1,HPW-tot),b=mkMon(T.base,Math.min(32,h.lvl+3)),m=mkBoss({...b,boss:1,name:T.n,mk:T.base,hp:left,maxhp:HPW,atk:b.atk+3,db:b.db+3,ca:b.ca+2,sp:{n:'Onde de la brèche',every:3,dmg:[Math.max(3,Math.floor(h.lvl/3)),8],dc:12+Math.floor(h.lvl/2)}});m.unq=1;
+  const send=async()=>{const dmg=clamp(left-Math.max(0,m.hp),0,WB.cap);if(!dmg)return '<p>Le titan n\'a même pas remarqué ta présence.</p>';try{const tk=await auToken();await sbFetch('/rest/v1/world_hits',{method:'POST',headers:{Authorization:'Bearer '+tk,Prefer:'return=minimal'},body:JSON.stringify({week:wbWeek(),pseudo:AU.pseudo||h.name,dmg})});hist(`Brèche du Monde : ${dmg} dégâts à ${T.n}`);WBS.at=0;wbLoad(true);return `Tes ${dmg.toLocaleString('fr-CA')} dégâts sont inscrits au tableau du Codex.`}catch(e){return `Le Codex n'a pas pu inscrire tes dégâts (${esc(frErr(e))}).`}};
+  WBS.msg='';let pend=null;startFight([m],{kind:'pve',titan:1,noFlee:1,maxTurns:WB.turns,back:'donjons',intro:`${esc(T.d)} Tu as ${WB.turns} tours pour frapper le plus fort possible.`,win:()=>{pend=send();return['Fin de l\'assaut.']},lose:()=>{pend=send();return['Le titan t\'a jeté hors de la brèche. Les guérisseurs de la Guilde te remettent sur pied.']}});
+  const iv=setInterval(async()=>{if(pend){clearInterval(iv);WBS.msg=await pend;if(view==='donjons')render()}},400)},
+ wbclaim:v=>{const h=S.hero,w=+v;h.wb=h.wb||{};if(h.wb['c'+w])return;const b=w===weekId()?WBS.cur:WBS.prev,me=(b||[]).find(x=>x.user_id===AU.uid);if(!me)return;const tot=wbTot(b),share=tot?me.dmg/tot:0,beaten=tot>=wbHp(b);h.wb['c'+w]=1;
+  const out=reward(wbReward(share,beaten),`Brèche du Monde : ${wbTitan(w).n}`);if(beaten&&b[0]&&b[0].user_id===AU.uid){h.titles=h.titles||[];if(!h.titles.includes('Fléau des titans')){h.titles.push('Fléau des titans');out.push('<b>Titre obtenu : Fléau des titans</b>')}}
+  save();render();$('#main').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:14px"><b>Butin de la Brèche du Monde</b> (${pct(share,1)} des dégâts${beaten?'':', titan retiré avant sa chute : demi-butin'})<ul>${out.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`)},
  isel:v=>{tipHide();if(matchMedia('(hover:hover)').matches){const h=S.hero,[k,x]=v.split(/:(.*)/s);if(k==='inv'){const it=h.inv.find(i=>String(i.id)===x);if(it){invSel=null;return H.equip(x)}}if(k==='eq'&&h.eq[x]){invSel=null;return H.unequip(x)}if(k==='pot'&&h.pots[x]&&h.hp<maxHP(h)){return H.drink(x)}}invSel=invSel===v?null:v;const y=window.scrollY;render();window.scrollTo(0,y);const d=$('.pddet');if(invSel&&d&&innerWidth<820){const r=d.getBoundingClientRect();if(r.top>innerHeight-120)d.scrollIntoView({behavior:'smooth',block:'center'})}},
  sksel:v=>{skSel=v;const y=window.scrollY;render();window.scrollTo(0,y)},sktab:v=>{skTab=+v;const y=window.scrollY;render();window.scrollTo(0,y)},
  sklearn:v=>{const h=S.hero;if(!hasSK(h)||!skCan(h,v))return;const mh=maxHP(h),m0=maxMP(h);h.sk=h.sk||{};h.sk[v]=skR(h,v)+1;h.mp+=Math.max(0,maxMP(h)-m0);hist(`Compétence : ${SKT[h.cls].sk[v].n} rang ${h.sk[v]}`);save();const y=window.scrollY;render();window.scrollTo(0,y)},
@@ -3049,7 +3101,7 @@ const H={
 };
 document.addEventListener('pointerdown',()=>{if(!mGo){mGo=true;musSync()}},{once:false});
 document.addEventListener('click',e=>{if(!mGo){mGo=true;musSync()}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(C&&!C.over&&CBLOCK.includes(b.dataset.a)){go('combat');return}const f=H[b.dataset.a];if(f)f(b.dataset.v,b)});
-const CBLOCK=['redgo','parpt','bkit','vbuy','vpot','vkit','vblood','vleave','vatk','acurtxt','savei','sklearn','skreset','bar','barx','hunt','quick','quest','choice','dungeon','abyss','acur','dnext','dleave','campo','camp','curio','duel','sleep','stable','buy','sell','equip','unequip','drink','bpot','claim','qdone','gjoin','gleave','dbreak','del','delyes','talreset','tal','pt','feat','create'];
+const CBLOCK=['wbgo','wbclaim','redgo','parpt','bkit','vbuy','vpot','vkit','vblood','vleave','vatk','acurtxt','savei','sklearn','skreset','bar','barx','hunt','quick','quest','choice','dungeon','abyss','acur','dnext','dleave','campo','camp','curio','duel','sleep','stable','buy','sell','equip','unequip','drink','bpot','claim','qdone','gjoin','gleave','dbreak','del','delyes','talreset','tal','pt','feat','create'];
 document.addEventListener('change',e=>{if(e.target.id!=='pfile'||!e.target.files[0])return;const f=e.target.files[0],img=new Image(),u=URL.createObjectURL(f);
  img.onload=()=>{const M=1200,k=Math.min(1,M/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);e.target.value='';pcOpen(cv.toDataURL('image/jpeg',.85),{fx:.5,fy:.5,z:1},true)};
  img.onerror=()=>{const pe=$('#perr');if(pe)pe.textContent="Ce fichier n'est pas une image lisible."};img.src=u});
