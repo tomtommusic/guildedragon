@@ -108,3 +108,4 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - 12 illustrations de classe (cls/c_<classe>.jpg) sur les cartes de création.
 - r_humain_m/f, r_elfe_m/f, r_nain_m/f : versions temporaires découpées de la planche (basse résolution), à remplacer par des images pleine taille.
 - 12 portraits de classe (por/p_<classe>.jpg, découpés de la planche, basse résolution) ajoutés à la galerie comme choix supplémentaires.
+- Portraits importés : enregistrés en 600 × 800 au lieu de 300 × 400 (nets sur téléphone). Un portrait déjà importé redevient net avec Recadrer puis OK.

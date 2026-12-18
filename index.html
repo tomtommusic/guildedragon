@@ -1452,7 +1452,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 18h35';
+const GAME_VERSION='2026-12-17 20h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2520,10 +2520,10 @@ function pcOpen(src,fr,isNew){
 }
 function pcClose(){const ov=$('#pcov');if(ov)ov.remove();window.removeEventListener('resize',PC&&PC.draw);PC=null}
 function pcSave(){
- if(!PC||!PC.iw)return;const g=PC.geo(),W=300,Hh=400,k=W/g.VW,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;
- cv.getContext('2d').drawImage($('#pcimg'),g.x*k,g.y*k,g.w*k,g.h*k);
+ if(!PC||!PC.iw)return;const g=PC.geo(),W=600,Hh=800,k=W/g.VW,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;
+ {const cx=cv.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage($('#pcimg'),g.x*k,g.y*k,g.w*k,g.h*k)}
  const h=S.hero,old={p:h.portrait,s:h.psrc,f:h.pframe};
- h.portrait=cv.toDataURL('image/jpeg',.85);h.pframe={fx:PC.fx,fy:PC.fy,z:PC.z};if(PC.isNew)h.psrc=PC.src;else if(PC.src==='hero.jpg')delete h.psrc;
+ h.portrait=cv.toDataURL('image/jpeg',.84);h.pframe={fx:PC.fx,fy:PC.fy,z:PC.z};if(PC.isNew)h.psrc=PC.src;else if(PC.src==='hero.jpg')delete h.psrc;
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){h.portrait=old.p;h.psrc=old.s;h.pframe=old.f;$('#pcerr').textContent="Image trop lourde pour la sauvegarde du navigateur. Essaie une photo plus petite.";return}
  pcClose();render();
 }
