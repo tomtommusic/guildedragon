@@ -437,6 +437,20 @@ body.gate .wrap{display:block;max-width:560px;margin:0 auto}
 .porgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:8px;max-height:300px;overflow:auto;padding:2px}
 .porpick{padding:0;min-height:0;aspect-ratio:2/3;overflow:hidden;border:2px solid #8f6d36;border-radius:4px;background:#24303f}.porpick img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
 .porpick.sel{outline:3px solid #f2c55a;outline-offset:1px}
+
+.ftabs{display:flex;gap:0;border:2px solid #8f6d36;border-radius:8px;overflow:hidden;margin:4px 0 8px;width:max-content;max-width:100%}
+.ftabs button{border:0;border-radius:0;margin:0;background:transparent;color:inherit;padding:8px 16px;min-height:42px}
+.ftabs button+button{border-left:2px solid #8f6d36}.ftabs button.on{background:linear-gradient(#e9c46a,#c99a3a);color:#2a1d0c;font-weight:700}
+.fsub{margin:0 0 12px;font-size:15px}
+.flist{display:flex;flex-direction:column;gap:8px}
+.ftopic{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t g" "m g";gap:2px 10px;text-align:left;width:100%;margin:0;padding:12px 14px;background:#fbf4e3;color:#2a1d0c;border:1px solid var(--line);border-left:4px solid #8f6d36;border-radius:6px;min-height:0}
+.ftopic:hover{border-left-color:#c99a3a;background:#fff8ea}
+.ftt{grid-area:t;font-weight:700;font-size:17px;line-height:1.3}.ftm{grid-area:m;font-size:14px;color:var(--dim)}.fgo{grid-area:g;align-self:center;font-size:26px;color:#8f6d36}
+.fempty{padding:16px;border:1px dashed var(--line);border-radius:6px;text-align:center;color:var(--dim)}
+.fnew{margin-top:16px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#fbf4e3}
+.fnew summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;padding:4px 0}.fnew summary::-webkit-details-marker{display:none}
+.fnew[open] summary{margin-bottom:8px}.fpub{margin-top:8px}
+@media(max-width:600px){.ftabs{width:100%}.ftabs button{flex:1}.fpub{width:100%}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1452,7 +1466,7 @@ const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-17 20h00';
+const GAME_VERSION='2026-12-18 04h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2208,9 +2222,11 @@ V.auberge=()=>{const h=S.hero,q=innCost(h),p=q.c;return `<h2>Auberge du Dragon I
 V.guilde=()=>{const h=S.hero;if(h.guild){const g=GU[h.guild],mem=[];return `<h2>${g.n}</h2><p class="dim">${g.d} Chef de guilde : ${esc(g.chef)}.</p><h3>Membres</h3><table class="stack"><thead><tr><th>Nom</th><th>Race et classe</th><th>Niveau</th></tr></thead><tbody><tr><td><b>${esc(h.name)}</b> (toi)</td><td>${raceN(h)} ${clsN(h).toLowerCase()}</td><td>${h.lvl}</td></tr>${mem.map(n=>`<tr><td>${esc(n.name)}</td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${n.lvl}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:14px"><button class="main" data-a="board" data-v="${h.guild}">Salle de guilde (forum)</button><button data-a="gleave">Quitter la guilde</button></div>`}
  return `<h2>Les guildes</h2><p class="dim">Une guilde, c'est un bonus, une salle privée sur le forum et des compagnons pour le roleplay.</p><div class="grid">${Object.entries(GU).map(([k,g])=>`<div class="card"><b>${g.n}</b><div class="small dim">${g.d}<br>Chef : ${esc(g.chef)}</div><button data-a="gjoin" data-v="${k}">Rejoindre</button></div>`).join('')}</div>`};
 V.taverne=()=>{const h=S.hero,B=S.board||'taverne',bn=B==='taverne'?'La Taverne du Dragon Ivre':GU[B].n;const th=S.forum.filter(t=>t.board===B).sort((x,y)=>y.posts.at(-1).ts-x.posts.at(-1).ts);
- return `<h2>Forum — ${bn}</h2><div class="row" style="margin-bottom:12px"><button data-a="board" data-v="taverne" ${B==='taverne'?'class="main"':''}>Taverne (général)</button>${h.guild?`<button data-a="board" data-v="${h.guild}" ${B===h.guild?'class="main"':''}>Salle de guilde</button>`:'<span class="dim small">Rejoins une guilde pour ouvrir sa salle.</span>'}</div>
- <table class="stack"><thead><tr><th>Sujet</th><th>Réponses</th><th>Dernier message</th></tr></thead><tbody>${th.length?'':'<tr><td colspan="3" class="dim">Aucun sujet pour l\'instant. Lance la conversation !</td></tr>'}${th.map(t=>`<tr><td><button data-a="thread" data-v="${t.id}" style="text-align:left">${esc(t.title)}</button></td><td>${t.posts.length-1}</td><td class="small dim">${esc(author(t.posts.at(-1).who).name)}<br>${when(t.posts.at(-1).ts)}</td></tr>`).join('')}</tbody></table>
- <h3 style="margin-top:18px">Nouveau sujet</h3><input id="ttitle" maxlength="70" placeholder="Titre du sujet" value="${esc(dtitle)}"><textarea id="msg" rows="4" style="margin-top:8px" placeholder="Écris en roleplay. Mets les actions entre astérisques : *Kaelen pousse la porte de la taverne.*">${esc(draft)}</textarea><div class="row" style="margin-top:8px"><button class="main" data-a="newthread">Publier</button></div>`};
+ const nr=t=>t.posts.length-1;
+ return `<h2>Forum</h2><div class="ftabs" role="tablist"><button role="tab" aria-selected="${B==='taverne'}" data-a="board" data-v="taverne" class="${B==='taverne'?'on':''}">Taverne</button>${h.guild?`<button role="tab" aria-selected="${B===h.guild}" data-a="board" data-v="${h.guild}" class="${B===h.guild?'on':''}">Salle de guilde</button>`:''}</div>
+ <p class="fsub">${B==='taverne'?'La grande salle du Dragon Ivre. Tout le monde y passe.':`Réservée aux membres de ${esc(GU[B].n)}.`}${h.guild?'':' <span class="dim">Rejoins une guilde pour ouvrir sa salle.</span>'}</p>
+ <div class="flist">${th.length?th.map(t=>{const l=t.posts.at(-1);return `<button class="ftopic" data-a="thread" data-v="${t.id}"><span class="ftt">${esc(t.title)}</span><span class="ftm">${nr(t)?`${nr(t)} réponse${nr(t)>1?'s':''}`:'Pas encore de réponse'} · ${esc(author(l.who).name)}, ${when(l.ts)}</span><span class="fgo" aria-hidden="true">›</span></button>`}).join(''):'<div class="fempty">Aucun sujet pour l\'instant. Lance la conversation !</div>'}</div>
+ <details class="fnew"${th.length&&!draft&&!dtitle?'':' open'}><summary>✎ Nouveau sujet</summary><label class="small" for="ttitle">Titre</label><input id="ttitle" maxlength="70" placeholder="Titre du sujet" value="${esc(dtitle)}"><label class="small" for="msg" style="margin-top:8px;display:block">Message</label><textarea id="msg" rows="4" placeholder="Écris en roleplay. Mets les actions entre astérisques : *${esc(h.name)} pousse la porte de la taverne.*">${esc(draft)}</textarea><button class="main fpub" data-a="newthread">Publier</button></details>`};
 V.thread=()=>{const t=S.forum.find(x=>x.id===S.cur);return `<button data-a="nav" data-v="taverne">← Retour au forum</button><h2 style="margin-top:12px">${esc(t.title)}</h2><div id="posts">${t.posts.map(postHtml).join('')}</div><h3>Répondre</h3><textarea id="msg" rows="4" placeholder="*Ton personnage s'approche…*">${esc(draft)}</textarea><div class="row" style="margin-top:8px"><button class="main" data-a="reply">Répondre</button><span class="dim small">Astuce : *entre astérisques* = action en italique. Préfixe « HRP : » pour parler hors du jeu.</span></div>`};
 V.classement=()=>{const h=S.hero,all=[h];return `<h2>Classement des héros</h2><p class="dim">Le classement réunira les vrais joueurs quand les comptes en ligne le permettront. Pour l'instant, il ne compte que ton héros.</p><table class="stack"><thead><tr><th>Rang</th><th>Héros</th><th>Race et classe</th><th>Niveau</th><th>Honneur</th></tr></thead><tbody>${all.map((n,i)=>`<tr ${n===h?'style="background:#3a2a14"':''}><td>${i+1}</td><td><b>${esc(n.name)}</b>${n.guild?'<br><span class="dim small">'+GU[n.guild].n+'</span>':''}</td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${rk(n.lvl)} ${n.lvl}</td><td>${n.honor||0}</td></tr>`).join('')}</tbody></table>`};
 
