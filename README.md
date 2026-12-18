@@ -132,3 +132,9 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Les chasses demandées par une quête ne comptent pas dans la limite du jour (la zone ciblée reste ouverte tant que les objets ne sont pas trouvés).
 - Indicateurs : pastille « ! » sur Quêtes / Brèches (menu et barre mobile), bandeau d'objectif en haut des pages, zone de chasse ciblée encadrée, bouton « Aller chasser » / « Aller aux brèches » sur l'accueil.
 - Ramifications : « L'œil fermé » se règle par 3 chemins (quelqu'un qui s'y connaît → Nyssa, bibliothèque du Bureau, Main Grise → dette envers Mordecai) ; « Le roi des Caves » par 3 chemins (gobelin épargné, égouts, hasard des brèches), avec une piste plus ou moins bonne.
+
+## 2026-12-18 — Actes II et III
+- Toute l'histoire est jouable : 38 quêtes (21 principales, 17 secondaires), du niveau 1 au niveau 30, trois fins (libérer Aurvandel, resceller la prison, renouer le Pacte ; la troisième demande d'avoir épargné au moins deux « gardiens » ou trouvé la prophétie complète).
+- Nouveaux mécanismes : trouver une brèche légendaire précise (la quête s'ouvre à l'entrée), atteindre un étage de l'Abîme (fragments de mémoire tous les 5 étages), boss de quête (Ysmaël, Maudrel, Sombrécaille), DD et combats qui dépendent des choix passés (alliés au combat final), objets uniques d'histoire (SUQ), épilogue selon le sort de chaque personnage.
+- Forge de Hilda (débloquée par l'histoire) : renforcer un objet équipé jusqu'à +3 contre de l'or.
+- Correction : une brèche légendaire avec piste de quête passe avant les autres au tirage.
