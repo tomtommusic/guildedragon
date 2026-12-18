@@ -165,3 +165,9 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
   - **Contrat** : embuscades de la Confrérie du Couvercle (−2 CA le premier tour), marché +25 %. 4 embuscades vaincues → Maître Serrure. On peut racheter le contrat (niveau × 350 or).
   - Tuer Vermeille : plus aucun marchand dans l'Abîme et contrat immédiat.
 - Garde contre le double clic : 1 seconde après une action (0,45 s en combat ; navigation et filtres libres).
+
+## 2026-12-18 — Illustrations lot 5
+- Objets légendaires : image dorée propre à chaque type (it/g_*.jpg).
+- Abîme : 8 curios (ab/<id>.jpg) et 4 barrières (ab/b_*.jpg) illustrés.
+- Quêtes : 6 scènes (sc/*.jpg, table QSCN) et portraits des personnages (pnj/*.jpg) : le premier personnage nommé dans le texte de l'étape apparaît à droite.
+- Grimbald a son portrait (mon/grimbald.jpg) ; Grimbald et Vermeille apparaissent dans leur boutique.
