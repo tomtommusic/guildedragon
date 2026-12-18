@@ -1574,7 +1574,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 13h45';
+const GAME_VERSION='2026-12-18 14h05';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3172,7 +3172,7 @@ const H={
   else if(v==='flee'){if(C.o.kind==='pvp'){a.hp=0;clog(`${N(a)} jette son arme et abandonne.`,'sys');check();render();return}
    const r=d(1,20)+mod(a.st.dex),dc=C.o.fdc||(10+Math.floor(Math.max(...alive().map(f=>f.lvl))/2)+(alive().length-1)*2);if(r>=dc){clog(`Tu prends la fuite (${r} contre ${dc}).`,'sys');hist(`Déroulement du combat : ${C.logs.map(strip).join(' | ')}`);hist(`FUITE réussie au tour ${C.turn} — PV restants ${a.hp}/${a.maxhp}`);C.over=true;h.hp=a.hp;h.mp=a.mp;const fr=C.o.flee?C.o.flee():null;C.res='<h3>Fuite</h3><p>Tu t\'en sors, le souffle court.</p>'+(Array.isArray(fr)&&fr.length?'<ul>'+fr.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');save();render();return}clog(`Tu tentes de fuir, mais ${esc(b.name)} te coupe la route (${r} contre ${dc}).`,'bad')}
   if(check()){render();return}
-  C.busy=true;render();const C0=C;setTimeout(()=>{if(C!==C0||C.over)return;enemyTurn();C.busy=false;rT=Date.now();render()},420)},
+  C.busy=true;render();const C0=C;setTimeout(()=>{if(C!==C0||C.over)return;enemyTurn();C.busy=false;render()},420)},
  cont:()=>{const o=C.o;C=null;if(S.q&&S.q.after){const a=S.q.after;S.q.after=null;if(a==='fail'){S.q=null;save();return go('aventure')}return goNode(a)}if(S.run)return go('donjon');go(o.back||(S.run===null&&o.noFlee?'donjons':'aventure'))},
  bpot:v=>{const p={min:15,std:50,sup:150}[v],h=S.hero;if(h.gold<p)return;h.gold-=p;h.pots[v]++;save();render()},
  buy:v=>{const h=S.hero,i=S.shop.items.findIndex(x=>x.id==v),it=S.shop.items[i],p=mkP(h,it);if(h.gold<p)return;h.gold-=p;S.shop.items.splice(i,1);h.inv.push(it);save();render()},
@@ -3194,7 +3194,7 @@ const H={
  _oldreply:()=>{const m=draft.trim();if(!m)return;const th=S.forum.find(x=>x.id===S.cur);th.posts.push({who:'@h',t:m,ts:Date.now()});draft='';save();render()}
 };
 document.addEventListener('pointerdown',()=>{if(!mGo){mGo=true;musSync()}},{once:false});
-document.addEventListener('click',e=>{if(!mGo){mGo=true;musSync()}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;{const a=b.dataset.a,w=FREEA.has(a)?0:a==='act'?450:1000;if(Date.now()-rT<w){e.preventDefault();return}}if(C&&!C.over&&CBLOCK.includes(b.dataset.a)){go('combat');return}const f=H[b.dataset.a];if(f){f(b.dataset.v,b);if(!FREEA.has(b.dataset.a))rT=Date.now()}});
+document.addEventListener('click',e=>{if(!mGo){mGo=true;musSync()}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;{const a=b.dataset.a,w=FREEA.has(a)||view==='combat'?0:1000;if(Date.now()-rT<w){e.preventDefault();return}}if(C&&!C.over&&CBLOCK.includes(b.dataset.a)){go('combat');return}const f=H[b.dataset.a];if(f){f(b.dataset.v,b);if(!FREEA.has(b.dataset.a))rT=Date.now()}});
 const CBLOCK=['gev','gevx','gbuyc','wbgo','wbclaim','redgo','parpt','bkit','vbuy','vpot','vkit','vblood','vleave','vatk','acurtxt','savei','sklearn','skreset','bar','barx','hunt','quick','quest','choice','dungeon','abyss','acur','dnext','dleave','campo','camp','curio','duel','sleep','stable','buy','sell','equip','unequip','drink','bpot','claim','qdone','gjoin','gleave','dbreak','del','delyes','talreset','tal','pt','feat','create'];
 document.addEventListener('change',e=>{if(e.target.id!=='pfile'||!e.target.files[0])return;const f=e.target.files[0],img=new Image(),u=URL.createObjectURL(f);
  img.onload=()=>{const M=1200,k=Math.min(1,M/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(u);e.target.value='';pcOpen(cv.toDataURL('image/jpeg',.85),{fx:.5,fy:.5,z:1},true)};
