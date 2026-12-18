@@ -799,8 +799,9 @@ const AFX={
  save:['Sauvegarde',['cape','bouclier','amulette','tete'],T=>[1,T]],
  dr:['Réduction des dégâts',['armure','bouclier','pieds'],T=>[1,Math.ceil(T/2)]],
  gold:['Or trouvé',['anneau','amulette','mains','pieds'],T=>[5,5+5*T]],
- pot:['Potions',['amulette','cape','mains'],T=>[10,10+5*T]]};
-const AFXT=(k,v)=>k==='crit'?'Critique sur 19-20':k==='ls'?`Vol de vie ${v} %`:k==='regen'?`Régénération ${v} PV/tour`:k==='dr'?`Dégâts reçus −${v}`:k==='gold'?`Or trouvé +${v} %`:k==='pot'?`Potions +${v} %`:`${AFX[k][0]} ${sg(v)}`;
+ pot:['Potions',['amulette','cape','mains'],T=>[10,10+5*T]],
+ mf:['Trouvaille',['amulette','anneau','cape'],T=>[1,Math.min(5,1+Math.floor(T/2))]]};
+const AFXT=(k,v)=>k==='crit'?'Critique sur 19-20':k==='ls'?`Vol de vie ${v} %`:k==='regen'?`Régénération ${v} PV/tour`:k==='dr'?`Dégâts reçus −${v}`:k==='gold'?`Or trouvé +${v} %`:k==='pot'?`Potions +${v} %`:k==='mf'?`Trouvaille +${v} %`:`${AFX[k][0]} ${sg(v)}`;
 /* pouvoirs légendaires */
 const POW={
  premier:['Premier sang','Ton premier coup réussi de chaque combat inflige +2d6 dégâts.'],
@@ -893,7 +894,7 @@ function cmpLine(h,it,sl){const cur=h.eq[sl],h2={...h,eq:{...h.eq,[sl]:it}},rows
  const f1=heroFx(h),f2=heroFx(h2);
  if(f1.crit!==f2.crit)row('Critique','sur '+(f1.crit?(20-f1.crit)+'-20':'20'),'sur '+(f2.crit?(20-f2.crit)+'-20':'20'),f2.crit>f1.crit);
  num('Vol de vie',f1.ls,f2.ls,x=>x+' %');num('Régénération',f1.regen,f2.regen,x=>x+' PV/tour');num('Initiative',f1.init,f2.init,sg);num('Sauvegarde',f1.save,f2.save,sg);
- num('Dégâts reçus',f1.dr,f2.dr,x=>x?'−'+x:'0');num('Or trouvé',f1.gold,f2.gold,x=>'+'+x+' %');num('Potions',f1.pot,f2.pot,x=>'+'+x+' %');
+ num('Dégâts reçus',f1.dr,f2.dr,x=>x?'−'+x:'0');num('Or trouvé',f1.gold,f2.gold,x=>'+'+x+' %');num('Potions',f1.pot,f2.pot,x=>'+'+x+' %');num('Trouvaille',f1.mf||0,f2.mf||0,x=>'+'+x+' %');
  for(const k in f2.pow)if(!f1.pow[k])rows.push(`<div class="tipl"><span>${POW[k][0]}</span><b class="cup">gagné ▲</b></div>`);for(const k in f1.pow)if(!f2.pow[k])rows.push(`<div class="tipl"><span>${POW[k][0]}</span><b class="cdn">perdu ▼</b></div>`);
  for(const k in f2.sets)if(!f1.sets[k])rows.push(`<div class="tipl"><span>${UNIQ[k].set}</span><b class="cup">activée ▲</b></div>`);for(const k in f1.sets)if(!f2.sets[k])rows.push(`<div class="tipl"><span>${UNIQ[k].set}</span><b class="cdn">perdue ▼</b></div>`);
  const ring=it.slot==='anneau'?` (${SLOTS.find(x=>x[0]===sl)[1].toLowerCase()})`:'';
@@ -1503,11 +1504,12 @@ function reward({xp=0,gold=0,item=null,pot=null},label){{const h0=S.hero;if(h0&&
  if(h.lvl>=30){if(h.par==null){h.par=0;h.pp={};h.ppt=0}while(h.xp>=parNeed(h)&&h.par<PARMAX*4){h.xp-=parNeed(h);h.par++;h.ppt=(h.ppt||0)+1;out.push(`<b class="r5">[CODEX] PARANGON ${h.par} !</b> +1 point de parangon (onglet Personnage).`);news(`${h.name} atteint le parangon ${h.par}.`);addAct('lvl',`Parangon ${h.par}`,'+1 point de parangon')}}
  return out;
 }
-const lootRar=(boost=0)=>{const l=S.hero.lvl,x=R(1000)+boost*10;let r=x>=995?4:x>=965?3:x>=860?2:x>=560?1:0;if(l<10)r=Math.min(r,3);if(l<5)r=Math.min(r,2);return r};
+/* rareté : table de base, puis une chance de monter d'un cran (bonus de la source + Trouvaille) */
+const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960?3:x>=870?2:x>=600?1:0;const up=Math.min(50,boost*2+(heroFx(h).mf||0));if(r<4&&R(100)<up)r++;if(boost>=10)r=Math.max(r,1);if(l<10)r=Math.min(r,3);if(l<5)r=Math.min(r,2);return r};
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 09h15';
+const GAME_VERSION='2026-12-18 11h35';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1598,7 +1600,7 @@ function end(win){
  C.res=`<h3>${win?'Victoire !':'Défaite…'}</h3>`+(res.length?'<ul>'+res.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');
  save();
 }
-function monWin(m,extra={}){const A=[].concat(m);return()=>{const boss=A.some(x=>x.boss),drop=A.some(x=>R(100)<(x.boss||x.elite||x.loot?100:x.lb?45:28)),el=A.some(x=>x.elite||x.loot);bestKill(A);return reward({xp:A.reduce((t,x)=>t+x.xp,0),gold:A.reduce((t,x)=>t+x.gold,0),item:drop?(A.some(x=>x.rare)?makeItem(pick(['arme','armure','amulette','anneau','cape','tete']),S.hero.lvl,Math.max(2,lootRar(10)),S.hero.cls):lootItem(boss?10:el?8:A.length>1?3:0)):null,...extra},'Tu as vaincu : '+gtxt(A.map(x=>({name:x.base||x.name}))))}}
+function monWin(m,extra={}){const A=[].concat(m);return()=>{const boss=A.some(x=>x.boss),drop=R(100)<(A.some(x=>x.boss||x.loot)?100:A.some(x=>x.elite)?60:A.some(x=>x.lb)?45:A.length>1?35:25),el=A.some(x=>x.elite||x.loot);bestKill(A);return reward({xp:A.reduce((t,x)=>t+x.xp,0),gold:A.reduce((t,x)=>t+x.gold,0),item:drop?(A.some(x=>x.rare)?makeItem(pick(['arme','armure','amulette','anneau','cape','tete']),S.hero.lvl,Math.max(2,lootRar(10)),S.hero.cls):lootItem(boss?10:el?8:A.length>1?3:0)):null,...extra},'Tu as vaincu : '+gtxt(A.map(x=>({name:x.base||x.name}))))}}
 
 /* --- quêtes --- */
 const Q=[

@@ -150,3 +150,9 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Boutique de Grimbald et marché en cartes illustrées ; comparaison repliable (« x ▲ mieux · y ▼ moins bien »).
 - Charges des capacités signature affichées en clair en combat.
 - Sac : cases carrées sur mobile (plus de chevauchement) ; filtre repliable par rareté et par emplacement.
+
+## 2026-12-18 — Butin plus rare
+- Un seul tirage d'objet par combat : 25 % (seul), 35 % (groupe), 45 % (monstres à butin), 60 % (élite), 100 % (boss).
+- Rareté de base : commun 60 %, magique 27 %, rare 9 %, épique 2,8 %, légendaire 1,2 %.
+- Le bonus de la source (groupe, élite, boss, curio) donne une chance de monter d'un seul cran (max 50 %) ; les boss garantissent au moins un objet magique.
+- Nouvel affixe « Trouvaille +1 à 5 % » (amulette, anneau, cape) qui s'ajoute à cette chance.
