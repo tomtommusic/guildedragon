@@ -156,3 +156,12 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Rareté de base : commun 60 %, magique 27 %, rare 9 %, épique 2,8 %, légendaire 1,2 %.
 - Le bonus de la source (groupe, élite, boss, curio) donne une chance de monter d'un seul cran (max 50 %) ; les boss garantissent au moins un objet magique.
 - Nouvel affixe « Trouvaille +1 à 5 % » (amulette, anneau, cape) qui s'ajoute à cette chance.
+
+## 2026-12-18 — Grimbald : tuer a un prix
+- Grimbald se bat vraiment : ton niveau +3, PV ×3,5, acide, charge, vol d'or. Après 8 tours, il s'enfouit avec son stock et ton or.
+- S'il meurt (h.grim) :
+  - **Vermeille**, sa sœur, le remplace dans l'Abîme. Elle ne prend que du sang (PV selon la rareté). Chaque achat crée un **Reflet de sang** : une copie du héros qui attaque pendant les chasses et dans l'Abîme, ou fait des méfaits (or dépensé, potion volée).
+  - **L'inspecteur Prunelle** (Guilde des Coffres) enquête : mentir (CHA), soudoyer (prix doublé à chaque fois), fuir (DEX), avouer (25 % de l'or), ou le tuer. 3 indices → contrat ; 6 visites sans 3 indices → affaire classée.
+  - **Contrat** : embuscades de la Confrérie du Couvercle (−2 CA le premier tour), marché +25 %. 4 embuscades vaincues → Maître Serrure. On peut racheter le contrat (niveau × 350 or).
+  - Tuer Vermeille : plus aucun marchand dans l'Abîme et contrat immédiat.
+- Garde contre le double clic : 1 seconde après une action (0,45 s en combat ; navigation et filtres libres).
