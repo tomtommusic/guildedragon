@@ -512,11 +512,20 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
 .fsbar .fsbi{display:grid;color:#ffd6c9}.fsbar.mp .fsbi{color:#cfe2ff}.fsbar b{font-size:17px}.fsbv{font-weight:700;font-size:17px}
 .fsbar i{position:absolute;left:44px;right:14px;bottom:5px;height:4px;border-radius:9px;background:#0004;overflow:hidden}.fsbar em{display:block;height:100%}
 .fsbar.hp em{background:#ff8f80}.fsbar.mp em{background:#8fc0ff}
-.fsstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 14px}
-.fsst{position:relative;background:linear-gradient(#fdf7e8,#f2e3c1);border:3px double var(--gold);border-radius:6px;padding:10px 8px 8px;text-align:center;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic lb" "ic nb" "md md";column-gap:4px;align-items:center;box-shadow:0 2px 4px #6b4a1a22}
-.fssti{grid-area:ic;color:#b08a3a}.fsstl{grid-area:lb;font-weight:700;letter-spacing:.04em;font-size:16px}
-.fsst>b{grid-area:nb;font-size:42px;line-height:1.05;font-family:'Cinzel',Georgia,serif}.fsst small{grid-area:md;font-size:16px;color:#3a2a14}
-.fsst button{grid-column:1/-1;min-height:30px;padding:0 14px;margin-top:4px;justify-self:center}
+.fsstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 14px}.fsst{position:relative;display:grid;grid-template-columns:44% 1fr;column-gap:2px;grid-template-rows:1fr auto;align-items:center;padding:12px 6px 8px;border:3px solid #c9a24f;border-radius:3px;background:linear-gradient(135deg,#8a2620 0 8px,transparent 8px) top left/16px 16px no-repeat,linear-gradient(225deg,#8a2620 0 8px,transparent 8px) top right/16px 16px no-repeat,linear-gradient(45deg,#8a2620 0 8px,transparent 8px) bottom left/16px 16px no-repeat,linear-gradient(315deg,#8a2620 0 8px,transparent 8px) bottom right/16px 16px no-repeat,radial-gradient(120% 100% at 50% 30%,#fdf6e6,#f3e4c4);box-shadow:inset 0 0 0 2px #fbf1dc,inset 0 0 0 3px #b8913f,0 2px 4px #6b4a1a33}
+.fsst::before,.fsst::after{content:'';position:absolute;left:50%;width:9px;height:9px;background:#8a2620;border:1.5px solid #c9a24f;transform:translateX(-50%) rotate(45deg)}.fsst::before{top:-7px}.fsst::after{bottom:-7px}
+.fssti{width:100%;max-width:92px;justify-self:center;grid-row:1/3;filter:drop-shadow(0 2px 2px #6b4a1a55)}
+.fsstv{display:grid;justify-items:center;text-align:center;line-height:1}
+.fsstl{font-weight:700;font-size:17px;letter-spacing:.04em;font-family:'Cinzel',Georgia,serif;color:#2b1d10}
+.fsstv>b{font-size:46px;line-height:1.05;font-family:'Cinzel',Georgia,serif;color:#2b1d10}
+.fsstv small{font-size:19px;font-weight:700;color:#2b1d10}
+.fsstb{grid-column:2;display:grid;justify-items:center;white-space:nowrap;font-size:15px;margin-top:4px;color:#2b1d10}
+.fsstb i{display:block;width:100%;height:1px;margin-bottom:3px;background:linear-gradient(90deg,transparent,#8c6a2c,transparent);position:relative}.fsstb i::after{content:'';position:absolute;left:50%;top:-3px;width:6px;height:6px;background:#8a2620;transform:translateX(-50%) rotate(45deg)}
+.fsst button{grid-column:1/-1;min-height:30px;padding:0 14px;margin-top:6px;justify-self:center}
+
+
+
+
 .fspanels{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
 .fsp{background:linear-gradient(#fdf8ec,#f6ead0);border:3px double var(--gold);border-radius:6px;overflow:hidden;padding:0 14px 12px;box-shadow:0 2px 4px #6b4a1a22}
 .fsp h3{margin:0 -14px 10px;padding:8px 14px;background:linear-gradient(#8f2a24,#6a1a16);border-bottom:2px solid var(--gold2);color:#fff2d8;font-family:'Cinzel',Georgia,serif;font-size:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -536,9 +545,9 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
 .fsabn b{font-size:21px;display:block;font-family:Georgia,serif}.fssig{display:inline-block;margin-top:4px;padding:0 10px;border:1.5px solid var(--gold);border-radius:99px;font-size:13px;color:#4a2f0a;background:linear-gradient(#fff6dd,#f1dca6);margin-right:4px}.fssig.tal{color:#5c2a6b;border-color:#a98bc0;background:#f5ecfa}
 .fsabd{font-size:15px;line-height:1.45}.fscost{padding:4px 16px;border:2px solid var(--gold);border-radius:6px;background:linear-gradient(#fdf5df,#eedcae);font-weight:700;font-size:18px;white-space:nowrap;box-shadow:0 1px 2px #0002}
 .fsempty small,.fsempty p{display:block}
-@container (max-width:1100px){.fshead{grid-template-columns:200px 70px minmax(0,1fr) 116px;grid-template-areas:"por pen id lvl" "por bars bars bars" "por codex codex codex";row-gap:4px}.fsbars{padding:6px 14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.fscodex{padding:0 14px 8px 0}.fspen svg{width:60px;height:104px}.fsid h2{font-size:40px}.fsst>b{font-size:34px}.fssti svg{width:30px;height:30px}.fsstl{font-size:14px}.fsst small{font-size:14px}.fsp h3{font-size:21px}}
+@container (max-width:1100px){.fshead{grid-template-columns:200px 70px minmax(0,1fr) 116px;grid-template-areas:"por pen id lvl" "por bars bars bars" "por codex codex codex";row-gap:4px}.fsbars{padding:6px 14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.fscodex{padding:0 14px 8px 0}.fspen svg{width:60px;height:104px}.fsid h2{font-size:40px}.fsstv>b{font-size:36px}.fsstl{font-size:14px}.fsstv small{font-size:15px}.fsp h3{font-size:21px}}
 @container (max-width:760px){.fsstats{grid-template-columns:repeat(3,minmax(0,1fr))}.fspanels{grid-template-columns:1fr 1fr}.fspanels .fsp:first-child{grid-column:1/-1}}
-@container (max-width:620px){.fstit{white-space:normal;font-size:14px}.fslvl small{font-size:8px;letter-spacing:.04em}.fsbars{grid-template-columns:1fr;padding:8px 14px 0}.fscodex{padding:0 14px}.fshead{grid-template-columns:120px minmax(0,1fr) 86px;grid-template-areas:"por id lvl" "bars bars bars" "codex codex codex"}.fspen{display:none}.fspor{min-height:160px}.fsid h2{font-size:30px}.fsline{font-size:16px}.fsguild{font-size:14px}.fslvl{width:86px;height:86px}.fslvl b{font-size:30px}.fsst>b{font-size:32px}.fssti svg{width:30px;height:30px}.fspanels{grid-template-columns:1fr}.fsab{grid-template-columns:48px 1fr auto}.fsabi{width:48px;height:48px}.fsabd{grid-column:2/-1;grid-row:2}.fsabn b{font-size:18px}}
+@container (max-width:620px){.fstit{white-space:normal;font-size:14px}.fslvl small{font-size:8px;letter-spacing:.04em}.fsbars{grid-template-columns:1fr;padding:8px 14px 0}.fscodex{padding:0 14px}.fshead{grid-template-columns:120px minmax(0,1fr) 86px;grid-template-areas:"por id lvl" "bars bars bars" "codex codex codex"}.fspen{display:none}.fspor{min-height:160px}.fsid h2{font-size:30px}.fsline{font-size:16px}.fsguild{font-size:14px}.fslvl{width:86px;height:86px}.fslvl b{font-size:30px}.fsstv>b{font-size:32px}.fspanels{grid-template-columns:1fr}.fsab{grid-template-columns:48px 1fr auto}.fsabi{width:48px;height:48px}.fsabd{grid-column:2/-1;grid-row:2}.fsabn b{font-size:18px}}
 .whopor{width:44px;height:50px;object-fit:cover;object-position:50% 15%;border-radius:6px;border:1.5px solid #c9a24f}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1663,7 +1672,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 16h50';
+const GAME_VERSION='2026-12-18 17h05';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2087,7 +2096,6 @@ V.accueil=()=>{
 const AB_COL={heal:['#d9772c','#5a2a0e'],star:['#e2a23a','#7a2a1e'],burst:['#4f7be0','#1b1f5e'],swirl:['#9b4fd0','#2e0f45'],sword:['#d24a32','#4a0f0a']};
 V.perso=()=>{
  const h=S.hero,e=eff(h),c=CL[h.cls],f=heroFx(h),T=h.titles||[];
- const SICON={for:II.fist,dex:SKI.dagger,con:SKI.ward,int:SKI.mind,sag:SKI.eye,cha:SKI.note};
  const sv=(k,sz=30)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">${k}</svg>`;
  const nx=Math.ceil((h.lvl+1)/4)*4,mh=maxHP(h),mm=maxMP(h);
  const fx=[];if(f.crit)fx.push(`Critique sur ${20-f.crit}-20`);if(f.ls)fx.push(`Vol de vie ${f.ls} %`);if(f.regen)fx.push(`Régénération ${f.regen} PV/tour`);if(f.dr)fx.push(`Dégâts reçus −${f.dr}`);if(f.init)fx.push(`Initiative ${sg(f.init)}`);if(f.save)fx.push(`Sauvegarde ${sg(f.save)}`);if(f.gold)fx.push(`Or +${f.gold} %`);if(f.pot)fx.push(`Potions +${f.pot} %`);if(f.mf)fx.push(`Trouvaille +${f.mf} %`);Object.keys(f.pow).forEach(k=>POW[k]&&fx.push(tip(POW[k][0],POW[k][1])));Object.keys(f.sets).forEach(k=>fx.push(UNIQ[k].set));
@@ -2101,7 +2109,7 @@ V.perso=()=>{
   <div class="fslvl"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#a8822f" stroke-width="2.2">${Array.from({length:9},(_,k)=>{const a=(200+k*15)*Math.PI/180,b=(340-k*15)*Math.PI/180,x1=60+48*Math.cos(a),y1=60+48*Math.sin(a),x2=60+48*Math.cos(b),y2=60+48*Math.sin(b);return `<ellipse cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" rx="7" ry="3.2" transform="rotate(${(200+k*15+90)} ${x1.toFixed(1)} ${y1.toFixed(1)})" fill="#d9b860"/><ellipse cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" rx="7" ry="3.2" transform="rotate(${(340-k*15+90)} ${x2.toFixed(1)} ${y2.toFixed(1)})" fill="#d9b860"/>`}).join('')}</g><circle cx="60" cy="60" r="38" fill="#fbf3df" stroke="#a8822f" stroke-width="3"/><circle cx="60" cy="60" r="33" fill="none" stroke="#c9a24f" stroke-width="1"/><path d="M60 4l4 12-4 4-4-4zM60 116l4-12-4-4-4 4z" fill="#a8822f"/></svg><small>NIVEAU</small><b>${h.lvl}</b></div>
   <div class="fsbars">${bar('PV',h.hp,mh,'hp',SKI.heart)}${bar('Énergie',h.mp,mm,'mp',SKI.bolt)}</div>
   <p class="fscodex">${h.pts?`<b>${h.pts} point${h.pts>1?'s':''} à dépenser</b> : ajoute-les à tes caractéristiques${h.pts>=2?' ou prends un don':''}.`:`Tous les 4 niveaux, le Codex t'offre 2 points de caractéristique ou un don. <b>Prochain choix au niveau ${nx}.</b>`}</p></div>
- <div class="fsstats">${ST.map(k=>`<div class="fsst"><span class="fssti">${sv(SICON[k],40)}</span><span class="fsstl">${STN[k]}</span><b>${tip(e[k],why(h,k))}</b><small>${sg(mod(e[k]))}${e[k]!==h.stats[k]?` base ${h.stats[k]}`:''}</small>${h.pts&&h.stats[k]<STCAP?`<button data-a="pt" data-v="${k}" aria-label="Ajouter un point en ${STN[k]}">+</button>`:''}</div>`).join('')}</div>
+ <div class="fsstats">${ST.map(k=>`<div class="fsst"><img class="fssti" src="ui/st/${k}.png" alt=""><div class="fsstv"><span class="fsstl">${STN[k]}</span><b>${tip(e[k],why(h,k))}</b><small>${sg(mod(e[k])).replace('-','−')}</small></div>${e[k]!==h.stats[k]?`<div class="fsstb"><i></i>base ${h.stats[k]}</div>`:''}${h.pts&&h.stats[k]<STCAP?`<button data-a="pt" data-v="${k}" aria-label="Ajouter un point en ${STN[k]}">+</button>`:''}</div>`).join('')}</div>
  <div class="fspanels">
   <section class="fsp"><h3>${sv(SKI.swords,22)} Combat</h3><div class="fscomb"><div class="fsca"><svg viewBox="0 0 80 92" aria-hidden="true"><path d="M40 3l34 10v28c0 24-16 40-34 48C22 81 6 65 6 41V13z" fill="#f6e7c2" stroke="#a8822f" stroke-width="3.5"/><path d="M40 10l27 8v23c0 19-12 32-27 39-15-7-27-20-27-39V18z" fill="none" stroke="#c9a24f" stroke-width="1.2"/></svg>${tip(`<small>CA</small><b>${CA(h)}</b>`,why(h,'ca'))}</div><dl><dt>Attaque</dt><dd>${tip(sg(ATK(h)),why(h,'atk'))}</dd><dt>Dégâts</dt><dd>${tip(`${h.eq.arme?h.eq.arme.dmg.join('d'):'1d4'} ${sg(DB(h))}`,why(h,'dmg'))}</dd><dt>Maîtrise</dt><dd>${sg(prof(h.lvl))}</dd></dl></div>${h.eq.armure&&h.eq.armure.w==='lourd'?'<p class="fsnote">Armure lourde : DEX max +1 pour la CA.</p>':''}${fx.length?`<p class="fsfx">${fx.join(' · ')}</p>`:''}</section>
   <section class="fsp"><h3>${sv(SKI.crown,22)} Exploits</h3>${ex.map(([ic,l,v])=>`<div class="fsex">${sv(ic,20)}<span>${l}</span><b>${v}</b></div>`).join('')}</section>
