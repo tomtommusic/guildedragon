@@ -1705,7 +1705,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 17h30';
+const GAME_VERSION='2026-12-18 17h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2873,7 +2873,7 @@ function wbCard(){const h=S.hero;if(!GATE&&!AU)return `<div class="gcard wbc"><d
 
 const tleft=t=>{const m=Math.max(0,Math.round((t-Date.now())/60000));return m>=60?`encore ${Math.floor(m/60)} h ${m%60} min`:`encore ${m} min`};
 /* images de quêtes (qi/<id>.jpg) et de zones (zi/<n>.jpg) : ajouter la clé quand l'image existe */
-const QIMG=new Set([]),ZIMG=new Set([]);
+const QIMG=new Set(["aldren", "aube", "bureau", "caravane", "cendres", "champion", "choix", "chope", "chute", "conseil", "crypte", "dame", "descente", "dettes", "escorte", "eteints", "finmaudrel", "forge", "grishnak", "loup", "lysa", "masque", "oeil", "oeuf", "ombre", "orphelins", "pages", "querelle", "rats", "rebatir", "roc", "salle", "sansrepos", "sermentd", "taniere", "taupe", "voix", "wiverne"]),ZIMG=new Set([0,1,2,3,4,5]);
 const qPic=q=>{if(QIMG.has(q.id))return{src:`qi/${q.id}.jpg`,pos:'50% 35%'};let b=null;for(const [k,f] of PNJ){const i=(q.hook||'').indexOf(k);if(i>=0&&(!b||i<b.i))b={i,f}}return b?{src:`pnj/${b.f}.jpg`,pos:'50% 18%'}:null};
 function sCard(q,main){const h=S.hero,x=h.sq[q.id],st=x&&x.st,pic=qPic(q);
  let body;
