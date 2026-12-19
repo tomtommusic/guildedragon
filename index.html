@@ -482,7 +482,8 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
 .qtarget{border:3px solid #c99a3a;box-shadow:0 0 0 2px #2a1d0c,0 0 16px #f2c55a88}
 .qtag{display:inline-block;margin:-2px 0 6px;padding:2px 8px;border-radius:6px;background:#f2c55a;color:#2a1d0c;font-weight:800;font-size:14px}
 
-.gcard.wbc{border-color:#c99a3a;box-shadow:0 0 0 1px #000,0 0 22px #c99a3a55,inset 0 0 30px #3a2a1466}
+.gcard.gcard.wbc{grid-template-columns:1fr auto}.gcard.wbc>.gbody{grid-column:1}@media(max-width:600px){.gcard.wbc{grid-template-columns:1fr}.gcard.wbc>*{grid-column:1/-1}}
+.wbc{border-color:#c99a3a;box-shadow:0 0 0 1px #000,0 0 22px #c99a3a55,inset 0 0 30px #3a2a1466}
 .wbbar{position:relative;height:22px;margin-top:10px;border-radius:11px;background:#120a06;border:1px solid #6b4a22;overflow:hidden}
 .wbbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#ff6b5e,#8a1a12)}.wbbar span{position:relative;display:block;text-align:center;font-weight:800;font-size:13px;line-height:20px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
 .wbtop{margin-top:8px}.wbtop summary{cursor:pointer;font-weight:700}.wbtop table{width:100%;margin-top:6px;font-size:14px}.wbtop tr.me{background:#3a2a1488;font-weight:700}
@@ -1710,7 +1711,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 19h30';
+const GAME_VERSION='2026-12-18 20h15';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};

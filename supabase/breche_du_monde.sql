@@ -37,5 +37,6 @@ create or replace view public.world_board with (security_invoker = true) as
   group by week, user_id;
 
 grant select on public.world_board to anon, authenticated;
-grant select, insert on public.world_hits to authenticated;
+grant select on public.world_hits to anon, authenticated;
+grant insert on public.world_hits to authenticated;
 grant usage, select on sequence public.world_hits_id_seq to authenticated;
