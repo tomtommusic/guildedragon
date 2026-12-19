@@ -183,3 +183,6 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - **Paralysé / Envoûté** : jusqu'à 2 tours ; à chaque tour, jet de CON (paralysie) ou de SAG (chant). Réussite : le héros agit tout de suite. Les ennemis frappent un héros paralysé avec avantage.
 - Avantage et désavantage : deux d20, le journal affiche les deux jets.
 - Badges avec description sur la carte du héros.
+
+## Illustrations lot 6 (2026-12-19)
+- Loup blanc (`mon/loupblanc.jpg`), portraits de Pip et Rikkit (`pnj/`), 4 talismans (`it/talisman_*.jpg`), emblèmes de guilde (`gu/*.png`, remplacent les blasons SVG), Balance, Horloge et Miroir d'Aurvandel (`ab/`), cadavre d'un Éveillé (`cur/cadavre.jpg`).
