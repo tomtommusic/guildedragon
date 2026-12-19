@@ -171,3 +171,9 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Abîme : 8 curios (ab/<id>.jpg) et 4 barrières (ab/b_*.jpg) illustrés.
 - Quêtes : 6 scènes (sc/*.jpg, table QSCN) et portraits des personnages (pnj/*.jpg) : le premier personnage nommé dans le texte de l'étape apparaît à droite.
 - Grimbald a son portrait (mon/grimbald.jpg) ; Grimbald et Vermeille apparaissent dans leur boutique.
+
+## Brèche du Monde : vie du titan (2026-12-18)
+- Le titan se règle sur le niveau du joueur +1 (stats réduites sous le niveau de base du monstre).
+- PV = le plus grand de 1,4 × la semaine d'effort du plus fort joueur actif et 60 % de l'effort total des joueurs actifs.
+- Les niveaux des joueurs actifs (sauvegarde dans les 7 jours avant lundi, ou depuis) sont figés au premier appel de la semaine : `supabase/breche_du_monde_titan.sql`.
+- Dégâts moyens par assaut et par niveau : tableau `WBA`, issu de `simulation/titan30.js`.
