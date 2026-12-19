@@ -12,6 +12,8 @@ function useAb(a,ab,t){const C=G.C,h=G.S.hero;if(ab.sig){h.chg=h.chg||{};h.chg[a
  const bf=a.fx&&a.fx.tal&&a.fx.tal.abf[ab.n];if(bf&&(fresh||!ab.once)){if(bf.atk)a.bf.atk=(a.bf.atk||0)+bf.atk;if(bf.ca)a.bf.ca=(a.bf.ca||0)+bf.ca;if(bf.db)a.db+=bf.db}}
 function heroTurn(){
  const C=G.C,a=C.a,h=G.S.hero;
+ if(a.bf.sw&&a.bf.sw.hp>0){G.swAct(a,process.env.SW||(G.mod(a.st.for||10)>=3?'out':'atk'));return}
+ if(a.bf.par>0&&!G.parAct(a))return;
  const ok=x=>x.l<=a.lvl&&G.abCost(a,x)<=a.mp&&!(x.once&&a.bf[x.once])&&!(x.sig&&!G.chgLeft(h,x));
  const abs=a.abs.filter(ok),boss=G.alive().some(f=>f.boss),n=G.alive().length;
  if(a.hp<a.maxhp*.35){const hs=abs.filter(x=>x.h);if(hs.length){useAb(a,hs[0],C.b);return}for(const k of ['sup','std','min'])if(h.pots[k]>0){h.pots[k]--;G.heal(a,G.potRoll(k));return}}

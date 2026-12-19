@@ -177,3 +177,9 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - PV = le plus grand de 1,4 × la semaine d'effort du plus fort joueur actif et 60 % de l'effort total des joueurs actifs.
 - Les niveaux des joueurs actifs (sauvegarde dans les 7 jours avant lundi, ou depuis) sont figés au premier appel de la semaine : `supabase/breche_du_monde_titan.sql`.
 - Dégâts moyens par assaut et par niveau : tableau `WBA`, issu de `simulation/titan30.js`.
+
+## États de combat à choix (2026-12-19)
+- **Englouti** (Ver pourpre, Mimique, Maître Serrure) : le héros est avalé jusqu'à 4 tours ; l'acide le ronge à chaque tour, les autres monstres ne peuvent plus l'atteindre. Choix : frapper de l'intérieur (désavantage) ou s'extirper (jet de FOR contre le DD de la créature). Libéré si la créature meurt.
+- **Paralysé / Envoûté** : jusqu'à 2 tours ; à chaque tour, jet de CON (paralysie) ou de SAG (chant). Réussite : le héros agit tout de suite. Les ennemis frappent un héros paralysé avec avantage.
+- Avantage et désavantage : deux d20, le journal affiche les deux jets.
+- Badges avec description sur la carte du héros.
