@@ -1722,7 +1722,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-19 11h55';
+const GAME_VERSION='2026-12-19 12h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1999,7 +1999,7 @@ const INTRO=["Il y a vingt ans, le ciel s'est fendu.<br>Des brèches se sont ouv
 const navL=()=>NAV.filter(([k])=>(k!=='salle'||(S&&S.hero&&S.hero.fl&&S.hero.fl.salle))&&(k!=='forge'||(S&&S.hero&&S.hero.fl&&S.hero.fl.forge)));
 const NAV=[['accueil','Accueil'],['aventure','Combats et quêtes'],['donjons','Brèches'],['arene','Arène'],['perso','Personnage'],['fiche','Inventaire'],['marche','Boutique'],['auberge','Auberge'],['guilde','Guilde'],['salle','Salle de la Guilde'],['forge','Forge de Hilda'],['taverne','Taverne (forum)'],['classement','Classement'],['lore','Lore et Codex'],['compte','Compte']];
 const barH=(l,v,m,c)=>`<div class="lbl"><span>${l}</span><span>${v} / ${m}</span></div><div class="bar"><i style="width:${clamp(v/m*100,0,100)}%;background:${c}"></i></div>`;
-const MUS={general:['music/general1.mp3','music/general2.mp3'],battle:['music/battle1.mp3','music/battle2.mp3','music/battle3.mp3'],tavern:['music/tavern.mp3']};
+const MUS={general:['music/general1.mp3','music/general2.mp3','music/general3.mp3'],battle:['music/battle1.mp3','music/battle2.mp3','music/battle3.mp3'],tavern:['music/tavern.mp3']};
 let mCat=null,mAud=null,mOn=true,mVol=.15,mGo=false;
 try{const p=JSON.parse(localStorage.getItem('gdd-musique')||'{}');if(p.on===false)mOn=false;if(typeof p.vol==='number')mVol=p.vol}catch(e){}
 const mSave=()=>{try{localStorage.setItem('gdd-musique',JSON.stringify({on:mOn,vol:mVol}))}catch(e){}};
