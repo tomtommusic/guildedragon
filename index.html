@@ -800,8 +800,8 @@ function trHit(u,t,c,dmg,o){
  if(hasT(u,'drain')&&u.hp>0){const x=Math.min(u.maxhp-u.hp,Math.ceil(dmg/2));if(x>0){u.hp+=x;c.log(`<b>Drain de vie</b> — ${N(u)} se nourrit de la force ${de(t)} : +${x} PV.`,'bad')}}
  if(hasT(u,'esprit')&&t.maxmp){const x=Math.min(t.mp,2+Math.floor(L/6));if(x>0){t.mp-=x;c.log(`<b>Dévoreur</b> — ${N(u)} aspire ${x} points d'énergie ${de(t)}.`,'bad')}}
  if(hasT(u,'vol')&&C&&C.o&&C.o.kind!=='pvp'&&S.hero&&S.hero.gold>0){const g=Math.min(S.hero.gold,d(1,6)+L*2);S.hero.gold-=g;u.stolen=(u.stolen||0)+g;c.log(`<b>Chapardeur</b> — ${N(u)} arrache ${g} pièces d'or à ta bourse !`,'bad')}
- if(hasT(u,'poison')&&!t.bf.poison&&R(100)<40){const s=hSave(t,'con',dc);if(s.ok)c.log(`${N(t)} résiste au venin ${de(u)}.${s.t}`,'sys');else{t.bf.poison=2;t.bf.pd=1+Math.floor(L/8);c.log(`<b>Venin</b> — Le venin ${de(u)} brûle dans les veines ${de(t)} : empoisonné 2 tours.${s.t}`,'bad')}}
- if(hasT(u,'engloutir')&&!t.bf.poison&&R(100)<20){const s=hSave(t,'dex',dc);if(s.ok)c.log(`${N(t)} échappe de justesse à la gueule ${de(u)}.${s.t}`,'sys');else{t.bf.poison=3;t.bf.pd=2+Math.floor(L/8);c.log(`<b>Englouti !</b> — ${N(u)} avale ${N(t)} tout entier. L'acide le ronge pendant qu'il se débat pour sortir : 3 tours.${s.t}`,'bad')}}
+ if(hasT(u,'poison')&&!t.bf.poison&&R(100)<40){const s=hSave(t,'con',dc);if(s.ok)c.log(`${N(t)} résiste au venin ${de(u)}.${s.t}`,'sys');else{t.bf.poison=2;t.bf.pd=1+Math.floor(L/8);t.bf.pk='';c.log(`<b>Venin</b> — Le venin ${de(u)} brûle dans les veines ${de(t)} : empoisonné 2 tours.${s.t}`,'bad')}}
+ if(hasT(u,'engloutir')&&!t.bf.poison&&R(100)<20){const s=hSave(t,'dex',dc);if(s.ok)c.log(`${N(t)} échappe de justesse à la gueule ${de(u)}.${s.t}`,'sys');else{t.bf.poison=3;t.bf.pd=2+Math.floor(L/8);t.bf.pk='acide';c.log(`<b>Englouti !</b> — ${N(u)} avale ${N(t)} tout entier. L'acide le ronge pendant qu'il se débat pour sortir : 3 tours.${s.t}`,'bad')}}
  if(hasT(u,'par')&&canPar(t)&&R(100)<25){const s=hSave(t,'con',dc);if(s.ok)c.log(`${N(t)} sent ses membres s'engourdir, mais résiste.${s.t}`,'sys');else{t.bf.par=1;t.bf.parN='Paralysé';c.log(`<b>Paralysie</b> — Les membres ${de(t)} se raidissent d'un coup.${s.t}`,'bad')}}
  if(hasT(u,'toile')&&R(100)<35){const s=hSave(t,'dex',dc);if(s.ok)c.log(`${N(t)} arrache les fils collants avant qu'ils ne prennent.${s.t}`,'sys');else{addTm(t,'ca',-2,2,'Entravé');addTm(t,'atk',-2,2,'Entravé');c.log(`<b>Toile</b> — ${N(t)} est pris dans la soie : −2 CA et −2 à l'attaque pendant 2 tours.${s.t}`,'bad')}}
  if(hasT(u,'acide')&&R(100)<50){const e=(t.bf.tm||[]).find(e=>e.n==='Armure rongée');if(!e||e.v>-3){addTm(t,'ca',-1,99,'Armure rongée',3);c.log(`<b>Acide</b> — L'armure ${de(t)} fume et se perce : −1 CA jusqu'à la fin du combat.`,'bad')}}
@@ -1711,7 +1711,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-18 20h50';
+const GAME_VERSION='2026-12-19 08h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1754,7 +1754,7 @@ function startFight(enemy,o){
  clog(`Initiative : ${esc(a.name)} ${ia} — ${foes.length>1?'les ennemis':esc(foes[0].name)} ${ib}.`,'sys');
  if(ib>ia){enemyTurn()}render();
 }
-function tick(x){if(x.bf.poison>0){const p=d(x.bf.pd||1,6);x.hp=Math.max(0,x.hp-p);x.bf.poison--;clog(`Le poison ronge ${N(x)} de l'intérieur : ${dg(p)}.`,'bad');if(x.hp<=0&&!x.dead){x.dead=1;clog(`${N(x)} succombe au poison.`,'sys')}}}
+function tick(x){if(x.bf.poison>0){const p=d(x.bf.pd||1,6);x.hp=Math.max(0,x.hp-p);x.bf.poison--;const ac=x.bf.pk==='acide';clog(`${ac?'L\'acide':'Le poison'} ronge ${N(x)} de l'intérieur : ${dg(p)}.`,'bad');if(x.hp<=0&&!x.dead){x.dead=1;clog(`${N(x)} succombe ${ac?'à l\'acide':'au poison'}.`,'sys')}}}
 function aiAct(u,t){
  const abs=(u.abs||CL[u.cls].ab).filter(x=>x.l<=u.lvl&&abCost(u,x)<=u.mp&&!(x.once&&u.bf[x.once])&&!(x.sig&&u.used&&u.used[x.n]>=2)),he=abs.filter(x=>x.h),of=abs.filter(x=>!x.h);
  let ab=null;if(u.hp<u.maxhp*.4&&he.length&&R(3))ab=pick(he);else if(of.length&&R(10)<4)ab=pick(of);
@@ -3341,7 +3341,7 @@ const H={
   else if(v.startsWith('kit')){const k=v.slice(3);h.kit=h.kit||{};if(!h.kit[k])return;h.kit[k]--;kitUse(k,a,b)}
   else if(v.startsWith('pot')){const k=v.slice(3);h.pots[k]--;clog(`${N(a)} boit une potion : <b>${heal(a,potRoll(k))}</b> PV.`,'heal')}
   else if(v==='flee'){if(C.o.kind==='pvp'){a.hp=0;clog(`${N(a)} jette son arme et abandonne.`,'sys');check();render();return}
-   const r=d(1,20)+mod(a.st.dex),dc=C.o.fdc||(10+Math.floor(Math.max(...alive().map(f=>f.lvl))/2)+(alive().length-1)*2);if(r>=dc){clog(`Tu prends la fuite (${r} contre ${dc}).`,'sys');hist(`Déroulement du combat : ${C.logs.map(strip).join(' | ')}`);hist(`FUITE réussie au tour ${C.turn} — PV restants ${a.hp}/${a.maxhp}`);C.over=true;h.hp=a.hp;h.mp=a.mp;const fr=C.o.flee?C.o.flee():null;C.res='<h3>Fuite</h3><p>Tu t\'en sors, le souffle court.</p>'+(Array.isArray(fr)&&fr.length?'<ul>'+fr.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');save();render();return}clog(`Tu tentes de fuir, mais ${esc(b.name)} te coupe la route (${r} contre ${dc}).`,'bad')}
+   const r=d(1,20)+mod(a.st.dex)+Math.floor((a.lvl||h.lvl)/2),dc=C.o.fdc||(10+Math.floor(Math.max(...alive().map(f=>f.lvl))/2)+(alive().length-1)*2);if(r>=dc){clog(`Tu prends la fuite (${r} contre ${dc}).`,'sys');hist(`Déroulement du combat : ${C.logs.map(strip).join(' | ')}`);hist(`FUITE réussie au tour ${C.turn} — PV restants ${a.hp}/${a.maxhp}`);C.over=true;h.hp=a.hp;h.mp=a.mp;const fr=C.o.flee?C.o.flee():null;C.res='<h3>Fuite</h3><p>Tu t\'en sors, le souffle court.</p>'+(Array.isArray(fr)&&fr.length?'<ul>'+fr.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');save();render();return}clog(`Tu tentes de fuir, mais ${esc(b.name)} te coupe la route (${r} contre ${dc}).`,'bad')}
   if(check()){render();return}
   C.busy=true;render();const C0=C;setTimeout(()=>{if(C!==C0||C.over)return;enemyTurn();C.busy=false;render()},420)},
  cont:()=>{const o=C.o;C=null;if(S.q&&S.q.after){const a=S.q.after;S.q.after=null;if(a==='fail'){S.q=null;save();return go('aventure')}return goNode(a)}if(S.run)return go('donjon');go(o.back||(S.run===null&&o.noFlee?'donjons':'aventure'))},
