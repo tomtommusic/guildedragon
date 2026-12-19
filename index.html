@@ -1722,7 +1722,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-19 11h45';
+const GAME_VERSION='2026-12-19 11h55';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2014,6 +2014,12 @@ function musPlay(cat){
 }
 let actx=null;function alarm(){if(!mOn||!mGo)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[[0,523],[.16,392],[.32,523],[.48,392]].forEach(([dt,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t+dt);g.gain.linearRampToValueAtTime(Math.min(.12,mVol*.6),t+dt+.02);g.gain.linearRampToValueAtTime(0,t+dt+.14);o.connect(g).connect(actx.destination);o.start(t+dt);o.stop(t+dt+.15)})}catch(e){}}
 function musSync(){const c=musCat();if(c!==mCat||(mOn&&mGo&&!mAud))musPlay(c)}
+/* musique seulement quand le jeu est à l'écran : pause en changeant d'appli ou en verrouillant le téléphone */
+const musResume=()=>{if(mAud&&mAud.paused&&mOn&&mGo&&!document.hidden)mAud.play().catch(()=>{})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mAud)mAud.pause()}else musResume()});
+window.addEventListener('pagehide',()=>{if(mAud)mAud.pause()});
+window.addEventListener('pageshow',musResume);
+document.addEventListener('pointerdown',musResume);
 const musCtl=()=>`<div class="smus" style="padding:12px 16px 0;border-top:1px solid #2a3244;margin-top:12px"><button data-a="mus" style="width:100%;background:transparent;border-color:#4a5468;color:#efe2c6;min-height:40px">${mOn?'♪ Musique activée':'♪ Musique coupée'}</button>${mOn?`<label class="small" style="display:block;color:#c9b896;margin-top:8px">Volume<input id="mvol" type="range" min="0" max="0.6" step="0.01" value="${mVol}" style="padding:0;margin-top:4px;accent-color:#c9962f"></label>`:''}</div>`;
 function side(){
  const h=S.hero;if(!h)return `<div style="padding:0 16px"><h3 style="color:#f2c55a">Bienvenue</h3><p style="color:#c9b896">Il reste des places. Forge ton héros pour entrer.</p></div>`+musCtl();
