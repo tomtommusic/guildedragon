@@ -1,6 +1,6 @@
 # Prompts — illustrations manquantes (lot 6)
 
-J'ai vérifié tout le jeu : il manque 6 images, plus les deux lots déjà demandés (rappelés en bas).
+J'ai vérifié tout le jeu : il manque 7 images, plus les deux lots déjà demandés (rappelés en bas).
 Tant qu'une image manque, le jeu affiche ce qu'il affiche aujourd'hui.
 
 ---
@@ -42,6 +42,17 @@ Vertical 2:3 character portrait for a dark fantasy role-playing game, detailed p
 ```
 
 Fichiers : `pnj/pip.jpg`, `pnj/rikkit.jpg`.
+
+---
+
+## Bloc D — le Loup blanc (1 image, format vertical)
+
+```
+Vertical 2:3 creature portrait for a dark fantasy role-playing game, detailed painterly digital art. One single creature, centered, full body or head and shoulders, filling most of the frame. Dramatic rim light, dark misty background.
+A huge pure white wolf, as big as a pony, standing calm and proud on a moonlit hill above a misty river with old watermills far below. Thick snow-white fur glowing softly in the moonlight, strange luminous pale blue eyes, the same cold blue as a magic interface. Not aggressive: watchful, wise, almost sad, like a guardian. No text, no frame.
+```
+
+Fichier : `mon/loupblanc.jpg`.
 
 ---
 

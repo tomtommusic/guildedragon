@@ -1722,7 +1722,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-19 08h40';
+const GAME_VERSION='2026-12-19 11h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1747,7 +1747,7 @@ function enc(pool,L,n,er){pool=pool.filter(x=>!MHIDE.includes(x));const nm=pick(
  if(n>1)A.forEach(m=>weak(m,n));if(S.hero&&S.hero.lvl>=3)A.forEach(m=>{if(R(100)<(er==null?BAL.elite:er))elite(m)});return A}
 function abPackSize(){const r=R(100);if(S.run&&S.run.f<=2)return r<60?1:2;return r<30?1:r<75?2:3}
 function packSize(){const l=S.hero.lvl,r=R(100);if(l<3)return r<15?2:1;if(l<6)return r<4?3:r<25?2:1;return r<7?3:r<30?2:1}
-function mkFoes(spec){const A=[].concat(spec).map(x=>{if(typeof x==='string')return mkMon(x);if(x.qb){const q=x.qb,b=mkMon(q.base,q.L);return mkBoss({...b,boss:1,name:q.name,mk:q.base,hp:Math.round(b.hp*q.hp),maxhp:Math.round(b.hp*q.hp),atk:b.atk+2,db:b.db+2,ca:b.ca+1,sp:q.sp,lead:1})}const m=mkMon(x.n,x.L);if(x.name)m.name=x.name;if(x.hp)m.hp=m.maxhp=Math.round(m.hp*x.hp);if(x.lead)m.lead=1;return m});if(A.length>1)A.forEach(m=>{if(!m.lead)weak(m,A.length)});return A}
+function mkFoes(spec){const A=[].concat(spec).map(x=>{if(typeof x==='string')return mkMon(x);if(x.qb){const q=x.qb,b=mkMon(q.base,q.L);return mkBoss({...b,boss:1,name:q.name,mk:q.base,hp:Math.round(b.hp*q.hp),maxhp:Math.round(b.hp*q.hp),atk:b.atk+2,db:b.db+2,ca:b.ca+1,sp:q.sp,lead:1})}const m=mkMon(x.n,x.L);if(x.name){m.name=x.name;m.mk=m.mk||x.n}if(x.hp)m.hp=m.maxhp=Math.round(m.hp*x.hp);if(x.lead)m.lead=1;return m});if(A.length>1)A.forEach(m=>{if(!m.lead)weak(m,A.length)});return A}
 const gtxt=A=>{A=[].concat(A);return A.length>1&&A.every(x=>x.name===A[0].name)?`${A.length} × ${A[0].name}`:A.map(x=>x.name).join(', ')};
 function startFight(enemy,o){
  const h=S.hero,a=combatant(h),foes=[].concat(enemy),cnt={},seen={};
@@ -2916,7 +2916,7 @@ V.aventure=()=>{
 };
 const sCh=n=>(n.ch||[]).filter(c=>!c.if||c.if(S.hero,SFL()));
 const fmtStory=t=>t.split(/\n\n+/).map(p=>/^\[ CODEX \]/.test(p)?`<p class="codex qcx">${esc(p)}</p>`:`<p class="story">${esc(p)}</p>`).join('');
-const QSCN={'oeil:nyssa':'ecaille','cendres:twist':'taverne','crypte:start':'crypte','oeuf:found':'oeuf','finmaudrel:start':'prison','choix:start':'choix'};
+const QSCN={'loup:start':'moulins','loup:l1':'moulins','loup:l2':'moulins','oeil:nyssa':'ecaille','cendres:twist':'taverne','crypte:start':'crypte','oeuf:found':'oeuf','finmaudrel:start':'prison','choix:start':'choix'};
 const PNJ=[['Borin','borin'],['Nyssa','nyssa'],['Oswin','oswin'],['Mordecai','mordecai'],['Ysolde','ysolde'],['Elara','elara'],['Darius','darius'],['Hilda','hilda'],['Lysa','lysa'],['Tibère','tibere'],['Aldren','aldren'],['Anselme','anselme'],['Maudrel','maudrel'],['Aurvandel','aurvandel']];
 const qArt=(q,node,tx)=>{const sc=QSCN[q.id+':'+node];if(sc)return{sc};let best=null;for(const [k,f] of PNJ){const i=tx.indexOf(k);if(i>=0&&(!best||i<best.i))best={i,k,f}}return best?{p:best}:{}};
 V.quete=()=>{
