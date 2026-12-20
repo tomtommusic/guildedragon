@@ -839,7 +839,7 @@ function tmTick(x){if(!x.bf.tm)return;const gone=new Set();for(const e of x.bf.t
 function swFree(a,msg){const w=a.bf.sw;a.bf.sw=null;a.bf.swT=0;if(msg)clog(msg,'heal');return w}
 function swCheck(a){const w=a.bf.sw;if(w&&w.hp<=0)swFree(a,`<b>Libéré</b> — ${N(w)} s'effondre ; ${N(a)} s'extirpe de sa carcasse, couvert de bile.`)}
 function swAct(a,k){const w=a.bf.sw;if(!w)return;
- if(k==='atk'){swing(a,w,C,{dis:1,ab:'De l\'intérieur',verb:'frappe à l\'aveugle les entrailles {t}'});killed(w,C);swCheck(a);return}
+ if(k==='atk'){swing(a,w,C,{dis:1,ab:'De l\'intérieur',verb:`frappe à l'aveugle les entrailles ${de(w)}`});killed(w,C);swCheck(a);return}
  const s=hSave(a,'for',a.bf.swDC);if(s.ok)swFree(a,`<b>Libéré</b> — ${N(a)} écarte les chairs à la force des bras et jaillit hors ${de(w)}.${s.t}`);else clog(`<b>Englouti</b> — ${N(a)} pousse contre les parois, qui ne cèdent pas.${s.t}`,'bad')}
 function parAct(a){const n=a.bf.parN||'Paralysé',st=a.bf.parS||'con',s=hSave(a,st,a.bf.parDC||12);
  if(s.ok){a.bf.par=0;a.bf.parI=C.turn;clog(`<b>${n}</b> — ${N(a)} ${st==='sag'?'chasse le chant de son esprit et reprend ses sens':'force ses muscles raidis et se libère'} !${s.t}`,'heal');return true}
@@ -1764,7 +1764,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-19 20h40';
+const GAME_VERSION='2026-12-19 20h50';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
