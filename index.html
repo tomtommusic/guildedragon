@@ -1764,7 +1764,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-19 20h30';
+const GAME_VERSION='2026-12-19 20h40';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3460,7 +3460,7 @@ const H={
  sell:v=>{const h=S.hero,i=h.inv.findIndex(x=>x.id==v);h.gold+=Math.round(h.inv[i].v*.6);h.inv.splice(i,1);save();render()},
  sleep:()=>{const h=S.hero,p=innCost(h).c;if(!p||h.gold<p)return;h.gold-=p;h.hp=maxHP(h);h.mp=maxMP(h);restChg(h);save();render();$('#inn').textContent='Tu te réveilles reposé, l\'odeur du pain chaud dans le nez.'},
  stable:()=>{const h=S.hero;h.hp=Math.max(h.hp,Math.ceil(maxHP(h)/2));h.mp=maxMP(h);restChg(h);save();render();$('#inn').textContent='Un cheval t\'a mâchouillé les cheveux toute la nuit, mais tu as dormi.'},
- gjoin:v=>{const h=S.hero;h.guild=v;news(`${h.name} rejoint ${GU[v].n}.`);const t=S.forum.find(x=>x.board===v);t.posts.push({who:GU[v].chef.split(' ')[0],t:`*${GU[v].chef.split(' ')[0]} accueille ${h.name} d'un signe de tête.* Bienvenue parmi nous. Fais honneur à notre nom.`,ts:Date.now()});save();render()},
+ gjoin:v=>{const h=S.hero;h.guild=v;news(`${h.name} rejoint ${GU[v].n}.`);const t=(S.forum||[]).find(x=>x.board===v);if(t&&t.posts)t.posts.push({who:GU[v].chef.split(' ')[0],t:`*${GU[v].chef.split(' ')[0]} accueille ${h.name} d'un signe de tête.* Bienvenue parmi nous. Fais honneur à notre nom.`,ts:Date.now()});save();render()},
  gleave:()=>{const h=S.hero;news(`${h.name} quitte ${GU[h.guild].n}.`);h.guild=null;S.board='taverne';save();render()},
  board:v=>{S.board=v;draft='';LT=null;ltPend=null;go('taverne')},
  thread:v=>{S.cur=+v;draft='';LT=null;ltPend=null;go('thread')},
