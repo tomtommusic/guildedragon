@@ -631,6 +631,7 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
  .arpor{width:96px;height:112px}.arname{font-size:19px}.arrow{font-size:13.5px;gap:5px}.arrow i{width:16px;height:16px}
  .arbtn{min-width:90px;font-size:16px;padding:8px 12px}.arsw{width:28px;height:28px;top:-22px}}
 @container (max-width:420px){.arhd h2{font-size:28px}.arcard{grid-template-columns:82px 1fr auto;gap:8px;margin:12px 6px;padding:5px 8px 5px 5px}.arcard::before{left:56px}.arpor{width:82px;height:100px}.arname{font-size:17px;padding-bottom:3px;margin-bottom:3px}.arrow{font-size:12.5px;margin:3px 0;gap:4px}.arrow i{width:14px;height:14px}.arbtn{min-width:76px;font-size:14.5px;padding:7px 9px}.arbtn.off{padding:7px 10px}.arsw{width:24px;height:24px;top:-19px}.arcr{width:20px;height:17px}}
+.arnote{margin:0 0 14px;padding:12px 14px;border:2px solid #c9a24f;border-radius:6px;background:linear-gradient(#2a2118,#16110d);color:#efe4cc;box-shadow:0 3px 8px #0006}.arnote b{color:#f3d98e}.arnote ul{margin:6px 0;padding-left:18px}.arnote .dim{color:#b9ab90}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1763,7 +1764,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-19 20h05';
+const GAME_VERSION='2026-12-19 20h20';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2154,7 +2155,9 @@ V.creation=()=>{
  <div class="row" style="margin-top:14px"><button data-a="pbsug">Répartition conseillée pour ma classe</button><button data-a="pbraz">Tout remettre à 8</button><button class="main" data-a="create">S'éveiller</button><span id="cerr" class="small" style="color:#ff8f80"></span></div>`;
 };
 V.accueil=()=>{
- const h=S.hero;if(!h)return V.creation();
+ const h=S.hero;if(!h)return V.creation();arCheck();if(ARN.list.length)return arNote()+V.accueil0();return V.accueil0()};
+V.accueil0=()=>{
+ const h=S.hero;
  const nq=sMain(),eqn=SLOTS.filter(([k])=>h.eq[k]).length,eqm=SLOTS.length;
  const bon=[raceN(h)+' : '+RACES[h.race].d.split('. ').slice(1).join('. ')];if(h.guild)bon.push(GU[h.guild].n+' : '+GU[h.guild].d.split('Bonus : ')[1]);
  const pg=(l,v,m,c,t)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:8px"><b>${l}</b><span>${t}</span><div class="bar" style="grid-column:1/-1;margin:0"><i style="width:${clamp(v/m*100,0,100)}%;background:${c}"></i></div></div>`;
@@ -2898,7 +2901,7 @@ function sGoals(){const h=S.hero;if(!h||!h.sq)return [];sTick();const g=[];for(c
  else if(x.st==='task'){const t=x.task;if(t.k==='drop')g.push({to:'aventure',zone:t.z,q,txt:t.txt,prog:`${Math.min(t.c||0,t.n)} / ${t.n}`});else g.push({to:'donjons',q,txt:t.txt})}}return g}
 const goalTo=k=>sGoals().some(g=>g.to===k);
 const qZone=z=>sGoals().find(g=>g.zone===z);
-const nBadge=k=>goalTo(k)?'<span class="nbadge" title="Une quête t\'attend ici">!</span>':'';
+const nBadge=k=>k==='arene'&&ARN.list.length?`<span class="nbadge" title="Ton reflet a été défié dans l'arène">${ARN.list.length}</span>`:goalTo(k)?'<span class="nbadge" title="Une quête t\'attend ici">!</span>':'';
 const goalBar=to=>sGoals().filter(g=>g.to===to).map(g=>`<div class="qgoal"><span class="qgi" aria-hidden="true">!</span><div><b>Quête : ${esc(g.q.n)}</b><div>${esc(g.txt)}${g.prog?` · ${g.prog}`:''}</div></div>${g.to==='aventure'&&!g.zone?`<button class="main" data-a="quest" data-v="${g.q.id}">Reprendre</button>`:''}</div>`).join('');
 
 /* ===== La Brèche du Monde (titan commun, table Supabase world_hits / vue world_board) ===== */
@@ -3104,12 +3107,19 @@ function arHtml(){const h=S.hero,me=arCard({me:1,name:'Moi',por:heroPor(h),rc:`$
  const L=[...ARS.list].sort((a,b)=>(b.hero.honor||0)-(a.hero.honor||0));
  return me+(L.length?L.map(x=>{const n=x.hero,dn=ARS.done.has(x.uid);return arCard({name:n.name,por:heroPor(n),rc:`${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}`,lvl:n.lvl,hon:arHon(n),btn:arBtn('pduel',x.uid,dn?'Demain':'Défier',dn)})}).join(''):`<p class="armsg">Aucun autre Éveillé ne s'est entraîné ces deux dernières semaines.</p>`)
  +(ARS.inbox.length?`<div class="arinbox"><h4>Défis reçus</h4><ul>${ARS.inbox.map(d=>`<li><b>${esc(d.a_name)}</b> (niv. ${d.a_lvl}) a défié ton reflet ${d.won?'et l\'a vaincu':'et a mordu la poussière'} · ${new Date(d.at).toLocaleDateString('fr-CA',{day:'numeric',month:'long'})}</li>`).join('')}</ul></div>`:'')}
+let ARN={list:[],at:0,busy:0};
+async function arCheck(force){const h=S.hero;if(!AU||!h||ARN.busy)return;if(!force&&Date.now()-ARN.at<120000)return;ARN.busy=1;ARN.at=Date.now();
+ try{const tk=await auToken();const since=h.arSeen||new Date(Date.now()-14*864e5).toISOString();const r=await sbFetch(`/rest/v1/arena_duels?select=a_name,a_lvl,won,at&defender=eq.${AU.uid}&at=gt.${encodeURIComponent(since)}&order=at.asc&limit=20`,{headers:{Authorization:'Bearer '+tk}});const n=(r||[]).length!==ARN.list.length;ARN.list=r||[];if(n)render()}catch(e){}ARN.busy=0}
+/* l'avis : le reflet qui gagne rapporte 1 point d'honneur au joueur défié */
+function arSeen(){const h=S.hero;if(!ARN.list.length)return;const lost=ARN.list.filter(d=>!d.won).length;if(lost){h.honor=(h.honor||0)+lost}ARN.list.forEach(d=>hist(`Arène : ${d.a_name} (niv. ${d.a_lvl}) a défié ton reflet ${d.won?'et l\'a vaincu':'et a perdu'}`));h.arSeen=ARN.list[ARN.list.length-1].at;ARN.list=[];save()}
+function arNote(){const h=S.hero;if(!h||!ARN.list.length)return '';const L=ARN.list,lost=L.filter(d=>!d.won).length;
+ return `<div class="arnote"><b>⚔ Ton reflet a été défié dans l'arène</b><ul>${L.map(d=>`<li><b>${esc(d.a_name)}</b> (niv. ${d.a_lvl}) ${d.won?'a vaincu ton reflet.':'a mordu la poussière face à ton reflet.'} <span class="dim">${new Date(d.at).toLocaleDateString('fr-CA',{day:'numeric',month:'long'})}</span></li>`).join('')}</ul>${lost?`<p>Ton reflet a tenu bon : <b>+${lost} honneur</b>.</p>`:''}<div class="row" style="gap:8px"><button data-a="arok" data-v="arene">Voir l'arène</button><button data-a="arok">Compris</button></div></div>`}
 async function arSend(uid,dn,won){const h=S.hero;ARS.done.add(uid);try{const tk=await auToken();await sbFetch('/rest/v1/arena_duels',{method:'POST',headers:{Authorization:'Bearer '+tk,Prefer:'return=minimal'},body:JSON.stringify({defender:uid,a_name:(h.name||'?').slice(0,40),d_name:(dn||'?').slice(0,40),a_lvl:h.lvl,won})})}catch(e){}arLoad(true)}
 function gladiators(){const h=S.hero;if(S.glad&&S.glad.lvl===h.lvl&&S.glad.list.length)return S.glad.list;const used=new Set(),races=Object.keys(RACES),cls=Object.keys(CL);
  const list=[-2,-1,0,1,2].map(dl=>{let t;do t=pick(GLADN);while(used.has(t));used.add(t);const lv=Math.max(1,Math.min(30,h.lvl+dl)),g=genNPC(['Gladiateur '+t,pick(races),pick(cls),lv,null]);g.glad=1;g.honor=0;return g});
  S.glad={lvl:h.lvl,list};return list}
 V.arene=()=>{
- const h=S.hero,opp=gladiators();
+ const h=S.hero,opp=gladiators();if(ARN.list.length)setTimeout(()=>{arSeen();render()},0);
  return `<div class="arena"><div class="arhd"><h2><i class="arlf">${ARI.lf}</i>Les Éveillés<i class="arlf r">${ARI.lf}</i></h2>${arDiv}<p>Chaque défi t'oppose au reflet d'un autre joueur : son héros, son équipement et ses capacités, guidés par la magie de l'arène.<br>Un défi par adversaire et par jour.</p>${arDiv}</div>
  ${arHtml()}
  <div class="arhd sm"><h2><i class="arlf">${ARI.lf}</i>Les gladiateurs<i class="arlf r">${ARI.lf}</i></h2>${arDiv}<p>Des combattants de métier payés par la ville. Ils changent quand tu gagnes un niveau. Les guérisseurs de l'arène te remettent sur pied après chaque duel : on n'y perd que son honneur.</p></div>
@@ -3146,7 +3156,7 @@ const mOnNav=k=>view===k||(view==='thread'&&k==='taverne')||(view==='quete'&&k==
 function mnavHtml(){
  const b=(k,l)=>`<button data-a="mnav" data-v="${k}" class="${!mMore&&mOnNav(k)?'on':''}">${svgI(IC[k],'ico')}<span>${l}</span>${nBadge(k)}</button>`;
  const more=!MN.some(mOnNav);
- return `${mMore?`<div class="msheet"><div class="msh">Toutes les sections</div>${navL().map(([k,l])=>`<button data-a="mnav" data-v="${k}" class="${mOnNav(k)?'on':''}">${svgI(IC[k],'ico')}<span>${l}</span></button>`).join('')}</div>`:''}<nav class="mbar">${b('accueil','Accueil')}${b('aventure','Quêtes')}${b('donjons','Brèches')}${b('fiche','Inventaire')}<button data-a="mmore" class="${mMore||more?'on':''}"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>${mMore?'Fermer':'Plus'}</span></button></nav>`;
+ return `${mMore?`<div class="msheet"><div class="msh">Toutes les sections</div>${navL().map(([k,l])=>`<button data-a="mnav" data-v="${k}" class="${mOnNav(k)?'on':''}">${svgI(IC[k],'ico')}<span>${l}</span>${k==='arene'?nBadge(k):''}</button>`).join('')}</div>`:''}<nav class="mbar">${b('accueil','Accueil')}${b('aventure','Quêtes')}${b('donjons','Brèches')}${b('fiche','Inventaire')}<button data-a="mmore" class="${mMore||more?'on':''}"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>${mMore?'Fermer':'Plus'}</span>${!mMore?nBadge('arene'):''}</button></nav>`;
 }
 let rT=0;
 /* garde contre le double clic : un bouton apparu il y a moins d'une seconde ignore les clics */
@@ -3408,6 +3418,7 @@ const H={
  apparence:()=>{go('fiche');const a=$('#apparence');if(a)a.scrollIntoView({block:'start'})},
  quick:()=>{const h=S.hero;let k=0;ZONES.forEach((z,i)=>{if(h.lvl>=z.min)k=i});H.hunt(k)},
  dleave:()=>{hist('Rebrousse chemin / remonte à la surface');S.run=null;save();go('donjons')},
+ arok:v=>{arSeen();if(v)go('arene');else render()},
  arref:()=>{ARS.at=0;arLoad(true);render()},
  pduel:v=>{const x=ARS.list.find(p=>p.uid===v),h=S.hero;if(!x||ARS.done.has(v))return;let n,o;try{n=JSON.parse(JSON.stringify(x.hero));n.eq=n.eq||{};n.chg={};n.hp=maxHP(n);n.mp=maxMP(n);o=combatant(n);o.hp=o.maxhp;o.mp=o.maxmp;o.por=heroPor(n)}catch(e){return}
   startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre le reflet de ${esc(n.name)} ! La silhouette d'argent prend sa posture, son arme, son regard.`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor=(h.honor||0)+hon;h.w=(h.w||0)+1;arSend(v,n.name,true);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre le reflet de '+n.name))},lose:()=>{h.l=(h.l||0)+1;h.honor=Math.max(0,(h.honor||0)-1);arSend(v,n.name,false);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
