@@ -3,6 +3,7 @@
 --
 -- 1) arena_list() renvoie la fiche de COMBAT des joueurs actifs depuis 14 jours :
 --    nom, race, classe, niveau, caractéristiques, équipement porté, talents, guilde, portrait, honneur.
+--    record et point de passage de l'Abîme, brèches fermées.
 --    Rien d'autre : ni or, ni inventaire, ni quêtes, ni adresse courriel.
 -- 2) arena_duels garde la trace des défis, pour que chacun voie qui l'a défié.
 
@@ -19,7 +20,9 @@ as $$
            'stats', h->'stats', 'eq', h->'eq', 'feats', h->'feats', 'tal', h->'tal',
            'sk', h->'sk', 'kit', h->'kit', 'hd', h->'hd', 'guild', h->'guild',
            'av', h->'av', 'sx', h->'sx', 'portrait', h->'portrait', 'pframe', h->'pframe',
-           'honor', h->'honor', 'w', h->'w', 'l', h->'l', 'titles', h->'titles')),
+           'honor', h->'honor', 'w', h->'w', 'l', h->'l', 'titles', h->'titles',
+           'abyss', jsonb_build_object('best', h->'abyss'->'best', 'cp', h->'abyss'->'cp'),
+           'gclosed', h->'gclosed')),
          s.updated_at
     from public.saves s
     cross join lateral (select s.data::jsonb -> 'hero' as h) x
