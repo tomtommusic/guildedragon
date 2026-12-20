@@ -186,3 +186,8 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 
 ## Illustrations lot 6 (2026-12-19)
 - Loup blanc (`mon/loupblanc.jpg`), portraits de Pip et Rikkit (`pnj/`), 4 talismans (`it/talisman_*.jpg`), emblèmes de guilde (`gu/*.png`, remplacent les blasons SVG), Balance, Horloge et Miroir d'Aurvandel (`ab/`), cadavre d'un Éveillé (`cur/cadavre.jpg`).
+
+## Arène des Éveillés (2026-12-19)
+- Liste des joueurs actifs depuis 14 jours (`arena_list()`, fiche de combat seulement) ; défi contre leur reflet piloté par l'IA, un par adversaire et par jour.
+- Honneur et or comme pour les gladiateurs, pas d'XP. Le défenseur voit les défis reçus (`arena_duels`).
+- Script : `supabase/arene.sql`.
