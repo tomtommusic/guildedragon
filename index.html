@@ -632,6 +632,40 @@ nav button{position:relative}.mbar .nbadge{position:absolute;top:4px;right:calc(
  .arbtn{min-width:90px;font-size:16px;padding:8px 12px}.arsw{width:28px;height:28px;top:-22px}}
 @container (max-width:420px){.arhd h2{font-size:28px}.arcard{grid-template-columns:82px 1fr auto;gap:8px;margin:12px 6px;padding:5px 8px 5px 5px}.arcard::before{left:56px}.arpor{width:82px;height:100px}.arname{font-size:17px;padding-bottom:3px;margin-bottom:3px}.arrow{font-size:12.5px;margin:3px 0;gap:4px}.arrow i{width:14px;height:14px}.arbtn{min-width:76px;font-size:14.5px;padding:7px 9px}.arbtn.off{padding:7px 10px}.arsw{width:24px;height:24px;top:-19px}.arcr{width:20px;height:17px}}
 .arnote{margin:0 0 14px;padding:12px 14px;border:2px solid #c9a24f;border-radius:6px;background:linear-gradient(#2a2118,#16110d);color:#efe4cc;box-shadow:0 3px 8px #0006}.arnote b{color:#f3d98e}.arnote ul{margin:6px 0;padding-left:18px}.arnote .dim{color:#b9ab90}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9999;background:#2a1e14;color:#f3e6c8;border:1px solid #c9a24f;border-radius:8px;padding:10px 16px;box-shadow:0 4px 14px #0008;max-width:90vw}
+.pemb{position:relative;display:inline-block;flex:none;vertical-align:middle}
+.pemb>*{position:absolute}
+.pe-u{left:0;bottom:0;width:100%;height:62%;object-fit:contain;object-position:bottom}
+.pe-sh{left:15%;width:70%}
+.pe-f,.pe-c,.pe-e{position:absolute}
+.pe-f{inset:0}
+.pe-e{inset:0;width:100%;height:100%;object-fit:contain}
+.pe-c{left:28%;top:24%;width:44%;height:44%}
+.pe-t{top:0;left:31%;width:38%;height:26%;object-fit:contain;object-position:bottom}
+.pgcard{padding:14px;border:1px solid #c9a24f;border-radius:8px;background:rgba(255,250,235,.5)}
+.gtree{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:620px){.gtree{grid-template-columns:1fr}}
+.gbr h4{margin:0 0 6px}
+.gtal{display:flex;flex-direction:column;gap:2px;padding:8px 10px;margin-bottom:6px;border:1px solid #b89a5c;border-radius:6px;background:#fbf4e2}
+.gtal.own{background:#f3e2a8;border-color:#a8822c}.gtal.goal{box-shadow:0 0 0 2px #c9a24f}.gtal.lock{opacity:.55}
+button.sm{padding:4px 10px;font-size:13px}
+.glist{display:flex;flex-direction:column;gap:10px}
+.gitem{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #c9a24f;border-radius:8px;background:rgba(255,250,235,.5)}
+.gedit{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:start}
+@media(max-width:620px){.gedit{grid-template-columns:1fr}.gprev{justify-self:center}}
+.gprev{position:sticky;top:10px;padding:10px;border-radius:8px;background:radial-gradient(#3a2e22,#1d1712)}
+.gctl h4{margin:10px 0 4px}
+.gopts{display:flex;flex-wrap:wrap;gap:6px}
+.gopt,.gsw{color:#2a1e14!important;flex:none!important;width:auto!important;font-weight:600}
+.gopt{padding:4px;min-width:44px;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fbf4e2;border:2px solid #c8b48a;border-radius:6px}
+.gopt img{max-width:40px;max-height:40px;object-fit:contain}
+.gopt.ch i{display:block;width:34px;height:34px}
+.gopt.txt{padding:4px 10px;font-size:13px;height:auto;min-height:36px}
+.gopt.txt i{display:inline-block;width:18px;height:18px;border:1px solid #0004}
+.gopt.on,.gsw.on{border-color:#7a1c14;box-shadow:0 0 0 2px #c9a24f}
+.gsw{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;font-size:12px;background:#fbf4e2;border:2px solid #c8b48a;border-radius:6px}
+.gsw i{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid #0006}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1534,6 +1568,7 @@ function heroFx(h){const f={st:{},atk:0,dmg:0,ca:0,pv:0,mp:0,crit:0,ls:0,regen:0
  if(f.sets.echo)f.regen+=3;
  const t=talFx(h);for(const k of ['atk','dmg','ca','pv','mp','mpr','crit','ls','regen','init','save','dr','gold','pot'])if(t[k])f[k]=(f[k]||0)+t[k];for(const[k,v]of Object.entries(t.st))f.st[k]=(f.st[k]||0)+v;if(t.pvl)f.pv+=t.pvl*h.lvl;Object.assign(f.pow,t.pow);f.tal=t;
  const pp=h.pp||{};f.pmul=(pp.pui||0)/100;f.pv+=5*(pp.vig||0);f.ca+=Math.floor((pp.gar||0)/4);f.gold+=3*(pp.for||0);
+ if(h.pg&&!h.npc){const G=h.pg,T=G.tal||[];if(G.bonus==='ca')f.ca+=1;if(T.includes('g1'))f.dmg+=1;if(T.includes('g2'))f.ca+=1;if(T.includes('g3'))f.atk+=1;if(T.includes('f1'))f.gold+=5;if(T.includes('f3'))f.mf=(f.mf||0)+3;if(T.includes('v1'))f.pot+=10;if(T.includes('v3'))f.pvp5=1}
  f.crit=Math.min(2,f.crit);return f}
 
 const MON={
@@ -1703,7 +1738,7 @@ const pbSpent=pb=>ST.reduce((t,k)=>t+PB_COST[pb[k]],0);
 const pbSuggest=cls=>{const o={};CL[cls].pr.forEach((k,i)=>o[k]=PB_STD[i]);return o};
 function baseStats(rolls,cls,race){if(!Array.isArray(rolls)){const s={};ST.forEach(k=>s[k]=rolls[k]+(RACES[race].b[k]||0));return s}const s={},so=[...rolls].sort((a,b)=>b-a);CL[cls].pr.forEach((k,i)=>s[k]=so[i]+(RACES[race].b[k]||0));return s}
 function eff(h){const s={...h.stats},f=heroFx(h);for(const[k,v]of Object.entries(f.st))s[k]=(s[k]||0)+v;return s}
-function maxHP(h){const c=CL[h.cls],m=mod(eff(h).con),f=heroFx(h);let x=Math.max(8,c.hd+6+m+(h.lvl-1)*Math.max(1,Math.floor(c.hd/2)+1+m))+f.pv+((h.feats||{}).robuste?2*h.lvl:0);if(f.sets.echo)x=Math.round(x*1.1);return x}
+function maxHP(h){const c=CL[h.cls],m=mod(eff(h).con),f=heroFx(h);let x=Math.max(8,c.hd+6+m+(h.lvl-1)*Math.max(1,Math.floor(c.hd/2)+1+m))+f.pv+((h.feats||{}).robuste?2*h.lvl:0);if(f.sets.echo)x=Math.round(x*1.1);if(f.pvp5)x=Math.round(x*1.05);return x}
 function maxMP(h){return 3+2*h.lvl+Math.max(0,mod(eff(h)[CL[h.cls].main]))+heroFx(h).mp}
 const isShield=h=>!!(h.eq.bouclier&&h.eq.bouclier.kind!=='talisman');
 function CA(h){const e=eff(h),f=heroFx(h),A=h.eq.armure,ar=A?A.b:0,dx=A&&A.w==='lourd'?Math.min(1,mod(e.dex)):mod(e.dex);return 10+dx+(h.cls==='moine'?Math.max(0,mod(e.sag)):0)+(h.cls==='barbare'&&!isShield(h)?Math.max(ar,mod(e.con)):ar)+(isShield(h)?h.eq.bouclier.b:0)+(h.guild==='aube'?1:0)+f.ca}
@@ -1750,8 +1785,8 @@ function drift(){}
 function addAct(k,t,x){S.act.unshift({k,t,x:x||'',ts:Date.now()});S.act=S.act.slice(0,30)}
 function reward({xp=0,gold=0,item=null,pot=null},label){{const h0=S.hero;if(h0&&h0.lvl>=30&&h0.par==null){h0.par=0;h0.pp={};h0.ppt=0;h0.xp=Math.min(h0.xp,parNeed(h0)-1)}}
  const h=S.hero,out=[];
- if(xp){xp=Math.round(xp*(h.race==='humain'?1.1:1)*(h.guild==='veilleurs'?1.1:1));h.xp+=xp;out.push(`+${xp} points d'expérience`)}
- if(gold){gold=Math.round(gold*(h.guild==='main'?1.1:1)*(1+heroFx(h).gold/100));h.gold+=gold;out.push(`+${gold} pièces d'or`)}
+ if(xp){xp=Math.round(xp*(h.race==='humain'?1.1:1)*(h.guild==='veilleurs'?1.1:1)*(h.pg?(h.pg.bonus==='xp'?1.1:1)*((h.pg.tal||[]).includes('f2')?1.05:1):1));h.xp+=xp;out.push(`+${xp} points d'expérience`)}
+ if(gold){gold=Math.round(gold*(h.guild==='main'?1.1:1)*(h.pg&&h.pg.bonus==='or'?1.1:1)*(1+heroFx(h).gold/100));h.gold+=gold;out.push(`+${gold} pièces d'or`)}
  if(pot){h.pots[pot]++;out.push('une potion de soins')}
  if(label)addAct('win',label,[xp?`+${xp} XP`:'',gold?`+${gold} or`:''].filter(Boolean).join(' · '));
  if(item){h.inv.push(item);out.push('butin : '+itemHtml(item));addAct('loot','Tu as trouvé '+item.n,STAR[item.r]+' '+RAR[item.r])}
@@ -1764,7 +1799,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-19 21h10';
+const GAME_VERSION='2026-12-21 10h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2155,7 +2190,7 @@ V.creation=()=>{
  <div class="row" style="margin-top:14px"><button data-a="pbsug">Répartition conseillée pour ma classe</button><button data-a="pbraz">Tout remettre à 8</button><button class="main" data-a="create">S'éveiller</button><span id="cerr" class="small" style="color:#ff8f80"></span></div>`;
 };
 V.accueil=()=>{
- const h=S.hero;if(!h)return V.creation();arCheck();if(ARN.list.length)return arNote()+V.accueil0();return V.accueil0()};
+ const h=S.hero;if(!h)return V.creation();arCheck();gLoad();if(ARN.list.length)return arNote()+V.accueil0();return V.accueil0()};
 V.accueil0=()=>{
  const h=S.hero;
  const nq=sMain(),eqn=SLOTS.filter(([k])=>h.eq[k]).length,eqm=SLOTS.length;
@@ -2908,6 +2943,7 @@ const goalBar=to=>sGoals().filter(g=>g.to===to).map(g=>`<div class="qgoal"><span
 const WB={turns:8,perDay:3,cap:3000,solo:1.4,part:.6};
 /* dégâts moyens d'un assaut selon le niveau (simulation, équipement rare) */
 const WBA=[52,52,54,67,71,75,80,97,105,110,112,129,134,140,148,175,179,196,199,227,229,237,240,254,276,276,278,283,284,292];
+const wbDay=()=>WB.perDay+(S.hero&&S.hero.pg&&(S.hero.pg.tal||[]).includes('v2')?1:0);
 const wbWk=l=>WBA[clamp(l|0,1,30)-1]*WB.perDay*7;
 /* la vie du titan dépend des Éveillés actifs la semaine précédente (niveaux figés lundi) :
    jamais moins que 1,4 semaine du plus fort d'entre eux (impossible seul), et 60 % de leur effort total */
@@ -2937,7 +2973,7 @@ function wbCard(){const h=S.hero;if(!GATE&&!AU)return `<div class="gcard wbc"><d
  if(!AU)return '';if(WBS.st==='idle'){setTimeout(()=>wbLoad(),0);return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde</h3><div class="gmeta">Le Codex sonde la brèche…</div></div></div>`}
  if(WBS.st==='err')return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde</h3><div class="gmeta">${WBS.err==='nosrv'?"La Brèche du Monde n'est pas encore ouverte sur ce serveur.":'Impossible de joindre la Brèche du Monde : '+esc(WBS.err)}</div></div><div class="gact"><button data-a="wbref">Réessayer</button></div></div>`;
  if(WBS.st==='loading'&&!WBS.cur)return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde</h3><div class="gmeta">Le Codex sonde la brèche…</div></div></div>`;
- const T=wbTitan(),HPW=wbHp(WBS.lv),tot=wbTot(WBS.cur),left=Math.max(0,HPW-tot),beaten=left<=0,me=(WBS.cur||[]).find(x=>x.user_id===AU.uid),myd=me?me.dmg:0,tries=Math.max(0,WB.perDay-WBS.today),wk=weekId(),h2=h.wb=h.wb||{};
+ const T=wbTitan(),HPW=wbHp(WBS.lv),tot=wbTot(WBS.cur),left=Math.max(0,HPW-tot),beaten=left<=0,me=(WBS.cur||[]).find(x=>x.user_id===AU.uid),myd=me?me.dmg:0,tries=Math.max(0,wbDay()-WBS.today),wk=weekId(),h2=h.wb=h.wb||{};
  const prevB=WBS.prev||[],pme=prevB.find(x=>x.user_id===AU.uid),pTot=wbTot(prevB),canPrev=pme&&!h2['c'+(wk-1)],canCur=beaten&&me&&!h2['c'+wk];
  const daysLeft=Math.max(1,Math.ceil((RED0+(wk+1)*WK-Date.now())/864e5));
  const top=(WBS.cur||[]).slice(0,10);
@@ -3097,7 +3133,7 @@ const ARI={lau:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  sw:'<svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 3l3 0 13 13-2 2L5 6z"/><path d="M28 3l-3 0-13 13 2 2L27 6z"/><path d="M8 19l5 5-2 2-1.5-1.5L6 28l-2-2 3.5-3.5L6 21z"/><path d="M24 19l-5 5 2 2 1.5-1.5L26 28l2-2-3.5-3.5L26 21z"/></svg>',
  lf:'<svg viewBox="0 0 40 60" fill="currentColor"><path d="M30 58C12 48 6 30 14 4" fill="none" stroke="currentColor" stroke-width="2.4"/><ellipse cx="9" cy="14" rx="3.2" ry="7" transform="rotate(-25 9 14)"/><ellipse cx="7" cy="27" rx="3.2" ry="7" transform="rotate(-45 7 27)"/><ellipse cx="10" cy="40" rx="3.2" ry="7" transform="rotate(-65 10 40)"/><ellipse cx="18" cy="9" rx="3" ry="6.5" transform="rotate(25 18 9)"/><ellipse cx="17" cy="22" rx="3" ry="6.5" transform="rotate(30 17 22)"/><ellipse cx="20" cy="35" rx="3" ry="6.5" transform="rotate(20 20 35)"/><ellipse cx="25" cy="47" rx="3" ry="6" transform="rotate(5 25 47)"/></svg>'};
 const arDiv=`<div class="ardiv"><span></span><b>◆</b><span></span></div>`;
-function arCard(o){return `<div class="arcard${o.me?' me':''}"><img class="arpor" src="${esc(o.por)}" alt=""><div class="arinfo"><div class="arname">${o.me?`<i class="arcr" title="Premier au classement d'honneur">${ARI.crown}</i>`:''}${esc(o.name)}${o.tag?` <span class="artag">${o.tag}</span>`:''}</div><div class="arrow"><i>${ARI.lau}</i><span><span class="lab">Race et classe :</span> ${o.rc}</span></div><div class="arrow"><i>${ARI.lvl}</i><span><span class="lab">Niveau :</span> ${rk(o.lvl)} ${o.lvl}</span></div>${o.hon!=null?`<div class="arrow"><i>${ARI.cup}</i><span><span class="lab">Honneur :</span> ${o.hon}</span></div>`:''}</div><div class="arside">${o.btn}</div></div>`}
+function arCard(o){return `<div class="arcard${o.me?' me':''}"><img class="arpor" src="${esc(o.por)}" alt=""><div class="arinfo"><div class="arname">${o.me?`<i class="arcr" title="Premier au classement d'honneur">${ARI.crown}</i>`:''}${o.gem||''}${esc(o.name)}${o.tag?` <span class="artag">${o.tag}</span>`:''}</div><div class="arrow"><i>${ARI.lau}</i><span><span class="lab">Race et classe :</span> ${o.rc}</span></div><div class="arrow"><i>${ARI.lvl}</i><span><span class="lab">Niveau :</span> ${rk(o.lvl)} ${o.lvl}</span></div>${o.hon!=null?`<div class="arrow"><i>${ARI.cup}</i><span><span class="lab">Honneur :</span> ${o.hon}</span></div>`:''}</div><div class="arside">${o.btn}</div></div>`}
 const arBtn=(a,v,lab,dis)=>dis?`<button class="arbtn off" disabled><i class="arl">${ARI.lf}</i>${lab}<i class="arl r">${ARI.lf}</i></button>`:`<button class="arbtn" data-a="${a}" data-v="${esc(v)}"><i class="arsw">${ARI.sw}</i>${lab}</button>`;
 const arHon=n=>`${n.honor||0} (${n.w||0} V · ${n.l||0} D)`;
 function arHtml(){const h=S.hero,me=`<p class="armsg">Ton honneur : <b>${arHon(h)}</b></p>`;
@@ -3105,7 +3141,7 @@ function arHtml(){const h=S.hero,me=`<p class="armsg">Ton honneur : <b>${arHon(h
  arLoad();if(ARS.st==='err')return me+`<p class="armsg">${ARS.err==='nosrv'?'Les registres de l\'arène des Éveillés ne sont pas encore ouverts.':'Le héraut ne trouve pas ses registres : '+esc(ARS.err)} <button data-a="arref">Réessayer</button></p>`;
  if(ARS.st!=='ok')return me+`<p class="armsg">Le héraut consulte ses registres…</p>`;
  const L=[...ARS.list].sort((a,b)=>(b.hero.honor||0)-(a.hero.honor||0));
- return me+(L.length?L.map((x,i)=>{const n=x.hero,dn=ARS.done.has(x.uid);return arCard({me:i===0&&(n.honor||0)>0,name:n.name,por:heroPor(n),rc:`${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}`,lvl:n.lvl,hon:arHon(n),btn:arBtn('pduel',x.uid,dn?'Demain':'Défier',dn)})}).join(''):`<p class="armsg">Aucun autre Éveillé ne s'est entraîné ces deux dernières semaines.</p>`)
+ return me+(L.length?L.map((x,i)=>{const n=x.hero,dn=ARS.done.has(x.uid);return arCard({me:i===0&&(n.honor||0)>0,gem:n.pg&&n.pg.emb?embHtml(n.pg.emb,30):'',name:n.name,por:heroPor(n),rc:`${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}`,lvl:n.lvl,hon:arHon(n),btn:arBtn('pduel',x.uid,dn?'Demain':'Défier',dn)})}).join(''):`<p class="armsg">Aucun autre Éveillé ne s'est entraîné ces deux dernières semaines.</p>`)
  +(ARS.inbox.length?`<div class="arinbox"><h4>Défis reçus</h4><ul>${ARS.inbox.map(d=>`<li><b>${esc(d.a_name)}</b> (niv. ${d.a_lvl}) a défié ton reflet ${d.won?'et l\'a vaincu':'et a mordu la poussière'} · ${new Date(d.at).toLocaleDateString('fr-CA',{day:'numeric',month:'long'})}</li>`).join('')}</ul></div>`:'')}
 let ARN={list:[],at:0,busy:0};
 async function arCheck(force){const h=S.hero;if(!AU||!h||ARN.busy)return;if(!force&&Date.now()-ARN.at<120000)return;ARN.busy=1;ARN.at=Date.now();
@@ -3115,6 +3151,74 @@ function arSeen(){const h=S.hero;if(!ARN.list.length)return;const lost=ARN.list.
 function arNote(){const h=S.hero;if(!h||!ARN.list.length)return '';const L=ARN.list,lost=L.filter(d=>!d.won).length;
  return `<div class="arnote"><b>⚔ Ton reflet a été défié dans l'arène</b><ul>${L.map(d=>`<li><b>${esc(d.a_name)}</b> (niv. ${d.a_lvl}) ${d.won?'a vaincu ton reflet.':'a mordu la poussière face à ton reflet.'} <span class="dim">${new Date(d.at).toLocaleDateString('fr-CA',{day:'numeric',month:'long'})}</span></li>`).join('')}</ul>${lost?`<p>Ton reflet a tenu bon : <b>+${lost} honneur</b>.</p>`:''}<div class="row" style="gap:8px"><button data-a="arok" data-v="arene">Voir l'arène</button><button data-a="arok">Compris</button></div></div>`}
 async function arSend(uid,dn,won){const h=S.hero;ARS.done.add(uid);try{const tk=await auToken();await sbFetch('/rest/v1/arena_duels',{method:'POST',headers:{Authorization:'Bearer '+tk,Prefer:'return=minimal'},body:JSON.stringify({defender:uid,a_name:(h.name||'?').slice(0,40),d_name:(dn||'?').slice(0,40),a_lvl:h.lvl,won})})}catch(e){}arLoad(true)}
+
+/* ===== Guildes de joueurs (Supabase) ===== */
+const confirm2=m=>confirm(m);
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)};
+const GFOUND=50000;
+const GBON={ca:['+1 CA','Les membres se couvrent les uns les autres.'],or:["+10 % d'or",'La guilde négocie chaque butin.'],xp:["+10 % d'expérience",'Les anciens forment les nouveaux.']};
+const GTAL={g:['Guerre',[['g1','Lames affûtées','+1 aux dégâts'],['g2','Formation serrée','+1 CA'],['g3','Fureur commune','+1 à l\'attaque']]],
+ f:['Fortune',[['f1','Coffres communs','+5 % d\'or'],['f2','Savoir partagé','+5 % d\'expérience'],['f3','Flair du pilleur','Trouvaille +3 %']]],
+ v:['Vie de guilde',[['v1','Infirmerie','Potions +10 %'],['v2','Cri de ralliement','+1 assaut par jour à la Brèche du Monde'],['v3','Bannière','+5 % de PV max']]]};
+const GCOST=[400,900,1600],gTalN=id=>{const b=GTAL[id[0]];return b&&b[1][+id[1]-1]};
+const GPTS={wb:'Brèche du Monde',quete:'Quête',breche:'Brèche fermée',abime:"Gardien de l'Abîme",arene:'Arène'};
+const ECOL=[['#9b1c1c','Gueules (rouge)'],['#1f4e9c','Azur (bleu)'],['#1f6b3a','Sinople (vert)'],['#1b1b1b','Sable (noir)'],['#5b2a6e','Pourpre'],['#d4a52c','Or'],['#e8e8e8','Argent'],['#b5651d','Tanné (orange)'],['#6aa6d8','Bleu ciel'],['#6b4a2b','Brun']];
+const EPART=[['plain','Plein'],['pale','Parti'],['fess','Coupé'],['bend','Tranché'],['quarter','Écartelé'],['chevron','Chevron']];
+const ECH=['Dragon','Loup','Lion','Aigle','Cerf','Ours','Corbeau','Serpent','Griffon','Phénix','Sanglier','Hibou','Épée','Épées croisées','Hache','Marteau','Main','Œil','Soleil levant','Lune et étoile','Couronne','Crâne','Chêne','Tour'];
+const ECR=['Couronne','Heaume','Soleil','Dragon'],ESU=['Lauriers','Ailes','Épées et ruban','Chêne'];
+const EDEF={s:0,p:'pale',f:['#1f4e9c','#e8e8e8'],c:0,cc:'#d4a52c',t:-1,u:0};
+function embFill(e){const[a,b]=e.f||EDEF.f;return {plain:a,pale:`linear-gradient(90deg,${a} 50%,${b} 50%)`,fess:`linear-gradient(180deg,${a} 50%,${b} 50%)`,bend:`linear-gradient(135deg,${a} 50%,${b} 50%)`,quarter:`conic-gradient(${a} 0 25%,${b} 0 50%,${a} 0 75%,${b} 0)`,chevron:`conic-gradient(from 135deg at 50% 38%,${b} 0 90deg,${a} 0)`}[e.p]||a}
+const emask=u=>`-webkit-mask:url(${u}) center/contain no-repeat;mask:url(${u}) center/contain no-repeat`;
+function embHtml(e,sz=96){e={...EDEF,...(e||{})};const s=+e.s||0,top=e.t>=0?'20%':'8%',hh=e.u>=0?'66%':'78%';
+ return `<span class="pemb" style="width:${sz}px;height:${sz}px">${e.u>=0?`<img class="pe-u" src="ge/s${e.u}.png" alt="">`:''}<span class="pe-sh" style="top:${top};height:${hh}"><span class="pe-f" style="background:${embFill(e)};${emask(`ge/m${s}.png`)}"></span><span class="pe-c" style="background:${e.cc};${emask(`ge/c${e.c}.png`)}"></span><img class="pe-e" src="ge/e${s}.png" alt=""></span>${e.t>=0?`<img class="pe-t" src="ge/t${e.t}.png" alt="">`:''}</span>`}
+let GS={st:'idle',mine:null,list:[],mem:[],log:[],at:0,err:''},GED=null,GNEW=null;
+const gH=async()=>({Authorization:'Bearer '+await auToken()});
+async function gLoad(force){const h=S.hero;if(!AU||!h||(!force&&(GS.st==='loading'||(GS.st==='ok'&&Date.now()-GS.at<60000))))return;GS.st='loading';
+ try{const H=await gH();const me=await sbFetch(`/rest/v1/guild_members?select=guild_id,name,lvl,cls&user_id=eq.${AU.uid}`,{headers:H});const gid=me&&me[0]&&me[0].guild_id;
+  const list=await sbFetch('/rest/v1/guilds?select=*&order=total.desc&limit=50',{headers:H});let mem=[],log=[];
+  if(gid){[mem,log]=await Promise.all([sbFetch(`/rest/v1/guild_members?select=user_id,name,lvl,cls,pts&guild_id=eq.${gid}&order=pts.desc`,{headers:H}),sbFetch(`/rest/v1/guild_log?select=name,src,pts,at&guild_id=eq.${gid}&order=at.desc&limit=10`,{headers:H})]);
+   if(me[0].name!==h.name||me[0].lvl!==h.lvl||me[0].cls!==h.cls)sbFetch(`/rest/v1/guild_members?user_id=eq.${AU.uid}`,{method:'PATCH',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({name:h.name.slice(0,40),lvl:h.lvl,cls:h.cls})}).catch(()=>{})}
+  const mine=gid?(list||[]).find(g=>g.id===gid)||((await sbFetch(`/rest/v1/guilds?select=*&id=eq.${gid}`,{headers:H}))||[])[0]:null;
+  const cnt={};(await sbFetch('/rest/v1/guild_members?select=guild_id',{headers:H})||[]).forEach(m=>cnt[m.guild_id]=(cnt[m.guild_id]||0)+1);
+  GS={st:'ok',mine,list:list||[],mem:mem||[],log:log||[],cnt,at:Date.now(),err:''};
+  const old=JSON.stringify(h.pg||null);h.pg=mine?{id:mine.id,name:mine.name,bonus:mine.bonus,emb:mine.emblem,tal:mine.talents||[],chief:mine.chief===AU.uid}:null;if(JSON.stringify(h.pg)!==old)save()}
+ catch(e){GS={...GS,st:'err',at:Date.now(),err:/relation|does not exist|42P01|PGRST20|404|schema cache/i.test(String(e.message)+e.code)?'nosrv':frErr(e)}}
+ if(view==='guilde')render()}
+async function gPts(src,p){const h=S.hero;if(!AU||!h||!h.pg||!(p>0))return;try{const H=await gH();const r=await sbFetch('/rest/v1/rpc/guild_add_points',{method:'POST',headers:H,body:JSON.stringify({p_src:src,p_pts:Math.round(p)})});if(r>0)hist(`Guilde ${h.pg.name} : +${r} points (${GPTS[src]||src})`)}catch(e){}}
+async function gDo(fn){try{await fn();await gLoad(true)}catch(e){toast('La guilde : '+frErr(e))}}
+const gBar=(v,m)=>`<div class="bar" style="height:10px"><i style="width:${clamp(v/m*100,0,100)}%;background:#c9a24f"></i></div>`;
+function gTree(g,chief){const T=g.talents||[];return `<div class="gtree">${Object.entries(GTAL).map(([b,[bn,L]])=>`<div class="gbr"><h4>${bn}</h4>${L.map(([id,n,d],i)=>{const own=T.includes(id),open=!own&&(i===0||T.includes(L[i-1][0])),goal=g.goal===id;return `<div class="gtal${own?' own':''}${goal?' goal':''}${!own&&!open?' lock':''}"><b>${own?'✦ ':''}${n}</b><span class="small">${d}</span><span class="small dim">${own?'Débloqué':GCOST[i]+' points'}</span>${chief&&open?`<div class="row" style="gap:6px;margin-top:4px">${goal?'':`<button class="sm" data-a="ggoal" data-v="${id}">Objectif</button>`}${g.points>=GCOST[i]?`<button class="sm main" data-a="gunl" data-v="${id}">Débloquer</button>`:''}</div>`:''}</div>`}).join('')}</div>`).join('')}</div>`}
+function gEditor(){const e=GED;const sw=(k,v,cur)=>ECOL.map(([c,n])=>`<button class="gsw${cur===c?' on':''}" title="${n}" data-a="ged" data-v="${k}:${c}"><i style="background:${c}"></i><span>${n.split(' ')[0]}</span></button>`).join('');
+ return `<div class="gedit"><div class="gprev">${embHtml(e,170)}</div><div class="gctl">
+ <h4>Forme de l'écu</h4><div class="gopts">${[0,1,2,3,4,5].map(i=>`<button class="gopt${e.s===i?' on':''}" data-a="ged" data-v="s:${i}"><img src="ge/e${i}.png" alt="Écu ${i+1}"></button>`).join('')}</div>
+ <h4>Partition du fond</h4><div class="gopts">${EPART.map(([k,n])=>`<button class="gopt txt${e.p===k?' on':''}" data-a="ged" data-v="p:${k}"><i style="background:${embFill({...e,p:k})}"></i>${n}</button>`).join('')}</div>
+ <h4>Première couleur</h4><div class="gopts">${sw('f0',0,e.f[0])}</div>${e.p!=='plain'?`<h4>Seconde couleur</h4><div class="gopts">${sw('f1',1,e.f[1])}</div>`:''}
+ <h4>Symbole</h4><div class="gopts">${ECH.map((n,i)=>`<button class="gopt ch${e.c===i?' on':''}" title="${n}" data-a="ged" data-v="c:${i}"><i style="background:#3a2a14;${emask(`ge/c${i}.png`)}"></i></button>`).join('')}</div>
+ <h4>Couleur du symbole</h4><div class="gopts">${sw('cc',0,e.cc)}</div>
+ <h4>Cimier</h4><div class="gopts"><button class="gopt txt${e.t<0?' on':''}" data-a="ged" data-v="t:-1">Aucun</button>${ECR.map((n,i)=>`<button class="gopt${e.t===i?' on':''}" title="${n}" data-a="ged" data-v="t:${i}"><img src="ge/t${i}.png" alt="${n}"></button>`).join('')}</div>
+ <h4>Supports</h4><div class="gopts"><button class="gopt txt${e.u<0?' on':''}" data-a="ged" data-v="u:-1">Aucun</button>${ESU.map((n,i)=>`<button class="gopt${e.u===i?' on':''}" title="${n}" data-a="ged" data-v="u:${i}"><img src="ge/s${i}.png" alt="${n}"></button>`).join('')}</div></div></div>`}
+function pgHtml(){const h=S.hero;
+ if(!AU)return `<p class="dim">Connecte-toi à ton compte pour fonder ou rejoindre une guilde de joueurs.</p>`;
+ gLoad();if(GS.st==='err')return `<p class="dim">${GS.err==='nosrv'?'Le registre des guildes n\'est pas encore ouvert.':'Le registre des guildes est inaccessible : '+esc(GS.err)} <button data-a="gref">Réessayer</button></p>`;
+ if(GS.st!=='ok')return `<p class="dim">Le greffier consulte le registre des guildes…</p>`;
+ const g=GS.mine;
+ if(g){const ch=g.chief===AU.uid,goal=g.goal&&gTalN(g.goal),gc=goal?GCOST[+g.goal[1]-1]:0;
+  return `<div class="pgcard"><div class="row" style="gap:16px;align-items:center">${embHtml(g.emblem,120)}<div><h2 style="margin:0">${esc(g.name)}</h2>${g.motto?`<p class="dim" style="margin:2px 0"><i>« ${esc(g.motto)} »</i></p>`:''}<p class="small" style="margin:4px 0">Bonus de guilde : <b>${GBON[g.bonus][0]}</b> · Chef : <b>${esc(g.chief_name||'?')}</b> · ${GS.mem.length} membre${GS.mem.length>1?'s':''}</p></div></div>
+  <h3>Objectif de la guilde</h3>${goal?`<p style="margin:0 0 4px"><b>${goal[1]}</b> (${goal[2]}) : ${Math.min(g.points,gc)} / ${gc} points</p>${gBar(g.points,gc)}`:`<p class="dim">${ch?'Choisis le prochain talent à viser dans l\'arbre ci-dessous.':'Le chef n\'a pas encore choisi de talent à viser.'}</p>`}
+  <p class="small dim">Réserve : <b>${g.points}</b> points · ${g.total} gagnés depuis la fondation. Tes actions rapportent des points à la guilde : Brèche du Monde, quêtes, brèches fermées, gardiens de l'Abîme, victoires à l'arène (300 au plus par jour et par membre).</p>
+  <h3>Talents de la guilde</h3>${gTree(g,ch)}
+  <h3>Membres</h3><table class="stack"><thead><tr><th>Nom</th><th>Classe</th><th>Niveau</th><th>Points apportés</th><th></th></tr></thead><tbody>${GS.mem.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.user_id===g.chief?' <span class="tag">Chef</span>':''}${m.user_id===AU.uid?' (toi)':''}</td><td>${CL[m.cls]?CL[m.cls].n:'—'}</td><td>${m.lvl||'—'}</td><td>${m.pts}</td><td>${ch&&m.user_id!==AU.uid?`<button class="sm" data-a="gkick" data-v="${m.user_id}">Renvoyer</button>`:''}</td></tr>`).join('')}</tbody></table>
+  ${GS.log.length?`<h3>Derniers exploits</h3><ul class="small">${GS.log.map(l=>`<li><b>${esc(l.name||'?')}</b> : +${l.pts} (${GPTS[l.src]||esc(l.src)})</li>`).join('')}</ul>`:''}
+  ${GED?`<h3>Emblème</h3>${gEditor()}<label class="small">Devise <input id="gmotto" maxlength="80" value="${esc(g.motto||'')}"></label><div class="row" style="gap:8px;margin-top:8px"><button class="main" data-a="gsave">Enregistrer l'emblème</button><button data-a="gedx">Annuler</button></div>`:''}
+  <div class="row" style="gap:8px;margin-top:14px">${ch&&!GED?`<button data-a="gedo">Modifier l'emblème et la devise</button>`:''}${ch?`<button data-a="gdel">Dissoudre la guilde</button>`:`<button data-a="gquit">Quitter la guilde</button>`}</div></div>`}
+ if(GNEW)return `<div class="pgcard"><h2 style="margin-top:0">Fonder une guilde</h2><p class="small dim">Coût : <b>${GFOUND.toLocaleString('fr-CA')} or</b> (tu en as ${h.gold.toLocaleString('fr-CA')}). Tu en deviens le chef.</p>
+  <label>Nom de la guilde <input id="gname" maxlength="32" value="${esc(GNEW.name||'')}"></label><label>Devise (facultative) <input id="gmotto" maxlength="80" value="${esc(GNEW.motto||'')}"></label>
+  <h4>Bonus de guilde</h4><div class="gopts">${Object.entries(GBON).map(([k,[n,d]])=>`<button class="gopt txt${GNEW.bonus===k?' on':''}" data-a="gbon" data-v="${k}" title="${d}">${n}</button>`).join('')}</div>
+  <h3>Emblème</h3>${gEditor()}<div class="row" style="gap:8px;margin-top:10px"><button class="main" data-a="gfound" ${h.gold<GFOUND?'disabled':''}>Fonder la guilde</button><button data-a="gnewx">Annuler</button></div></div>`;
+ return `<p>Les guildes sont fondées par les joueurs. Une guilde partage un bonus, un objectif et un arbre de talents que ses membres débloquent ensemble.</p>
+ ${GS.list.length?`<div class="glist">${GS.list.map(g=>`<div class="gitem">${embHtml(g.emblem,72)}<div style="flex:1"><b>${esc(g.name)}</b>${g.motto?`<div class="small dim"><i>« ${esc(g.motto)} »</i></div>`:''}<div class="small">${GBON[g.bonus][0]} · ${GS.cnt[g.id]||0} membre${(GS.cnt[g.id]||0)>1?'s':''} · Chef : ${esc(g.chief_name||'?')} · ${g.total} points</div></div><button data-a="gjoin2" data-v="${g.id}">Rejoindre</button></div>`).join('')}</div>`:'<p class="dim">Aucune guilde n\'a encore été fondée.</p>'}
+ <button class="main" data-a="gnew" style="margin-top:10px" ${h.gold<GFOUND?'disabled':''}>Fonder une guilde (${GFOUND.toLocaleString('fr-CA')} or)</button>${h.gold<GFOUND?` <span class="small dim">Il te manque ${(GFOUND-h.gold).toLocaleString('fr-CA')} or.</span>`:''}`}
+
 function gladiators(){const h=S.hero;if(S.glad&&S.glad.lvl===h.lvl&&S.glad.list.length)return S.glad.list;const used=new Set(),races=Object.keys(RACES),cls=Object.keys(CL);
  const list=[-2,-1,0,1,2].map(dl=>{let t;do t=pick(GLADN);while(used.has(t));used.add(t);const lv=Math.max(1,Math.min(30,h.lvl+dl)),g=genNPC(['Gladiateur '+t,pick(races),pick(cls),lv,null]);g.glad=1;g.honor=0;return g});
  S.glad={lvl:h.lvl,list};return list}
@@ -3135,8 +3239,9 @@ V.marche=()=>{
 };
 const innCost=h=>{const hp=Math.max(0,maxHP(h)-h.hp),mp=Math.max(0,maxMP(h)-h.mp),ch=Object.values(h.chg||{}).reduce((a,b)=>a+b,0);return{hp,mp,ch,c:Math.ceil(hp/3)+Math.ceil(mp/4)+ch*h.lvl}};
 V.auberge=()=>{const h=S.hero,q=innCost(h),p=q.c;return `<h2>Auberge du Dragon Ivre</h2><p class="story">Borin essuie un verre qui ne sera jamais propre. « Une chambre ? Un lit chaud, un bon ragoût, et tu repars comme neuf. Sinon, il y a l'écurie… »</p><div class="grid"><div class="card"><b>Chambre</b><div class="small dim">PV, énergie et charges au maximum. Tu paies ce que tu récupères : 1 or pour 3 PV, 1 or pour 4 points d'énergie, ${h.lvl} or par charge de capacité signature.</div><div class="small" style="margin-top:4px">À récupérer : ${q.hp} PV · ${q.mp} énergie${q.ch?` · ${q.ch} charge${q.ch>1?'s':''}`:''}</div><button class="main" data-a="sleep" ${!p||h.gold<p?'disabled':''}>${p?`Dormir · ${p} or`:'Tu es déjà en pleine forme'}</button></div><div class="card"><b>Écurie</b><div class="small dim">Gratuit. Énergie et charges au maximum, la moitié des PV seulement, et une odeur tenace.</div><button data-a="stable">Dormir dans la paille</button></div></div><p id="inn" class="small" style="color:var(--gold);margin-top:12px"></p>`};
-V.guilde=()=>{const h=S.hero;if(h.guild){const g=GU[h.guild],mem=[];return `<div class="row" style="gap:14px;align-items:center">${guildEmb(h.guild,96)}<h2 style="margin:0">${g.n}</h2></div><p class="dim">${g.d} Chef de guilde : ${esc(g.chef)}.</p><h3>Membres</h3><table class="stack"><thead><tr><th>Nom</th><th>Race et classe</th><th>Niveau</th></tr></thead><tbody><tr><td><b>${esc(h.name)}</b> (toi)</td><td>${raceN(h)} ${clsN(h).toLowerCase()}</td><td>${h.lvl}</td></tr>${mem.map(n=>`<tr><td>${esc(n.name)}</td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${n.lvl}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:14px"><button class="main" data-a="board" data-v="${h.guild}">Salle de guilde (forum)</button><button data-a="gleave">Quitter la guilde</button></div>`}
+const factionsHtml=()=>{const h=S.hero;if(h.guild){const g=GU[h.guild],mem=[];return `<div class="row" style="gap:14px;align-items:center">${guildEmb(h.guild,96)}<h2 style="margin:0">${g.n}</h2></div><p class="dim">${g.d} Chef de guilde : ${esc(g.chef)}.</p><h3>Membres</h3><table class="stack"><thead><tr><th>Nom</th><th>Race et classe</th><th>Niveau</th></tr></thead><tbody><tr><td><b>${esc(h.name)}</b> (toi)</td><td>${raceN(h)} ${clsN(h).toLowerCase()}</td><td>${h.lvl}</td></tr>${mem.map(n=>`<tr><td>${esc(n.name)}</td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${n.lvl}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:14px"><button class="main" data-a="board" data-v="${h.guild}">Salle de guilde (forum)</button><button data-a="gleave">Quitter la guilde</button></div>`}
  return `<h2>Les guildes</h2><p class="dim">Une guilde, c'est un bonus, une salle privée sur le forum et des compagnons pour le roleplay.</p><div class="grid">${Object.entries(GU).map(([k,g])=>`<div class="card"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${guildEmb(k,72)}<b>${g.n}</b></div><div class="small dim">${g.d}<br>Chef : ${esc(g.chef)}</div><button data-a="gjoin" data-v="${k}">Rejoindre</button></div>`).join('')}</div>`};
+V.guilde=()=>`<h2>Les guildes</h2>${pgHtml()}<h2 style="margin-top:26px">Les factions de Brumefosse</h2>${factionsHtml().replace(/<h2[^>]*>Les guildes<\/h2>/,'')}`;
 V.taverne=()=>{const h=S.hero,B=S.board||'taverne',bn=B==='taverne'?'La Taverne du Dragon Ivre':GU[B].n;const th=S.forum.filter(t=>t.board===B).sort((x,y)=>y.posts.at(-1).ts-x.posts.at(-1).ts);
  const nr=t=>t.posts.length-1;
  return `<h2>Forum</h2><div class="ftabs" role="tablist"><button role="tab" aria-selected="${B==='taverne'}" data-a="board" data-v="taverne" class="${B==='taverne'?'on':''}">Taverne</button>${h.guild?`<button role="tab" aria-selected="${B===h.guild}" data-a="board" data-v="${h.guild}" class="${B===h.guild?'on':''}">Salle de guilde</button>`:''}</div>
@@ -3304,7 +3409,7 @@ function abRoom(){
  const r=S.run,dj=findDJ('abyss'),h=S.hero,L=dj.min,f=r.f;
  if(r.room>=2){
   if(f%5===0&&!r.bossDone){const A=abMod(bossFoes(dj,r,L)),b=A[0];startFight(A,{kind:'pve',noFlee:1,back:'donjons',setup:gateSetup(r,1),intro:f%10===0?`${esc(SEALED[(f/10-1)%3].d)}`:`${esc(b.name)} se dresse au fond de l'étage.`,
-   win:()=>{r.bossDone=1;r.log.push(`Étage ${f} : ${esc(b.name)} est vaincu.`);if(f%10===0){h.abyss.cp=Math.max(h.abyss.cp||0,f);r.log.push(`<span class="cx">[ CODEX ]</span> Point de passage scellé à l'étage ${f}. Tu pourras reprendre ta descente d'ici.`);news(`${h.name} a vaincu ${b.name} dans l'Abîme.`)}const out=monWin(A)();if(f%10===0&&R(100)<BAL.abUniq){const it=makeUnique(UNQ_BOSS[(f/10-1)%3],R(2),L+2,h.cls);h.inv.push(it);out.push(`<b class="r5">✦ Objet unique : ${esc(it.n)}</b> — ${itemHtml(it)}`);addAct('loot','Objet unique : '+it.n,UNIQ[it.set].set);news(`${h.name} a arraché ${it.n} à ${b.name} !`)}return out},
+   win:()=>{r.bossDone=1;gPts('abime',f%10===0?25:10);r.log.push(`Étage ${f} : ${esc(b.name)} est vaincu.`);if(f%10===0){h.abyss.cp=Math.max(h.abyss.cp||0,f);r.log.push(`<span class="cx">[ CODEX ]</span> Point de passage scellé à l'étage ${f}. Tu pourras reprendre ta descente d'ici.`);news(`${h.name} a vaincu ${b.name} dans l'Abîme.`)}const out=monWin(A)();if(f%10===0&&R(100)<BAL.abUniq){const it=makeUnique(UNQ_BOSS[(f/10-1)%3],R(2),L+2,h.cls);h.inv.push(it);out.push(`<b class="r5">✦ Objet unique : ${esc(it.n)}</b> — ${itemHtml(it)}`);addAct('loot','Objet unique : '+it.n,UNIQ[it.set].set);news(`${h.name} a arraché ${it.n} à ${b.name} !`)}return out},
    lose:()=>{S.run=null;return["L'Abîme te recrache vers la surface. Ton record est conservé."]}});return}
   abDescend();save();go('donjon');return}
  r.room++;if(r.room>1)roomRegen();
@@ -3318,7 +3423,7 @@ function abRoom(){
 function dRoom(){
  if(S.run&&S.run.id==='abyss')return abRoom();
  const r=S.run,dj=findDJ(r.id),h=S.hero,L=clamp(h.lvl,dj.min,dj.max);
- if(r.room>=djRooms(dj)){const A=bossFoes(dj,r,L),b=A[0],adds=A.slice(1);startFight(A,{kind:'pve',noFlee:1,back:'donjons',setup:gateSetup(r,1),intro:dj.sealed?`${esc(SEALED[dj.sb].d)}`:`${esc(b.name)} se dresse devant toi${adds.length?`, entouré de ${adds.length} sbire${adds.length>1?'s':''}`:''}.`,win:sWrap(()=>{const first=!dj.gate&&!h.clears[dj.id];if(dj.gate){S.gates.list=S.gates.list.filter(g=>g.id!==dj.id);h.gclosed=(h.gclosed||0)+1;news(dj.sealed?`${h.name} est ${gx(h,'sorti vivant','sortie vivante')} d'une brèche scellée après avoir vaincu ${b.name} !`:`${h.name} a fermé une brèche de rang ${dj.rank}.`)}else h.clears[dj.id]=1;dly().g++;S.run=null;if(dj.gate&&!dj.red&&dj.id!=='abyss')sEvent('gate');if(dj.hid){h.clears[dj.hid]=1;sEvent('dj',dj.hid)}
+ if(r.room>=djRooms(dj)){const A=bossFoes(dj,r,L),b=A[0],adds=A.slice(1);startFight(A,{kind:'pve',noFlee:1,back:'donjons',setup:gateSetup(r,1),intro:dj.sealed?`${esc(SEALED[dj.sb].d)}`:`${esc(b.name)} se dresse devant toi${adds.length?`, entouré de ${adds.length} sbire${adds.length>1?'s':''}`:''}.`,win:sWrap(()=>{const first=!dj.gate&&!h.clears[dj.id];if(dj.gate){S.gates.list=S.gates.list.filter(g=>g.id!==dj.id);h.gclosed=(h.gclosed||0)+1;gPts('breche',10);news(dj.sealed?`${h.name} est ${gx(h,'sorti vivant','sortie vivante')} d'une brèche scellée après avoir vaincu ${b.name} !`:`${h.name} a fermé une brèche de rang ${dj.rank}.`)}else h.clears[dj.id]=1;dly().g++;S.run=null;if(dj.gate&&!dj.red&&dj.id!=='abyss')sEvent('gate');if(dj.hid){h.clears[dj.hid]=1;sEvent('dj',dj.hid)}
   if(first||dj.sealed){if(first)news(`${h.name} a vaincu ${b.name} dans ${dj.n} !`);}
   if(dj.sealed){h.titles=h.titles||[];if(!h.titles.includes('Survivant des brèches scellées'))h.titles.push('Survivant des brèches scellées');const it=makeItem(pick(['arme','armure','amulette','anneau','cape','tete']),h.lvl,Math.max(2,lootRar(10)),h.cls);return monWin(A,{item:it,xp:Math.round(A.reduce((t,x)=>t+x.xp,0)*1.5)})().concat(['<b>Titre obtenu : Survivant des brèches scellées</b>'])}
   if(dj.red){h.redW=dj.week;h.titles=h.titles||[];const nt=!h.titles.includes('Survivant de la brèche rouge');if(nt)h.titles.push('Survivant de la brèche rouge');news(`${h.name} a survécu à la Brèche rouge de la semaine !`);const it=makeItem(pick(['arme','armure','amulette','anneau','cape','tete']),dj.hi+2,4,h.cls);return monWin(A,{item:it,xp:Math.round(A.reduce((t,x)=>t+x.xp,0)*3)})().concat(nt?['<b>Titre obtenu : Survivant de la brèche rouge</b>']:[])}
@@ -3360,7 +3465,7 @@ const H={
   if(c.duel){const D=c.duel,nn=genNPC([D.name,D.race,D.cls,clamp(h.lvl+D.dl,1,30),null]);nn.glad=1;const o=combatant(nn);return startFight(o,{kind:'pvp',noFlee:1,intro:`Le héraut annonce : ${esc(h.name)} contre ${esc(D.name)} !`,win:()=>{S.q.after=D.win;return['La foule scande ton nom.']},lose:()=>{S.q.after=D.lose;return["Les guérisseurs de l'arène te remettent sur pied."]},back:'aventure'})}
   if(c.chk){const dc=typeof c.chk.dc==='function'?c.chk.dc(h,SFL()):c.chk.dc,r=d(1,20),m=mod(eff(h)[c.chk.s]),ok=r+m>=dc;return goNode(ok?c.chk.ok:c.chk.ko,`Jet de ${STN[c.chk.s]} : ${r} ${sg(m)} = ${r+m} contre DD ${dc} — ${ok?'réussite !':'échec.'}`)}
   if(c.fight){const m=mkFoes(typeof c.fight.m==='function'?c.fight.m(h,SFL()):c.fight.m);startFight(m,{kind:'pve',noFlee:1,first:c.fight.first,intro:m.length>1?`${m.length} adversaires t'attaquent : ${esc(gtxt(m))} !`:`${esc(m[0].name)} (niveau ${m[0].lvl}) t'attaque !`,win:()=>{const r=monWin(m)();S.q.after=c.fight.win;return r},lose:()=>{S.q.after=c.fight.lose||'fail';return['La quête est un échec. Tu pourras la retenter.']}})}},
- qdone:()=>{const q=sFind(S.q.id),n=q.nodes[S.q.node],h=S.hero;SFL();const x=h.sq[q.id];x.st='done';x.t=Date.now();const rw=n.rw||{},RW={xp:Math.round(xpNext(q.lvl)*(rw.xpf||0)),gold:rw.gold||0};if(rw.item)RW.item=makeItem(pick(['arme','armure','amulette','anneau','cape']),h.lvl,rw.item,h.cls);const out=reward(RW,'Quête accomplie : '+q.n);
+ qdone:()=>{const q=sFind(S.q.id),n=q.nodes[S.q.node],h=S.hero;SFL();const x=h.sq[q.id];x.st='done';x.t=Date.now();gPts('quete',20);const rw=n.rw||{},RW={xp:Math.round(xpNext(q.lvl)*(rw.xpf||0)),gold:rw.gold||0};if(rw.item)RW.item=makeItem(pick(['arme','armure','amulette','anneau','cape']),h.lvl,rw.item,h.cls);const out=reward(RW,'Quête accomplie : '+q.n);
   if(rw.suq&&SUQ[rw.suq]){const it=mkUnq(SUQ[rw.suq],Math.max(h.lvl,q.lvl),h.cls);it.uq=SUQ[rw.suq].id;h.inv.push(it);out.push(`<b>Objet unique : ${esc(it.n)}</b>`)}
   {const tt=typeof rw.title==='function'?rw.title(h):rw.title;if(tt){h.titles=h.titles||[];if(!h.titles.includes(tt)){h.titles.push(tt);out.push(`<b>Titre obtenu : ${tt}</b>`)}}}
   if(rw.unlock==='salle')out.push('<b>La salle de la Guilde est maintenant dans ton menu.</b>');if(rw.unlock==='forge')out.push('<b>La forge de Hilda est maintenant dans ton menu.</b>');
@@ -3419,16 +3524,31 @@ const H={
  quick:()=>{const h=S.hero;let k=0;ZONES.forEach((z,i)=>{if(h.lvl>=z.min)k=i});H.hunt(k)},
  dleave:()=>{hist('Rebrousse chemin / remonte à la surface');S.run=null;save();go('donjons')},
  arok:v=>{arSeen();if(v)go('arene');else render()},
+ gref:()=>{GS.at=0;gLoad(true);render()},
+ gnew:()=>{GNEW={name:'',motto:'',bonus:'ca'};GED={...EDEF,f:[...EDEF.f]};render()},gnewx:()=>{GNEW=null;GED=null;render()},
+ gbon:v=>{GNEW.name=($('#gname')||{}).value||GNEW.name;GNEW.motto=($('#gmotto')||{}).value||GNEW.motto;GNEW.bonus=v;render()},
+ ged:v=>{if(!GED)return;if(GNEW){GNEW.name=($('#gname')||{}).value||GNEW.name;GNEW.motto=($('#gmotto')||{}).value||GNEW.motto}const[k,x]=v.split(':');if(k==='f0')GED.f[0]=x;else if(k==='f1')GED.f[1]=x;else if(k==='cc')GED.cc=x;else if(k==='p')GED.p=x;else GED[k]=+x;render()},
+ gedo:()=>{GED={...EDEF,...(GS.mine.emblem||{})};GED.f=[...(GED.f||EDEF.f)];render()},gedx:()=>{GED=null;render()},
+ gfound:()=>{const h=S.hero,name=(($('#gname')||{}).value||'').trim(),motto=(($('#gmotto')||{}).value||'').trim();if(h.gold<GFOUND)return;if(name.length<3){toast('Le nom doit avoir au moins 3 lettres.');return}
+  gDo(async()=>{const H=await gH();const r=await sbFetch('/rest/v1/guilds',{method:'POST',headers:{...H,Prefer:'return=representation'},body:JSON.stringify({name,motto:motto||null,bonus:GNEW.bonus,emblem:GED,chief_name:h.name.slice(0,40)})});const g=r[0];
+   await sbFetch('/rest/v1/guild_members',{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({guild_id:g.id,name:h.name.slice(0,40),lvl:h.lvl,cls:h.cls})});h.gold-=GFOUND;hist(`Fonde la guilde ${name} (−${GFOUND} or)`);news(`${h.name} fonde la guilde ${name}.`);GNEW=null;GED=null;save()})},
+ gjoin2:v=>{const h=S.hero;gDo(async()=>{const H=await gH();await sbFetch('/rest/v1/guild_members',{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({guild_id:v,name:h.name.slice(0,40),lvl:h.lvl,cls:h.cls})});const g=GS.list.find(x=>x.id===v);hist(`Rejoint la guilde ${g?g.name:''}`)})},
+ gquit:()=>{if(!confirm2('Quitter la guilde ? Tu perds son bonus et ses talents.'))return;gDo(async()=>{const H=await gH();await sbFetch(`/rest/v1/guild_members?user_id=eq.${AU.uid}`,{method:'DELETE',headers:H})})},
+ gdel:()=>{if(!confirm2('Dissoudre la guilde ? Tous les membres la perdent, ainsi que ses points et ses talents. Les 50 000 or ne sont pas rendus.'))return;gDo(async()=>{const H=await gH();await sbFetch(`/rest/v1/guilds?id=eq.${GS.mine.id}`,{method:'DELETE',headers:H})})},
+ gkick:v=>{const m=GS.mem.find(x=>x.user_id===v);if(!m||!confirm2(`Renvoyer ${m.name} de la guilde ?`))return;gDo(async()=>{const H=await gH();await sbFetch(`/rest/v1/guild_members?user_id=eq.${v}`,{method:'DELETE',headers:H})})},
+ ggoal:v=>gDo(async()=>{const H=await gH();await sbFetch(`/rest/v1/guilds?id=eq.${GS.mine.id}`,{method:'PATCH',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({goal:v})})}),
+ gunl:v=>gDo(async()=>{const H=await gH();const ok=await sbFetch('/rest/v1/rpc/guild_unlock',{method:'POST',headers:H,body:JSON.stringify({p_tal:v})});if(ok){const t=gTalN(v);hist(`Talent de guilde débloqué : ${t[1]}`);news(`La guilde ${GS.mine.name} débloque « ${t[1]} ».`)}else toast('Impossible de débloquer ce talent.')}),
+ gsave:()=>{const motto=(($('#gmotto')||{}).value||'').trim();gDo(async()=>{const H=await gH();await sbFetch(`/rest/v1/guilds?id=eq.${GS.mine.id}`,{method:'PATCH',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({emblem:GED,motto:motto||null})});GED=null})},
  arref:()=>{ARS.at=0;arLoad(true);render()},
  pduel:v=>{const x=ARS.list.find(p=>p.uid===v),h=S.hero;if(!x||ARS.done.has(v))return;let n,o;try{n=JSON.parse(JSON.stringify(x.hero));n.eq=n.eq||{};n.chg={};n.hp=maxHP(n);n.mp=maxMP(n);o=combatant(n);o.hp=o.maxhp;o.mp=o.maxmp;o.por=heroPor(n)}catch(e){return}
-  startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre le reflet de ${esc(n.name)} ! La silhouette d'argent prend sa posture, son arme, son regard.`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor=(h.honor||0)+hon;h.w=(h.w||0)+1;arSend(v,n.name,true);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre le reflet de '+n.name))},lose:()=>{h.l=(h.l||0)+1;h.honor=Math.max(0,(h.honor||0)-1);arSend(v,n.name,false);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
+  startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre le reflet de ${esc(n.name)} ! La silhouette d'argent prend sa posture, son arme, son regard.`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor=(h.honor||0)+hon;h.w=(h.w||0)+1;arSend(v,n.name,true);gPts('arene',3);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre le reflet de '+n.name))},lose:()=>{h.l=(h.l||0)+1;h.honor=Math.max(0,(h.honor||0)-1);arSend(v,n.name,false);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
  duel:v=>{const n=gladiators().find(x=>x.name===v);if(!n)return;const o=combatant(n),h=S.hero;
   startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre ${esc(n.name)} !`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor+=hon;h.w++;n.l++;n.honor=Math.max(0,n.honor-1);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre '+n.name))},lose:()=>{h.l++;n.w++;n.honor+=2;h.honor=Math.max(0,h.honor-1);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
  forgeup:v=>{const h=S.hero,it=h.eq[v];if(!it||(it.up||0)>=3)return;const c=forgeCost(it);if(h.gold<c)return;h.gold-=c;forgeUp(it,h);save();render();const m=$('#fmsg');if(m)m.textContent=`Hilda frappe, trempe, frappe encore. ${it.n} sort de la forge, plus solide qu'avant.`},
  wbref:()=>{WBS.at=0;wbLoad(true);render()},
- wbgo:async()=>{const h=S.hero;if(!AU||WBS.st!=='ok')return;await wbLoad(true);if(WBS.today>=WB.perDay)return render();const T=wbTitan(),HPW=wbHp(WBS.lv),tot=wbTot(WBS.cur),left=Math.max(1,HPW-tot),b=wbMon(T,Math.min(31,h.lvl+1)),m=mkBoss({...b,boss:1,name:T.n,mk:T.base,hp:left,maxhp:HPW,atk:b.atk+Math.min(3,h.lvl>>1),db:b.db+Math.min(3,h.lvl>>1),ca:b.ca,sp:{n:'Onde de la brèche',every:3,dmg:[Math.max(3,Math.floor(h.lvl/3)),8],dc:12+Math.floor(h.lvl/2)}});m.unq=1;
+ wbgo:async()=>{const h=S.hero;if(!AU||WBS.st!=='ok')return;await wbLoad(true);if(WBS.today>=wbDay())return render();const T=wbTitan(),HPW=wbHp(WBS.lv),tot=wbTot(WBS.cur),left=Math.max(1,HPW-tot),b=wbMon(T,Math.min(31,h.lvl+1)),m=mkBoss({...b,boss:1,name:T.n,mk:T.base,hp:left,maxhp:HPW,atk:b.atk+Math.min(3,h.lvl>>1),db:b.db+Math.min(3,h.lvl>>1),ca:b.ca,sp:{n:'Onde de la brèche',every:3,dmg:[Math.max(3,Math.floor(h.lvl/3)),8],dc:12+Math.floor(h.lvl/2)}});m.unq=1;
   const send=async()=>{const dmg=clamp(left-Math.max(0,m.hp),0,WB.cap);if(!dmg)return '<p>Le titan n\'a même pas remarqué ta présence.</p>';try{const tk=await auToken();await sbFetch('/rest/v1/world_hits',{method:'POST',headers:{Authorization:'Bearer '+tk,Prefer:'return=minimal'},body:JSON.stringify({week:wbWeek(),pseudo:AU.pseudo||h.name,dmg})});hist(`Brèche du Monde : ${dmg} dégâts à ${T.n}`);WBS.at=0;wbLoad(true);return `Tes ${dmg.toLocaleString('fr-CA')} dégâts sont inscrits au tableau du Codex.`}catch(e){return `Le Codex n'a pas pu inscrire tes dégâts (${esc(frErr(e))}).`}};
-  WBS.msg='';let pend=null;startFight([m],{kind:'pve',titan:1,noFlee:1,maxTurns:WB.turns,back:'donjons',intro:`${esc(T.d)} Tu as ${WB.turns} tours pour frapper le plus fort possible.`,win:()=>{pend=send();const d=clamp(left-Math.max(0,m.hp),0,WB.cap);return[`Tu as infligé <b>${d.toLocaleString('fr-CA')}</b> dégâts au titan.`,'Fin de l\'assaut.']},lose:()=>{pend=send();const d=clamp(left-Math.max(0,m.hp),0,WB.cap);return[`Tu as infligé <b>${d.toLocaleString('fr-CA')}</b> dégâts au titan.`,'Le titan t\'a jeté hors de la brèche. Les guérisseurs de la Guilde te remettent sur pied.']}});
+  WBS.msg='';let pend=null;startFight([m],{kind:'pve',titan:1,noFlee:1,maxTurns:WB.turns,back:'donjons',intro:`${esc(T.d)} Tu as ${WB.turns} tours pour frapper le plus fort possible.`,win:()=>{pend=send();const d=clamp(left-Math.max(0,m.hp),0,WB.cap);gPts('wb',d/10);return[`Tu as infligé <b>${d.toLocaleString('fr-CA')}</b> dégâts au titan.`,'Fin de l\'assaut.']},lose:()=>{pend=send();const d=clamp(left-Math.max(0,m.hp),0,WB.cap);gPts('wb',d/10);return[`Tu as infligé <b>${d.toLocaleString('fr-CA')}</b> dégâts au titan.`,'Le titan t\'a jeté hors de la brèche. Les guérisseurs de la Guilde te remettent sur pied.']}});
   const iv=setInterval(async()=>{if(pend){clearInterval(iv);WBS.msg=await pend;if(view==='donjons')render()}},400)},
  wbclaim:v=>{const h=S.hero,w=+v;h.wb=h.wb||{};if(h.wb['c'+w])return;const b=w===weekId()?WBS.cur:WBS.prev,me=(b||[]).find(x=>x.user_id===AU.uid);if(!me)return;const tot=wbTot(b),share=tot?me.dmg/tot:0,beaten=tot>=wbHp(w===weekId()?WBS.lv:WBS.plv);h.wb['c'+w]=1;
   const out=reward(wbReward(share,beaten),`Brèche du Monde : ${wbTitan(w).n}`);if(beaten&&b[0]&&b[0].user_id===AU.uid){h.titles=h.titles||[];if(!h.titles.includes('Fléau des titans')){h.titles.push('Fléau des titans');out.push('<b>Titre obtenu : Fléau des titans</b>')}}

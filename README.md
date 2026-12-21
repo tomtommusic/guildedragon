@@ -191,3 +191,9 @@ abPer 2 · abBoss 1.4 · abMajor 2.0 · abSpread 2 · abXp .5 · abGold 1.5 · c
 - Liste des joueurs actifs depuis 14 jours (`arena_list()`, fiche de combat seulement) ; défi contre leur reflet piloté par l'IA, un par adversaire et par jour.
 - Honneur et or comme pour les gladiateurs, pas d'XP. Le défenseur voit les défis reçus (`arena_duels`).
 - Script : `supabase/arene.sql`.
+
+## Guildes de joueurs (2026-12-21)
+- Fondation à 50 000 or : nom, devise, bonus (+1 CA, +10 % d'or ou +10 % d'XP), emblème composé dans un éditeur (6 écus, 6 partitions, 10 couleurs, 24 symboles, 4 cimiers, 4 supports ; pièces dans `ge/`).
+- Points de guilde (Brèche du Monde, quêtes, brèches, gardiens de l'Abîme, arène ; 50 par action, 300 par jour et par membre), objectif choisi par le chef, arbre de talents en 3 branches (Guerre, Fortune, Vie de guilde), coûts 400 / 900 / 1600.
+- Les trois factions de l'histoire restent en dessous, inchangées pour l'instant.
+- Script : `supabase/guildes.sql`.
