@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Guilde du Dragon</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>La Guilde du Dragon</title><link rel="icon" type="image/png" href="favicon.png?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="claude:search" content="La Guilde du Dragon : jeu de rôle textuel par navigateur où l'on incarne un Éveillé de rang E qui reçoit le Codex du dernier dragon et grandit en fermant des brèches. Création de héros, quêtes quotidiennes, brèches classées de E à S, arène, guildes et forum de roleplay, dans un habillage de parchemin sous une bannière de château et de dragon. Inspiré des jeux web des années 2000 et des récits de chasseurs de donjons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -683,6 +683,14 @@ button.sm{padding:4px 10px;font-size:13px}
 .arbtn{background:linear-gradient(#a8312a,#741c16 55%,#4e110d)!important;border-color:#e0bb65!important;text-shadow:0 1px 2px #000;letter-spacing:.3px}
 .arbtn.off{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .48 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(#8f8a84,#5c5852)!important;background-size:120px,auto!important;color:#f2ede4!important;text-shadow:0 1px 2px #000a}
 .arinbox{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .48 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#1b1917;background-size:180px,auto;border-color:#6b5227}
+.fschoice{margin:14px 0;padding:14px 16px;border:2px solid #c9a24f;border-radius:8px;background:linear-gradient(#fff8e6,#f3e2b8);color:#2a1e14;box-shadow:0 0 0 3px #c9a24f33}
+.fschoice h3{margin:0 0 6px;color:#7a4b10}.fschoice p{margin:4px 0}
+.fsopts{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:8px}.fsopt{flex:1 1 220px;background:#fffdf5;border:1px solid #d8c08a;border-radius:6px;padding:10px}
+.fsou{align-self:center;font-weight:700;color:#7a4b10;text-transform:uppercase}
+.fsplus{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#c9a24f;color:#fff;font-weight:700}
+.fsfeat summary{cursor:pointer;font-weight:700;color:#7a4b10;margin-top:6px}
+.fspick .fsst button{animation:fspulse 1.4s ease-in-out infinite;background:#c9a24f!important;color:#fff!important}
+@keyframes fspulse{0%,100%{box-shadow:0 0 0 0 #c9a24f99}50%{box-shadow:0 0 0 6px #c9a24f00}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -931,7 +939,7 @@ function monAct(b,a){
  swing(b,a,C,o);
  if(hasT(b,'multi')&&a.hp>0&&b.hp>0)swing(b,a,C,{atk:-2,ab:'Seconde attaque'});
 }
-const SPF={'Hache tournoyante':'fait tournoyer sa hache dans un cercle mortel','Rayon nécrotique':'pointe son sceptre et libère un rayon de mort verdâtre','Souffle de feu':'gonfle sa poitrine et crache un torrent de flammes','Onde de la brèche':'libère une onde de choc bleutée qui fait vibrer la pierre'};
+const SPF={'Venin des têtes':'crache un jet de venin de toutes ses gueules','Pluie de braises':'lève les bras et fait pleuvoir des braises sur la salle','Écrasement':'abat ses deux poings de verre noir sur le sol','Hache tournoyante':'fait tournoyer sa hache dans un cercle mortel','Rayon nécrotique':'pointe son sceptre et libère un rayon de mort verdâtre','Souffle de feu':'gonfle sa poitrine et crache un torrent de flammes','Onde de la brèche':'libère une onde de choc bleutée qui fait vibrer la pierre'};
 const SPT={'Flamme sacrée':"fait descendre une colonne de feu divin sur {t}",'Boule de feu':"lance une sphère de flammes qui explose sur {t}",'Ronces':"fait jaillir des ronces acérées sous les pieds de {t}",'Moquerie cruelle':"lance à {t} une remarque si cinglante que son esprit vacille",'Verbe de pouvoir':"prononce un mot ancien qui frappe {t} comme un coup de tonnerre",'Rayon ardent':"projette un rayon de feu blanc sur {t}",'Trait de feu':"lance un trait de feu sur {t}",'Rayon arcanique':"libère un rayon d'énergie pure sur {t}",'Nova de givre':"libère une onde de glace qui fige {t}",'Mot blessant':"prononce un mot qui entaille l'esprit de {t}",'Fouet de lianes':"fait claquer un fouet de lianes épineuses sur {t}","Lumière de l'aube":"fait se lever une aube aveuglante sur {t}",'Colonne de lumière':"fait tomber une colonne de lumière sur {t}",'Météore':"fait s'écraser un météore enflammé sur {t}",'Mot de fin':"prononce un mot terrible devant {t}",'Cacophonie':"joue un accord si faux qu'il déchire les tympans de {t}",'Tempête de la nature':"déchaîne vent, grêle et épines sur {t}",'Doigt de mort':"pointe un doigt vers {t} ; sa chair se flétrit",'Trait nécrotique':"projette un trait d'énergie noire sur {t}"};
 const TAGK={mort:['Squelette','Goule','Ombre','Liche','Ysmaël','Chevalier sans visage','Spectre','Vampire','Banshie'],regen:['Troll','Hydre']};
 const tagsFor=n=>Object.keys(TAGK).filter(k=>TAGK[k].some(x=>n.includes(x)));
@@ -1065,7 +1073,17 @@ const UNIQ={
  echo:{set:"Panoplie d'Aurvandel",bonus:'2 pièces : +10 % PV max et +3 PV régénérés par tour.',items:[
   {slot:'anneau',n:"Écaille d'Aurvandel",af:{main:2,atk:1,crit:1},pow:'premier',lore:"Une écaille bleue, tiède, qui bat doucement comme un cœur."},
   {slot:'armure',n:"Mue d'Aurvandel",af:{con:2,pv:3,regen:1},pow:'tempete',lore:"La lumière du dragon s'y est figée. Elle pèse moins qu'une plume."}]}};
-const UNQ_BOSS=['matriarche','chevalier','echo'];
+Object.assign(UNIQ,{
+ hydre:{set:"Panoplie de l'Hydre",bonus:'2 pièces : +1 attaque et +2 dégâts.',items:[
+  {slot:'amulette',n:"Croc de l'Hydre",af:{dmg:2,ls:1,con:1},pow:'soif',lore:"Arrachée à la troisième tête. Il en repousse toujours une autre, quelque part."},
+  {slot:'cape',n:"Peau de l'Hydre",af:{pv:3,regen:1,dex:1},pow:'riposte',lore:"Une peau d'écailles vertes qui se referme d'elle-même quand on la déchire."}]},
+ cendres:{set:'Panoplie des Cendres',bonus:'2 pièces : +2 CA et 2 dégâts reçus en moins.',items:[
+  {slot:'tete',n:'Couronne des cendres',af:{main:2,save:2,mp:1},pow:'egide',lore:"Elle reste chaude, même en plein hiver. Les braises n'y meurent jamais tout à fait."},
+  {slot:'mains',n:'Gantelets de braise',af:{atk:1,dmg:1,for:1},pow:'fureur',lore:"Le métal rougeoie quand tu serres le poing. Il ne brûle que les autres."}]},
+ obsidienne:{set:"Panoplie d'obsidienne",bonus:'2 pièces : +20 PV max, +1 CA et +3 aux sauvegardes.',items:[
+  {slot:'bouclier',n:"Éclat du Colosse",af:{ca:2,dr:1,con:1},pow:'phenix',lore:"Un fragment de verre noir aussi large qu'une porte. Il ne se raye jamais."},
+  {slot:'pieds',n:"Pas d'obsidienne",af:{pv:2,save:2,init:1},pow:'econome',lore:"Chaque pas fait trembler un peu le sol. Les monstres l'entendent venir, et reculent."}]}});
+const UNQ_BOSS=['matriarche','chevalier','echo','hydre','cendres','obsidienne'];
 /* objets uniques des chasses et des brèches : 3 par tranche de 5 niveaux + 1 arme par famille (tous niveaux) */
 const UNQI=[
  {id:'braco',lv:[1,5],slot:'tete',n:'Capuchon du Braconnier',af:{dex:1,init:2},pow:'premier',lore:"Il sent la fumée de bois et le lièvre volé. Son ancien propriétaire n'a jamais été pris."},
@@ -1582,7 +1600,7 @@ function heroFx(h){const f={st:{},atk:0,dmg:0,ca:0,pv:0,mp:0,crit:0,ls:0,regen:0
   if(it.st)for(const[a,v]of Object.entries(it.st))f.st[a]=(f.st[a]||0)+v}
  for(const s in sc)if(sc[s]>=2)f.sets[s]=1;
  const ft=h.feats||{};if(ft.maitre)f.atk++;if(ft.brutal)f.dmg+=2;if(ft.defensif)f.ca++;if(ft.critique)f.crit++;if(ft.alerte)f.init+=5;if(ft.volonte)f.save+=3;if(ft.vigueur)f.regen+=2;if(ft.fortune)f.gold+=15;if(ft.herboriste)f.pot+=50;if(ft.tenace)f.pow.phenix=1;if(ft.endurant){f.mp+=5;f.mpr=1}
- if(f.sets.echo)f.regen+=3;
+ if(f.sets.echo)f.regen+=3;if(f.sets.hydre){f.atk+=1;f.dmg+=2}if(f.sets.cendres){f.ca+=2;f.dr+=2}if(f.sets.obsidienne){f.pv+=20;f.ca+=1;f.save+=3}
  const t=talFx(h);for(const k of ['atk','dmg','ca','pv','mp','mpr','crit','ls','regen','init','save','dr','gold','pot'])if(t[k])f[k]=(f[k]||0)+t[k];for(const[k,v]of Object.entries(t.st))f.st[k]=(f.st[k]||0)+v;if(t.pvl)f.pv+=t.pvl*h.lvl;Object.assign(f.pow,t.pow);f.tal=t;
  const pp=h.pp||{};f.pmul=(pp.pui||0)/100;f.pv+=5*(pp.vig||0);f.ca+=Math.floor((pp.gar||0)/4);f.gold+=3*(pp.for||0);
  if(h.pg&&!h.npc){const G=h.pg,T=G.tal||[];if(G.bonus==='ca')f.ca+=1;if(T.includes('g1'))f.dmg+=1;if(T.includes('g2'))f.ca+=1;if(T.includes('g3'))f.atk+=1;if(T.includes('f1'))f.gold+=5;if(T.includes('f3'))f.mf=(f.mf||0)+3;if(T.includes('v1'))f.pot+=10;if(T.includes('v3'))f.pvp5=1}
@@ -1745,7 +1763,7 @@ function mkMon(name,L){
 }
 function mkBoss(o){return Object.assign({bf:{},boss:1,maxhp:o.hp,xp:Math.round(monXp(o.lvl)*2.5),gold:o.lvl*40},o)}
 
-const GU={aube:{n:"L'Ordre de l'Aube",d:"Chevaliers et prêtres jurés de protéger les routes. Bonus : +1 CA.",chef:'Ysolde de Valrose'},main:{n:'La Main Grise',d:"Voleurs, espions et marchands peu regardants. Bonus : +10 % d'or.",chef:'Mordecai Cendrebrume'},veilleurs:{n:'Les Veilleurs du Bois-Sombre',d:"Rôdeurs et sages, gardiens des anciens savoirs. Bonus : +10 % d'expérience.",chef:'Nyssa Feuilledor'}};
+const GU={aube:{n:"L'Ordre de l'Aube",d:"Chevaliers et prêtres jurés de protéger les routes. Apprécié : +1 CA.",chef:'Ysolde de Valrose'},main:{n:'La Main Grise',d:"Voleurs, espions et marchands peu regardants. Apprécié : +10 % d'or.",chef:'Mordecai Cendrebrume'},veilleurs:{n:'Les Veilleurs du Bois-Sombre',d:"Rôdeurs et sages, gardiens des anciens savoirs. Apprécié : +10 % d'expérience.",chef:'Nyssa Feuilledor'}};
 
 /* --- héros --- */
 const roll6=()=>Array.from({length:6},()=>{const r=[d(1,6),d(1,6),d(1,6),d(1,6)].sort((a,b)=>a-b);return r[1]+r[2]+r[3]});
@@ -1758,7 +1776,7 @@ function eff(h){const s={...h.stats},f=heroFx(h);for(const[k,v]of Object.entries
 function maxHP(h){const c=CL[h.cls],m=mod(eff(h).con),f=heroFx(h);let x=Math.max(8,c.hd+6+m+(h.lvl-1)*Math.max(1,Math.floor(c.hd/2)+1+m))+f.pv+((h.feats||{}).robuste?2*h.lvl:0);if(f.sets.echo)x=Math.round(x*1.1);if(f.pvp5)x=Math.round(x*1.05);return x}
 function maxMP(h){return 3+2*h.lvl+Math.max(0,mod(eff(h)[CL[h.cls].main]))+heroFx(h).mp}
 const isShield=h=>!!(h.eq.bouclier&&h.eq.bouclier.kind!=='talisman');
-function CA(h){const e=eff(h),f=heroFx(h),A=h.eq.armure,ar=A?A.b:0,dx=A&&A.w==='lourd'?Math.min(1,mod(e.dex)):mod(e.dex);return 10+dx+(h.cls==='moine'?Math.max(0,mod(e.sag)):0)+(h.cls==='barbare'&&!isShield(h)?Math.max(ar,mod(e.con)):ar)+(isShield(h)?h.eq.bouclier.b:0)+(h.guild==='aube'?1:0)+f.ca}
+function CA(h){const e=eff(h),f=heroFx(h),A=h.eq.armure,ar=A?A.b:0,dx=A&&A.w==='lourd'?Math.min(1,mod(e.dex)):mod(e.dex);return 10+dx+(h.cls==='moine'?Math.max(0,mod(e.sag)):0)+(h.cls==='barbare'&&!isShield(h)?Math.max(ar,mod(e.con)):ar)+(isShield(h)?h.eq.bouclier.b:0)+(repOk(h,'aube')?1:0)+f.ca}
 function ATK(h){return prof(h.lvl)+mod(eff(h)[CL[h.cls].atk])+heroFx(h).atk}
 function DB(h){return mod(eff(h)[CL[h.cls].atk])+heroFx(h).dmg}
 const STCAP=25;
@@ -1802,8 +1820,8 @@ function drift(){}
 function addAct(k,t,x){S.act.unshift({k,t,x:x||'',ts:Date.now()});S.act=S.act.slice(0,30)}
 function reward({xp=0,gold=0,item=null,pot=null},label){{const h0=S.hero;if(h0&&h0.lvl>=30&&h0.par==null){h0.par=0;h0.pp={};h0.ppt=0;h0.xp=Math.min(h0.xp,parNeed(h0)-1)}}
  const h=S.hero,out=[];
- if(xp){xp=Math.round(xp*(h.race==='humain'?1.1:1)*(h.guild==='veilleurs'?1.1:1)*(h.pg?(h.pg.bonus==='xp'?1.1:1)*((h.pg.tal||[]).includes('f2')?1.05:1):1));h.xp+=xp;out.push(`+${xp} points d'expérience`)}
- if(gold){gold=Math.round(gold*(h.guild==='main'?1.1:1)*(h.pg&&h.pg.bonus==='or'?1.1:1)*(1+heroFx(h).gold/100));h.gold+=gold;out.push(`+${gold} pièces d'or`)}
+ if(xp){xp=Math.round(xp*(h.race==='humain'?1.1:1)*(repOk(h,'veilleurs')?1.1:1)*(h.pg?(h.pg.bonus==='xp'?1.1:1)*((h.pg.tal||[]).includes('f2')?1.05:1):1));h.xp+=xp;out.push(`+${xp} points d'expérience`)}
+ if(gold){gold=Math.round(gold*(repOk(h,'main')?1.1:1)*(h.pg&&h.pg.bonus==='or'?1.1:1)*(1+heroFx(h).gold/100));h.gold+=gold;out.push(`+${gold} pièces d'or`)}
  if(pot){h.pots[pot]++;out.push('une potion de soins')}
  if(label)addAct('win',label,[xp?`+${xp} XP`:'',gold?`+${gold} or`:''].filter(Boolean).join(' · '));
  if(item){h.inv.push(item);out.push('butin : '+itemHtml(item));addAct('loot','Tu as trouvé '+item.n,STAR[item.r]+' '+RAR[item.r])}
@@ -1816,7 +1834,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-21 11h05';
+const GAME_VERSION='2026-12-22 16h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1885,6 +1903,9 @@ function enemyTurn(){
   if(a.bf.sw&&a.bf.sw.hp>0){if(a.bf.sw!==b&&R(3)===0)clog(`${N(b)} tourne autour ${de(a.bf.sw)} sans pouvoir atteindre ${N(a)}.`,'sys');continue}
   if(!b.isH)monTurn0(b);
   if(b.mech==='reform'&&!b.ref&&b.hp<b.maxhp/2){b.ref=1;const x=Math.round(b.maxhp*.3);b.hp+=x;clog(`<b>Le fragment se reforme</b> — La lumière ${de(b)} se rassemble, ses blessures se referment : +${x} PV.`,'bad')}
+  if(b.mech==='ash'){const x=d(1,6)+Math.floor(b.lvl/5);a.hp=Math.max(0,a.hp-x);C.shake=a;clog(`<b>Aura de cendres</b> — La chaleur ${de(b)} brûle ${N(a)} : ${x} dégâts.`,'bad');if(check())return}
+  if(b.mech==='shards'&&!b.shd&&b.hp<b.maxhp*.6&&alive().length<5){b.shd=1;for(let i=1;i<=2;i++){const k=weak(mkMon('Golem de pierre',Math.max(2,b.lvl-4)),3);k.name=k.base="Éclat d'obsidienne "+i;k.mk='Golem de pierre';k.tags=[];C.foes.push(k)}clog(`<b>Éclats</b> — ${N(b)} se fend dans un fracas de verre : deux éclats d'obsidienne se lèvent à ses côtés !`,'bad')}
+  if(b.mech==='hydra'&&b.hp<b.maxhp/2&&!b.bf.stun&&!b.charge){if(!b.hyd){b.hyd=1;clog(`<b>Seconde tête</b> — Une nouvelle tête jaillit du cou ${de(b)} !`,'bad')}swing(b,a,C,{ab:'Seconde tête',verb:'mord {t} de sa seconde tête'});if(check())return}
   if(b.bf.stun){b.bf.stun=0;if(b.charge){b.charge=0;clog(`<b>Interrompu !</b> ${N(b)} est étourdi et perd l'attaque qu'il préparait.`,'heal')}else clog(`${N(b)} est étourdi et perd son tour.`,'sys');continue}
   if(b.charge){b.charge=0;unleash(b,a);if(check())return;continue}
   const sn=b.isH?null:spName(b),ev=b.sp?b.sp.every:3;
@@ -1994,7 +2015,10 @@ function gateBoss(g){const m=mkMon(g.bn,g.max);
 const SEALED=[
  {n:'La Matriarche kobold',mech:'summon',sp:'Appel de la meute',d:"Une kobold colossale, couverte de colliers d'os, frappe le sol de son bâton. Des glapissements lui répondent de partout."},
  {n:'Le Chevalier sans visage',mech:'mirror',sp:'Lame miroir',d:"Une armure vide s'avance. Sous son heaume, il n'y a qu'un reflet : le tien."},
- {n:"L'Écho d'Aurvandel",mech:'reform',sp:'Souffle ancien',d:"Un dragon de lumière bleue se déploie au plafond. Ce n'est qu'un écho… mais il te regarde comme s'il te connaissait."}];
+ {n:"L'Écho d'Aurvandel",mech:'reform',sp:'Souffle ancien',d:"Un dragon de lumière bleue se déploie au plafond. Ce n'est qu'un écho… mais il te regarde comme s'il te connaissait."},
+ {n:"L'Hydre de la Fosse",mech:'hydra',sp:'Venin des têtes',d:"L'eau noire du bassin se soulève. Une tête émerge, puis une autre, qui se balance encore sous la surface."},
+ {n:'La Reine des cendres',mech:'ash',sp:'Pluie de braises',d:"La salle est tiède, puis brûlante. Sur un trône de charbon, une femme de cendre ouvre des yeux couleur de braise."},
+ {n:"Le Colosse d'obsidienne",mech:'shards',sp:'Écrasement',d:"Ce que tu prenais pour un pilier se met à bouger. Le colosse arrache ses pieds du sol dans un craquement de verre noir."}];
 const CURIOS=[
  {id:'coffre',n:'Coffre scellé',t:"Un coffre bardé de fer repose contre la paroi, couvert de runes à demi effacées.",ch:[['Le forcer','for',12],['Crocheter la serrure','dex',12]],ok:'loot',ko:'trap'},
  {id:'cadavre',n:"Cadavre d'un Éveillé",t:"Un Éveillé gît face contre terre, son sac encore sur le dos. Une odeur douceâtre flotte dans l'air.",ch:[['Fouiller le corps','con',11]],ok:'potgold',ko:'fever'},
@@ -2078,8 +2102,8 @@ function campDo(r,k){
 function gateSetup(r,boss){return(a,foes)=>{gmApply(r,boss,a,foes);if(r.ab){a.atk+=r.ab.atk||0;a.db+=r.ab.dmg||0;a.ca+=r.ab.ca||0}if(boss&&r.weak){foes[0].ca-=r.weak;r.weak=0}if(boss&&r.bossDmg){a.db+=r.bossDmg;r.bossDmg=0}if(r.bless){a.bf.autel=1;a.bf.atk=(a.bf.atk||0)+1}if(r.curse){a.bf.maudit=1;a.bf.atk=(a.bf.atk||0)-1}
  if(boss){if(r.sharp){a.db+=2;a.bf.aig=1;C.logs.push(`<div class="sys"><b>${campPrep(S.hero)[0]}</b> — Ta veillée paie : +2 dégâts contre le gardien.</div>`)}if(r.study){foes[0].ca--;foes[0].atk--;C.logs.push(`<div class="sys"><b>Traces étudiées</b> — Tu connais ses faiblesses : ${esc(foes[0].name)} a −1 CA et −1 à l'attaque contre toi.</div>`)}}}}
 const abL=f=>Math.max(1,Math.ceil(f/BAL.abPer));
-function abyssDJ(f){const L=abL(f),names=mpool();let p=names.filter(n=>MON[n][0]<=L+1&&MON[n][0]>=L-BAL.abSpread);if(p.length<2)p=names.slice().sort((a,b)=>Math.abs(MON[a][0]-L)-Math.abs(MON[b][0]-L)).slice(0,3);const bn=p.reduce((a,b)=>MON[b][0]>MON[a][0]?b:a);return{id:'abyss',abyss:1,f,n:`L'Abîme d'Aurvandel — étage ${f}`,min:L,max:L,p,bn,rooms:2,boss:f%5===0?abBoss(f,L,bn):null}}
-function abBoss(f,L,bn){const m=mkMon(bn,L),sp=n=>({n,every:3,dmg:[Math.max(2,Math.floor(L/BAL.spDiv)),8],dc:10+Math.floor(L/2)});if(f%10===0){const sb=SEALED[(f/10-1)%3];return{name:`${sb.n}, étage ${f}`,sn:sb.n,lvl:L,hp:Math.round(m.hp*BAL.abMajor),ca:m.ca+1,atk:m.atk+1,dmg:m.dmg,db:m.db+1,mech:sb.mech,sp:sp(sb.sp)}}return{name:`${bn}, gardien de l'étage ${f}`,sn:bn,lvl:L,hp:Math.round(m.hp*BAL.abBoss),ca:m.ca+1,atk:m.atk,dmg:m.dmg,db:m.db+1,sp:sp('Onde de la brèche')}}
+function abyssDJ(f){const L=abL(f),names=mpool();let p=names.filter(n=>MON[n][0]<=L+1&&MON[n][0]>=L-BAL.abSpread);if(p.length<5)p=names.slice().sort((a,b)=>Math.abs(MON[a][0]-L)-Math.abs(MON[b][0]-L)).slice(0,L>26?8:5);const top=p.slice().sort((a,b)=>MON[b][0]-MON[a][0]).slice(0,4),bn=top[f%top.length];return{id:'abyss',abyss:1,f,n:`L'Abîme d'Aurvandel — étage ${f}`,min:L,max:L,p,bn,rooms:2,boss:f%5===0?abBoss(f,L,bn):null}}
+function abBoss(f,L,bn){const m=mkMon(bn,L),sp=n=>({n,every:3,dmg:[Math.max(2,Math.floor(L/BAL.spDiv)),8],dc:10+Math.floor(L/2)});if(f%10===0){const sb=SEALED[(f/10-1)%SEALED.length];return{name:`${sb.n}, étage ${f}`,sn:sb.n,lvl:L,hp:Math.round(m.hp*BAL.abMajor),ca:m.ca+1,atk:m.atk+1,dmg:m.dmg,db:m.db+1,mech:sb.mech,sp:sp(sb.sp)}}return{name:`${bn}, gardien de l'étage ${f}`,sn:bn,lvl:L,hp:Math.round(m.hp*BAL.abBoss),ca:m.ca+1,atk:m.atk,dmg:m.dmg,db:m.db+1,sp:sp('Onde de la brèche')}}
 const findDJ=id=>id==='abyss'?abyssDJ(S.run&&S.run.f||1):id==='red'?(S.red&&S.red.id==='red'?S.red:null):DJ.find(x=>x.id===id)||(S.gates&&S.gates.list.find(x=>x.id===id));
 const LORE=[
  ['La Fracture',"Il y a vingt ans, le ciel de Brumefosse s'est fendu sans un bruit. Des déchirures bleutées, larges comme des portes de grange, se sont ouvertes dans les champs, les caves et les chapelles. Les sages les appellent les brèches. De l'autre côté, il n'y a ni ciel ni terre : seulement des salles de pierre qui ne figurent sur aucune carte, et des créatures qui en sortent si personne ne vient les refermer."],
@@ -2207,14 +2231,14 @@ V.creation=()=>{
  <div class="row" style="margin-top:14px"><button data-a="pbsug">Répartition conseillée pour ma classe</button><button data-a="pbraz">Tout remettre à 8</button><button class="main" data-a="create">S'éveiller</button><span id="cerr" class="small" style="color:#ff8f80"></span></div>`;
 };
 V.accueil=()=>{
- const h=S.hero;if(!h)return V.creation();arCheck();gLoad();return annHtml()+(ARN.list.length?arNote():'')+V.accueil0()};
+ const h=S.hero;if(!h)return V.creation();arCheck();gLoad();return annHtml()+(h.pts?`<div class="note" style="border-color:#c9a24f"><b>✦ Choix du Codex en attente</b> — Tu as ${h.pts} point${h.pts>1?'s':''} à placer (caractéristiques ou don). <button data-a="nav" data-v="fiche">Faire mon choix</button></div>`:'')+(ARN.list.length?arNote():'')+V.accueil0()};
 /* annonce du créateur : affichée une fois à chaque joueur, jusqu'à ce qu'il la ferme */
 const ANN={id:'guildes-2026-12-21',t:"Le créateur du jeu est en train de transformer le système de guildes. Les joueurs peuvent maintenant fonder leur propre guilde, dessiner son emblème et débloquer des talents ensemble. D'autres nouveautés arrivent bientôt : passe faire un tour dans la section Guilde régulièrement pour les découvrir !"};
 const annHtml=()=>S.annSeen===ANN.id?'':`<div class="arnote"><b>📜 Un mot du créateur</b><p style="margin:6px 0">${ANN.t}</p><div class="row" style="gap:8px"><button data-a="annok" data-v="guilde">Voir les guildes</button><button data-a="annok">Compris</button></div></div>`;
 V.accueil0=()=>{
  const h=S.hero;
  const nq=sMain(),eqn=SLOTS.filter(([k])=>h.eq[k]).length,eqm=SLOTS.length;
- const bon=[raceN(h)+' : '+RACES[h.race].d.split('. ').slice(1).join('. ')];if(h.guild)bon.push(GU[h.guild].n+' : '+GU[h.guild].d.split('Bonus : ')[1]);
+ const bon=[raceN(h)+' : '+RACES[h.race].d.split('. ').slice(1).join('. ')];Object.keys(GU).forEach(k=>{if(repOk(h,k))bon.push(GU[k].n+' : '+REPK[k].p)});
  const pg=(l,v,m,c,t)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:8px"><b>${l}</b><span>${t}</span><div class="bar" style="grid-column:1/-1;margin:0"><i style="width:${clamp(v/m*100,0,100)}%;background:${c}"></i></div></div>`;
  const st=(ic,l,v)=>`<tr><td style="width:32px">${ic}</td><td>${l}</td><td style="text-align:right;font-weight:700;font-size:20px">${v}</td></tr>`;
  const I=(d,f)=>`<svg viewBox="0 0 24 24" class="ico" style="fill:${f||'none'};stroke:#3a2c1e;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -2263,14 +2287,14 @@ V.perso=()=>{
   <div class="fsid"><h2>${esc(h.name)}</h2>${T.length?`<div class="fstit">✦ ${esc(T[T.length-1])}</div>`:''}<div class="fsline">${raceN(h)} ${clsN(h).toLowerCase()} de niveau ${h.lvl}</div>${h.guild?`<div class="fsguild">${GU[h.guild].n}</div>`:'<div class="fsguild">Sans guilde</div>'}${T.length>1?`<details class="fstits"><summary>${T.length} titres</summary>${T.map(t=>`<span>✦ ${esc(t)}</span>`).join('')}</details>`:''}</div>
   <div class="fslvl"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#a8822f" stroke-width="2.2">${Array.from({length:9},(_,k)=>{const a=(200+k*15)*Math.PI/180,b=(340-k*15)*Math.PI/180,x1=60+48*Math.cos(a),y1=60+48*Math.sin(a),x2=60+48*Math.cos(b),y2=60+48*Math.sin(b);return `<ellipse cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" rx="7" ry="3.2" transform="rotate(${(200+k*15+90)} ${x1.toFixed(1)} ${y1.toFixed(1)})" fill="#d9b860"/><ellipse cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" rx="7" ry="3.2" transform="rotate(${(340-k*15+90)} ${x2.toFixed(1)} ${y2.toFixed(1)})" fill="#d9b860"/>`}).join('')}</g><circle cx="60" cy="60" r="38" fill="#fbf3df" stroke="#a8822f" stroke-width="3"/><circle cx="60" cy="60" r="33" fill="none" stroke="#c9a24f" stroke-width="1"/><path d="M60 4l4 12-4 4-4-4zM60 116l4-12-4-4-4 4z" fill="#a8822f"/></svg><small>NIVEAU</small><b>${h.lvl}</b></div>
   <div class="fsbars">${bar('PV',h.hp,mh,'hp',SKI.heart)}${bar('Énergie',h.mp,mm,'mp',SKI.bolt)}</div>
-  <p class="fscodex">${h.pts?`<b>${h.pts} point${h.pts>1?'s':''} à dépenser</b> : ajoute-les à tes caractéristiques${h.pts>=2?' ou prends un don':''}.`:`Tous les 4 niveaux, le Codex t'offre 2 points de caractéristique ou un don. <b>Prochain choix au niveau ${nx}.</b>`}</p></div>
- <div class="fsstats">${ST.map(k=>`<div class="fsst"><img class="fssti" src="ui/st/${k}.png" alt=""><div class="fsstv"><span class="fsstl">${STN[k]}</span><b>${tip(e[k],why(h,k))}</b><small>${sg(mod(e[k])).replace('-','−')}</small></div>${h.pts&&h.stats[k]<STCAP?`<button data-a="pt" data-v="${k}" aria-label="Ajouter un point en ${STN[k]}">+</button>`:''}</div>`).join('')}</div>
+  <p class="fscodex">${h.pts?`<b>✦ Choix du Codex en attente</b> : voir plus bas.`:`Tous les 4 niveaux, le Codex t'offre 2 points de caractéristique ou un don. <b>Prochain choix au niveau ${nx}.</b>`}</p></div>
+ ${h.pts?`<div class="fschoice"><h3>✦ Choix du Codex</h3>${h.pts>=2?`<p>Tu as <b>${h.pts} points</b>. Choisis <b>une</b> des deux options :</p><div class="fsopts"><div class="fsopt"><b>A — Caractéristiques</b><p>Appuie sur les boutons <span class="fsplus">+</span> à côté de tes caractéristiques, juste en dessous. Chaque clic ajoute 1 point. Tu peux tout mettre au même endroit ou répartir.</p></div><div class="fsou">ou</div><div class="fsopt"><b>B — Un don</b><p>Un avantage permanent. Il coûte tes 2 points d'un coup.</p><details class="fsfeat"><summary>Voir les dons</summary><div class="grid" style="margin-top:8px">${Object.entries(FEATS).filter(([k])=>!(h.feats||{})[k]).map(([k,[n,d]])=>`<div class="card"><b>${n}</b><div class="small dim">${d}</div><button data-a="feat" data-v="${k}">Choisir</button></div>`).join('')}</div></details></div></div>`:`<p>Il te reste <b>1 point</b> : ajoute-le à une caractéristique avec un bouton <span class="fsplus">+</span> ci-dessous. (Un don coûte 2 points.)</p>`}</div>`:''}<div class="fsstats${h.pts?' fspick':''}">${ST.map(k=>`<div class="fsst"><img class="fssti" src="ui/st/${k}.png" alt=""><div class="fsstv"><span class="fsstl">${STN[k]}</span><b>${tip(e[k],why(h,k))}</b><small>${sg(mod(e[k])).replace('-','−')}</small></div>${h.pts&&h.stats[k]<STCAP?`<button data-a="pt" data-v="${k}" aria-label="Ajouter un point en ${STN[k]}">+</button>`:''}</div>`).join('')}</div>
  <div class="fspanels">
   <section class="fsp"><h3>${sv(SKI.swords,22)} Combat</h3><div class="fscomb"><div class="fsca"><svg viewBox="0 0 80 92" aria-hidden="true"><path d="M40 3l34 10v28c0 24-16 40-34 48C22 81 6 65 6 41V13z" fill="#f6e7c2" stroke="#a8822f" stroke-width="3.5"/><path d="M40 10l27 8v23c0 19-12 32-27 39-15-7-27-20-27-39V18z" fill="none" stroke="#c9a24f" stroke-width="1.2"/></svg>${tip(`<small>CA</small><b>${CA(h)}</b>`,why(h,'ca'))}</div><dl><dt>Attaque</dt><dd>${tip(sg(ATK(h)),why(h,'atk'))}</dd><dt>Dégâts</dt><dd>${tip(`${h.eq.arme?h.eq.arme.dmg.join('d'):'1d4'} ${sg(DB(h))}`,why(h,'dmg'))}</dd><dt>Maîtrise</dt><dd>${sg(prof(h.lvl))}</dd></dl></div>${h.eq.armure&&h.eq.armure.w==='lourd'?'<p class="fsnote">Armure lourde : DEX max +1 pour la CA.</p>':''}${fx.length?`<p class="fsfx">${fx.join(' · ')}</p>`:''}</section>
   <section class="fsp"><h3>${sv(SKI.crown,22)} Exploits</h3>${ex.map(([ic,l,v])=>`<div class="fsex">${sv(ic,20)}<span>${l}</span><b>${v}</b></div>`).join('')}</section>
   <section class="fsp"><h3>${sv(SKI.gem,22)} Dons</h3>${Object.keys(h.feats||{}).length?Object.keys(h.feats).map(k=>`<div class="fsdon"><b>${FEATS[k][0]}</b><span>${FEATS[k][1]}</span></div>`).join(''):`<div class="fsempty"><p>Aucun don pour l'instant.</p><small>Prochain choix au niveau ${nx}.</small></div>`}</section>
  </div>
- ${h.pts>=2?`<details class="fsfeat" open><summary><b>Choisir un don</b> (coûte 2 points)</summary><div class="grid" style="margin-top:8px">${Object.entries(FEATS).filter(([k])=>!(h.feats||{})[k]).map(([k,[n,d]])=>`<div class="card"><b>${n}</b><div class="small dim">${d}</div><button data-a="feat" data-v="${k}">Choisir</button></div>`).join('')}</div></details>`:''}
+ 
  <section class="fsp fsabs"><h3>${sv(SKI.note,22)} Capacités <span>Les sorts mineurs sont gratuits. Les capacités <b>signature</b> ont des charges qui reviennent seulement au repos : camp, auberge ou écurie.</span></h3>
   ${abList(h).map(a=>{const lk=a.l>h.lvl,ml=a.sig?chgMax(h,a):0,cl=a.sig?chgLeft(h,a):0;return `<div class="fsab${lk?' lk':''}"><span class="fsabi" style="--g1:${AB_COL[abIco(a)][0]};--g2:${AB_COL[abIco(a)][1]}">${ci(abIco(a),28)}</span><div class="fsabn"><b>${a.n}</b>${a.sig?`<span class="fssig">signature ${'●'.repeat(cl)}${'○'.repeat(ml-cl)}</span>`:''}${a.tal?'<span class="fssig tal">talent</span>':''}${lk?`<span class="fssig">niveau ${a.l}</span>`:''}</div><div class="fsabd">${a.d}</div><span class="fscost">${a.c?a.c+' én.':'gratuit'}</span></div>`}).join('')}</section>
  </div>
@@ -2980,7 +3004,8 @@ const wbWeek=w=>'s'+(w==null?weekId():w);
 const wbTitan=w=>TITANS[((w==null?weekId():w)%TITANS.length+TITANS.length)%TITANS.length];
 let WBS={st:'idle',cur:null,prev:null,today:0,err:'',at:0};
 const torDay=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'America/Toronto'})).toDateString();
-async function wbLoad(force){if(!AU||(!force&&WBS.st==='loading'))return;if(!force&&Date.now()-WBS.at<60000&&WBS.st==='ok')return;WBS.st='loading';
+const wbName=x=>{if(AU&&x.user_id===AU.uid&&S.hero)return S.hero.name;const o=(ARS.list||[]).find(o=>o.uid===x.user_id);return o?o.hero.name:x.pseudo};
+async function wbLoad(force){if(AU)arLoad();if(!AU||(!force&&WBS.st==='loading'))return;if(!force&&Date.now()-WBS.at<60000&&WBS.st==='ok')return;WBS.st='loading';
  try{const w=weekId(),get=wk=>sbFetch(`/rest/v1/world_board?select=user_id,pseudo,dmg,coups&week=eq.${wbWeek(wk)}&order=dmg.desc`);const lvs=wk=>sbFetch('/rest/v1/rpc/wb_week_levels',{method:'POST',body:JSON.stringify({p_week:wbWeek(wk)})}).catch(()=>null);const [c,p,lv,plv]=await Promise.all([get(w),get(w-1),lvs(w),lvs(w-1)]);
   const tk=await auToken();const mine=await sbFetch(`/rest/v1/world_hits?select=at&user_id=eq.${AU.uid}&order=at.desc&limit=10`,{headers:{Authorization:'Bearer '+tk}});
   WBS={st:'ok',cur:c||[],prev:p||[],lv:Array.isArray(lv)?lv:null,plv:Array.isArray(plv)?plv:(Array.isArray(lv)?lv:null),today:(mine||[]).filter(x=>new Date(new Date(x.at).toLocaleString('en-US',{timeZone:'America/Toronto'})).toDateString()===torDay()).length,err:'',at:Date.now()}}
@@ -3000,7 +3025,7 @@ function wbCard(){const h=S.hero;if(!GATE&&!AU)return `<div class="gcard wbc"><d
  return `<div class="gcard wbc"><div class="gbody"><h3>La Brèche du Monde : ${esc(T.n)}</h3>${WBS.msg?`<p class="small" style="margin:0 0 6px;font-weight:700">${WBS.msg}</p>`:''}<div class="gmeta">${esc(T.d)} Tous les Éveillés du serveur le combattent ensemble, cette semaine seulement.</div>
  <div class="wbbar" role="img" aria-label="Vie du titan : ${left} sur ${HPW}"><i style="width:${left/HPW*100}%"></i><span>${beaten?'Le titan est tombé !':`${left.toLocaleString('fr-CA')} / ${HPW.toLocaleString('fr-CA')} PV`}</span></div>
  <div class="small" style="margin-top:6px">${beaten?'La brèche se referme. Réclame ta part du butin.':`Se referme dans ${daysLeft} jour${daysLeft>1?'s':''}.`} Ta part : <b>${myd.toLocaleString('fr-CA')} dégâts${tot?` (${pct(myd,tot)})`:''}</b> · Assauts aujourd'hui : ${WB.perDay-tries} / ${WB.perDay}</div>
- ${top.length?`<details class="wbtop"><summary>Tableau des dégâts (${(WBS.cur||[]).length} Éveillé${(WBS.cur||[]).length>1?'s':''})</summary><table><tbody>${top.map((x,i)=>`<tr${x.user_id===AU.uid?' class="me"':''}><td>${i+1}</td><td>${esc(x.pseudo)}</td><td style="text-align:right">${x.dmg.toLocaleString('fr-CA')}</td><td style="text-align:right">${pct(x.dmg,tot)}</td></tr>`).join('')}</tbody></table></details>`:''}
+ ${top.length?`<details class="wbtop"><summary>Tableau des dégâts (${(WBS.cur||[]).length} Éveillé${(WBS.cur||[]).length>1?'s':''})</summary><table><tbody>${top.map((x,i)=>`<tr${x.user_id===AU.uid?' class="me"':''}><td>${i+1}</td><td>${esc(wbName(x))}</td><td style="text-align:right">${x.dmg.toLocaleString('fr-CA')}</td><td style="text-align:right">${pct(x.dmg,tot)}</td></tr>`).join('')}</tbody></table></details>`:''}
  ${canPrev?`<p class="small" style="margin:8px 0 0"><b>Butin de la semaine dernière à réclamer</b> (${wbTitan(wk-1).n}${pTot>=wbHp(WBS.plv)?', vaincu':', retiré avant sa chute'}).</p>`:''}</div>
  <div class="gact">${canPrev?`<button class="genter" data-a="wbclaim" data-v="${wk-1}">Réclamer l'ancien butin</button>`:''}${canCur?`<button class="genter" data-a="wbclaim" data-v="${wk}">Réclamer ma part</button>`:''}${!beaten?`<button class="genter" data-a="wbgo" ${tries<=0||h.hp<=0?'disabled':''}>${tries<=0?'Reviens demain':'Affronter le titan <span aria-hidden="true">›</span>'}</button>`:''}<button data-a="wbref" title="Actualiser">↻</button></div></div>`}
 
@@ -3043,8 +3068,8 @@ V.donjons=()=>{const h=S.hero;if(!S.gates||S.gates.until<Date.now()||S.gates.lis
  ${(()=>{const a=h.abyss||{best:0,cp:0};if(AU)arLoad();const lb=[{name:h.name,b:a.best,me:1}].concat((ARS.list||[]).map(x=>({name:x.hero.name,b:(x.hero.abyss&&x.hero.abyss.best)||0})).filter(x=>x.b>0)).sort((x,y)=>y.b-x.b).slice(0,10);
  return `<h2 style="margin-top:22px">L'Abîme d'Aurvandel</h2><div class="card" style="background:linear-gradient(160deg,#1a2238,#0c1020);color:#e9f0ff;border-color:#4a5a8a"><p style="margin:0 0 8px">Sous Brumefosse, une brèche qui ne se referme jamais descend en spirale vers la prison du dragon. Personne n'en a touché le fond. Chaque étage est plus dangereux que le précédent ; un gardien veille tous les 5 étages, un gardien majeur tous les 10.</p>
  <div class="row" style="gap:16px;margin:6px 0 10px"><span>Ton record : <b>étage ${a.best}</b></span><span>Point de passage : <b>${a.cp?'étage '+a.cp:'aucun'}</b></span></div>
- <p class="small" style="margin:0 0 6px;color:#b9c6e8">Points de téléportation : chaque gardien majeur vaincu ouvre la tranche suivante. Pour retenter un gardien et son butin unique, refais sa tranche de 10 étages.</p><div class="row">${Array.from({length:Math.floor((a.cp||0)/10)+1},(_,i)=>i*10+1).map(st=>{const bi=(st+9)/10-1,sb=SEALED[bi%3];return `<button ${st===1?'class="main"':'style="background:linear-gradient(#2a6fb8,#174a85);border-color:#8fd0ff"'} data-a="abyss" data-v="${st}" title="Gardien majeur : ${esc(sb.n)}">Étages ${st}–${st+9}<span style="display:block;font-size:12px;font-weight:400">${esc(sb.n)}</span></button>`}).join('')}</div>
- <details style="margin-top:10px"><summary class="small" style="color:#cfe0ff">Butin unique des gardiens majeurs</summary>${UNQ_BOSS.map((k,i)=>`<p class="small" style="margin:6px 0 0;color:#e9f0ff"><b>${esc(SEALED[i].n)}</b> (étages ${i*10+10}, ${i*10+40}, ${i*10+70}…) — ${UNIQ[k].items.map(u=>`<span class="r5" style="color:#f2c55a">${esc(u.n)}</span>`).join(' · ')} · <i>${UNIQ[k].set}</i> : ${UNIQ[k].bonus}</p>`).join('')}<p class="small" style="margin:6px 0 0;color:#9fb3e8">${BAL.abUniq} % de chances par victoire. Plus l'étage est profond, plus l'objet est puissant.</p></details>
+ <p class="small" style="margin:0 0 6px;color:#b9c6e8">Points de téléportation : chaque gardien majeur vaincu ouvre la tranche suivante. Pour retenter un gardien et son butin unique, refais sa tranche de 10 étages.</p><div class="row">${Array.from({length:Math.floor((a.cp||0)/10)+1},(_,i)=>i*10+1).map(st=>{const bi=(st+9)/10-1,sb=SEALED[bi%SEALED.length];return `<button ${st===1?'class="main"':'style="background:linear-gradient(#2a6fb8,#174a85);border-color:#8fd0ff"'} data-a="abyss" data-v="${st}" title="Gardien majeur : ${esc(sb.n)}">Étages ${st}–${st+9}<span style="display:block;font-size:12px;font-weight:400">${esc(sb.n)}</span></button>`}).join('')}</div>
+ <details style="margin-top:10px"><summary class="small" style="color:#cfe0ff">Butin unique des gardiens majeurs</summary>${UNQ_BOSS.map((k,i)=>`<p class="small" style="margin:6px 0 0;color:#e9f0ff"><b>${esc(SEALED[i].n)}</b> (étages ${i*10+10}, ${i*10+10+SEALED.length*10}…) — ${UNIQ[k].items.map(u=>`<span class="r5" style="color:#f2c55a">${esc(u.n)}</span>`).join(' · ')} · <i>${UNIQ[k].set}</i> : ${UNIQ[k].bonus}</p>`).join('')}<p class="small" style="margin:6px 0 0;color:#9fb3e8">${BAL.abUniq} % de chances par victoire. Plus l'étage est profond, plus l'objet est puissant.</p></details>
  <p class="small" style="margin:12px 0 4px;color:#b9c6e8">Les plus profonds</p><table style="color:#e9f0ff"><tbody>${lb.map((x,i)=>`<tr${x.me?' style="background:#2a3558"':''}><td style="border-color:#33406a;width:2em">${i+1}</td><td style="border-color:#33406a">${esc(x.name)}</td><td style="border-color:#33406a;text-align:right">étage ${x.b}</td></tr>`).join('')}</tbody></table></div>`})()}`};
 let hstOpen=false;
 /* bulles « comment c'est calculé » */
@@ -3052,7 +3077,7 @@ function why(h,k,a){const e=eff(h),c=CL[h.cls],L=[],add=(l,v)=>{if(v)L.push([l,v
  if(k==='ca'){const A=h.eq.armure,ar=A?A.b:0,dm=mod(e.dex),dx=A&&A.w==='lourd'?Math.min(1,dm):dm;L.push(['Base',10]);add(A&&A.w==='lourd'&&dm>1?`DEX ${sg(dm)}, limitée par l'armure lourde`:'DEX',dx);
   if(h.cls==='moine')add('SAG (moine)',Math.max(0,mod(e.sag)));
   if(h.cls==='barbare'&&!isShield(h)){const cn=Math.max(0,mod(e.con));if(cn>ar)add('CON (barbare, au lieu de l\'armure)',cn);else add(A?esc(A.n):'Armure',ar)}else add(A?esc(A.n):'Armure',ar);
-  if(isShield(h))add(esc(h.eq.bouclier.n),h.eq.bouclier.b);if(h.guild==='aube')add("L'Ordre de l'Aube",1);src('ca').forEach(([n,v])=>add(n,v));if(ft.defensif)add('Don Défensif',1);add('Talents',tf.ca||0);
+  if(isShield(h))add(esc(h.eq.bouclier.n),h.eq.bouclier.b);if(repOk(h,'aube'))add("Réputation : L'Ordre de l'Aube",1);src('ca').forEach(([n,v])=>add(n,v));if(ft.defensif)add('Don Défensif',1);add('Talents',tf.ca||0);
   if(a){const b=a.ca-CA(h);if(b)add('Préparatifs (brèche, curios)',b);ATKSRC.filter(([q])=>a.bf[q]).length;if(a.bf.arm)add('Armure du mage',2);if(a.bf.tem)add('Frappe téméraire',-1);const rest=(a.bf.ca||0)-(a.bf.arm?2:0)+(a.bf.tem?1:0);if(rest)add('Autres effets',rest)}}
  else if(k==='atk'){add('Maîtrise (niveau '+h.lvl+')',prof(h.lvl));add(STN[c.atk]+' (caractéristique d\'attaque)',mod(e[c.atk]));src('atk').forEach(([n,v])=>add(n,v));if(ft.maitre)add("Don Maître d'armes",1);add('Talents',tf.atk||0);if(a){const b=a.atk-ATK(h);if(b)add('Préparatifs (brèche, curios)',b);ATKSRC.filter(([q])=>a.bf[q]).forEach(([q,n,v])=>add(n,v))}}
  else if(k==='dmg'){const w=h.eq.arme;L.push(['Dé d\'arme',w?w.dmg.join('d'):'1d4']);add(STN[c.atk],mod(e[c.atk]));src('dmg').forEach(([n,v])=>add(n,v));if(ft.brutal)add('Don Brutal',2);add('Talents',tf.dmg||0);if(a){const b=a.db-DB(h);if(b)add('Préparatifs (camp, curios)',b);if(a.bf.die)L.push([a.bf.dsrc||'Bonus','+1d'+a.bf.die])}}
@@ -3066,7 +3091,7 @@ function heroPanel(){
  const ca=a?effCA(a):CA(h),at=a?a.atk+(a.bf.atk||0):ATK(h),dmg=a?a.dmg:(h.eq.arme?h.eq.arme.dmg:[1,4]),db=a?a.db:DB(h),hp=a?a.hp:h.hp,mhp=maxHP(h),mp=a?a.mp:h.mp;
  const L=[],add=(t,good)=>L.push(`<span class="tag" style="${good===false?'color:#a02a1e;border-color:#c98a80':good?'color:#2e6b2a;border-color:#8fb98a':''}">${t}</span>`);
  const rb=RACES[h.race].d.split('. ').slice(1).join('. ').replace(/\.$/,'');add(`${raceN(h)} : ${rb}`,true);
- if(h.guild)add(`${GU[h.guild].n} : ${GU[h.guild].d.split('Bonus : ')[1].replace(/\.$/,'')}`,true);
+ Object.keys(GU).forEach(k=>{if(repOk(h,k))add(`${GU[k].n} (${repRank(repOf(h,k))[1].toLowerCase()}) : ${REPK[k].p}`,true)});
  if(h.cls==='moine')add(`Moine : SAG ${sg(Math.max(0,mod(e.sag)))} à la CA`,true);
  if(h.cls==='barbare'&&!h.eq.bouclier){const ar=h.eq.armure?h.eq.armure.b:0,cn=Math.max(0,mod(e.con));add(cn>ar?`Barbare : CON ${sg(cn)} à la CA, au lieu de l'armure (${sg(ar)})`:`Barbare : l'armure (${sg(ar)}) protège mieux que ta CON (${sg(cn)})`,true)}
  {const f=heroFx(h);Object.keys(h.feats||{}).forEach(k=>add(`Don ${FEATS[k][0]} : ${FEATS[k][1].replace(/\.$/,'')}`,true));Object.keys(f.pow).forEach(k=>POW[k]&&add(`${POW[k][0]} : ${POW[k][1].replace(/\.$/,'')}`,true));Object.keys(f.sets).forEach(k=>add(`${UNIQ[k].set} : ${UNIQ[k].bonus.replace(/^2 pièces : /,'').replace(/\.$/,'')}`,true));if(h.eq.armure&&h.eq.armure.w==='lourd')add('Armure lourde : DEX limitée à +1 pour la CA',false)}
@@ -3259,8 +3284,24 @@ V.marche=()=>{
 };
 const innCost=h=>{const hp=Math.max(0,maxHP(h)-h.hp),mp=Math.max(0,maxMP(h)-h.mp),ch=Object.values(h.chg||{}).reduce((a,b)=>a+b,0);return{hp,mp,ch,c:Math.ceil(hp/3)+Math.ceil(mp/4)+ch*h.lvl}};
 V.auberge=()=>{const h=S.hero,q=innCost(h),p=q.c;return `<h2>Auberge du Dragon Ivre</h2><p class="story">Borin essuie un verre qui ne sera jamais propre. « Une chambre ? Un lit chaud, un bon ragoût, et tu repars comme neuf. Sinon, il y a l'écurie… »</p><div class="grid"><div class="card"><b>Chambre</b><div class="small dim">PV, énergie et charges au maximum. Tu paies ce que tu récupères : 1 or pour 3 PV, 1 or pour 4 points d'énergie, ${h.lvl} or par charge de capacité signature.</div><div class="small" style="margin-top:4px">À récupérer : ${q.hp} PV · ${q.mp} énergie${q.ch?` · ${q.ch} charge${q.ch>1?'s':''}`:''}</div><button class="main" data-a="sleep" ${!p||h.gold<p?'disabled':''}>${p?`Dormir · ${p} or`:'Tu es déjà en pleine forme'}</button></div><div class="card"><b>Écurie</b><div class="small dim">Gratuit. Énergie et charges au maximum, la moitié des PV seulement, et une odeur tenace.</div><button data-a="stable">Dormir dans la paille</button></div></div><p id="inn" class="small" style="color:var(--gold);margin-top:12px"></p>`};
-const factionsHtml=()=>{const h=S.hero;if(h.guild){const g=GU[h.guild],mem=[];return `<div class="row" style="gap:14px;align-items:center">${guildEmb(h.guild,96)}<h2 style="margin:0">${g.n}</h2></div><p class="dim">${g.d} Chef de guilde : ${esc(g.chef)}.</p><h3>Membres</h3><table class="stack"><thead><tr><th>Nom</th><th>Race et classe</th><th>Niveau</th></tr></thead><tbody><tr><td><b>${esc(h.name)}</b> (toi)</td><td>${raceN(h)} ${clsN(h).toLowerCase()}</td><td>${h.lvl}</td></tr>${mem.map(n=>`<tr><td>${esc(n.name)}</td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${n.lvl}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:14px"><button class="main" data-a="board" data-v="${h.guild}">Salle de guilde (forum)</button><button data-a="gleave">Quitter la guilde</button></div>`}
- return `<h2>Les guildes</h2><p class="dim">Une guilde, c'est un bonus, une salle privée sur le forum et des compagnons pour le roleplay.</p><div class="grid">${Object.entries(GU).map(([k,g])=>`<div class="card"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${guildEmb(k,72)}<b>${g.n}</b></div><div class="small dim">${g.d}<br>Chef : ${esc(g.chef)}</div><button data-a="gjoin" data-v="${k}">Rejoindre</button></div>`).join('')}</div>`};
+
+const REPK={aube:{p:"+1 CA"},main:{p:"+10 % d'or"},veilleurs:{p:"+10 % d'expérience"}};
+const RANKS=[[-1e9,'Hostile','#c0503a'],[-10,'Méfiant','#c98a3a'],[0,'Neutre','#9a9080'],[15,'Apprécié','#8fb98a'],[30,'Honoré','#6fa8d6'],[50,'Exalté','#d9b45a']];
+function repOf(h,k){const f=(h&&h.fl)||{};let a=0,m=0,v=0;
+ if(f.querelle==='aube'){a+=10;m-=5}if(f.querelle==='main'){m+=10;a-=5}if(f.querelle==='paix'){a+=8;m+=8}
+ if(f.sceau==='aube')a+=15;if(f.sceau==='nyssa'){v+=10;a-=5}
+ if(f.aube==='alliee')a+=10;if(f.aube==='hostile')a-=15;if(f.aube==='mefiante')a-=5;
+ if(f.oeil==='maingrise')m+=5;if(f.oeil==='nyssa')v+=5;if(f.oeuf==='nyssa')v+=10;
+ if(f.mordecai==='quitte')m+=10;else if(f.mordecai==='dette')m+=3;if(f.mgmet)m+=2;
+ const cd=h&&h.sq&&h.sq.conseil&&h.sq.conseil.st==='done';
+ if(f.al_aube)a+=15;else if(cd)a-=5;if(f.al_main)m+=15;else if(cd)m-=5;if(f.al_veil)v+=15;else if(cd)v-=5;
+ return ({aube:a,main:m,veilleurs:v}[k]||0)+((h&&h.rep&&h.rep[k])||0)+(h&&h.guild===k?15:0)}
+const repRank=n=>{let r=RANKS[0];RANKS.forEach(x=>{if(n>=x[0])r=x});return r};
+const repOk=(h,k)=>repOf(h,k)>=15;
+const repHtml=h=>`<h3 style="margin-top:22px">Réputation</h3><div class="grid">${Object.keys(GU).map(k=>{const n=repOf(h,k),r=repRank(n),i=RANKS.indexOf(r),nx=RANKS[i+1],lo=Math.max(r[0],-20),pc=nx?Math.max(4,Math.min(100,(n-lo)/(nx[0]-lo)*100)):100;
+ return `<div class="card"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${guildEmb(k,48)}<div><b>${GU[k].n}</b><div class="small" style="color:${r[2]};font-weight:700">${r[1]} (${n})</div></div></div><div style="height:7px;background:#0003;border-radius:4px;margin:8px 0 6px;overflow:hidden"><div style="width:${pc}%;height:100%;background:${r[2]}"></div></div><div class="small">${n>=15?'✔ Apprécié : '+REPK[k].p:'<span class="dim">Apprécié : ???</span>'}<br><span class="dim">Honoré : ???</span></div></div>`}).join('')}</div><p class="small dim">Tes choix dans l'histoire comptent : aider une faction peut en froisser une autre.</p>`;
+const factionsHtml=()=>{const h=S.hero;if(h.guild){const g=GU[h.guild],mem=[];return `<div class="row" style="gap:14px;align-items:center">${guildEmb(h.guild,96)}<h2 style="margin:0">${g.n}</h2></div><p class="dim">${g.d} Chef de guilde : ${esc(g.chef)}.</p><h3>Membres</h3><table class="stack"><thead><tr><th>Nom</th><th>Race et classe</th><th>Niveau</th></tr></thead><tbody><tr><td><b>${esc(h.name)}</b> (toi)</td><td>${raceN(h)} ${clsN(h).toLowerCase()}</td><td>${h.lvl}</td></tr>${mem.map(n=>`<tr><td>${esc(n.name)}</td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${n.lvl}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:14px"><button class="main" data-a="board" data-v="${h.guild}">Salle de guilde (forum)</button><button data-a="gleave">Quitter la guilde</button></div>${repHtml(h)}`}
+ return `<h2>Les guildes</h2><p class="dim">Une guilde, c'est un bonus, une salle privée sur le forum et des compagnons pour le roleplay.</p><div class="grid">${Object.entries(GU).map(([k,g])=>`<div class="card"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${guildEmb(k,72)}<b>${g.n}</b></div><div class="small dim">${g.d}<br>Chef : ${esc(g.chef)}</div><button data-a="gjoin" data-v="${k}">Rejoindre</button></div>`).join('')}</div>${repHtml(h)}`};
 V.guilde=()=>`<h2>Les guildes</h2>${pgHtml()}<h2 style="margin-top:26px">Les factions de Brumefosse</h2>${factionsHtml().replace(/<h2[^>]*>Les guildes<\/h2>/,'')}`;
 V.taverne=()=>{const h=S.hero,B=S.board||'taverne',bn=B==='taverne'?'La Taverne du Dragon Ivre':GU[B].n;const th=S.forum.filter(t=>t.board===B).sort((x,y)=>y.posts.at(-1).ts-x.posts.at(-1).ts);
  const nr=t=>t.posts.length-1;
@@ -3428,8 +3469,8 @@ function abcDo(v){const r=S.run,h=S.hero;if(!r||!r.acur)return;const c=ABC[r.acu
 function abRoom(){
  const r=S.run,dj=findDJ('abyss'),h=S.hero,L=dj.min,f=r.f;
  if(r.room>=2){
-  if(f%5===0&&!r.bossDone){const A=abMod(bossFoes(dj,r,L)),b=A[0];startFight(A,{kind:'pve',noFlee:1,back:'donjons',setup:gateSetup(r,1),intro:f%10===0?`${esc(SEALED[(f/10-1)%3].d)}`:`${esc(b.name)} se dresse au fond de l'étage.`,
-   win:()=>{r.bossDone=1;gPts('abime',f%10===0?25:10);r.log.push(`Étage ${f} : ${esc(b.name)} est vaincu.`);if(f%10===0){h.abyss.cp=Math.max(h.abyss.cp||0,f);r.log.push(`<span class="cx">[ CODEX ]</span> Point de passage scellé à l'étage ${f}. Tu pourras reprendre ta descente d'ici.`);news(`${h.name} a vaincu ${b.name} dans l'Abîme.`)}const out=monWin(A)();if(f%10===0&&R(100)<BAL.abUniq){const it=makeUnique(UNQ_BOSS[(f/10-1)%3],R(2),L+2,h.cls);h.inv.push(it);out.push(`<b class="r5">✦ Objet unique : ${esc(it.n)}</b> — ${itemHtml(it)}`);addAct('loot','Objet unique : '+it.n,UNIQ[it.set].set);news(`${h.name} a arraché ${it.n} à ${b.name} !`)}return out},
+  if(f%5===0&&!r.bossDone){const A=abMod(bossFoes(dj,r,L)),b=A[0];startFight(A,{kind:'pve',noFlee:1,back:'donjons',setup:gateSetup(r,1),intro:f%10===0?`${esc(SEALED[(f/10-1)%SEALED.length].d)}`:`${esc(b.name)} se dresse au fond de l'étage.`,
+   win:()=>{r.bossDone=1;gPts('abime',f%10===0?25:10);r.log.push(`Étage ${f} : ${esc(b.name)} est vaincu.`);if(f%10===0){h.abyss.cp=Math.max(h.abyss.cp||0,f);r.log.push(`<span class="cx">[ CODEX ]</span> Point de passage scellé à l'étage ${f}. Tu pourras reprendre ta descente d'ici.`);news(`${h.name} a vaincu ${b.name} dans l'Abîme.`)}const out=monWin(A)();if(f%10===0&&R(100)<BAL.abUniq){const it=makeUnique(UNQ_BOSS[(f/10-1)%SEALED.length],R(2),L+2,h.cls);h.inv.push(it);out.push(`<b class="r5">✦ Objet unique : ${esc(it.n)}</b> — ${itemHtml(it)}`);addAct('loot','Objet unique : '+it.n,UNIQ[it.set].set);news(`${h.name} a arraché ${it.n} à ${b.name} !`)}return out},
    lose:()=>{S.run=null;return["L'Abîme te recrache vers la surface. Ton record est conservé."]}});return}
   abDescend();save();go('donjon');return}
  r.room++;if(r.room>1)roomRegen();
