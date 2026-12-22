@@ -94,3 +94,10 @@ The body of a fallen adventurer lying face down on the cave floor, still wearing
 ```
 
 Fichier : `cur/cadavre.jpg`.
+
+## Nouveaux gardiens de l'Abîme (déc. 2026) — PRIORITÉ
+Format : portrait vertical 2:3, même style peinture fantasy sombre que les autres monstres. Fichiers à déposer dans `mon/`.
+
+1. **mon/hydre.jpg** — L'Hydre de la Fosse : « Dark fantasy painting, a huge swamp hydra rising from a black underground pool inside a stone cavern, three serpent heads with dripping green venom, wet dark-green scales, faint blue breach light reflecting on the water, menacing, dramatic lighting, vertical portrait 2:3, no text. »
+2. **mon/reine_cendres.jpg** — La Reine des cendres : « Dark fantasy painting, a regal woman made of grey ash and glowing embers seated on a throne of charcoal, eyes like burning coals, sparks floating in the air, cracked stone hall lit in orange and red, vertical portrait 2:3, no text. »
+3. **mon/colosse.jpg** — Le Colosse d'obsidienne : « Dark fantasy painting, a towering colossus of black volcanic glass tearing itself free from a cavern floor, sharp obsidian shards, faint blue light glowing through its cracks, dust and falling rocks, vertical portrait 2:3, no text. »
