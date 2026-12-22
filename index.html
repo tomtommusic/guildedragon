@@ -692,6 +692,21 @@ button.sm{padding:4px 10px;font-size:13px}
 .fsfeat summary{cursor:pointer;font-weight:700;color:#7a4b10;margin-top:6px}
 .fspick .fsst button{animation:fspulse 1.4s ease-in-out infinite;background:#c9a24f!important;color:#fff!important}
 @keyframes fspulse{0%,100%{box-shadow:0 0 0 0 #c9a24f99}50%{box-shadow:0 0 0 6px #c9a24f00}}
+
+/* pages de pierre : guilde, marché */
+.stonepg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .48 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 80% at 50% 0%,#24201c,#0f0e0d 70%);background-size:180px,auto;color:#e8dcc4;border:1px solid #4b3a20;border-radius:8px;padding:6px 14px 16px;margin-bottom:12px}
+.stonepg h2{text-align:center;color:#e6c374;font-size:1.7em;margin:14px 0 4px;text-shadow:0 2px 4px #000}
+.stonepg h2::after{content:'◆';display:block;font-size:.4em;color:#c9a24f;margin:6px auto 0;width:70%;background:linear-gradient(90deg,transparent,#c9a24f88 30%,transparent 46%,transparent 54%,#c9a24f88 70%,transparent) center/100% 1px no-repeat}
+.stonepg h3{color:#e6c374;border-bottom:1px solid #c9a24f55;padding-bottom:4px;text-shadow:0 1px 2px #000}
+.stonepg .dim,.stonepg .small.dim{color:#b9ab92!important}
+.stonepg .card,.stonepg .vit,.stonepg .pgcard{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .48 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 .75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),linear-gradient(160deg,#34302b 0%,#22201d 45%,#161412 100%)!important;background-size:180px,420px,auto!important;border:2px solid #9c7a37!important;border-radius:3px!important;box-shadow:inset 0 0 0 3px #1a1816,inset 0 0 0 4px #c9a24f66,0 4px 10px #0009!important;color:#e8dcc4!important}
+.stonepg .card b,.stonepg .vit b{color:#f1d89a}
+.stonepg button:not(.gopt):not(.gsw){background:linear-gradient(#3a332b,#1f1b17)!important;border:1px solid #c9a24f!important;color:#f1e2bd!important;text-shadow:0 1px 2px #000}
+.stonepg button.main{background:linear-gradient(#a8312a,#741c16 55%,#4e110d)!important;border-color:#e0bb65!important}
+.stonepg button:disabled{opacity:.45}
+.stonepg .note{background:#1d1915;color:#e8dcc4;border-color:#9c7a37}
+.stonepg input,.stonepg select,.stonepg textarea{background:#120f0c;color:#f1e2bd;border:1px solid #9c7a37}
+.stonepg table td,.stonepg table th{border-color:#4b3a20;color:#e8dcc4}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1835,7 +1850,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-22 16h30';
+const GAME_VERSION='2026-12-22 17h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3278,10 +3293,10 @@ V.arene=()=>{
 V.marche=()=>{
  const h=S.hero;if(!S.shop||S.shop.lvl!==h.lvl||S.shop.v!==3)S.shop={lvl:h.lvl,v:3,items:['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau'].map(k=>makeItem(k,h.lvl,R(3),h.cls))};
  const P=[['min','Potion mineure','2d4+2 PV',45],['std','Potion de soins','4d4+4 PV',150],['sup','Potion supérieure','8d4+8 PV',450]];
- return `<h2>Le marché de Brumefosse</h2><p class="dim">L'étal se renouvelle à chaque niveau que tu gagnes. Tu as <b>${h.gold}</b> pièces d'or.</p>
+ return `<div class="stonepg"><h2>Le marché de Brumefosse</h2><p class="dim">L'étal se renouvelle à chaque niveau que tu gagnes. Tu as <b>${h.gold}</b> pièces d'or.</p>
  <h3>Potions</h3><div class="grid">${P.map(([k,n,e,p])=>`<div class="card"><b>${n}</b> <span class="dim small">${e}</span><div class="small">Tu en as ${h.pots[k]}</div><button data-a="bpot" data-v="${k}" ${h.gold<p?'disabled':''}>Acheter · ${p} or</button></div>`).join('')}</div>
  <h3 style="margin-top:18px">Étal du forgeron</h3><div class="vgrid">${S.shop.items.map(i=>shopCard(h,i,mkP(h,i),'buy','Acheter',1)).join('')}</div>
- <h3 style="margin-top:18px">Vendre ton butin</h3>${h.inv.length?`<div class="vgrid">${h.inv.map(i=>shopCard(h,i,Math.round(i.v*.6),'sell','Vendre',0)).join('')}</div>`:'<p class="dim">Ton sac est vide.</p>'}`;
+ <h3 style="margin-top:18px">Vendre ton butin</h3>${h.inv.length?`<div class="vgrid">${h.inv.map(i=>shopCard(h,i,Math.round(i.v*.6),'sell','Vendre',0)).join('')}</div>`:'<p class="dim">Ton sac est vide.</p>'}</div>`;
 };
 const innCost=h=>{const hp=Math.max(0,maxHP(h)-h.hp),mp=Math.max(0,maxMP(h)-h.mp),ch=Object.values(h.chg||{}).reduce((a,b)=>a+b,0);return{hp,mp,ch,c:Math.ceil(hp/3)+Math.ceil(mp/4)+ch*h.lvl}};
 V.auberge=()=>{const h=S.hero,q=innCost(h),p=q.c;return `<h2>Auberge du Dragon Ivre</h2><p class="story">Borin essuie un verre qui ne sera jamais propre. « Une chambre ? Un lit chaud, un bon ragoût, et tu repars comme neuf. Sinon, il y a l'écurie… »</p><div class="grid"><div class="card"><b>Chambre</b><div class="small dim">PV, énergie et charges au maximum. Tu paies ce que tu récupères : 1 or pour 3 PV, 1 or pour 4 points d'énergie, ${h.lvl} or par charge de capacité signature.</div><div class="small" style="margin-top:4px">À récupérer : ${q.hp} PV · ${q.mp} énergie${q.ch?` · ${q.ch} charge${q.ch>1?'s':''}`:''}</div><button class="main" data-a="sleep" ${!p||h.gold<p?'disabled':''}>${p?`Dormir · ${p} or`:'Tu es déjà en pleine forme'}</button></div><div class="card"><b>Écurie</b><div class="small dim">Gratuit. Énergie et charges au maximum, la moitié des PV seulement, et une odeur tenace.</div><button data-a="stable">Dormir dans la paille</button></div></div><p id="inn" class="small" style="color:var(--gold);margin-top:12px"></p>`};
@@ -3303,7 +3318,7 @@ const repHtml=h=>`<h3 style="margin-top:22px">Réputation</h3><div class="grid">
  return `<div class="card"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${guildEmb(k,48)}<div><b>${GU[k].n}</b><div class="small" style="color:${r[2]};font-weight:700">${r[1]} (${n})</div></div></div><div style="height:7px;background:#0003;border-radius:4px;margin:8px 0 6px;overflow:hidden"><div style="width:${pc}%;height:100%;background:${r[2]}"></div></div><div class="small">${n>=15?'✔ Apprécié : '+REPK[k].p:'<span class="dim">Apprécié : ???</span>'}<br><span class="dim">Honoré : ???</span></div></div>`}).join('')}</div><p class="small dim">Tes choix dans l'histoire comptent : aider une faction peut en froisser une autre.</p>`;
 const factionsHtml=()=>{const h=S.hero;if(h.guild){const g=GU[h.guild],mem=[];return `<div class="row" style="gap:14px;align-items:center">${guildEmb(h.guild,96)}<h2 style="margin:0">${g.n}</h2></div><p class="dim">${g.d} Chef de guilde : ${esc(g.chef)}.</p><h3>Membres</h3><table class="stack"><thead><tr><th>Nom</th><th>Race et classe</th><th>Niveau</th></tr></thead><tbody><tr><td><b>${esc(h.name)}</b> (toi)</td><td>${raceN(h)} ${clsN(h).toLowerCase()}</td><td>${h.lvl}</td></tr>${mem.map(n=>`<tr><td>${esc(n.name)}</td><td>${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}</td><td>${n.lvl}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:14px"><button class="main" data-a="board" data-v="${h.guild}">Salle de guilde (forum)</button><button data-a="gleave">Quitter la guilde</button></div>${repHtml(h)}`}
  return `<h2>Les guildes</h2><p class="dim">Une guilde, c'est un bonus, une salle privée sur le forum et des compagnons pour le roleplay.</p><div class="grid">${Object.entries(GU).map(([k,g])=>`<div class="card"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${guildEmb(k,72)}<b>${g.n}</b></div><div class="small dim">${g.d}<br>Chef : ${esc(g.chef)}</div><button data-a="gjoin" data-v="${k}">Rejoindre</button></div>`).join('')}</div>${repHtml(h)}`};
-V.guilde=()=>`<h2>Les guildes</h2>${pgHtml()}<h2 style="margin-top:26px">Les factions de Brumefosse</h2>${factionsHtml().replace(/<h2[^>]*>Les guildes<\/h2>/,'')}`;
+V.guilde=()=>`<div class="stonepg"><h2>Les guildes</h2>${pgHtml()}<h2 style="margin-top:26px">Les factions de Brumefosse</h2>${factionsHtml().replace(/<h2[^>]*>Les guildes<\/h2>/,'')}</div>`;
 V.taverne=()=>{const h=S.hero,B=S.board||'taverne',bn=B==='taverne'?'La Taverne du Dragon Ivre':GU[B].n;const th=S.forum.filter(t=>t.board===B).sort((x,y)=>y.posts.at(-1).ts-x.posts.at(-1).ts);
  const nr=t=>t.posts.length-1;
  return `<h2>Forum</h2><div class="ftabs" role="tablist"><button role="tab" aria-selected="${B==='taverne'}" data-a="board" data-v="taverne" class="${B==='taverne'?'on':''}">Taverne</button>${h.guild?`<button role="tab" aria-selected="${B===h.guild}" data-a="board" data-v="${h.guild}" class="${B===h.guild?'on':''}">Salle de guilde</button>`:''}</div>
