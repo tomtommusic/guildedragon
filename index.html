@@ -728,6 +728,45 @@ button.sm{padding:4px 10px;font-size:13px}
 .cbstone #hst .tag{background:#f6ecd4;color:#2a1e14}
 .cbstone #hst .dim{color:#b9ab92}
 .cbstone .cturn{white-space:nowrap}
+
+/* combat v2 (maquette) */
+.cb2 .cbhead{position:relative;height:112px;background:url(ui/cb_ban.jpg) center top/auto 104px no-repeat,#120f0c;margin:-10px -12px 14px;border-radius:8px 8px 0 0;border-bottom:2px solid #9c7a37;display:flex;align-items:flex-end;justify-content:center}
+.cb2 .cbsub{background:linear-gradient(#2a241e,#15120f);border:1px solid #c9a24f;color:#f1e2bd;padding:4px 18px;border-radius:3px;margin-bottom:-14px;font-weight:700;box-shadow:0 3px 8px #000a;white-space:nowrap}
+.cb2 .sidetog{position:absolute;top:8px;right:8px;font-size:13px;padding:4px 10px!important}
+.cb2 .cbgrid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.cb2 .cbmain{order:1;min-width:0}.cb2 .cblog{order:2}.cb2 .cbact{order:3}
+@container (min-width:880px){.cb2 .cbgrid{grid-template-columns:minmax(0,1fr) 330px}.cb2 .cbmain{grid-column:1;grid-row:1}.cb2 .cbact{grid-column:2;grid-row:1/3;align-self:start}.cb2 .cblog{grid-column:1;grid-row:2}}
+.cb2 .cbact{background:linear-gradient(#1c1915,#121010);border:2px solid #9c7a37;border-radius:4px;box-shadow:inset 0 0 0 3px #15120f,inset 0 0 0 4px #c9a24f55;padding:10px}
+.cb2 .cbacth,.cb2 .cblogh{display:flex;align-items:center;gap:8px;font-size:1.35em;font-weight:700;color:#e6c374;text-shadow:0 2px 3px #000;border-bottom:1px solid #c9a24f55;padding-bottom:6px;margin-bottom:10px}
+.cb2 .acts{display:flex!important;flex-direction:column;gap:8px}
+.cb2 .cgrp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cb2 .cgrp .cb{min-height:56px}
+.cb2 .cb.main{min-height:64px;font-size:1.15em;background:linear-gradient(90deg,#3a2a14,#1d150c)!important;color:#f7e3b0!important;border:2px solid #f0c55e!important;box-shadow:0 0 14px #e9b54e66,inset 0 0 0 1px #0008}
+.cb2 .cb.main .cbi{color:#f0c55e}
+.cb2 .ctabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.cb2 .ctab{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px!important;background:linear-gradient(#2a241e,#15120f)!important;border:1px solid #9c7a37!important;color:#e8dcc4!important;border-radius:4px;font-weight:700;font-size:.92em}
+.cb2 .ctab.on{border:2px solid #f0c55e!important;color:#f7e3b0!important;box-shadow:0 0 10px #e9b54e55}
+.cb2 .ctab .ci{color:#e6c374}
+.cb2 .ctabp{padding-top:8px}
+.cb2 .ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.cb2 .ctile{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px!important;background:radial-gradient(#2a241e,#120f0c)!important;border:1px solid #9c7a37!important;border-radius:4px;color:#e8dcc4!important;min-height:96px}
+.cb2 .ctile small{font-size:11px;line-height:1.1;text-align:center}
+.cb2 .ctile b{position:absolute;right:6px;top:4px;color:#f7e3b0;font-size:13px}
+.cb2 .pk-min .ci{color:#e05a4a}.cb2 .pk-std .ci{color:#5aa2ff}.cb2 .pk-sup .ci{color:#b07af0}.cb2 .kt-torche .ci{color:#f0a030}.cb2 .kt-herbes .ci,.cb2 .kt-antidote .ci{color:#6cc04a}.cb2 .kt-eau .ci{color:#9fd8ff}
+.cb2 .cbtgt{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}
+.cb2 .cbtgl{background:linear-gradient(#2a241e,#15120f);border:1px solid #c9a24f;color:#f1e2bd;padding:3px 18px;border-radius:3px}
+.cb2 .cbinit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;background:linear-gradient(#1c1915,#121010);border:1px solid #9c7a37;border-radius:4px;padding:6px 10px;width:100%}
+.cb2 .cbinit span{color:#e6c374;font-weight:700;margin-right:6px}
+.cb2 .cbinit i{display:block;width:44px;height:44px;border:1px solid #6e5426;border-radius:3px;overflow:hidden;font-style:normal;text-align:center;line-height:44px;background:#000}
+.cb2 .cbinit i img{width:100%;height:100%;object-fit:cover}
+.cb2 .cbinit i.me{border:2px solid #f0c55e}.cb2 .cbinit i.tg{box-shadow:0 0 0 2px #e0453a}.cb2 .cbinit i.dead{opacity:.3;filter:grayscale(1)}
+.cb2 .cblog .log{height:260px;resize:vertical;margin:0}
+.cb2 #hst{margin-top:14px!important}
+#main.vcombat>.cbstone{grid-column:1/-1;grid-row:auto;order:0}
+@container (min-width:700px){.cb2 .fight{display:grid!important;grid-template-columns:230px minmax(0,1fr)!important;gap:14px;align-items:start!important}
+.cb2 .fight .vs{display:none!important}.cb2 .fight .hcard{grid-column:1;grid-row:1}.cb2 .fight .foes{grid-column:2;grid-row:1;order:0;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))!important;gap:10px}
+.cb2 .fight.fn1{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important}.cb2 .fight.fn1 .vs{display:flex!important;grid-column:2;grid-row:1}.cb2 .fight.fn1 .foes{grid-column:3;grid-template-columns:1fr!important}}
+@container (max-width:600px){.cb2 .cblog .log{height:180px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1871,7 +1910,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-22 17h15';
+const GAME_VERSION='2026-12-22 18h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -1909,10 +1948,10 @@ function startFight(enemy,o){
  if(o.intro)clog(o.intro,foes.some(f=>f.boss)?'bossin':'sys');
  if(o.kind!=='pvp'){const tf=foes.find(f=>hasT(f,'terreur'));if(tf){const s=hSave(a,'sag',10+Math.floor(tf.lvl/2));if(s.ok)clog(`<b>Terreur</b> — La présence ${de(tf)} pèse sur la salle, mais ${N(a)} tient bon.${s.t}`,'sys');else{addTm(a,'atk',-2,3,'Effroi');clog(`<b>Terreur</b> — La seule présence ${de(tf)} glace ${N(a)} d'effroi : −2 à l'attaque pendant 3 tours.${s.t}`,'bad')}}}
  view='combat';setTimeout(()=>{const m=$('#main');if(m&&m.getBoundingClientRect().top<0||window.scrollY<($('.wrap')||{offsetTop:0}).offsetTop-20)window.scrollTo({top:$('.wrap').offsetTop-4,behavior:'smooth'})},30);
- if(o.first){clog(`${N(a)} prend l'initiative par surprise !`,'sys');render();return}
+ if(o.first){C.hf=1;clog(`${N(a)} prend l'initiative par surprise !`,'sys');render();return}
  const ia=d(1,20)+mod(a.st.dex)+(a.fx?a.fx.init:0),ib=Math.max(...foes.map(e=>d(1,20)+(e.st?mod(e.st.dex):Math.floor(e.lvl/3))));
  clog(`Initiative : ${esc(a.name)} ${ia} — ${foes.length>1?'les ennemis':esc(foes[0].name)} ${ib}.`,'sys');
- if(ib>ia){enemyTurn()}render();
+ C.hf=ia>=ib;if(ib>ia){enemyTurn()}render();
 }
 function tick(x){if(x.bf.sw){const w=x.bf.sw;if(w.hp<=0)swCheck(x);else{const p=d(x.bf.swD||2,6);x.hp=Math.max(0,x.hp-p);clog(`<b>Englouti</b> — Les sucs ${de(w)} rongent ${N(x)} : <span class="c-he">${dg(p)}</span>.`,'bad');if(x.hp<=0&&!x.dead){x.dead=1;clog(`${N(x)} est digéré par ${N(w)}.`,'sys')}else if(--x.bf.swT<=0)swFree(x,`${N(w)} se tord et recrache ${N(x)} dans un flot de bile.`)}}if(x.bf.poison>0){const p=d(x.bf.pd||1,6);x.hp=Math.max(0,x.hp-p);x.bf.poison--;const ac=x.bf.pk==='acide';clog(`${ac?'L\'acide':'Le poison'} ronge ${N(x)} de l'intérieur : ${dg(p)}.`,'bad');if(x.hp<=0&&!x.dead){x.dead=1;clog(`${N(x)} succombe ${ac?'à l\'acide':'au poison'}.`,'sys')}}}
 function aiAct(u,t){
@@ -3195,9 +3234,10 @@ V.combat=()=>{
   acts=cbtn(`data-a="act" data-v="atk" ${D}`,'sword','Attaquer',`${a.dmg.join('d')}${sg(a.db)} dmg${a.bf.die?' +1d'+a.bf.die:''} · ${sg(a.atk+(a.bf.atk||0))} att.`,'main')
   +`<div class="cgrp">${ab.map(x=>{const i=a.abs.indexOf(x),ac=abCost(a,x),sig=x.sig?chgLeft(h,x):-1,mx=x.sig?chgMax(h,x):0,off=a.mp<ac||(x.once&&a.bf[x.once])||sig===0;
    return cbtn(`data-a="act" data-v="ab${i}" ${off?'disabled':D} title="${esc(x.d)}"`,x.ic?ski(x.ic,22):abIco(x),`${x.n}${x.once&&a.bf[x.once]?' (actif)':''}${x.sig?(sig?` <span class="chg" aria-label="${sig} charge${sig>1?'s':''} sur ${mx}">${sig} / ${mx} charge${mx>1?'s':''}</span>`:` <span class="chg dry">Épuisée · revient au repos</span>`):''}`,`${(x.sh||SH[x.n]||(()=>''))(a)}${ac?` · ${ac} én.`:' · gratuit'}`,sig===0?'cdry':'')}).join('')}</div>`
-  +`<div class="cutil">${POTS.filter(([k])=>h.pots[k]>0).map(([k,l])=>cbtn(`data-a="act" data-v="pot${k}" ${D}`,'flask',l,`×${h.pots[k]}`)).join('')}${['torche','eau','herbes'].concat(a.bf.poison>0?['antidote']:[]).filter(k=>(h.kit||{})[k]>0).map(k=>cbtn(`data-a="act" data-v="kit${k}" ${D} title="${esc(KIT[k][1])}"`,k==='herbes'||k==='antidote'?'heal':'burst',KIT[k][0],`×${h.kit[k]}`)).join('')}${cbtn(`data-a="act" data-v="def" ${D}`,'shield','Se défendre',`½ dégâts${CASTERS.includes(a.cls)?'':' · +2 én.'}`)}${C.o.noFlee?'':cbtn(`data-a="act" data-v="flee" ${D}`,'flee',C.o.kind==='pvp'?'Abandonner':'Fuir','')}</div>`}
+  +`<div class="ctabs">${[['tac','Tactique','shield'],['pot','Potions','flask'],['obj','Objets','burst']].map(([k,l,ic])=>`<button data-a="ctab" data-v="${k}" class="ctab${(C.tab||'tac')===k?' on':''}">${ci(ic,18)}<span>${l}</span></button>`).join('')}</div><div class="ctabp">${(C.tab||'tac')==='tac'?`<div class="cgrp">${cbtn(`data-a="act" data-v="def" ${D}`,'shield','Se défendre',`½ dégâts${CASTERS.includes(a.cls)?'':' · +2 én.'}`)}${C.o.noFlee?'':cbtn(`data-a="act" data-v="flee" ${D}`,'flee',C.o.kind==='pvp'?'Abandonner':'Fuir','')}</div>`:C.tab==='pot'?(POTS.some(([k])=>h.pots[k]>0)?`<div class="ctiles">${POTS.filter(([k])=>h.pots[k]>0).map(([k,l,dd])=>`<button class="ctile pk-${k}" data-a="act" data-v="pot${k}" ${D} title="${l} · ${dd} PV">${ci('flask',34)}<small>${l}</small><b>×${h.pots[k]}</b></button>`).join('')}</div>`:'<p class="small dim">Aucune potion dans ton sac.</p>'):(()=>{const K=['torche','eau','herbes'].concat(a.bf.poison>0?['antidote']:[]).filter(k=>(h.kit||{})[k]>0);return K.length?`<div class="ctiles">${K.map(k=>`<button class="ctile kt-${k}" data-a="act" data-v="kit${k}" ${D} title="${esc(KIT[k][1])}">${ci(k==='herbes'||k==='antidote'?'heal':'burst',34)}<small>${KIT[k][0]}</small><b>×${h.kit[k]}</b></button>`).join('')}</div>`:'<p class="small dim">Aucun objet utilisable en combat.</p>'})()}</div>`}
  const bgi=(C.foes.find(f=>f.hp>0&&!f.av&&monImg(f.name))||C.foes.find(f=>!f.av&&monImg(f.name)));
- return `<div class="cbstone"><div class="ctop"><div class="cturn">${ci('crossed',26)}<span>Tour ${C.turn}</span></div><button data-a="sidetog" class="sidetog" aria-pressed="${document.body.classList.contains('sideopen')}">☰ ${document.body.classList.contains('sideopen')?'Masquer le menu':'Menu'}</button></div>${heroPanel()}<div class="fight${C.foes.length===1?' fn1':''}" style="--bg:url('${bgi?monImg(bgi.name).src:'banner2.jpg'}');--fw:${[0,250,225,205,180,160][Math.min(5,C.foes.length)]}px;--n:${Math.min(3,C.foes.length)}"><div class="hcard">${card(a)}</div><div class="vs" aria-label="contre"><span>VS</span></div><div class="grid foes" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${C.foes.map(x=>card(x,1)).join('')}</div></div><div class="log" id="log">${C.logs.join('')}</div><div class="cside">${chg?`<div class="alert${C.alarm?' alnew':''}" role="alert"><div class="alt">⚠ DANGER — ${esc(chg.sn||chg.name)} prépare ${spName(chg)} !</div><div>${esc(chg.sn||chg.name)} ${TELE[spName(chg)]||'rassemble ses forces…'}</div></div>`:''}<div class="acts">${acts}</div></div></div>`;
+ const nf=C.foes.filter(f=>f.hp>0).length,tgt=!C.over&&C.foes.length>1?cur:null,imOf=x=>x===C.a&&x.isH?{src:esc(heroPor(S.hero)),pos:'50% 15%'}:x.por?{src:esc(x.por),pos:'50% 15%'}:monImg(x.name)||(x.mk&&monImg(x.mk))||(x.isH&&x.cls&&PIMG.has('p_'+x.cls)?{src:'por/p_'+x.cls+'.jpg',pos:'50% 15%'}:null),th=x=>{const im=imOf(x);return `<i class="${x.hp<=0?'dead':''}${x===a?' me':''}${x===tgt?' tg':''}" title="${esc(x.name)}">${im?`<img src="${im.src}" alt="" style="object-position:${im.pos}">`:'☠'}</i>`},ord=C.hf===false?[...C.foes,a]:[a,...C.foes];
+ return `<div class="cbstone cb2"><div class="cbhead"><div class="cbsub">Tour ${C.turn} · ${nf} ennemi${nf>1?'s':''}</div><button data-a="sidetog" class="sidetog" aria-pressed="${document.body.classList.contains('sideopen')}">☰ ${document.body.classList.contains('sideopen')?'Masquer le menu':'Menu'}</button></div><div class="cbgrid"><div class="cbmain"><div class="fight${C.foes.length===1?' fn1':''}" style="--bg:url('${bgi?monImg(bgi.name).src:'banner2.jpg'}');--fw:${[0,250,225,205,180,160][Math.min(5,C.foes.length)]}px;--n:${Math.min(3,C.foes.length)}"><div class="hcard">${card(a)}</div><div class="vs" aria-label="contre"><span>VS</span></div><div class="grid foes" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${C.foes.map(x=>card(x,1)).join('')}</div></div>${C.foes.length>1?`<div class="cbtgt">${tgt?`<div class="cbtgl">Cible : <b>${esc(tgt.name)}</b></div>`:''}<div class="cbinit"><span>Initiative</span>${ord.map(th).join('')}</div></div>`:''}</div><div class="cside cbact"><div class="cbacth">${ci('crossed',24)}<span>Actions</span></div>${chg?`<div class="alert${C.alarm?' alnew':''}" role="alert"><div class="alt">⚠ DANGER — ${esc(chg.sn||chg.name)} prépare ${spName(chg)} !</div><div>${esc(chg.sn||chg.name)} ${TELE[spName(chg)]||'rassemble ses forces…'}</div></div>`:''}<div class="acts">${acts}</div></div><div class="cblog"><div class="cblogh">✒ Journal de combat</div><div class="log" id="log">${C.logs.join('')}</div></div></div>${heroPanel()}</div>`;
 };
 const GLADN=['le Taureau','la Vipère','le Mur','l\'Éclair','la Lame grise','le Boucher','la Chouette','le Roc','la Mante','le Loup blanc','l\'Ombre rouge','le Colosse'];
 /* --- arène des Éveillés : reflets des autres joueurs (Supabase) --- */
@@ -3547,6 +3587,7 @@ const H={
  create:()=>{const n=CR.name.trim();if(n.length<2){$('#cerr').textContent='Donne un nom à ton héros (2 lettres minimum).';return}if(S.npcs.some(x=>x.name.toLowerCase()===n.toLowerCase())){$('#cerr').textContent='Ce nom est déjà pris par un autre aventurier.';return}
   if(pbSpent(CR.pb)>PB_TOTAL)return;S.hero=newHero(n,CR.race,CR.cls,{g:CR.g,c:CR.c},{...CR.pb},CR.sx);news(`${n}, ${raceN(S.hero).toLowerCase()} ${clsN(S.hero).toLowerCase()} de rang E, s'inscrit au Bureau des Éveillés.`);S.seen=1;save();go('accueil')},
  equip:(v,b)=>{const h=S.hero,i=h.inv.findIndex(x=>x.id==v),it=h.inv[i];if(!it)return;const sl=it.slot==='anneau'?(b&&b.dataset.s)||(!h.eq.anneau?'anneau':!h.eq.anneau2?'anneau2':'anneau'):it.slot;const ohp=maxHP(h);h.inv.splice(i,1);if(h.eq[sl])h.inv.push(h.eq[sl]);h.eq[sl]=it;h.hp=Math.min(maxHP(h),Math.max(1,h.hp+maxHP(h)-ohp));h.mp=Math.min(h.mp,maxMP(h));save();render()},
+ ctab:v=>{if(C){C.tab=v;render()}},
  feat:v=>{const h=S.hero;h.feats=h.feats||{};if((h.pts||0)<2||h.feats[v]||!FEATS[v])return;const ohp=maxHP(h);h.feats[v]=1;h.pts-=2;h.hp+=Math.max(0,maxHP(h)-ohp);addAct('lvl',`Nouveau don : ${FEATS[v][0]}`,FEATS[v][1]);save();render()},
  unequip:v=>{const h=S.hero;if(!h.eq[v])return;h.inv.push(h.eq[v]);delete h.eq[v];h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h));save();render()},
  del:()=>{$('#delz').innerHTML='Vraiment ? Ton héros sera perdu pour toujours. <button data-a="delyes">Oui, renoncer</button> <button data-a="nav" data-v="fiche">Non</button>'},
