@@ -791,6 +791,41 @@ button.sm{padding:4px 10px;font-size:13px}
 @container (max-width:460px){.abrow{grid-template-columns:34px 54px minmax(0,1fr) auto;gap:6px}.abrn{width:32px;height:32px;font-size:.8em}.abim{width:54px;height:46px}.abhd{background-size:auto 100px;height:100px}}
 @container (max-width:639px){.abside{flex-direction:row;flex-wrap:wrap}.abst{flex:1 1 40%;border:0}.abhow{flex-basis:100%}.abst b{font-size:1.25em}}
 @container (max-width:460px){.abtx b{font-size:1em}.abgo{padding:6px 10px!important;font-size:.9em}.abrow{padding-right:6px}}
+
+/* page de guilde (maquette) */
+.gpg{container-type:inline-size;color:#e8dcc4;margin:-6px -14px 0}
+.gphd{display:flex;gap:16px;align-items:center;padding:14px 16px;background:linear-gradient(90deg,#15120f 35%,#15120fcc 55%,#15120f22),url(ui/g_hall.jpg) right center/auto 100% no-repeat,#15120f;border-bottom:2px solid #9c7a37;border-radius:8px 8px 0 0;min-height:150px}
+.gptx h2{text-align:left!important;margin:0!important;font-size:2em!important}.gptx h2::after{display:none!important}
+.gpmot{font-style:italic;color:#e8dcc4;margin:2px 0 8px}.gpmeta{display:flex;gap:18px;flex-wrap:wrap;margin:0;color:#cfc2a8}.gpmeta b{color:#f1e2bd}
+.gptabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;background:#0f0d0b;border-bottom:1px solid #4b3a20}
+.gptab{background:linear-gradient(#2a241e,#15120f)!important;border:1px solid #9c7a37!important;color:#e8dcc4!important;padding:6px 14px!important;border-radius:3px}
+.gptab.on{border:2px solid #f0c55e!important;color:#f7e3b0!important;box-shadow:0 0 10px #e9b54e55}
+.gpgrid{display:grid;gap:12px;padding:12px;grid-template-columns:minmax(0,1fr)}
+@container (min-width:700px){.gpgrid{grid-template-columns:minmax(0,1fr) 240px}.gpgrid .gpside{grid-column:1/-1;display:grid;grid-template-columns:1.1fr .8fr 1.3fr}}
+@container (min-width:1150px){.gpgrid{grid-template-columns:230px minmax(0,1fr) 250px}.gpgrid .gpside{grid-column:auto;display:flex}}
+.gdet .tag{color:#f7e3b0;border-color:#f0c55e;background:#2a1e14}
+.gpside{display:flex;flex-direction:column;gap:10px}.gpside>div{background:linear-gradient(#1c1915,#121010);border:1px solid #9c7a37;border-radius:4px;padding:10px}
+.gpside b{color:#e6c374}.gpside p{margin:6px 0 0;color:#cfc2a8}.gpbig{font-size:1.6em;color:#f0c55e!important;font-weight:700}
+.gptree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#0e0c0b;border:2px solid #9c7a37;border-radius:4px;padding:10px}
+.gpbr{display:flex;flex-direction:column;align-items:stretch}
+.gpbh{text-align:center;font-weight:700;color:#f7e3b0;padding:6px;margin-bottom:8px;border:1px solid #c9a24f;border-radius:3px;text-shadow:0 1px 2px #000}
+.gb-g .gpbh{background:linear-gradient(#7a1d16,#4a100c)}.gb-f .gpbh{background:linear-gradient(#1d3f7a,#10244a)}.gb-v .gpbh{background:linear-gradient(#2d6a26,#173d12)}
+.gpcon{display:block;width:2px;height:14px;background:#c9a24f;margin:0 auto}
+.gtile{position:relative;display:flex!important;align-items:center;gap:8px;text-align:left;padding:8px!important;min-height:66px;background:linear-gradient(#24201b,#15120f)!important;border:1px solid #6e5426!important;border-radius:4px;color:#e8dcc4!important;width:100%}
+.gtile .gti{flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #9c7a37;border-radius:3px;background:#0e0c0b;color:#e6c374}
+.gtile .gtt b{display:block;font-size:.95em;color:#f1e2bd}.gtile .gtt small{color:#cfc2a8;font-size:.8em}
+.gtile.own{border:2px solid #f0c55e!important;box-shadow:0 0 10px #e9b54e44}.gtile.lock{opacity:.6}.gtile.sel{outline:2px solid #fff6;outline-offset:2px}
+.gtile i{position:absolute;top:-8px;right:-6px;font-style:normal;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+.gck{background:#2e6b2a;color:#fff;border:1px solid #bfe8b0}.glk{background:#15120f;border:1px solid #6e5426}.ggl{background:#7a4b10;color:#fff;border:1px solid #f0c55e}
+.gdet{text-align:center;background:linear-gradient(#4a1510,#2a0c09);border:2px solid #9c7a37;border-radius:4px;padding:14px;align-self:start}
+.gdet .gdi{display:inline-flex;width:84px;height:84px;align-items:center;justify-content:center;border:2px solid #c9a24f;border-radius:4px;background:#15120f;color:#f0c55e}
+.gdet h3{color:#f7e3b0;margin:10px 0 2px;border:0}.gdb{color:#e6c374;margin:0 0 8px}
+.gok{margin-top:10px;padding:8px;border:1px solid #8fb98a;border-radius:4px;background:#1f3a1c;color:#d4f0c8;font-weight:700}.gno{margin-top:10px;color:#cfc2a8;font-size:.9em}
+.gpprog{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 12px 12px;padding:10px 14px;background:linear-gradient(#1c1915,#121010);border:1px solid #9c7a37;border-radius:4px}
+.gpprog b{color:#e6c374}.gpbar{flex:1 1 200px;height:12px;background:#0e0c0b;border:1px solid #6e5426;border-radius:6px;overflow:hidden}.gpbar i{display:block;height:100%;background:linear-gradient(#f0c55e,#b8862f)}
+.gptbl,.gplog{margin:12px}.gplog li{margin:4px 0}
+.gpg>.row{padding:0 12px 4px}
+@container (max-width:560px){.gptree{grid-template-columns:minmax(0,1fr)}.gphd{flex-direction:column;text-align:center}.gptx h2{text-align:center!important}.gpmeta{justify-content:center}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1934,7 +1969,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-22 18h00';
+const GAME_VERSION='2026-12-22 18h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3349,14 +3384,20 @@ function pgHtml(){const h=S.hero;
  if(GS.st!=='ok')return `<p class="dim">Le greffier consulte le registre des guildes…</p>`;
  const g=GS.mine;
  if(g){const ch=g.chief===AU.uid,goal=g.goal&&gTalN(g.goal),gc=goal?GCOST[+g.goal[1]-1]:0;
-  return `<div class="pgcard"><div class="row" style="gap:16px;align-items:center">${embHtml(g.emblem,120)}<div><h2 style="margin:0">${esc(g.name)}</h2>${g.motto?`<p class="dim" style="margin:2px 0"><i>« ${esc(g.motto)} »</i></p>`:''}<p class="small" style="margin:4px 0">Bonus de guilde : <b>${GBON[g.bonus][0]}</b> · Chef : <b>${esc(g.chief_name||'?')}</b> · ${GS.mem.length} membre${GS.mem.length>1?'s':''}</p></div></div>
-  <h3>Objectif de la guilde</h3>${goal?`<p style="margin:0 0 4px"><b>${goal[1]}</b> (${goal[2]}) : ${Math.min(g.points,gc)} / ${gc} points</p>${gBar(g.points,gc)}`:`<p class="dim">${ch?'Choisis le prochain talent à viser dans l\'arbre ci-dessous.':'Le chef n\'a pas encore choisi de talent à viser.'}</p>`}
-  <p class="small dim">Réserve : <b>${g.points}</b> points · ${g.total} gagnés depuis la fondation. Tes actions rapportent des points à la guilde : Brèche du Monde, quêtes, brèches fermées, gardiens de l'Abîme, victoires à l'arène (300 au plus par jour et par membre).</p>
-  <h3>Talents de la guilde</h3>${gTree(g,ch)}
-  <h3>Membres</h3><table class="stack"><thead><tr><th>Nom</th><th>Classe</th><th>Niveau</th><th>Points apportés</th><th></th></tr></thead><tbody>${GS.mem.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.user_id===g.chief?' <span class="tag">Chef</span>':''}${m.user_id===AU.uid?' (toi)':''}</td><td>${CL[m.cls]?CL[m.cls].n:'—'}</td><td>${m.lvl||'—'}</td><td>${m.pts}</td><td>${ch&&m.user_id!==AU.uid?`<button class="sm" data-a="gkick" data-v="${m.user_id}">Renvoyer</button>`:''}</td></tr>`).join('')}</tbody></table>
-  ${GS.log.length?`<h3>Derniers exploits</h3><ul class="small">${GS.log.map(l=>`<li><b>${esc(l.name||'?')}</b> : +${l.pts} (${GPTS[l.src]||esc(l.src)})</li>`).join('')}</ul>`:''}
-  ${GED?`<h3>Emblème</h3>${gEditor()}<label class="small">Devise <input id="gmotto" maxlength="80" value="${esc(g.motto||'')}"></label><div class="row" style="gap:8px;margin-top:8px"><button class="main" data-a="gsave">Enregistrer l'emblème</button><button data-a="gedx">Annuler</button></div>`:''}
-  <div class="row" style="gap:8px;margin-top:14px">${ch&&!GED?`<button data-a="gedo">Modifier l'emblème et la devise</button>`:''}${ch?`<button data-a="gdel">Dissoudre la guilde</button>`:`<button data-a="gquit">Quitter la guilde</button>`}</div></div>`}
+  const T=g.talents||[],tab=GS.tab||'tal',all=Object.entries(GTAL).flatMap(([b,[bn,L]])=>L.map((t,i)=>({id:t[0],n:t[1],d:t[2],b,bn,i}))),sel=all.find(t=>t.id===(GS.sel||g.goal))||all.find(t=>!T.includes(t.id))||all[0],TI={g1:'sword',g2:'shield',g3:'burst',f1:'star',f2:'swirl',f3:'flask',v1:'heal',v2:'crossed',v3:'shield'},st=t=>{const L=GTAL[t.b][1];return T.includes(t.id)?'own':(t.i===0||T.includes(L[t.i-1][0]))?'open':'lock'};
+  const tile=t=>{const k=st(t);return `<button class="gtile ${k}${g.goal===t.id?' goal':''}${sel.id===t.id?' sel':''}" data-a="gsel" data-v="${t.id}"><span class="gti">${ci(TI[t.id]||'star',30)}</span><span class="gtt"><b>${t.n}</b><small>${t.d}</small></span>${k==='own'?'<i class="gck">✓</i>':k==='lock'?'<i class="glk">🔒</i>':g.goal===t.id?'<i class="ggl">◎</i>':''}</button>`};
+  const sk=st(sel),cost=GCOST[sel.i];
+  const det=`<div class="gdet"><span class="gdi">${ci(TI[sel.id]||'star',56)}</span><h3>${sel.n}</h3><p class="gdb">${sel.bn} · Rang ${sel.i+1}/3</p><p>${sel.d}.</p>${sk==='own'?'<div class="gok">✓ Talent acquis</div>':sk==='lock'?`<div class="gno">🔒 Débloque d'abord le talent précédent de la branche.</div>`:`<p class="small">Coût : <b>${cost} points</b> · réserve ${g.points}</p>${ch?`<div class="row" style="gap:6px;justify-content:center">${g.goal===sel.id?'<span class="tag">Objectif actuel</span>':`<button data-a="ggoal" data-v="${sel.id}">Viser ce talent</button>`}${g.points>=cost?`<button class="main" data-a="gunl" data-v="${sel.id}">Débloquer</button>`:''}</div>`:'<p class="small dim">Seul le chef peut choisir et débloquer les talents.</p>'}`}</div>`;
+  const tabs=[['tal','Arbre de talents'],['mem','Membres'],['act','Activités']].concat(ch?[['emb','Emblème']]:[]);
+  return `<div class="gpg"><div class="gphd"><div class="gpemb">${embHtml(g.emblem,130)}</div><div class="gptx"><h2>${esc(g.name)}</h2>${g.motto?`<p class="gpmot">« ${esc(g.motto)} »</p>`:''}<p class="gpmeta"><span>Bonus de guilde : <b>${GBON[g.bonus][0]}</b></span><span>👑 Chef : <b>${esc(g.chief_name||'?')}</b> · ${GS.mem.length} membre${GS.mem.length>1?'s':''}</span></p></div></div>
+  <div class="gptabs">${tabs.map(([k,l])=>`<button class="gptab${tab===k?' on':''}" data-a="gtab" data-v="${k}">${l}</button>`).join('')}</div>
+  ${tab==='tal'?`<div class="gpgrid"><aside class="gpside"><div><b>◎ Objectif de la guilde</b>${goal?`<p><b>${goal[1]}</b> : ${Math.min(g.points,gc)} / ${gc}</p>${gBar(g.points,gc)}`:`<p>${ch?'Choisis le prochain talent à viser dans l\'arbre.':'Le chef n\'a pas encore choisi de talent à viser.'}</p>`}</div><div><b>Réserve de guilde</b><p class="gpbig">${g.points} points</p><p class="small">${g.total} gagnés depuis la fondation</p></div><div><b>Points gagnés</b><p class="small">Tes actions rapportent des points à la guilde : Brèche du Monde, quêtes, brèches fermées, gardiens de l'Abîme, victoires à l'arène (300 au plus par jour et par membre).</p></div></aside>
+   <div class="gptree">${Object.entries(GTAL).map(([b,[bn,L]])=>`<div class="gpbr gb-${b}"><div class="gpbh">${bn}</div>${L.map((t,i)=>tile(all.find(x=>x.id===t[0]))).join('<span class="gpcon"></span>')}</div>`).join('')}</div>${det}</div>
+   <div class="gpprog"><b>Progression de la guilde</b><span>${T.length} / ${all.length} talents débloqués</span><div class="gpbar"><i style="width:${Math.round(T.length/all.length*100)}%"></i></div></div>`
+  :tab==='mem'?`<table class="stack gptbl"><thead><tr><th>Nom</th><th>Classe</th><th>Niveau</th><th>Points apportés</th><th></th></tr></thead><tbody>${GS.mem.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.user_id===g.chief?' <span class="tag">Chef</span>':''}${m.user_id===AU.uid?' (toi)':''}</td><td>${CL[m.cls]?CL[m.cls].n:'—'}</td><td>${m.lvl||'—'}</td><td>${m.pts}</td><td>${ch&&m.user_id!==AU.uid?`<button class="sm" data-a="gkick" data-v="${m.user_id}">Renvoyer</button>`:''}</td></tr>`).join('')}</tbody></table>`
+  :tab==='act'?(GS.log.length?`<ul class="gplog">${GS.log.map(l=>`<li><b>${esc(l.name||'?')}</b> : +${l.pts} points (${GPTS[l.src]||esc(l.src)})</li>`).join('')}</ul>`:'<p class="dim">Aucun exploit pour l\'instant.</p>')
+  :`${GED?`${gEditor()}<label class="small">Devise <input id="gmotto" maxlength="80" value="${esc(g.motto||'')}"></label><div class="row" style="gap:8px;margin-top:8px"><button class="main" data-a="gsave">Enregistrer l'emblème</button><button data-a="gedx">Annuler</button></div>`:`<button data-a="gedo">Modifier l'emblème et la devise</button>`}`}
+  <div class="row" style="gap:8px;margin-top:14px">${ch?`<button data-a="gdel">Dissoudre la guilde</button>`:`<button data-a="gquit">Quitter la guilde</button>`}</div></div>`}
  if(GNEW)return `<div class="pgcard"><h2 style="margin-top:0">Fonder une guilde</h2><p class="small dim">Coût : <b>${GFOUND.toLocaleString('fr-CA')} or</b> (tu en as ${h.gold.toLocaleString('fr-CA')}). Tu en deviens le chef.</p>
   <label>Nom de la guilde <input id="gname" maxlength="32" value="${esc(GNEW.name||'')}"></label><label>Devise (facultative) <input id="gmotto" maxlength="80" value="${esc(GNEW.motto||'')}"></label>
   <h4>Bonus de guilde</h4><div class="gopts">${Object.entries(GBON).map(([k,[n,d]])=>`<button class="gopt txt${GNEW.bonus===k?' on':''}" data-a="gbon" data-v="${k}" title="${d}">${n}</button>`).join('')}</div>
@@ -3611,6 +3652,8 @@ const H={
  create:()=>{const n=CR.name.trim();if(n.length<2){$('#cerr').textContent='Donne un nom à ton héros (2 lettres minimum).';return}if(S.npcs.some(x=>x.name.toLowerCase()===n.toLowerCase())){$('#cerr').textContent='Ce nom est déjà pris par un autre aventurier.';return}
   if(pbSpent(CR.pb)>PB_TOTAL)return;S.hero=newHero(n,CR.race,CR.cls,{g:CR.g,c:CR.c},{...CR.pb},CR.sx);news(`${n}, ${raceN(S.hero).toLowerCase()} ${clsN(S.hero).toLowerCase()} de rang E, s'inscrit au Bureau des Éveillés.`);S.seen=1;save();go('accueil')},
  equip:(v,b)=>{const h=S.hero,i=h.inv.findIndex(x=>x.id==v),it=h.inv[i];if(!it)return;const sl=it.slot==='anneau'?(b&&b.dataset.s)||(!h.eq.anneau?'anneau':!h.eq.anneau2?'anneau2':'anneau'):it.slot;const ohp=maxHP(h);h.inv.splice(i,1);if(h.eq[sl])h.inv.push(h.eq[sl]);h.eq[sl]=it;h.hp=Math.min(maxHP(h),Math.max(1,h.hp+maxHP(h)-ohp));h.mp=Math.min(h.mp,maxMP(h));save();render()},
+ gtab:v=>{GS.tab=v;if(v==='emb')GED=GED||0;render()},
+ gsel:v=>{GS.sel=v;render()},
  ctab:v=>{if(C){C.tab=v;render()}},
  feat:v=>{const h=S.hero;h.feats=h.feats||{};if((h.pts||0)<2||h.feats[v]||!FEATS[v])return;const ohp=maxHP(h);h.feats[v]=1;h.pts-=2;h.hp+=Math.max(0,maxHP(h)-ohp);addAct('lvl',`Nouveau don : ${FEATS[v][0]}`,FEATS[v][1]);save();render()},
  unequip:v=>{const h=S.hero;if(!h.eq[v])return;h.inv.push(h.eq[v]);delete h.eq[v];h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h));save();render()},
