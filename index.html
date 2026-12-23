@@ -871,6 +871,46 @@ button.sm{padding:4px 10px;font-size:13px}
 @container (min-width:700px){#main .cb2 .cbmain .fight.fn1{display:grid!important}#main .cb2 .cbmain .fight:not(.fn1){display:grid!important}}
 @container (min-width:700px){#main .cb2 .fight.fn1 .vs{left:calc(50% - 48px)!important;top:calc(44% - 54px)!important;transform:none!important;margin:0!important}#main .cb2 .fn1 .hcard .cbars,#main .cb2 .fn1 .hcard .fcname{padding-right:9%!important}#main .cb2 .fn1 .foes .cbars,#main .cb2 .fn1 .foes .fcname,#main .cb2 .fn1 .foes .ftags{padding-left:9%!important}}
 @container (min-width:700px){#main .cb2 .fight.fn1 .vs{grid-column:1/-1!important;grid-row:1!important}}
+
+/* abîme v3 */
+.abpg{background:radial-gradient(90% 60% at 20% 30%,#2a2034,#0b0a0e 70%)}
+.abside{background:linear-gradient(#16131bdd,#0f0d12dd)}
+.abdecor{height:200px;margin:4px -12px -12px;background:url(ui/ab_decor.jpg) center bottom/cover no-repeat;border-top:1px solid #c9a24f44;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+@container (max-width:639px){.abdecor{display:none}}
+.abrow{position:relative;overflow:hidden;background:linear-gradient(90deg,#1d1a20 0%,#141218 45%,#14121800 75%),url(ui/ab_row.jpg) right center/auto 100% no-repeat,#141218;min-height:78px}
+.abrow .abim{width:96px;height:74px;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.abrow{grid-template-columns:52px 96px minmax(0,1fr) auto}
+.abrn{width:46px;height:46px;background:radial-gradient(#2a2018,#0e0c0b);box-shadow:0 0 0 2px #15120f,0 0 0 3px #9c7a3766;font-family:Georgia,serif}
+.abtx b{font-size:1.3em}
+.abgo{font-size:1.05em;padding:8px 18px!important;box-shadow:0 0 10px #e9b54e44}
+.ablk{font-size:1.5em;filter:grayscale(1) brightness(1.4)}
+.abrew summary{display:flex;align-items:center;gap:14px;list-style:none}
+.abrew summary::-webkit-details-marker{display:none}
+.abchest{font-size:2em}.abrt{flex:1}.abrt b{display:block;font-size:1.2em;color:#f1e2bd}.abrt small{color:#cfc2a8}
+.abico{display:flex;gap:8px}.abico i{font-style:normal;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:1.5em;background:radial-gradient(#2a241e,#120f0c);border:1px solid #9c7a37;border-radius:4px}
+@container (max-width:560px){.abico{display:none}}
+@container (max-width:460px){.abrow{grid-template-columns:34px 60px minmax(0,1fr) auto}.abrow .abim{width:60px;height:50px}.abrn{width:32px;height:32px}.abtx b{font-size:1em}}
+
+/* guilde v3 */
+.gphd{min-height:190px;padding:0 18px 14px}
+.gpemb{align-self:flex-start;position:relative;padding-top:6px}
+.gpemb::before{content:'';position:absolute;top:2px;left:-14px;right:-14px;height:8px;border-radius:4px;background:linear-gradient(#e6c374,#8a6526);box-shadow:0 2px 4px #000}
+.gpban{width:150px;padding:20px 10px 40px;display:flex;justify-content:center;background:linear-gradient(90deg,#5a120e,#8a1d16 50%,#5a120e);border:3px solid #c9a24f;border-top:0;clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);box-shadow:inset 0 0 18px #000a}
+.gptx{padding-top:16px}.gptx h2{font-size:2.6em!important;color:#f0d08a!important;font-family:Georgia,'Times New Roman',serif;letter-spacing:.5px}
+.gpmot{font-size:1.1em}
+.gptabs{gap:10px;padding:10px 16px}.gptab{font-size:1.02em;padding:8px 18px!important}
+.gpic{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid #9c7a37;border-radius:50%;background:#15120f;margin-right:6px;font-size:.95em}
+.gpside b{display:flex;align-items:center;font-size:1.05em}
+.gpdecor{flex:1;min-height:200px;border:0!important;background:url(ui/g_decor.jpg) center bottom/cover no-repeat!important;padding:0!important;-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
+@container (max-width:1149px){.gpdecor{display:none}}
+.gpbr{align-items:stretch}
+.gpmed{width:52px;height:52px;margin:0 auto -14px;position:relative;z-index:1;border-radius:50%;border:2px solid #c9a24f;display:flex;align-items:center;justify-content:center;color:#f7e3b0;box-shadow:0 2px 6px #000}
+.gb-g .gpmed{background:radial-gradient(#a3281f,#4a100c)}.gb-f .gpmed{background:radial-gradient(#2a5aa8,#10244a)}.gb-v .gpmed{background:radial-gradient(#3d8a33,#173d12)}
+.gpbh{clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);padding:16px 6px 8px!important;font-size:1.15em;border:0!important}
+.gdet{background:linear-gradient(#3a0d0acc,#1e0806ee),url(ui/g_cloth.jpg) center/cover!important}
+.gdet .gdi{width:96px;height:96px;box-shadow:0 0 16px #e9b54e55}
+.gpbar{display:flex;gap:3px;padding:2px;height:16px}.gpbar i{flex:1;height:100%;background:#2a241e;border-radius:2px}.gpbar i.on{background:linear-gradient(#f0c55e,#b8862f)}
+.abim{background:radial-gradient(#2a2430,#0e0c0b)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -2020,7 +2060,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-22 22h30';
+const GAME_VERSION='2026-12-22 23h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3253,9 +3293,9 @@ V.donjons=()=>{const h=S.hero;if(!S.gates||S.gates.until<Date.now()||S.gates.lis
  ${S.gates.list.length?'':`<div class="card bempty" style="margin-bottom:14px"><b>Toutes les brèches sont refermées.</b><div class="small dim">Bravo. Brumefosse respire un peu. De nouvelles brèches s'ouvriront dans ${hh} h ${mm} min. En attendant, l'Abîme, les quêtes et l'arène t'attendent.</div></div>`}<div class="glist">${S.gates.list.map((g,i)=>gCard({cls:(i===0?'hot':''),thumb:gThumb(g.bn,g.rank),title:esc(g.n),meta:`Niveaux ${g.min} à ${g.max} · ${djRooms(g)} salles + gardien`,mons:g.p.join(', '),extra:`${g.min>h.lvl+3?'<div class="gnote gdanger">Danger mortel pour ton rang</div>':''}${gmods(g).length?`<div class="gtags">${gmTags(g)}</div>`:''}`,btn:`<button class="genter" data-a="dungeon" data-v="${g.id}">Entrer <span aria-hidden="true">›</span></button>`})).join('')}</div>
  ${(()=>{const a=h.abyss||{best:0,cp:0};if(AU)arLoad();const lb=[{name:h.name,b:a.best,me:1}].concat((ARS.list||[]).map(x=>({name:x.hero.name,b:(x.hero.abyss&&x.hero.abyss.best)||0})).filter(x=>x.b>0)).sort((x,y)=>y.b-x.b).slice(0,10);
  const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'],open=Math.floor((a.cp||0)/10)+1,show=Math.min(open+2,Math.max(open+2,7));
- return `<div class="abpg"><div class="abhd"></div><div class="abgrid"><aside class="abside"><div class="abst"><span>Ton record</span><b>Étage ${a.best||0}</b></div><div class="abst"><span>Point de passage</span><b>${a.cp?'Étage '+a.cp:'Aucun'}</b></div><div class="abhow"><b>Fonctionnement</b><p>Sous Brumefosse, une brèche qui ne se referme jamais descend vers la prison du dragon. Un gardien veille tous les 5 étages, un gardien majeur tous les 10.</p><p>Chaque gardien majeur vaincu ouvre la tranche suivante. Pour retenter un gardien et son butin unique, refais sa tranche.</p></div></aside>
+ return `<div class="abpg"><div class="abhd"></div><div class="abgrid"><aside class="abside"><div class="abst"><span>Ton record</span><b>Étage ${a.best||0}</b></div><div class="abst"><span>Point de passage</span><b>${a.cp?'Étage '+a.cp:'Aucun'}</b></div><div class="abhow"><b>Fonctionnement</b><p>Sous Brumefosse, une brèche qui ne se referme jamais descend vers la prison du dragon. Un gardien veille tous les 5 étages, un gardien majeur tous les 10.</p><p>Chaque gardien majeur vaincu ouvre la tranche suivante. Pour retenter un gardien et son butin unique, refais sa tranche.</p></div><div class="abdecor"></div></aside>
  <div class="ablist">${Array.from({length:show},(_,i)=>i).map(i=>{const st=i*10+1,sb=SEALED[i%SEALED.length],im=monImg(sb.n),ok=i<open;return `<div class="abrow${ok?'':' lock'}${i===open-1?' cur':''}"><i class="abrn">${RN[i]||i+1}</i><span class="abim">${im?`<img src="${im.src}" alt="" style="object-position:${im.pos}">`:''}</span><span class="abtx"><b>Étages&nbsp;${st}&nbsp;–&nbsp;${st+9}</b><small>${esc(sb.n)}</small></span>${ok?`<button class="abgo" data-a="abyss" data-v="${st}">▶ Entrer</button>`:'<span class="ablk" aria-label="Verrouillé">🔒</span>'}</div>`}).join('')}</div></div>
- <details class="abrew"><summary><b>Récompenses de palier</b> <small>butin unique des gardiens majeurs</small></summary>${UNQ_BOSS.map((k,i)=>`<p class="small"><b>${esc(SEALED[i].n)}</b> (étages ${i*10+10}, ${i*10+10+SEALED.length*10}…) — ${UNIQ[k].items.map(u=>`<span style="color:#f2c55a">${esc(u.n)}</span>`).join(' · ')} · <i>${UNIQ[k].set}</i> : ${UNIQ[k].bonus}</p>`).join('')}<p class="small dim">${BAL.abUniq} % de chances par victoire. Plus l'étage est profond, plus l'objet est puissant.</p></details>
+ <details class="abrew"><summary><span class="abchest">🧰</span><span class="abrt"><b>Récompenses de palier</b><small>Butin unique des gardiens majeurs · tous les 10 étages</small></span><span class="abico"><i>🪙</i><i>⚗️</i><i>📜</i><i>💎</i></span></summary>${UNQ_BOSS.map((k,i)=>`<p class="small"><b>${esc(SEALED[i].n)}</b> (étages ${i*10+10}, ${i*10+10+SEALED.length*10}…) — ${UNIQ[k].items.map(u=>`<span style="color:#f2c55a">${esc(u.n)}</span>`).join(' · ')} · <i>${UNIQ[k].set}</i> : ${UNIQ[k].bonus}</p>`).join('')}<p class="small dim">${BAL.abUniq} % de chances par victoire. Plus l'étage est profond, plus l'objet est puissant.</p></details>
  <div class="abrank"><b>Les plus profonds</b><table><tbody>${lb.map((x,i)=>`<tr${x.me?' class="me"':''}><td>${i+1}</td><td>${esc(x.name)}</td><td style="text-align:right">étage ${x.b}</td></tr>`).join('')}</tbody></table></div></div>`})()}`};
 let hstOpen=false;
 /* bulles « comment c'est calculé » */
@@ -3439,12 +3479,12 @@ function pgHtml(){const h=S.hero;
   const tile=t=>{const k=st(t);return `<button class="gtile ${k}${g.goal===t.id?' goal':''}${sel.id===t.id?' sel':''}" data-a="gsel" data-v="${t.id}"><span class="gti">${ci(TI[t.id]||'star',30)}</span><span class="gtt"><b>${t.n}</b><small>${t.d}</small></span>${k==='own'?'<i class="gck">✓</i>':k==='lock'?'<i class="glk">🔒</i>':g.goal===t.id?'<i class="ggl">◎</i>':''}</button>`};
   const sk=st(sel),cost=GCOST[sel.i];
   const det=`<div class="gdet"><span class="gdi">${ci(TI[sel.id]||'star',56)}</span><h3>${sel.n}</h3><p class="gdb">${sel.bn} · Rang ${sel.i+1}/3</p><p>${sel.d}.</p>${sk==='own'?'<div class="gok">✓ Talent acquis</div>':sk==='lock'?`<div class="gno">🔒 Débloque d'abord le talent précédent de la branche.</div>`:`<p class="small">Coût : <b>${cost} points</b> · réserve ${g.points}</p>${ch?`<div class="row" style="gap:6px;justify-content:center">${g.goal===sel.id?'<span class="tag">Objectif actuel</span>':`<button data-a="ggoal" data-v="${sel.id}">Viser ce talent</button>`}${g.points>=cost?`<button class="main" data-a="gunl" data-v="${sel.id}">Débloquer</button>`:''}</div>`:'<p class="small dim">Seul le chef peut choisir et débloquer les talents.</p>'}`}</div>`;
-  const tabs=[['tal','Arbre de talents'],['mem','Membres'],['act','Activités']].concat(ch?[['emb','Emblème']]:[]);
-  return `<div class="gpg"><div class="gphd"><div class="gpemb">${embHtml(g.emblem,130)}</div><div class="gptx"><h2>${esc(g.name)}</h2>${g.motto?`<p class="gpmot">« ${esc(g.motto)} »</p>`:''}<p class="gpmeta"><span>Bonus de guilde : <b>${GBON[g.bonus][0]}</b></span><span>👑 Chef : <b>${esc(g.chief_name||'?')}</b> · ${GS.mem.length} membre${GS.mem.length>1?'s':''}</span></p></div></div>
+  const tabs=[['tal','⚜ Arbre de talents'],['mem','👥 Membres'],['act','📜 Activités']].concat(ch?[['emb','🛡 Emblème']]:[]);
+  return `<div class="gpg"><div class="gphd"><div class="gpemb"><div class="gpban">${embHtml(g.emblem,120)}</div></div><div class="gptx"><h2>${esc(g.name)}</h2>${g.motto?`<p class="gpmot">« ${esc(g.motto)} »</p>`:''}<p class="gpmeta"><span>✦ Bonus de guilde : <b>${GBON[g.bonus][0]}</b></span><span>👑 Chef : <b>${esc(g.chief_name||'?')}</b> · ${GS.mem.length} membre${GS.mem.length>1?'s':''}</span></p></div></div>
   <div class="gptabs">${tabs.map(([k,l])=>`<button class="gptab${tab===k?' on':''}" data-a="gtab" data-v="${k}">${l}</button>`).join('')}</div>
-  ${tab==='tal'?`<div class="gpgrid"><aside class="gpside"><div><b>◎ Objectif de la guilde</b>${goal?`<p><b>${goal[1]}</b> : ${Math.min(g.points,gc)} / ${gc}</p>${gBar(g.points,gc)}`:`<p>${ch?'Choisis le prochain talent à viser dans l\'arbre.':'Le chef n\'a pas encore choisi de talent à viser.'}</p>`}</div><div><b>Réserve de guilde</b><p class="gpbig">${g.points} points</p><p class="small">${g.total} gagnés depuis la fondation</p></div><div><b>Points gagnés</b><p class="small">Tes actions rapportent des points à la guilde : Brèche du Monde, quêtes, brèches fermées, gardiens de l'Abîme, victoires à l'arène (300 au plus par jour et par membre).</p></div></aside>
-   <div class="gptree">${Object.entries(GTAL).map(([b,[bn,L]])=>`<div class="gpbr gb-${b}"><div class="gpbh">${bn}</div>${L.map((t,i)=>tile(all.find(x=>x.id===t[0]))).join('<span class="gpcon"></span>')}</div>`).join('')}</div>${det}</div>
-   <div class="gpprog"><b>Progression de la guilde</b><span>${T.length} / ${all.length} talents débloqués</span><div class="gpbar"><i style="width:${Math.round(T.length/all.length*100)}%"></i></div></div>`
+  ${tab==='tal'?`<div class="gpgrid"><aside class="gpside"><div><b><span class="gpic">🎯</span> Objectif de la guilde</b>${goal?`<p><b>${goal[1]}</b> : ${Math.min(g.points,gc)} / ${gc}</p>${gBar(g.points,gc)}`:`<p>${ch?'Choisis le prochain talent à viser dans l\'arbre.':'Le chef n\'a pas encore choisi de talent à viser.'}</p>`}</div><div><b><span class="gpic">🪙</span> Réserve de guilde</b><p class="gpbig">${g.points} points</p><p class="small">${g.total} gagnés depuis la fondation</p></div><div><b><span class="gpic">🏆</span> Points gagnés</b><p class="small">Tes actions rapportent des points à la guilde : Brèche du Monde, quêtes, brèches fermées, gardiens de l'Abîme, victoires à l'arène (300 au plus par jour et par membre).</p></div><div class="gpdecor"></div></aside>
+   <div class="gptree">${Object.entries(GTAL).map(([b,[bn,L]])=>`<div class="gpbr gb-${b}"><div class="gpmed">${ci({g:'sword',f:'star',v:'heal'}[b]||'star',26)}</div><div class="gpbh">${bn}</div>${L.map((t,i)=>tile(all.find(x=>x.id===t[0]))).join('<span class="gpcon"></span>')}</div>`).join('')}</div>${det}</div>
+   <div class="gpprog"><b>Progression de la guilde</b><span>${T.length} / ${all.length} talents débloqués</span><div class="gpbar">${all.map((t,i)=>`<i class="${i<T.length?'on':''}"></i>`).join('')}</div></div>`
   :tab==='mem'?`<table class="stack gptbl"><thead><tr><th>Nom</th><th>Classe</th><th>Niveau</th><th>Points apportés</th><th></th></tr></thead><tbody>${GS.mem.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.user_id===g.chief?' <span class="tag">Chef</span>':''}${m.user_id===AU.uid?' (toi)':''}</td><td>${CL[m.cls]?CL[m.cls].n:'—'}</td><td>${m.lvl||'—'}</td><td>${m.pts}</td><td>${ch&&m.user_id!==AU.uid?`<button class="sm" data-a="gkick" data-v="${m.user_id}">Renvoyer</button>`:''}</td></tr>`).join('')}</tbody></table>`
   :tab==='act'?(GS.log.length?`<ul class="gplog">${GS.log.map(l=>`<li><b>${esc(l.name||'?')}</b> : +${l.pts} points (${GPTS[l.src]||esc(l.src)})</li>`).join('')}</ul>`:'<p class="dim">Aucun exploit pour l\'instant.</p>')
   :`${GED?`${gEditor()}<label class="small">Devise <input id="gmotto" maxlength="80" value="${esc(g.motto||'')}"></label><div class="row" style="gap:8px;margin-top:8px"><button class="main" data-a="gsave">Enregistrer l'emblème</button><button data-a="gedx">Annuler</button></div>`:`<button data-a="gedo">Modifier l'emblème et la devise</button>`}`}
