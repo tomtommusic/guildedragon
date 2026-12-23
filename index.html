@@ -2049,7 +2049,7 @@ function grimBan(h){const g=h.grim;if(!g||!g.dead)return '';const p=[];
 const grimBuy=h=>h.lvl*350;
 /* Maître Serrure : très, très, très difficile */
 const SERR={lv:4,hp:7,ca:3,atk:4,db:6};
-const mkP=(h,i)=>Math.round(i.v*2*(h.grim&&h.grim.st==='contrat'?1.25:1)*(repHost(h,'main')?1.2:1));
+const mkP=(h,i)=>Math.round(i.v*2*(h.grim&&h.grim.st==='contrat'?1.25:1)*(repHost(h,'main')?1.2:1)*(gRepAmi(h,'main')?.9:1));
 /* quand un événement se déclenche : true = il prend la main ; une chaîne = un méfait à raconter */
 function grimEv(where,r){const h=S.hero,g=h.grim;if(!g||!g.dead)return false;
  if(g.clones>0&&g.cw==null)g.cw=3+R(8);
@@ -2195,7 +2195,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 15h00';
+const GAME_VERSION='2026-12-23 15h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3728,7 +3728,7 @@ async function gLoad(force){const h=S.hero;if(!AU||!h||(!force&&(GS.st==='loadin
   const cnt={};(await sbFetch('/rest/v1/guild_members?select=guild_id',{headers:H})||[]).forEach(m=>cnt[m.guild_id]=(cnt[m.guild_id]||0)+1);
   let coop=[],coopErr='';if(gid){try{coop=await sbFetch(`/rest/v1/guild_coop?select=*&guild_id=eq.${gid}&order=id.desc&limit=30`,{headers:H})||[]}catch(e){coopErr='nosrv'}}
   GS={st:'ok',mine,list:list||[],mem:mem||[],log:log||[],cnt,coop,coopErr,at:Date.now(),err:''};coopSync();
-  const old=JSON.stringify(h.pg||null);h.pg=mine?{id:mine.id,name:mine.name,bonus:mine.bonus,emb:mine.emblem,tal:mine.talents||[],chief:mine.chief===AU.uid}:null;if(JSON.stringify(h.pg)!==old)save()}
+  const old=JSON.stringify(h.pg||null);h.pg=mine?{id:mine.id,name:mine.name,bonus:mine.bonus,emb:mine.emblem,tal:mine.talents||[],rep:mine.rep||{},chief:mine.chief===AU.uid}:null;if(JSON.stringify(h.pg)!==old)save()}
  catch(e){GS={...GS,st:'err',at:Date.now(),err:/relation|does not exist|42P01|PGRST20|404|schema cache/i.test(String(e.message)+e.code)?'nosrv':frErr(e)}}
  if(view==='guilde')render()}
 async function gPts(src,p){const h=S.hero;if(!AU||!h||!h.pg||!(p>0))return;try{const H=await gH();const r=await sbFetch('/rest/v1/rpc/guild_add_points',{method:'POST',headers:H,body:JSON.stringify({p_src:src,p_pts:Math.round(p)})});if(r>0)hist(`Guilde ${h.pg.name} : +${r} points (${GPTS[src]||src})`)}catch(e){}}
@@ -3777,14 +3777,14 @@ function pgHtml(){const h=S.hero;
   const tile=t=>{const k=st(t);return `<button class="gtile ${k}${g.goal===t.id?' goal':''}${sel.id===t.id?' sel':''}" data-a="gsel" data-v="${t.id}"><span class="gti">${ci(TI[t.id]||'star',30)}</span><span class="gtt"><b>${t.n}</b><small>${t.d}</small></span>${k==='own'?'<i class="gck">✓</i>':k==='lock'?'<i class="glk">🔒</i>':g.goal===t.id?'<i class="ggl">◎</i>':''}</button>`};
   const sk=st(sel),cost=GCOST[sel.i];
   const det=`<div class="gdet"><span class="gdi">${ci(TI[sel.id]||'star',56)}</span><h3>${sel.n}</h3><p class="gdb">${sel.bn} · Rang ${sel.i+1}/3</p><p>${sel.d}.</p>${sk==='own'?'<div class="gok">✓ Talent acquis</div>':sk==='lock'?`<div class="gno">🔒 Débloque d'abord le talent précédent de la branche.</div>`:`<p class="small">Coût : <b>${cost} points</b> · réserve ${g.points}</p>${ch?`<div class="row" style="gap:6px;justify-content:center">${g.goal===sel.id?'<span class="tag">Objectif actuel</span>':`<button data-a="ggoal" data-v="${sel.id}">Viser ce talent</button>`}${g.points>=cost?`<button class="main" data-a="gunl" data-v="${sel.id}">Débloquer</button>`:''}</div>`:'<p class="small dim">Seul le chef peut choisir et débloquer les talents.</p>'}`}</div>`;
-  const tabs=[['tal','⚜ Arbre de talents'],['mem','👥 Membres'],['coop','🤝 Contrats à deux'],['act','📜 Activités']].concat(ch?[['emb','🛡 Emblème']]:[]);
+  const tabs=[['tal','⚜ Arbre de talents'],['mem','👥 Membres'],['coop','🤝 Contrats à deux'],['frep','⚖ Factions'],['act','📜 Activités']].concat(ch?[['emb','🛡 Emblème']]:[]);
   return `<div class="gpg"><div class="gphd"><div class="gpemb"><div class="gpban">${embHtml(g.emblem,120)}</div></div><div class="gptx"><h2>${esc(g.name)}</h2>${g.motto?`<p class="gpmot">« ${esc(g.motto)} »</p>`:''}<p class="gpmeta"><span>✦ Bonus de guilde : <b>${GBON[g.bonus][0]}</b></span><span>👑 Chef : <b>${esc(g.chief_name||'?')}</b> · ${GS.mem.length} membre${GS.mem.length>1?'s':''}</span></p></div></div>
   <div class="gptabs">${tabs.map(([k,l])=>`<button class="gptab${tab===k?' on':''}" data-a="gtab" data-v="${k}">${l}</button>`).join('')}</div>
   ${tab==='tal'?`<div class="gpgrid"><aside class="gpside"><div><b><span class="gpic">🎯</span> Objectif de la guilde</b>${goal?`<p><b>${goal[1]}</b> : ${Math.min(g.points,gc)} / ${gc}</p>${gBar(g.points,gc)}`:`<p>${ch?'Choisis le prochain talent à viser dans l\'arbre.':'Le chef n\'a pas encore choisi de talent à viser.'}</p>`}</div><div><b><span class="gpic">🪙</span> Réserve de guilde</b><p class="gpbig">${g.points} points</p><p class="small">${g.total} gagnés depuis la fondation</p></div><div><b><span class="gpic">🏆</span> Points gagnés</b><p class="small">Tes actions rapportent des points à la guilde : Brèche du Monde, quêtes, brèches fermées, gardiens de l'Abîme, victoires à l'arène (300 au plus par jour et par membre).</p></div><div class="gpdecor"></div></aside>
    <div class="gptree">${Object.entries(GTAL).map(([b,[bn,L]])=>`<div class="gpbr gb-${b}"><div class="gpmed">${ci({g:'sword',f:'star',v:'heal'}[b]||'star',26)}</div><div class="gpbh">${bn}</div>${L.map((t,i)=>tile(all.find(x=>x.id===t[0]))).join('<span class="gpcon"></span>')}</div>`).join('')}</div>${det}</div>
    <div class="gpprog"><b>Progression de la guilde</b><span>${T.length} / ${all.length} talents débloqués</span><div class="gpbar">${all.map((t,i)=>`<i class="${i<T.length?'on':''}"></i>`).join('')}</div></div>`
   :tab==='mem'?`<table class="stack gptbl"><thead><tr><th>Nom</th><th>Classe</th><th>Niveau</th><th>Points apportés</th><th></th></tr></thead><tbody>${GS.mem.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.user_id===g.chief?' <span class="tag">Chef</span>':''}${m.user_id===AU.uid?' (toi)':''}</td><td>${CL[m.cls]?CL[m.cls].n:'—'}</td><td>${m.lvl||'—'}</td><td>${m.pts}</td><td>${ch&&m.user_id!==AU.uid?`<button class="sm" data-a="gkick" data-v="${m.user_id}">Renvoyer</button>`:''}</td></tr>`).join('')}</tbody></table>`
-  :tab==='coop'?coopHtml():tab==='act'?(GS.log.length?`<ul class="gplog">${GS.log.map(l=>`<li><b>${esc(l.name||'?')}</b> : +${l.pts} points (${GPTS[l.src]||esc(l.src)})</li>`).join('')}</ul>`:'<p class="dim">Aucun exploit pour l\'instant.</p>')
+  :tab==='coop'?coopHtml():tab==='frep'?gRepHtml():tab==='act'?(GS.log.length?`<ul class="gplog">${GS.log.map(l=>`<li><b>${esc(l.name||'?')}</b> : +${l.pts} points (${GPTS[l.src]||esc(l.src)})</li>`).join('')}</ul>`:'<p class="dim">Aucun exploit pour l\'instant.</p>')
   :`${GED?`${gEditor()}<label class="small">Devise <input id="gmotto" maxlength="80" value="${esc(g.motto||'')}"></label><div class="row" style="gap:8px;margin-top:8px"><button class="main" data-a="gsave">Enregistrer l'emblème</button><button data-a="gedx">Annuler</button></div>`:`<button data-a="gedo">Modifier l'emblème et la devise</button>`}`}
   <div class="row" style="gap:8px;margin-top:14px">${ch?`<button data-a="gdel">Dissoudre la guilde</button>`:`<button data-a="gquit">Quitter la guilde</button>`}</div></div>`}
  if(GNEW)return `<div class="pgcard"><h2 style="margin-top:0">Fonder une guilde</h2><p class="small dim">Coût : <b>${GFOUND.toLocaleString('fr-CA')} or</b> (tu en as ${h.gold.toLocaleString('fr-CA')}). Tu en deviens le chef.</p>
@@ -3807,7 +3807,7 @@ V.arene=()=>{
 };
 V.marche=()=>{
  const h=S.hero;if(!S.shop||S.shop.lvl!==h.lvl||S.shop.v!==3)S.shop={lvl:h.lvl,v:3,items:['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau'].map(k=>makeItem(k,h.lvl,R(3),h.cls))};
- const P=[['min','Potion mineure','2d4+2 PV',45],['std','Potion de soins','4d4+4 PV',150],['sup','Potion supérieure','8d4+8 PV',450]];
+ const potP=(h,p)=>Math.round(p*(gRepAmi(h,'veilleurs')?.9:1)),P=[['min','Potion mineure','2d4+2 PV',potP(h,45)],['std','Potion de soins','4d4+4 PV',potP(h,150)],['sup','Potion supérieure','8d4+8 PV',potP(h,450)]];
  return `<div class="stonepg"><h2>Le marché de Brumefosse</h2><p class="dim">L'étal se renouvelle à chaque niveau que tu gagnes. Tu as <b>${h.gold}</b> pièces d'or.</p>
  <h3>Potions</h3><div class="grid">${P.map(([k,n,e,p])=>`<div class="card"><b>${n}</b> <span class="dim small">${e}</span><div class="small">Tu en as ${h.pots[k]}</div><button data-a="bpot" data-v="${k}" ${h.gold<p?'disabled':''}>Acheter · ${p} or</button></div>`).join('')}</div>
  <h3 style="margin-top:18px">Étal du forgeron</h3><div class="vgrid">${S.shop.items.map(i=>shopCard(h,i,mkP(h,i),'buy','Acheter',1)).join('')}</div>
@@ -3821,8 +3821,12 @@ const RANKS=[[-1e9,'Hostile','#c0503a'],[-10,'Méfiant','#c98a3a'],[0,'Neutre','
 const repLock=(h,k)=>{const f=(h&&h.fl)||{};return k==='aube'&&f.aube==='hostile'};
 const REPHINT={aube:"L'Ordre remarque ceux qui ferment les brèches.",main:'La Main Grise aime ceux qui font tourner le commerce.',veilleurs:'Les Veilleurs observent ceux qui chassent sur leurs terres.'};
 function mkMerc(h){const hp=Math.round(maxHP(h)*.6);return{name:"Chevalier de l'Aube",fam:null,lvl:h.lvl,hp,maxhp:hp,ca:CA(h)+1,atk:ATK(h)-1,dmg:[1,8],db:2+Math.floor(h.lvl/3),bf:{},st:{dex:10,con:14,sag:12},merc:1}}
-const mercP=h=>h.lvl*45;
-function repGain(h,k,n){if(!h||repLock(h,k))return '';const dd=Math.floor(Date.now()/864e5);h.repd=h.repd&&h.repd.d===dd?h.repd:{d:dd};const u=h.repd[k]||0,g=Math.min(n,4-u);if(g<=0)return '';h.repd[k]=u+g;h.rep=h.rep||{};h.rep[k]=(h.rep[k]||0)+g;const t=`+${g} réputation : ${GU[k].n}`;addAct('rep',t,'');return t}
+const mercP=h=>Math.round(h.lvl*45*(gRepAmi(h,'aube')?.8:1));
+const GREP_AMI=100,GREPF={aube:"Mercenaire de l'Aube 20 % moins cher",main:'Boutique et Marché noir 10 % moins chers',veilleurs:'Potions 10 % moins chères'};
+const gRepAmi=(h,k)=>!!(h&&h.pg&&h.pg.rep&&(h.pg.rep[k]||0)>=GREP_AMI);
+async function gRepAdd(k,n){const h=S.hero;if(!AU||!h||!h.pg)return;try{const H=await gH();const r=await sbFetch('/rest/v1/rpc/guild_rep_add',{method:'POST',headers:H,body:JSON.stringify({p_k:k,p_n:n})});if(r>0&&h.pg){h.pg.rep=h.pg.rep||{};h.pg.rep[k]=(h.pg.rep[k]||0)+r;save()}}catch(e){}}
+function gRepHtml(){const h=S.hero,g=GS.mine||{},rp=g.rep||{};return `<p>Chaque point de réputation gagné par un membre fait aussi monter la guilde. À ${GREP_AMI} points, la faction considère la guilde comme une amie, et tous ses membres en profitent.</p><div class="grid">${Object.keys(GU).map(k=>{const n=rp[k]||0,ok=n>=GREP_AMI;return `<div class="card"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${guildEmb(k,40)}<b>${GU[k].n}</b></div><div style="height:7px;background:#0003;border-radius:4px;margin:8px 0 6px;overflow:hidden"><div style="width:${Math.min(100,n/GREP_AMI*100)}%;height:100%;background:${ok?'#5fb8a8':'#9a9080'}"></div></div><div class="small">${n} / ${GREP_AMI} · ${ok?'✔ '+GREPF[k]:'<span class="dim">Amie : ???</span>'}</div></div>`}).join('')}</div>`}
+function repGain(h,k,n){if(!h||repLock(h,k))return '';const dd=Math.floor(Date.now()/864e5);h.repd=h.repd&&h.repd.d===dd?h.repd:{d:dd};const u=h.repd[k]||0,g=Math.min(n,4-u);if(g<=0)return '';h.repd[k]=u+g;h.rep=h.rep||{};h.rep[k]=(h.rep[k]||0)+g;gRepAdd(k,g);const t=`+${g} réputation : ${GU[k].n}`;addAct('rep',t,'');return t}
 function soldRep(h,g){h.rsold=(h.rsold||0)+g;const st=40*h.lvl;let n=0;while(h.rsold>=st){h.rsold-=st;n++}if(n)repGain(h,'main',n)}
 const repAmi=(h,k)=>repOf(h,k)>=30,repHost=(h,k)=>repOf(h,k)<-10;
 const AMI={aube:"Un mercenaire de l'Aube, en Combats et quêtes",main:'Le Marché noir, à la Boutique',veilleurs:'Le Cœur du Bois-Sombre, en chasse'};
@@ -4042,7 +4046,7 @@ function dRoom(){
 {const _p=V.perso;V.perso=()=>_p()+parHtml()}
 {const _m0=V.marche;V.marche=()=>{const h=S.hero,o=_m0(),k='<h3 style="margin-top:18px">Étal du forgeron</h3>';if(!repAmi(h,'main'))return o;const b=bmToday();return o.replace(k,`<h3 style="margin-top:18px">Le Marché noir</h3><p class="dim small">Mordecai ne vend qu'à ses amis. Le stock change chaque jour.</p>${b.items.length?`<div class="vgrid">${b.items.map(it=>shopCard(h,it,bmP(h,it),'bmbuy','Acheter',1)).join('')}</div>`:'<p class="dim">Tout est parti. Reviens demain.</p>'}`+k)}}
 function bmToday(){const h=S.hero,dd=Math.floor(Date.now()/864e5);if(!S.bm||S.bm.d!==dd||S.bm.l!==h.lvl)S.bm={d:dd,l:h.lvl,items:Array.from({length:4},(_,j)=>makeItem(pick(['arme','armure','amulette','anneau','cape','tete','bouclier']),h.lvl,j===0?3:2,h.cls))};return S.bm}
-const bmP=(h,it)=>Math.round(it.v*3);
+const bmP=(h,it)=>Math.round(it.v*3*(gRepAmi(h,'main')?.9:1));
 {const _m=V.marche;V.marche=()=>{const h=S.hero,o=_m(),k='<h3 style="margin-top:18px">Étal du forgeron</h3>';return o.replace(k,`<h3 style="margin-top:18px">Fournitures d'expédition</h3><p class="dim small">Certains curios réagissent à ces objets. À toi de découvrir lesquels.</p><div class="grid">${Object.entries(KIT).map(([q,[n,d2]])=>`<div class="card"><b>${n}</b><div class="small dim">${d2}</div><div class="small">Tu en as ${(h.kit||{})[q]||0}</div><button data-a="bkit" data-v="${q}" ${h.gold<kitP(q)?'disabled':''}>Acheter · ${kitP(q)} or</button></div>`).join('')}</div>`+k)}}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='riddle'){e.preventDefault();H.acurtxt()}if(e.key==='Enter'&&e.target&&e.target.id==='qriddle'){e.preventDefault();H.qriddle()}});
 const H={
@@ -4189,7 +4193,7 @@ const H={
   if(check()){render();return}
   C.busy=true;render();const C0=C;setTimeout(()=>{if(C!==C0||C.over)return;enemyTurn();C.busy=false;render()},420)},
  cont:()=>{const o=C.o;C=null;if(S.q&&S.q.after){const a=S.q.after;S.q.after=null;if(a==='fail'){S.q=null;save();return go('aventure')}return goNode(a)}if(S.run)return go('donjon');go(o.back||(S.run===null&&o.noFlee?'donjons':'aventure'))},
- bpot:v=>{const p={min:45,std:150,sup:450}[v],h=S.hero;if(h.gold<p)return;h.gold-=p;h.pots[v]++;save();render()},
+ bpot:v=>{const h=S.hero,p=potP(h,{min:45,std:150,sup:450}[v]);if(h.gold<p)return;h.gold-=p;h.pots[v]++;save();render()},
  coopoff:()=>gDo(async()=>{const k=Object.keys(COOPT),a=pick(k),b=pick(k.filter(x=>x!==a));await coopRpc('coop_offer',{p_a:a,p_b:b})}),
  coopacc:v=>gDo(async()=>{if(!await coopRpc('coop_accept',{p_id:+v}))toast("Ce contrat n'est plus disponible.")}),
  coopcan:v=>gDo(()=>coopRpc('coop_cancel',{p_id:+v})),
