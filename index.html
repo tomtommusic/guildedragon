@@ -1296,7 +1296,7 @@ function dmult(t,dt,c){if(!dt||!t.tags)return[1,''];if(t.tr)for(const k of t.tr)
  if(t.tags.includes('mort')){if(dt==='sacré')return[1.5,' <b>Vulnérable : ×1,5 !</b>'];if(dt==='ombre')return[.75,' <i>Les morts résistent à l\'ombre : −25 %.</i>']}return[1,'']}
 function defd(t,dmg){return t.bf&&t.bf.def?Math.ceil(dmg/2):dmg}
 function spell(u,t,c,name,dice,bonus,saveHalf,mul){
- let dmg=d(dice[0]+tdx(u,name),dice[1])+bonus+tdb(u,name)+(u.bf&&u.bf.aig?2:0),note='';if(mul&&mul!==1)dmg=Math.round(dmg*mul);if(u.bf&&u.bf.arc)dmg=Math.round(dmg*1.2);if(u.fx&&u.fx.pmul)dmg=Math.round(dmg*(1+u.fx.pmul));if(typeof C!=='undefined'&&C&&u===C.a&&C.o&&C.o.kind!=='pvp')dmg=Math.round(dmg*bestMul(t));
+ let dmg=d(dice[0]+tdx(u,name),dice[1])+bonus+tdb(u,name)+(u.bf&&u.bf.aig?2:0),note='';if(mul&&mul!==1)dmg=Math.round(dmg*mul);if(u.bf&&u.bf.arc)dmg=Math.round(dmg*1.2);if(u.fx&&u.fx.pmul)dmg=Math.round(dmg*(1+u.fx.pmul));if(u.fx&&u.fx.spd)dmg=Math.round(dmg*(1+u.fx.spd));if(typeof C!=='undefined'&&C&&u===C.a&&C.o&&C.o.kind!=='pvp')dmg=Math.round(dmg*bestMul(t));
  if(saveHalf){const s=1+R(20)+Math.floor(t.lvl/2);if(s>=u.dc){dmg=Math.floor(dmg/2);note=` ${N(t)} se protège en partie <span class="dim small">(sauvegarde ${s} contre DD ${u.dc})</span>.`}}
  let [mu,mn]=dmult(t,SPDT[name],c);dmg=Math.max(mu===0?0:1,Math.round(dmg*mu));if(hasT(t,'antimagie')&&dmg>1){dmg=Math.round(dmg*.65);mn+=' <i>Antimagie : une partie du sort se dissipe (−35 %).</i>'}t.hp=Math.max(0,t.hp-dmg);c.log(`<b>${name}</b> — ${N(u)} ${fill(SPT[name]||'vise {t}',u,t)}.${note} <span class="c-hp">${dg(dmg)}</span>.${mn}`,'hit');killed(t,c);
 }
@@ -1376,6 +1376,13 @@ const BASEN={
  cape:['Cape de laine','Cape de voyage','Manteau doublé','Cape de rôdeur','Cape de brume','Cape des cieux',"Cape de cendre","Cape de givre","Cape des racines","Manteau de brume","Cape des Anciens"],
  amulette:['Pendentif de bois','Amulette de cuivre',"Amulette d'argent",'Médaillon','Talisman étoilé','Cœur de dragon',"Amulette de cendre","Amulette de givre","Amulette des racines","Amulette de brume","Amulette des Anciens"],
  talisman:['Fétiche','Grimoire usé','Orbe de verre','Focus de cristal','Orbe astral','Relique ancienne',"Orbe de cendre","Orbe de givre","Orbe des racines","Orbe de brume","Orbe des Anciens"]};
+const FAMX={deux:["Grande hache usée", "Espadon de fer", "Grande hache de guerre", "Espadon de mithril", "Hache runique", "Espadon draconique", "Espadon de cendre", "Grande hache du Glacier", "Marteau des racines", "Espadon de brume", "Espadon des Anciens"],inter:["Brigandine usée", "Cotte de mailles", "Cuirasse cloutée", "Demi-plate", "Mailles elfiques", "Écailles draconiques", "Brigandine de cendre", "Mailles de givre", "Cuirasse des racines", "Mailles de brume", "Demi-plate des Anciens"]};
+const WTYPE={lame:'Une main',masse:'Une main',dague:'Légère',arc:'À distance',baton:'Bâton',poings:'Poings',deux:'Deux mains'},ATYPE={robe:'Robe',leger:'Légère',kimono:'Kimono',inter:'Intermédiaire',lourd:'Lourde'};
+const CLW={guerrier:{w:['lame','masse','dague','arc','deux'],a:['leger','inter','lourd']},paladin:{w:['masse','lame','deux'],a:['leger','inter','lourd']},barbare:{w:['lame','masse','deux'],a:['leger','inter']},voleur:{w:['dague','arc'],a:['leger']},rodeur:{w:['arc','dague','lame'],a:['leger','inter']},moine:{w:['poings','baton'],a:['kimono']},barde:{w:['dague','lame','baton'],a:['leger']},pretre:{w:['masse','baton'],a:['inter','lourd']},druide:{w:['baton','dague'],a:['leger','inter']},mage:{w:['baton','dague'],a:['robe']},sage:{w:['baton','dague'],a:['robe']},necromancien:{w:['baton','dague'],a:['robe']}};
+const famL=k=>FAM[k]||FAMX[k];
+const wPick=(c,list,pri)=>R(100)<55?pri:pick(list);
+function eqOk(h,it){const W=CLW[h.cls];if(!W)return true;if(it.slot==='arme')return !it.fam||W.w.includes(it.fam);if(it.slot==='armure')return !it.w||W.a.includes(it.w);if(it.slot==='bouclier'&&it.kind==='bouclier')return !!CL[h.cls].sh;return true}
+const twoH=it=>!!(it&&it.slot==='arme'&&it.fam==='deux');
 const DICE=[[1,6],[1,8],[1,10],[2,6],[2,8],[2,10],[2,12],[3,8],[3,10],[4,8],[4,10]];
 const SUF=[[''],[' de qualité',' affûté',' solide'],[' du Faucon',' de la Vipère',' du Loup'," de l'Aube",' du Sanglier'],[' des Rois oubliés'," de l'Ombre éternelle",' du Lion d\'argent',' de la Tempête'],[' de Sombrécaille',' des Dragons primordiaux',' du Premier Âge',' de la Fracture']];
 /* emplacements d'équipement (10, comme Diablo 4) */
@@ -1469,27 +1476,27 @@ function uqRoll(boost,L){const h=S.hero;if(R(1000)>=UNQ_PM(boost||0))return null
 
 let uid=Date.now();
 const itT=lvl=>1+Math.floor(lvl/8);
-function baseName(slot,t,c){if(slot==='arme')return FAM[c.fam[0]][t];if(slot==='armure')return FAM[c.fam[1]][t];if(slot==='bouclier')return c.sh?SHN[t]:BASEN.talisman[t];if(slot==='anneau')return RGN[t];
+function baseName(slot,t,c,it){if(slot==='arme')return famL((it&&it.fam)||c.fam[0])[t];if(slot==='armure')return famL((it&&it.w)||c.fam[1])[t];if(slot==='bouclier')return c.sh?SHN[t]:BASEN.talisman[t];if(slot==='anneau')return RGN[t];
  if(slot==='tete')return BASEN[c.fam[1]==='lourd'?'tete_l':c.fam[1]==='robe'||c.fam[1]==='kimono'?'tete_m':'tete'][t];return BASEN[slot][t]}
 const itTier=l=>l<20?Math.floor(l/4):Math.min(10,5+Math.floor((l-20)/6));
-function itemBase(it,c){const t=itTier(it.lvl);it.t=t;
- if(it.slot==='arme')it.dmg=DICE[t];
- else if(it.slot==='armure'){it.w=c.fam[1];const x=Math.min(t,5)+Math.ceil(Math.max(0,t-5)/2);it.b=it.w==='lourd'?x+2:x+1}
+function itemBase(it,c){const t=itTier(it.lvl);it.t=t;const W=CLW[Object.keys(CL).find(k=>CL[k]===c)]||{w:[c.fam[0]],a:[c.fam[1]]};
+ if(it.slot==='arme'){it.fam=it.fam||wPick(c,W.w,c.fam[0]);it.dmg=it.fam==='deux'?DICE[Math.min(DICE.length-1,t+2)]:it.fam==='dague'?DICE[Math.max(0,t-1)]:DICE[t]}
+ else if(it.slot==='armure'){it.w=it.w||wPick(c,W.a,W.a.includes(c.fam[1])?c.fam[1]:W.a[0]);const x=Math.min(t,5)+Math.ceil(Math.max(0,t-5)/2);it.b=it.w==='lourd'?x+3:it.w==='inter'?x+2:it.w==='robe'?x:x+1}
  else if(it.slot==='bouclier'){it.kind=c.sh?'bouclier':'talisman';it.b=c.sh?1+Math.floor(Math.min(t,5)/2)+(t>=8?1:0):0}}
-function rollAfx(slot,T,n,best,cls){const c=CL[cls],pool=Object.keys(AFX).filter(k=>AFX[k][1][0]==='*'||AFX[k][1].includes(slot)),af={};
- const w=k=>ST.includes(k)?(k===c.main?4:k==='con'?2:1):3;
+function rollAfx(slot,T,n,best,cls){const c=CL[cls],sec=c.pr[1]===c.main?c.pr[0]:c.pr[1],P=R(100)<60?[c.main,sec]:R(2)?[c.main,pick(ST.filter(k=>k!==c.main))]:[pick(ST),pick(ST)],pool=Object.keys(AFX).filter(k=>(AFX[k][1][0]==='*'||AFX[k][1].includes(slot))&&(!ST.includes(k)||P.includes(k))),af={};
+ const w=k=>ST.includes(k)?3:3;
  while(Object.keys(af).length<n){const ks=pool.filter(k=>!(k in af));if(!ks.length)break;let tot=ks.reduce((a,k)=>a+w(k),0),x=R(tot),k=ks[0];for(const q of ks){x-=w(q);if(x<0){k=q;break}}
-  const[lo,hi]=AFX[k][2](T);af[k]=best?hi:lo+R(hi-lo+1)}
+  const[lo,hi]=AFX[k][2](T);af[k]=best?hi:lo+R(hi-lo+1);if(ST.includes(k)&&k!==c.main)af[k]=Math.max(1,Math.round(af[k]*(k===sec?.75:.5)))}
  return af}
 /* objets communs : un seul tout petit bonus (+1 carac., quelques PV, un peu d'or…) */
 function tinyAfx(slot,lvl){const ok=['for','dex','con','int','sag','cha','pv','mp','init','gold','save'].filter(k=>AFX[k][1][0]==='*'||AFX[k][1].includes(slot)),k=pick(ok),s=1+Math.floor(lvl/20),v={pv:2+R(3)+s,mp:1,init:1,gold:3+R(3),save:1}[k]||s;return {[k]:v}}
 function makeItem(slot,lvl,r,cls){
  const c=CL[cls];slot=slotOf(slot);r=Math.min(4,r);const it={id:uid++,slot,r,lvl};itemBase(it,c);
  const T=itT(lvl);it.af=r===0&&!['arme','armure','bouclier'].includes(slot)?tinyAfx(slot,lvl):rollAfx(slot,T,[0,1,2,3,3][r],r>=4,cls);if(r>=4)it.pow=pick(Object.keys(POW));
- it.n=baseName(slot,it.t,c)+pick(SUF[r]);it.v=Math.round((10+lvl*8)*(1+r*r*1.5));return it}
+ it.n=baseName(slot,it.t,c,it)+pick(SUF[r]);it.v=Math.round((10+lvl*8)*(1+r*r*1.5));return it}
 function makeUnique(boss,k,lvl,cls){{const h=S&&S.hero;if(h){h.uqf=h.uqf||[];if(!h.uqf.includes(boss+k))h.uqf.push(boss+k)}}const u=UNIQ[boss].items[k],c=CL[cls],it={id:uid++,slot:u.slot,r:5,lvl,set:boss,uq:boss+k,pow:u.pow,lore:u.lore};itemBase(it,c);
  const T=itT(lvl),af={};for(const[a,m]of Object.entries(u.af)){const key=a==='main'?c.main:a,[lo,hi]=AFX[key][2](T);af[key]=key==='crit'?1:Math.max(1,Math.round(hi*m/2)+(m>1?1:0))}it.af=af;it.n=u.n;it.v=Math.round((10+lvl*8)*40);return it}
-const itemTxt=i=>{const p=[];if(i.slot==='arme')p.push(`${i.dmg[0]}d${i.dmg[1]}`);if(i.b)p.push('CA '+sg(i.b));if(i.slot==='armure')p.push(i.w==='lourd'?'lourde : DEX max +1':'légère');
+const itemTxt=i=>{const p=[];if(i.slot==='arme')p.push(`${i.dmg[0]}d${i.dmg[1]}`+(i.fam?' · '+WTYPE[i.fam]:''));if(i.b)p.push('CA '+sg(i.b));if(i.slot==='armure')p.push(i.w==='lourd'?'lourde : DEX max +1':i.w==='inter'?'intermédiaire : DEX max +2':i.w==='robe'?'robe':i.w==='kimono'?'kimono':'légère');{const h=S&&S.hero;if(h&&!eqOk(h,i))p.unshift('<b style="color:#c0503a">Pas pour ta classe</b>')}
  for(const[k,v]of Object.entries(i.af||{}))p.push(AFXT(k,v));if(i.pow)p.push('<b>'+POW[i.pow][0]+'</b> : '+POW[i.pow][1]);if(i.set)p.push('<i>'+UNIQ[i.set].set+'</i>');return p.join(' · ')};
 /* bulle de comparaison : ce que l'objet remplacerait et ce que ça change */
 function cmpSnap(h){const e=eff(h);return{CA:CA(h),Attaque:ATK(h),Dégâts:DB(h),PV:maxHP(h),Énergie:maxMP(h),...Object.fromEntries(ST.map(k=>[STN[k],e[k]]))}}
@@ -1946,6 +1953,16 @@ function skAuto(h,main,sec){h.sk={};const T=SKT[h.cls],ids=Object.keys(T.sk);mai
  while(skPts(h)>0&&g--){const c=ids.filter(id=>skCan(h,id));if(!c.length)break;c.sort((a,b)=>sc(b)-sc(a));h.sk[c[0]]=skR(h,c[0])+1}}
 
 /* total des effets de l'équipement, des panoplies, des dons et des talents */
+
+/* conversion de l'équipement (familles par classe, profils de 2 caractéristiques) */
+const ARANK=['robe','leger','kimono','inter','lourd'];
+function famOfName(n,slot){const ks=slot==='arme'?['lame','masse','dague','arc','baton','poings','deux']:['robe','leger','kimono','inter','lourd'];for(const k of ks){const L=famL(k)||[];const i=L.findIndex(b=>n.startsWith(b));if(i>=0)return[k,i]}return[null,-1]}
+function convItem(h,it,worn){if(!it||it.cv2)return;it.cv2=1;const c=CL[h.cls],W=CLW[h.cls];if(!W)return;
+ if(it.slot==='arme'){const[f,i]=famOfName(it.n,'arme');const old=f?famL(f)[i]:null;it.fam=it.fam||f||c.fam[0];if(worn&&!W.w.includes(it.fam)){const nf=W.w.includes(c.fam[0])?c.fam[0]:W.w[0],t=it.t??itTier(it.lvl);if(!it.uq&&old&&it.n.startsWith(old))it.n=famL(nf)[t]+it.n.slice(old.length);it.fam=nf;it.dmg=nf==='deux'?DICE[Math.min(DICE.length-1,t+2)]:nf==='dague'?DICE[Math.max(0,t-1)]:DICE[t]}}
+ if(it.slot==='armure'){const[f,i]=famOfName(it.n,'armure');const old=f?famL(f)[i]:null;it.w=it.w||f||c.fam[1];if(worn&&!W.a.includes(it.w)){const r0=ARANK.indexOf(it.w);const nw=W.a.reduce((a,b)=>Math.abs(ARANK.indexOf(b)-r0)<Math.abs(ARANK.indexOf(a)-r0)?b:a);if(!it.uq&&old&&it.n.startsWith(old))it.n=famL(nw)[i]+it.n.slice(old.length);it.w=nw;const t=it.t??itTier(it.lvl),x=Math.min(t,5)+Math.ceil(Math.max(0,t-5)/2);it.b=nw==='lourd'?x+3:nw==='inter'?x+2:nw==='robe'?x:x+1}}
+ if(worn&&it.slot==='bouclier'&&it.kind==='bouclier'&&!c.sh){it.kind='talisman';it.af=it.af||{};it.af.ca=(it.af.ca||0)+(it.b||0);it.b=0;if(!it.uq)it.n=BASEN.talisman[Math.min(10,it.t??0)]+(it.n.match(/ (de|du|des|d')\b.*$/)||[''])[0]}
+ const af=it.af||{},sec=c.pr[1]===c.main?c.pr[0]:c.pr[1];for(const k of Object.keys(af))if(ST.includes(k)&&k!==c.main)af[k]=Math.max(1,Math.round(af[k]*(k===sec?.75:.5)));const sk=Object.keys(af).filter(k=>ST.includes(k));if(sk.length>2){sk.sort((a,b)=>(b===c.main)-(a===c.main)||af[b]-af[a]);const keep=sk.slice(0,2),lost=sk.slice(2).reduce((t,k)=>t+af[k],0);sk.slice(2).forEach(k=>delete af[k]);af[keep[0]]+=Math.ceil(lost/4);af[keep[1]]+=Math.floor(lost/4)}}
+function convHero(h){if(!h||h.cv2)return;h.cv2=1;for(const[k,it]of Object.entries(h.eq||{}))convItem(h,it,true);for(const it of h.inv||[])convItem(h,it,false);if(twoH(h.eq.arme)&&h.eq.bouclier){h.inv.push(h.eq.bouclier);h.eq.bouclier=null}h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h))}
 function heroFx(h){const f={st:{},atk:0,dmg:0,ca:0,pv:0,mp:0,crit:0,ls:0,regen:0,init:0,save:0,dr:0,gold:0,pot:0,pow:{},sets:{}},sc={};
  for(const[k,it]of Object.entries(h.eq||{})){if(!it)continue;for(const[a,v]of Object.entries(it.af||{})){if(ST.includes(a))f.st[a]=(f.st[a]||0)+v;else f[a]=(f[a]||0)+v}if(it.pow)f.pow[it.pow]=1;if(it.set)sc[it.set]=(sc[it.set]||0)+1;
   if(it.st)for(const[a,v]of Object.entries(it.st))f.st[a]=(f.st[a]||0)+v}
@@ -1955,6 +1972,7 @@ function heroFx(h){const f={st:{},atk:0,dmg:0,ca:0,pv:0,mp:0,crit:0,ls:0,regen:0
  const t=talFx(h);for(const k of ['atk','dmg','ca','pv','mp','mpr','crit','ls','regen','init','save','dr','gold','pot'])if(t[k])f[k]=(f[k]||0)+t[k];for(const[k,v]of Object.entries(t.st))f.st[k]=(f.st[k]||0)+v;if(t.pvl)f.pv+=t.pvl*h.lvl;Object.assign(f.pow,t.pow);f.tal=t;
  const pp=h.pp||{};f.pmul=(pp.pui||0)/100;f.pv+=5*(pp.vig||0);f.ca+=Math.floor((pp.gar||0)/4);f.gold+=3*(pp.for||0);
  if(h.pg&&!h.npc){const G=h.pg,T=G.tal||[];if(G.bonus==='ca')f.ca+=1;if(T.includes('g1'))f.dmg+=1;if(T.includes('g2'))f.ca+=1;if(T.includes('g3'))f.atk+=1;if(T.includes('f1'))f.gold+=5;if(T.includes('f3'))f.mf=(f.mf||0)+3;if(T.includes('v1'))f.pot+=10;if(T.includes('v3'))f.pvp5=1}
+ {const wf=h.eq&&h.eq.arme&&h.eq.arme.fam;if(wf==='dague'){f.crit++;f.init+=2}else if(wf==='arc'){f.init+=3;f.atk+=1}else if(wf==='baton'&&['mage','sage','necromancien','druide','barde','pretre'].includes(h.cls)){f.mp+=10;f.spd=(f.spd||0)+.1}}
  f.crit=Math.min(2,f.crit);return f}
 
 const MON={
@@ -2137,7 +2155,7 @@ function eff(h){const s={...h.stats},f=heroFx(h);for(const[k,v]of Object.entries
 function maxHP(h){const c=CL[h.cls],m=mod(eff(h).con),f=heroFx(h);let x=Math.max(8,c.hd+6+m+(h.lvl-1)*Math.max(1,Math.floor(c.hd/2)+1+m))+f.pv+((h.feats||{}).robuste?2*h.lvl:0);if(f.sets.echo)x=Math.round(x*1.1);if(f.pvp5)x=Math.round(x*1.05);return x}
 function maxMP(h){return 3+2*h.lvl+Math.max(0,mod(eff(h)[CL[h.cls].main]))+heroFx(h).mp}
 const isShield=h=>!!(h.eq.bouclier&&h.eq.bouclier.kind!=='talisman');
-function CA(h){const e=eff(h),f=heroFx(h),A=h.eq.armure,ar=A?A.b:0,dx=A&&A.w==='lourd'?Math.min(1,mod(e.dex)):mod(e.dex);return 10+dx+(h.cls==='moine'?Math.max(0,mod(e.sag)):0)+(h.cls==='barbare'&&!isShield(h)?Math.max(ar,mod(e.con)):ar)+(isShield(h)?h.eq.bouclier.b:0)+(repOk(h,'aube')?1:0)+f.ca}
+function CA(h){const e=eff(h),f=heroFx(h),A=h.eq.armure,ar=A?A.b:0,dx=A&&A.w==='lourd'?Math.min(1,mod(e.dex)):A&&A.w==='inter'?Math.min(2,mod(e.dex)):mod(e.dex);return 10+dx+(h.cls==='moine'?Math.max(0,mod(e.sag)):0)+(h.cls==='barbare'&&!isShield(h)?Math.max(ar,mod(e.con)):ar)+(isShield(h)?h.eq.bouclier.b:0)+(repOk(h,'aube')?1:0)+f.ca}
 function ATK(h){return prof(h.lvl)+mod(eff(h)[CL[h.cls].atk])+heroFx(h).atk}
 function DB(h){return mod(eff(h)[CL[h.cls].atk])+heroFx(h).dmg}
 const STCAP=25;
@@ -2155,7 +2173,7 @@ function genNPC([name,race,cls,lvl,guild]){
  h.sx=/^(Nyssa|Sélène|Elandra|Ysolde|Lysandre|Vesna|Ilyra|Maëlys|Brunehilde|Esmée|Mei Lin|Lyra|Orsa|Vexia|Azaël)/.test(name)?'f':'m';for(const k of ['arme','armure','bouclier','tete','pieds','amulette','anneau','mains','cape','anneau2'].slice(0,3+Math.floor(lvl/4)))h.eq[k]=makeItem(k,lvl,rr(),cls);
  return h;
 }
-function combatant(h){const e=eff(h);return{fx:heroFx(h),sx:h.sx,name:h.name,isH:1,lvl:h.lvl,cls:h.cls,hp:h.npc?maxHP(h):h.hp,maxhp:maxHP(h),mp:h.npc?maxMP(h):h.mp,maxmp:maxMP(h),ca:CA(h),atk:ATK(h),dmg:h.eq.arme?h.eq.arme.dmg:[1,4],db:DB(h),fam:CL[h.cls].fam[0],st:e,dc:8+prof(h.lvl)+mod(e[CL[h.cls].main])+(h.npc?0:talFx(h).dc),bf:{},av:h.av,race:h.race,abs:abList(h)}}
+function combatant(h){const e=eff(h);return{fx:heroFx(h),sx:h.sx,name:h.name,isH:1,lvl:h.lvl,cls:h.cls,hp:h.npc?maxHP(h):h.hp,maxhp:maxHP(h),mp:h.npc?maxMP(h):h.mp,maxmp:maxMP(h),ca:CA(h),atk:ATK(h),dmg:h.eq.arme?h.eq.arme.dmg:[1,4],db:DB(h),fam:(h.eq.arme&&h.eq.arme.fam)||CL[h.cls].fam[0],st:e,dc:8+prof(h.lvl)+mod(e[CL[h.cls].main])+(h.npc?0:talFx(h).dc),bf:{},av:h.av,race:h.race,abs:abList(h)}}
 
 const OLDNPC=["Aldric Brisefer", "Nyssa Feuilledor", "Kroth Crâne-Fendu", "Sélène Nuitvoile", "Thorgrim Barbe-de-Pierre", "Elandra Ventlune", "Bram Pied-Léger", "Ysolde de Valrose", "Fizzik Rouage", "Mordecai Cendrebrume", "Lysandre Coeurdechêne", "Garrick le Rouge", "Vesna Sombrelame", "Orin Forge-Ardente", "Talia Brume-d'Argent", "Dunstan Hache-Grise", "Ilyra Chant-du-Soir", "Rurik Poing-de-Fer", "Maëlys Fléchebrune", "Corwin l'Errant", "Brunehilde Tord-Chêne", "Silas Plume-Noire", "Esmée Lumenor", "Tybalt Ronce", "Gromm", "Bao Shanfeng", "Mei Lin Bambouvert", "Kesh Écailledor", "Miro Pattesoie", "Azaël Cornebraise", "Ssskar des Roseaux", "Tenzin Brumepierre", "Lyra Cordargent", "Orsa Mousseverte", "Hrolf Fend-Tempête", "Vexia Sombrelinceul"];
 const OLDNPC1=new Set(["Aldric", "Azaël", "Bao", "Bram", "Brunehilde", "Corwin", "Dunstan", "Elandra", "Esmée", "Fizzik", "Garrick", "Gromm", "Hrolf", "Ilyra", "Kesh", "Kroth", "Lyra", "Lysandre", "Maëlys", "Mei", "Miro", "Mordecai", "Nyssa", "Orin", "Orsa", "Rurik", "Silas", "Ssskar", "Sélène", "Talia", "Tenzin", "Thorgrim", "Tybalt", "Vesna", "Vexia", "Ysolde"]);
@@ -2172,7 +2190,7 @@ function seedForum(){
  ];
 }
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S){S={hero:null,npcs:[],news:[],forum:[],tid:10,drift:Date.now()}}S.act=S.act||[];noFake()}
-function noFake(){S.npcs=[];S.forum=(S.forum||[]).map(t=>({...t,posts:t.posts.filter(p=>p.who==='@h')})).filter(t=>t.posts.length);S.news=(S.news||[]).filter(n=>!OLDNPC.some(x=>n.t.includes(x)));if(S.hero&&S.hero.honor==null)S.hero.honor=0;if(S.hero&&!S.hero.xs10){S.hero.xs10=1;const h=S.hero,on=h.lvl<MAXLV?oldNext(h.lvl):Math.round(oldNext(MAXLV-1)*(2+.5*(h.par||0))/100)*100,nn=h.lvl<MAXLV?xpNext(h.lvl):parNeed(h);h.xp=Math.min(nn-1,Math.round((h.xp||0)/on*nn))}}
+function noFake(){S.npcs=[];S.forum=(S.forum||[]).map(t=>({...t,posts:t.posts.filter(p=>p.who==='@h')})).filter(t=>t.posts.length);S.news=(S.news||[]).filter(n=>!OLDNPC.some(x=>n.t.includes(x)));if(S.hero&&S.hero.honor==null)S.hero.honor=0;convHero(S.hero);if(S.hero&&!S.hero.xs10){S.hero.xs10=1;const h=S.hero,on=h.lvl<MAXLV?oldNext(h.lvl):Math.round(oldNext(MAXLV-1)*(2+.5*(h.par||0))/100)*100,nn=h.lvl<MAXLV?xpNext(h.lvl):parNeed(h);h.xp=Math.min(nn-1,Math.round((h.xp||0)/on*nn))}}
 function save(keep){if(S&&!keep)S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!keep&&typeof cloudSoon==='function')cloudSoon()}
 function news(t){S.news.unshift({t,ts:Date.now()});S.news=S.news.slice(0,25)}
 function drift(){}
@@ -2196,7 +2214,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 16h30';
+const GAME_VERSION='2026-12-23 17h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2599,7 +2617,7 @@ V.creation=()=>{
 V.accueil=()=>{
  const h=S.hero;if(!h)return V.creation();arCheck();gLoad();return annHtml()+(h.pts?`<div class="note" style="border-color:#c9a24f"><b>✦ Choix du Codex en attente</b> — Tu as ${h.pts} point${h.pts>1?'s':''} à placer (caractéristiques ou don). <button data-a="nav" data-v="perso">Faire mon choix</button></div>`:'')+(ARN.list.length?arNote():'')+V.accueil0()};
 /* annonce du créateur : affichée une fois à chaque joueur, jusqu'à ce qu'il la ferme */
-const ANN={id:'maj-2026-12-23',t:"Grosse mise à jour en cours ! Le niveau maximum passe à 50, l'expérience a été revue, les factions ont maintenant des faveurs pour leurs amis, et les guildes vont pouvoir faire des contrats à deux. Tout n'est pas encore 100 % en place : si quelque chose te semble bizarre, c'est normal, et merci de ta patience. Ta progression est conservée."};
+const ANN={id:'maj-equipement-2026-12-23',t:"Grosse mise à jour de l'équipement ! Chaque classe a maintenant ses familles d'armes et d'armures (une main, deux mains, légère, à distance, bâton ; robe, légère, intermédiaire, lourde). Les objets ne donnent plus que deux caractéristiques chacun : il faut chercher le bon profil pour ta classe. Ton équipement a été converti automatiquement, et ce que ta classe ne peut pas porter reste dans ton sac. Ton héros sera peut-être un peu moins fort : c'est voulu."};
 const annHtml=()=>S.annSeen===ANN.id?'':`<div class="arnote"><b>📜 Un mot du créateur</b><p style="margin:6px 0">${ANN.t}</p><div class="row" style="gap:8px"><button data-a="annok" data-v="guilde">Voir les guildes</button><button data-a="annok">Compris</button></div></div>`;
 V.accueil0=()=>{
  const h=S.hero;
@@ -4107,7 +4125,7 @@ const H={
  pb:v=>{const[k,dd]=v.split(':'),n=CR.pb[k]+(+dd);if(n<8||n>15)return;const t={...CR.pb,[k]:n};if(pbSpent(t)>PB_TOTAL)return;CR.pb=t;CR.pbT=1;render()},pbsug:()=>{CR.pb=pbSuggest(CR.cls);CR.pbT=0;render()},pbraz:()=>{CR.pb=Object.fromEntries(ST.map(k=>[k,8]));CR.pbT=1;render()},
  create:()=>{const n=CR.name.trim();if(n.length<2){$('#cerr').textContent='Donne un nom à ton héros (2 lettres minimum).';return}if(S.npcs.some(x=>x.name.toLowerCase()===n.toLowerCase())){$('#cerr').textContent='Ce nom est déjà pris par un autre aventurier.';return}
   if(pbSpent(CR.pb)>PB_TOTAL)return;S.hero=newHero(n,CR.race,CR.cls,{g:CR.g,c:CR.c},{...CR.pb},CR.sx);news(`${n}, ${raceN(S.hero).toLowerCase()} ${clsN(S.hero).toLowerCase()} de rang E, s'inscrit au Bureau des Éveillés.`);S.seen=1;save();go('accueil')},
- equip:(v,b)=>{const h=S.hero,i=h.inv.findIndex(x=>x.id==v),it=h.inv[i];if(!it)return;const sl=it.slot==='anneau'?(b&&b.dataset.s)||(!h.eq.anneau?'anneau':!h.eq.anneau2?'anneau2':'anneau'):it.slot;const ohp=maxHP(h);h.inv.splice(i,1);if(h.eq[sl])h.inv.push(h.eq[sl]);h.eq[sl]=it;h.hp=Math.min(maxHP(h),Math.max(1,h.hp+maxHP(h)-ohp));h.mp=Math.min(h.mp,maxMP(h));save();render()},
+ equip:(v,b)=>{const h=S.hero,i=h.inv.findIndex(x=>x.id==v),it=h.inv[i];if(!it)return;if(!eqOk(h,it)){toast(`${CL[h.cls].n} : tu ne peux pas porter cet objet.`);return}if(it.slot==='bouclier'&&twoH(h.eq.arme)){toast('Ton arme à deux mains occupe tes deux mains.');return}if(twoH(it)&&h.eq.bouclier){h.inv.push(h.eq.bouclier);h.eq.bouclier=null}const sl=it.slot==='anneau'?(b&&b.dataset.s)||(!h.eq.anneau?'anneau':!h.eq.anneau2?'anneau2':'anneau'):it.slot;const ohp=maxHP(h);h.inv.splice(i,1);if(h.eq[sl])h.inv.push(h.eq[sl]);h.eq[sl]=it;h.hp=Math.min(maxHP(h),Math.max(1,h.hp+maxHP(h)-ohp));h.mp=Math.min(h.mp,maxMP(h));save();render()},
  gtab:v=>{GS.tab=v;if(v==='emb')GED=GED||0;render()},
  gsel:v=>{GS.sel=v;render()},
  ctab:v=>{if(C){C.tab=v;render()}},
