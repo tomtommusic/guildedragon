@@ -1365,18 +1365,18 @@ const heroEmb=(h,sz)=>h&&h.guild?guildEmb(h.guild,sz):'';
 const avSvg=(a,sz)=>`<svg class="av" viewBox="0 0 48 54" ${sz?`style="width:${sz}px;height:${sz*1.12}px"`:''} aria-hidden="true"><path d="M4 3h40v22c0 14-10 22-20 26C14 47 4 39 4 25z" fill="${AVC[a.c]}" stroke="#e9b54e" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-size="22" fill="#f3e9d8" style="font-variant-emoji:text">${AV[a.g]}</text></svg>`;
 
 const RAR=['Commun','Magique','Rare','Épique','Légendaire','Unique'],STAR=['','★','★★','★★★','★★★★','✦'];
-const FAM={lame:['Épée courte','Épée longue','Lame bâtarde','Épée à deux mains','Claymore','Lame runique'],dague:['Dague','Rapière','Dague courbe','Épée fine',"Lame d'ombre",'Croc de vipère'],baton:['Bâton de chêne','Bâton gravé','Bâton de saule-lune',"Sceptre d'ébène",'Bâton astral','Bâton des arcanes'],arc:['Arc court','Arc long','Arc composite',"Arc d'if",'Arc sylvestre','Arc du chasseur céleste'],masse:['Masse','Marteau de guerre',"Fléau d'armes",'Morgenstern','Masse bénie','Marteau sacré'],lourd:['Cuir clouté','Cotte de mailles','Brigandine','Clibanion','Harnois','Harnois draconique'],leger:['Armure de cuir','Cuir souple','Cuir de wiverne','Brigandine légère',"Cuir d'ombre",'Peau de dragon'],poings:['Bandelettes de lin','Gantelets de cuir','Poings de fer','Griffes du tigre','Paumes de jade','Poings du dragon céleste'],kimono:['Tenue de novice','Kimono de lin','Kimono renforcé','Habit du maître','Tenue de soie céleste','Habit du lotus éternel'],robe:['Robe de lin',"Robe d'apprenti",'Robe brodée',"Robe d'archimage",'Manteau étoilé','Robe des anciens']};
-const SHN=['Rondache','Écu de bois','Écu ferré','Pavois','Bouclier runique','Égide'],RGN=['Anneau de cuivre',"Anneau d'argent","Anneau d'or",'Anneau de mithril',"Anneau d'adamantium",'Anneau draconique'];
+const FAM={lame:['Épée courte','Épée longue','Lame bâtarde','Épée à deux mains','Claymore','Lame runique',"Lame de cendre","Épée du Glacier","Lame des Anciens","Espadon du Concile","Épée du Premier Pacte"],dague:['Dague','Rapière','Dague courbe','Épée fine',"Lame d'ombre",'Croc de vipère',"Stylet de brume","Dague de givre","Croc d'Ancien","Lame du silence","Dague de la Couronne"],baton:['Bâton de chêne','Bâton gravé','Bâton de saule-lune',"Sceptre d'ébène",'Bâton astral','Bâton des arcanes',"Bâton de cendre","Bâton du Glacier","Sceptre des racines","Bâton de brume","Sceptre d'Ormath"],arc:['Arc court','Arc long','Arc composite',"Arc d'if",'Arc sylvestre','Arc du chasseur céleste',"Arc de cendre","Arc de givre","Arc des racines","Arc de brume","Arc du Premier Pacte"],masse:['Masse','Marteau de guerre',"Fléau d'armes",'Morgenstern','Masse bénie','Marteau sacré',"Masse de cendre","Marteau du Glacier","Masse des racines","Marteau de l'Aube éternelle","Marteau du Concile"],lourd:['Cuir clouté','Cotte de mailles','Brigandine','Clibanion','Harnois','Harnois draconique',"Harnois de cendre","Harnois de givre","Plates des racines","Harnois de brume","Harnois des Anciens"],leger:['Armure de cuir','Cuir souple','Cuir de wiverne','Brigandine légère',"Cuir d'ombre",'Peau de dragon',"Cuir de cendre","Cuir de givre","Écailles de racine","Cuir de brume","Écailles d'Ancien"],poings:['Bandelettes de lin','Gantelets de cuir','Poings de fer','Griffes du tigre','Paumes de jade','Poings du dragon céleste',"Poings de cendre","Gantelets de givre","Poings de pierre vive","Poings de brume","Poings de l'Ancien"],kimono:['Tenue de novice','Kimono de lin','Kimono renforcé','Habit du maître','Tenue de soie céleste','Habit du lotus éternel',"Kimono de cendre","Kimono de givre","Habit des racines","Kimono de brume","Habit du Premier Maître"],robe:['Robe de lin',"Robe d'apprenti",'Robe brodée',"Robe d'archimage",'Manteau étoilé','Robe des anciens',"Robe de cendre","Robe de givre","Robe des racines","Robe de brume","Robe du Concile"]};
+const SHN=['Rondache','Écu de bois','Écu ferré','Pavois','Bouclier runique','Égide','Pavois de cendre','Écu de givre','Bouclier des racines','Écu de brume','Égide des Anciens'],RGN=['Anneau de cuivre',"Anneau d'argent","Anneau d'or",'Anneau de mithril',"Anneau d'adamantium",'Anneau draconique','Anneau de cendre','Anneau de givre','Anneau des racines','Anneau de brume','Anneau des Anciens'];
 const BASEN={
- tete_l:['Casque de fer','Heaume','Bassinet','Grand heaume','Heaume runique','Heaume draconique'],
- tete:['Capuche','Bandeau de cuir','Casque de cuir','Masque de chasseur',"Capuche d'ombre",'Masque du dragon'],
- tete_m:['Bandeau de lin','Chapeau pointu','Cercle de bronze','Diadème','Couronne astrale','Couronne des anciens'],
- mains:['Gants de cuir','Gantelets','Gants cloutés','Gantelets de mailles','Gantelets runiques','Poignes du dragon'],
- pieds:['Sandales','Bottes de cuir','Bottes ferrées','Bottes de marche','Bottes runiques','Bottes du dragon'],
- cape:['Cape de laine','Cape de voyage','Manteau doublé','Cape de rôdeur','Cape de brume','Cape des cieux'],
- amulette:['Pendentif de bois','Amulette de cuivre',"Amulette d'argent",'Médaillon','Talisman étoilé','Cœur de dragon'],
- talisman:['Fétiche','Grimoire usé','Orbe de verre','Focus de cristal','Orbe astral','Relique ancienne']};
-const DICE=[[1,6],[1,8],[1,10],[2,6],[2,8],[2,10]];
+ tete_l:['Casque de fer','Heaume','Bassinet','Grand heaume','Heaume runique','Heaume draconique',"Heaume de cendre","Heaume de givre","Heaume des racines","Heaume de brume","Heaume des Anciens"],
+ tete:['Capuche','Bandeau de cuir','Casque de cuir','Masque de chasseur',"Capuche d'ombre",'Masque du dragon',"Masque de cendre","Masque de givre","Masque des racines","Masque de brume","Masque des Anciens"],
+ tete_m:['Bandeau de lin','Chapeau pointu','Cercle de bronze','Diadème','Couronne astrale','Couronne des anciens',"Couronne de cendre","Couronne de givre","Couronne des racines","Couronne de brume","Couronne des Anciens"],
+ mains:['Gants de cuir','Gantelets','Gants cloutés','Gantelets de mailles','Gantelets runiques','Poignes du dragon',"Gantelets de cendre","Gantelets de givre","Gantelets des racines","Gantelets de brume","Gantelets des Anciens"],
+ pieds:['Sandales','Bottes de cuir','Bottes ferrées','Bottes de marche','Bottes runiques','Bottes du dragon',"Bottes de cendre","Bottes de givre","Bottes des racines","Bottes de brume","Bottes des Anciens"],
+ cape:['Cape de laine','Cape de voyage','Manteau doublé','Cape de rôdeur','Cape de brume','Cape des cieux',"Cape de cendre","Cape de givre","Cape des racines","Manteau de brume","Cape des Anciens"],
+ amulette:['Pendentif de bois','Amulette de cuivre',"Amulette d'argent",'Médaillon','Talisman étoilé','Cœur de dragon',"Amulette de cendre","Amulette de givre","Amulette des racines","Amulette de brume","Amulette des Anciens"],
+ talisman:['Fétiche','Grimoire usé','Orbe de verre','Focus de cristal','Orbe astral','Relique ancienne',"Orbe de cendre","Orbe de givre","Orbe des racines","Orbe de brume","Orbe des Anciens"]};
+const DICE=[[1,6],[1,8],[1,10],[2,6],[2,8],[2,10],[2,12],[3,8],[3,10],[4,8],[4,10]];
 const SUF=[[''],[' de qualité',' affûté',' solide'],[' du Faucon',' de la Vipère',' du Loup'," de l'Aube",' du Sanglier'],[' des Rois oubliés'," de l'Ombre éternelle",' du Lion d\'argent',' de la Tempête'],[' de Sombrécaille',' des Dragons primordiaux',' du Premier Âge',' de la Fracture']];
 /* emplacements d'équipement (10, comme Diablo 4) */
 const SLOTS=[['arme','Arme'],['bouclier','Main secondaire'],['tete','Tête'],['armure','Torse'],['mains','Mains'],['pieds','Pieds'],['cape','Cape'],['amulette','Amulette'],['anneau','Anneau gauche'],['anneau2','Anneau droit']];
@@ -1471,10 +1471,11 @@ let uid=Date.now();
 const itT=lvl=>1+Math.floor(lvl/8);
 function baseName(slot,t,c){if(slot==='arme')return FAM[c.fam[0]][t];if(slot==='armure')return FAM[c.fam[1]][t];if(slot==='bouclier')return c.sh?SHN[t]:BASEN.talisman[t];if(slot==='anneau')return RGN[t];
  if(slot==='tete')return BASEN[c.fam[1]==='lourd'?'tete_l':c.fam[1]==='robe'||c.fam[1]==='kimono'?'tete_m':'tete'][t];return BASEN[slot][t]}
-function itemBase(it,c){const t=Math.min(5,Math.floor(it.lvl/4));it.t=t;
+const itTier=l=>l<20?Math.floor(l/4):Math.min(10,5+Math.floor((l-20)/6));
+function itemBase(it,c){const t=itTier(it.lvl);it.t=t;
  if(it.slot==='arme')it.dmg=DICE[t];
- else if(it.slot==='armure'){it.w=c.fam[1];it.b=it.w==='lourd'?t+2:t+1}
- else if(it.slot==='bouclier'){it.kind=c.sh?'bouclier':'talisman';it.b=c.sh?1+Math.floor(t/2):0}}
+ else if(it.slot==='armure'){it.w=c.fam[1];const x=Math.min(t,5)+Math.ceil(Math.max(0,t-5)/2);it.b=it.w==='lourd'?x+2:x+1}
+ else if(it.slot==='bouclier'){it.kind=c.sh?'bouclier':'talisman';it.b=c.sh?1+Math.floor(Math.min(t,5)/2)+(t>=8?1:0):0}}
 function rollAfx(slot,T,n,best,cls){const c=CL[cls],pool=Object.keys(AFX).filter(k=>AFX[k][1][0]==='*'||AFX[k][1].includes(slot)),af={};
  const w=k=>ST.includes(k)?(k===c.main?4:k==='con'?2:1):3;
  while(Object.keys(af).length<n){const ks=pool.filter(k=>!(k in af));if(!ks.length)break;let tot=ks.reduce((a,k)=>a+w(k),0),x=R(tot),k=ks[0];for(const q of ks){x-=w(q);if(x<0){k=q;break}}
@@ -2193,7 +2194,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 12h30';
+const GAME_VERSION='2026-12-23 13h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
