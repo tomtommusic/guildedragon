@@ -2195,7 +2195,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 15h30';
+const GAME_VERSION='2026-12-23 16h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3923,6 +3923,31 @@ const ABC={
   end:{tresor:(r,h,L)=>{const g=L*40+d(L,20);h.gold+=g;const it=lootItem(35,L+2);h.inv.push(it);return `Le couvercle de plomb grince. Dedans : ${g} pièces d'or et ${itemHtml(it)}.`},
    crocs:(r,h)=>{const x=Math.round(maxHP(h)*.25);h.hp=Math.max(1,h.hp-x);return `Le coffre se hérisse de dents. Un mimique ! Il te mord jusqu'à l'os (−${x} PV) puis détale dans le noir.`},
    part:()=>"Tu laisses les trois coffres à leurs mensonges."}},
+
+ joueur:{n:'Le Joueur de dés',steps:{
+  s0:{t:"Un squelette en habit de noble est assis devant une table de pierre. Il agite trois dés d'os. « Une partie ? Si tu gagnes, je te donne ce que j'ai. Si tu perds… je prends ce que tu as. »",ch:[{l:'Jouer',test:['cha',15],ok:'gagne',ko:'perd'},{l:'Tricher',test:['dex',17],ok:'triche',ko:'pris'},{l:"Refuser poliment",go:'part'}]}},
+  end:{gagne:(r,h,L)=>{const g=L*25+d(L,10);h.gold+=g;return `Les dés roulent en ta faveur. Le squelette s'incline et pousse vers toi une pile de pièces anciennes : ${g} or.`},
+   perd:(r,h)=>{const x=Math.min(h.gold,Math.round(h.gold*.05)+50);h.gold-=x;return `Les dés te trahissent. Le squelette ramasse ${x} pièces d'or avec un claquement de mâchoire satisfait.`},
+   triche:(r,h,L)=>{const it=lootItem(30,L+1);h.inv.push(it);return `Tu glisses un dé pipé. Le squelette ne voit rien, ou fait semblant. Il te tend ce qu'il gardait sous la table : ${itemHtml(it)}.`},
+   pris:(r,h)=>{const x=Math.round(maxHP(h)*.2);h.hp=Math.max(1,h.hp-x);return `Le squelette attrape ton poignet avec une force terrible. « On ne triche pas avec les morts. » Ses doigts te glacent jusqu'à l'os : −${x} PV.`},
+   part:()=>"« Dommage. L'éternité est longue, ici. »"}},
+ arbre:{n:"L'Arbre de verre",steps:{
+  s0:{t:"Au milieu de la salle pousse un arbre entièrement fait de verre. Ses fruits brillent de toutes les couleurs. Une pancarte, de la main d'un ancien Éveillé : « Un seul. »",ch:[{l:'Cueillir le fruit rouge',go:'rouge'},{l:'Cueillir le fruit bleu',go:'bleu'},{l:'Cueillir le fruit noir',go:'noir'},{l:"Ne rien toucher",go:'part'}]}},
+  end:{rouge:(r,h)=>{r.ab.dmg=(r.ab.dmg||0)+2;return "Le fruit fond dans ta bouche comme une braise : +2 dégâts jusqu'à ta sortie de l'Abîme."},
+   bleu:(r,h)=>{h.mp=maxMP(h);r.ab.ca=(r.ab.ca||0)+1;return "Une fraîcheur te traverse : énergie au maximum et +1 CA jusqu'à ta sortie de l'Abîme."},
+   noir:(r,h,L)=>{if(R(2)){const o=reward({xp:Math.round(xpNext(h.lvl)*.12)});return `Le fruit noir a le goût de la mémoire de quelqu'un d'autre. ${o.join(', ')}.`}const x=Math.round(maxHP(h)*.25);h.hp=Math.max(1,h.hp-x);return `Le fruit noir est amer. Très amer. −${x} PV.`},
+   part:()=>"Tu laisses l'arbre à sa solitude. Une branche tinte doucement derrière toi."}},
+ soldat:{n:'Le Soldat qui attend',steps:{
+  s0:{t:"Un spectre en armure de la vieille Guilde monte la garde devant un mur nu. « Halte. Le mot de passe. » Il attend depuis des siècles.",ch:[{l:"Inventer un mot de passe",test:['cha',16],ok:'passe',ko:'combat'},{l:"Lui dire que la guerre est finie",test:['sag',15],ok:'paix',ko:'combat'},{l:"Le saluer et repartir",go:'part'}]}},
+  end:{passe:(r,h,L)=>{const it=lootItem(25,L+1);h.inv.push(it);return `Le spectre s'écarte. Le mur n'était qu'une illusion : derrière, un vieux râtelier. Tu y trouves ${itemHtml(it)}.`},
+   paix:(r,h)=>{const o=reward({xp:Math.round(xpNext(h.lvl)*.1)});r.weak=(r.weak||0)+1;return `Le spectre baisse sa lance. « Finie… » Il s'efface en souriant, et te murmure le point faible du prochain gardien (−1 CA). ${o.join(', ')}.`},
+   combat:(r,h)=>{const x=Math.round(maxHP(h)*.18);h.hp=Math.max(1,h.hp-x);return `« Mauvaise réponse. » Sa lance te traverse avant de disparaître avec lui : −${x} PV.`},
+   part:()=>"Il te rend ton salut, raide comme au premier jour."}},
+ lettres:{n:'Le Mur aux lettres',steps:{
+  s0:{t:"Des lettres de pierre sont incrustées dans le mur, dans le désordre : N, G, R, O, A, D. Au-dessus, gravé : « Rends-moi mon nom, et je te rendrai ton chemin. »",ask:{acc:['dragon'],ok:'gagne',ko:'rate'},ch:[{l:"Laisser le mur",go:'part'}]}},
+  end:{gagne:(r,h,L)=>{h.hp=Math.min(maxHP(h),h.hp+Math.round(maxHP(h)*.5));const g=L*15;h.gold+=g;return `Les lettres glissent d'elles-mêmes à leur place. Un passage s'ouvre sur une source tiède : +50 % de tes PV, et ${g} pièces d'or au fond de l'eau.`},
+   rate:(r,h)=>{r.ab.atk=(r.ab.atk||0)-1;return "Les lettres se figent. Une voix soupire dans ta tête et ne te lâche plus : −1 à l'attaque jusqu'à ta sortie de l'Abîme."},
+   part:()=>"Tu laisses le mur à son désordre."}},
  horloge:{n:"L'Horloge figée",steps:{
   s0:{t:"Une horloge immense, arrêtée. Sur son cadran, des chiffres gravés : 3, 6, 12, 24… La dernière case est vide, et l'aiguille attend.",ask:{acc:['48','quarante huit','quarantehuit'],ok:'s1',ko:'rate'},ch:[{l:"Laisser l'horloge",go:'part'}]},
   s1:{t:"L'aiguille avance d'un cran. Un second cadran s'allume : 1, 1, 2, 3, 5, 8…",ask:{acc:['13','treize'],ok:'gagne',ko:'rate'},ch:[]}},
@@ -4006,7 +4031,29 @@ function barDo(v){const r=S.run,h=S.hero;if(!r||!r.bar||r.bar.done)return;const 
  if(r.bar.ok>=2){r.bar.done='win';h.abyss.bars=h.abyss.bars||{};h.abyss.bars[r.f]=1;const L=abL(r.f),o2=reward({xp:Math.round(xpNext(h.lvl)*.12),gold:r.f*15,item:lootItem(25,L+1)},'Barrière franchie : '+b.n);r.bar.out=o2;r.log.push(`<b>${b.n}</b> — franchie. ${o2.join(', ')}.`);news(`${h.name} a franchi ${b.n} à l'étage ${r.f} de l'Abîme.`)}
  else if(r.bar.ko>=2){r.bar.done='fail';r.log.push(`<b>${b.n}</b> — échec.`)}
  save();render()}
-function abcPick(r){r.seenC=r.seenC||[];const ks=Object.keys(ABC).filter(k=>!r.seenC.includes(k));if(!ks.length)return null;const k=pick(ks);r.seenC.push(k);return k}
+const RIDDLES=[
+ ["Plus on m'enlève, plus je deviens grand. Qui suis-je ?",['trou','fosse','puits','tranchee','creux']],
+ ["Je n'ai ni voix ni bouche, pourtant je réponds à qui m'appelle.",['echo']],
+ ["Le matin sur quatre pattes, à midi sur deux, le soir sur trois.",['homme','humain','etre humain','humanite','personne','humains','hommes']],
+ ["Je cours sans jambes, je gronde sans bouche, j'ai un lit mais je ne dors jamais.",['riviere','fleuve','ruisseau','torrent']],
+ ["Plus il y en a, moins on voit.",['obscurite','noir','nuit','tenebres','ombre','brouillard','brume']],
+ ["On me brise dès qu'on prononce mon nom.",['silence']],
+ ["J'ai des clés mais n'ouvre aucune porte.",['piano','clavier','orgue']],
+ ["Je dévore tout : bêtes, rois, montagnes. Pourtant on dit que je passe.",['temps']],
+ ["Je te suis le jour et je disparais la nuit.",['ombre']],
+ ["J'ai des villes sans maisons, des forêts sans arbres, et de l'eau sans poissons.",['carte']],
+ ["Plus je sèche, plus je suis mouillée.",['serviette']],
+ ["Je monte et je descends sans jamais bouger.",['escalier','escaliers','marche']],
+ ["J'ai un œil mais je ne vois rien.",['aiguille','ouragan','cyclone','tempete']],
+ ["Je suis à toi, mais les autres s'en servent plus que toi.",['nom','prenom','ton nom']],
+ ["Sans moi, le dragon n'est plus qu'un lézard. Je brûle sans me consumer.",['feu','flamme','souffle']],
+ ["Je meurs dès qu'on me donne à boire.",['feu','flamme','braise']],
+ ["Je pèse moins qu'une plume, mais le plus fort ne peut me retenir longtemps.",['souffle','respiration','air']],
+ ["Tous les rois me portent, mais aucun ne me garde pour toujours.",['couronne','vie','temps']]];
+const SEQS=[["3, 6, 12, 24…",['48','quarante huit']],["1, 1, 2, 3, 5, 8…",['13','treize']],["2, 4, 8, 16…",['32','trente deux']],["1, 4, 9, 16, 25…",['36','trente six']],["2, 3, 5, 7, 11…",['13','treize']],["50, 45, 40, 35…",['30','trente']],["1, 3, 6, 10, 15…",['21','vingt et un']],["7, 14, 21, 28…",['35','trente cinq']],["81, 27, 9, 3…",['1','un']],["1, 2, 4, 7, 11…",['16','seize']]];
+function abcShuffle(k){const c=ABC[k];if(k==='porte'){const P=[...RIDDLES].sort(()=>Math.random()-.5).slice(0,3),pre=["Une porte de bronze barre le couloir. Trois serrures, trois inscriptions. Sous la première, gravée d'une main patiente : ","La première serrure tourne avec un claquement sec. Sous la deuxième : ","Deux serrures ouvertes. La porte frémit. Sous la dernière : "];['s0','s1','s2'].forEach((sk,i)=>{c.steps[sk].t=pre[i]+"« "+P[i][0]+" »";c.steps[sk].ask.acc=P[i][1]})}
+ if(k==='horloge'){const P=[...SEQS].sort(()=>Math.random()-.5).slice(0,2);c.steps.s0.t="Une horloge immense, arrêtée. Sur son cadran, des chiffres gravés : "+P[0][0]+" La dernière case est vide, et l'aiguille attend.";c.steps.s0.ask.acc=P[0][1];c.steps.s1.t="L'aiguille avance d'un cran. Un second cadran s'allume : "+P[1][0];c.steps.s1.ask.acc=P[1][1]}}
+function abcPick(r){r.seenC=r.seenC||[];const h=S.hero;h.abcLast=h.abcLast||[];let ks=Object.keys(ABC).filter(k=>!r.seenC.includes(k));if(!ks.length)return null;const fresh=ks.filter(k=>!h.abcLast.includes(k));if(fresh.length)ks=fresh;const k=pick(ks);r.seenC.push(k);h.abcLast=[k,...h.abcLast.filter(x=>x!==k)].slice(0,8);abcShuffle(k);return k}
 function abcDo(v){const r=S.run,h=S.hero;if(!r||!r.acur)return;const c=ABC[r.acur.id],st=c.steps[r.acur.step],ch=st.ch[+v];if(!ch)return;r.ab=r.ab||{};
  let nx=ch.go,pre='';if(ch.test){const[k,dc]=ch.test,x=d(1,20),tot=x+mod(eff(h)[k]);nx=tot>=dc?ch.ok:ch.ko;pre=`(${STN[k]} ${x} ${sg(mod(eff(h)[k]))} = ${tot} contre DD ${dc}) `}
  hist(`Curio de l'Abîme « ${c.n} » : ${ch.l} ${pre}→ ${nx}`);
