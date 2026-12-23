@@ -1486,7 +1486,7 @@ function itemBase(it,c){const t=itTier(it.lvl);it.t=t;const W=CLW[Object.keys(CL
 function rollAfx(slot,T,n,best,cls){const c=CL[cls],sec=c.pr[1]===c.main?c.pr[0]:c.pr[1],P=R(100)<60?[c.main,sec]:R(2)?[c.main,pick(ST.filter(k=>k!==c.main))]:[pick(ST),pick(ST)],pool=Object.keys(AFX).filter(k=>(AFX[k][1][0]==='*'||AFX[k][1].includes(slot))&&(!ST.includes(k)||P.includes(k))),af={};
  const w=k=>ST.includes(k)?3:3;
  while(Object.keys(af).length<n){const ks=pool.filter(k=>!(k in af));if(!ks.length)break;let tot=ks.reduce((a,k)=>a+w(k),0),x=R(tot),k=ks[0];for(const q of ks){x-=w(q);if(x<0){k=q;break}}
-  const[lo,hi]=AFX[k][2](T);af[k]=best?hi:lo+R(hi-lo+1);if(ST.includes(k)&&k!==c.main)af[k]=Math.max(1,Math.round(af[k]*(k===sec?.75:.5)))}
+  const[lo,hi]=AFX[k][2](T);af[k]=best?hi:lo+R(hi-lo+1);if(ST.includes(k))af[k]=Math.max(1,Math.round(af[k]*.6*(k===c.main?1:k===sec?.75:.5)))}
  return af}
 /* objets communs : un seul tout petit bonus (+1 carac., quelques PV, un peu d'or…) */
 function tinyAfx(slot,lvl){const ok=['for','dex','con','int','sag','cha','pv','mp','init','gold','save'].filter(k=>AFX[k][1][0]==='*'||AFX[k][1].includes(slot)),k=pick(ok),s=1+Math.floor(lvl/20),v={pv:2+R(3)+s,mp:1,init:1,gold:3+R(3),save:1}[k]||s;return {[k]:v}}
@@ -1495,7 +1495,7 @@ function makeItem(slot,lvl,r,cls){
  const T=itT(lvl);it.af=r===0&&!['arme','armure','bouclier'].includes(slot)?tinyAfx(slot,lvl):rollAfx(slot,T,[0,1,2,3,3][r],r>=4,cls);if(r>=4)it.pow=pick(Object.keys(POW));
  it.n=baseName(slot,it.t,c,it)+pick(SUF[r]);it.v=Math.round((10+lvl*8)*(1+r*r*1.5));return it}
 function makeUnique(boss,k,lvl,cls){{const h=S&&S.hero;if(h){h.uqf=h.uqf||[];if(!h.uqf.includes(boss+k))h.uqf.push(boss+k)}}const u=UNIQ[boss].items[k],c=CL[cls],it={id:uid++,slot:u.slot,r:5,lvl,set:boss,uq:boss+k,pow:u.pow,lore:u.lore};itemBase(it,c);
- const T=itT(lvl),af={};for(const[a,m]of Object.entries(u.af)){const key=a==='main'?c.main:a,[lo,hi]=AFX[key][2](T);af[key]=key==='crit'?1:Math.max(1,Math.round(hi*m/2)+(m>1?1:0))}it.af=af;it.n=u.n;it.v=Math.round((10+lvl*8)*40);return it}
+ const T=itT(lvl),af={};for(const[a,m]of Object.entries(u.af)){const key=a==='main'?c.main:a,[lo,hi]=AFX[key][2](T);af[key]=key==='crit'?1:Math.max(1,Math.round(hi*m/2)+(m>1?1:0));if(ST.includes(key))af[key]=Math.max(1,Math.round(af[key]*.6))}it.af=af;it.n=u.n;it.v=Math.round((10+lvl*8)*40);return it}
 const itemTxt=i=>{const p=[];if(i.slot==='arme')p.push(`${i.dmg[0]}d${i.dmg[1]}`+(i.fam?' · '+WTYPE[i.fam]:''));if(i.b)p.push('CA '+sg(i.b));if(i.slot==='armure')p.push(i.w==='lourd'?'lourde : DEX max +1':i.w==='inter'?'intermédiaire : DEX max +2':i.w==='robe'?'robe':i.w==='kimono'?'kimono':'légère');{const h=S&&S.hero;if(h&&!eqOk(h,i))p.unshift('<b style="color:#c0503a">Pas pour ta classe</b>')}
  for(const[k,v]of Object.entries(i.af||{}))p.push(AFXT(k,v));if(i.pow)p.push('<b>'+POW[i.pow][0]+'</b> : '+POW[i.pow][1]);if(i.set)p.push('<i>'+UNIQ[i.set].set+'</i>');return p.join(' · ')};
 /* bulle de comparaison : ce que l'objet remplacerait et ce que ça change */
@@ -1962,6 +1962,7 @@ function convItem(h,it,worn){if(!it||it.cv2)return;it.cv2=1;const c=CL[h.cls],W=
  if(it.slot==='armure'){const[f,i]=famOfName(it.n,'armure');const old=f?famL(f)[i]:null;it.w=it.w||f||c.fam[1];if(worn&&!W.a.includes(it.w)){const r0=ARANK.indexOf(it.w);const nw=W.a.reduce((a,b)=>Math.abs(ARANK.indexOf(b)-r0)<Math.abs(ARANK.indexOf(a)-r0)?b:a);if(!it.uq&&old&&it.n.startsWith(old))it.n=famL(nw)[i]+it.n.slice(old.length);it.w=nw;const t=it.t??itTier(it.lvl),x=Math.min(t,5)+Math.ceil(Math.max(0,t-5)/2);it.b=nw==='lourd'?x+3:nw==='inter'?x+2:nw==='robe'?x:x+1}}
  if(worn&&it.slot==='bouclier'&&it.kind==='bouclier'&&!c.sh){it.kind='talisman';it.af=it.af||{};it.af.ca=(it.af.ca||0)+(it.b||0);it.b=0;if(!it.uq)it.n=BASEN.talisman[Math.min(10,it.t??0)]+(it.n.match(/ (de|du|des|d')\b.*$/)||[''])[0]}
  const af=it.af||{},sec=c.pr[1]===c.main?c.pr[0]:c.pr[1];for(const k of Object.keys(af))if(ST.includes(k)&&k!==c.main)af[k]=Math.max(1,Math.round(af[k]*(k===sec?.75:.5)));const sk=Object.keys(af).filter(k=>ST.includes(k));if(sk.length>2){sk.sort((a,b)=>(b===c.main)-(a===c.main)||af[b]-af[a]);const keep=sk.slice(0,2),lost=sk.slice(2).reduce((t,k)=>t+af[k],0);sk.slice(2).forEach(k=>delete af[k]);af[keep[0]]+=Math.ceil(lost/4);af[keep[1]]+=Math.floor(lost/4)}}
+function convStat3(h){if(!h||h.cv3)return;h.cv3=1;for(const it of [...Object.values(h.eq||{}),...(h.inv||[])]){if(!it||!it.af)continue;for(const k of Object.keys(it.af))if(ST.includes(k))it.af[k]=Math.max(1,Math.round(it.af[k]*.6))}h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h))}
 function convHero(h){if(!h||h.cv2)return;h.cv2=1;for(const[k,it]of Object.entries(h.eq||{}))convItem(h,it,true);for(const it of h.inv||[])convItem(h,it,false);if(twoH(h.eq.arme)&&h.eq.bouclier){h.inv.push(h.eq.bouclier);h.eq.bouclier=null}h.hp=Math.min(h.hp,maxHP(h));h.mp=Math.min(h.mp,maxMP(h))}
 function heroFx(h){const f={st:{},atk:0,dmg:0,ca:0,pv:0,mp:0,crit:0,ls:0,regen:0,init:0,save:0,dr:0,gold:0,pot:0,pow:{},sets:{}},sc={};
  for(const[k,it]of Object.entries(h.eq||{})){if(!it)continue;for(const[a,v]of Object.entries(it.af||{})){if(ST.includes(a))f.st[a]=(f.st[a]||0)+v;else f[a]=(f[a]||0)+v}if(it.pow)f.pow[it.pow]=1;if(it.set)sc[it.set]=(sc[it.set]||0)+1;
@@ -2155,7 +2156,7 @@ function eff(h){const s={...h.stats},f=heroFx(h);for(const[k,v]of Object.entries
 function maxHP(h){const c=CL[h.cls],m=mod(eff(h).con),f=heroFx(h);let x=Math.max(8,c.hd+6+m+(h.lvl-1)*Math.max(1,Math.floor(c.hd/2)+1+m))+f.pv+((h.feats||{}).robuste?2*h.lvl:0);if(f.sets.echo)x=Math.round(x*1.1);if(f.pvp5)x=Math.round(x*1.05);return x}
 function maxMP(h){return 3+2*h.lvl+Math.max(0,mod(eff(h)[CL[h.cls].main]))+heroFx(h).mp}
 const isShield=h=>!!(h.eq.bouclier&&h.eq.bouclier.kind!=='talisman');
-function CA(h){const e=eff(h),f=heroFx(h),A=h.eq.armure,ar=A?A.b:0,dx=A&&A.w==='lourd'?Math.min(1,mod(e.dex)):A&&A.w==='inter'?Math.min(2,mod(e.dex)):mod(e.dex);return 10+dx+(h.cls==='moine'?Math.max(0,mod(e.sag)):0)+(h.cls==='barbare'&&!isShield(h)?Math.max(ar,mod(e.con)):ar)+(isShield(h)?h.eq.bouclier.b:0)+(repOk(h,'aube')?1:0)+f.ca}
+function CA(h){const e=eff(h),f=heroFx(h),A=h.eq.armure,ar=A?A.b:0,dx=A&&A.w==='lourd'?Math.min(1,mod(e.dex)):A&&A.w==='inter'?Math.min(2,mod(e.dex)):mod(e.dex);return 10+dx+(h.cls==='barbare'&&!isShield(h)?Math.max(ar,mod(e.con)):ar)+(isShield(h)?h.eq.bouclier.b:0)+(repOk(h,'aube')?1:0)+f.ca}
 function ATK(h){return prof(h.lvl)+mod(eff(h)[CL[h.cls].atk])+heroFx(h).atk}
 function DB(h){return mod(eff(h)[CL[h.cls].atk])+heroFx(h).dmg}
 const STCAP=25;
@@ -2190,7 +2191,7 @@ function seedForum(){
  ];
 }
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S){S={hero:null,npcs:[],news:[],forum:[],tid:10,drift:Date.now()}}S.act=S.act||[];noFake()}
-function noFake(){S.npcs=[];S.forum=(S.forum||[]).map(t=>({...t,posts:t.posts.filter(p=>p.who==='@h')})).filter(t=>t.posts.length);S.news=(S.news||[]).filter(n=>!OLDNPC.some(x=>n.t.includes(x)));if(S.hero&&S.hero.honor==null)S.hero.honor=0;convHero(S.hero);if(S.hero&&!S.hero.xs10){S.hero.xs10=1;const h=S.hero,on=h.lvl<MAXLV?oldNext(h.lvl):Math.round(oldNext(MAXLV-1)*(2+.5*(h.par||0))/100)*100,nn=h.lvl<MAXLV?xpNext(h.lvl):parNeed(h);h.xp=Math.min(nn-1,Math.round((h.xp||0)/on*nn))}}
+function noFake(){S.npcs=[];S.forum=(S.forum||[]).map(t=>({...t,posts:t.posts.filter(p=>p.who==='@h')})).filter(t=>t.posts.length);S.news=(S.news||[]).filter(n=>!OLDNPC.some(x=>n.t.includes(x)));if(S.hero&&S.hero.honor==null)S.hero.honor=0;convHero(S.hero);convStat3(S.hero);if(S.hero&&!S.hero.xs10){S.hero.xs10=1;const h=S.hero,on=h.lvl<MAXLV?oldNext(h.lvl):Math.round(oldNext(MAXLV-1)*(2+.5*(h.par||0))/100)*100,nn=h.lvl<MAXLV?xpNext(h.lvl):parNeed(h);h.xp=Math.min(nn-1,Math.round((h.xp||0)/on*nn))}}
 function save(keep){if(S&&!keep)S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!keep&&typeof cloudSoon==='function')cloudSoon()}
 function news(t){S.news.unshift({t,ts:Date.now()});S.news=S.news.slice(0,25)}
 function drift(){}
@@ -2214,7 +2215,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 17h30';
+const GAME_VERSION='2026-12-23 18h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
