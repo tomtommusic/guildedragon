@@ -916,6 +916,82 @@ button.sm{padding:4px 10px;font-size:13px}
 .stonepg .r0,.stonepg .r0 b{color:#e6ddcc!important}.stonepg .r1,.stonepg .r1 b{color:#8fe08a!important}.stonepg .r2,.stonepg .r2 b{color:#8fc0ff!important}.stonepg .r3,.stonepg .r3 b{color:#dba8ff!important}.stonepg .r4,.stonepg .r4 b{color:#ffb35a!important}.stonepg .r5,.stonepg .r5 b{color:#f6d36a!important}
 .stonepg .vit.rr0{border-left:6px solid #9a9080!important}.stonepg .vit.rr1{border-left:6px solid #5cc24a!important}.stonepg .vit.rr2{border-left:6px solid #4d95f0!important}.stonepg .vit.rr3{border-left:6px solid #b46cf0!important}.stonepg .vit.rr4{border-left:6px solid #f08a2a!important}.stonepg .vit.rr5{border-left:6px solid #f0c040!important}
 .stonepg .vit.rr1 .tag{border-color:#5cc24a;color:#8fe08a}.stonepg .vit.rr2 .tag{border-color:#4d95f0;color:#8fc0ff}.stonepg .vit.rr3 .tag{border-color:#b46cf0;color:#dba8ff}.stonepg .vit.rr4 .tag{border-color:#f08a2a;color:#ffb35a}.stonepg .vit.rr5 .tag{border-color:#f0c040;color:#f6d36a}
+
+/* combat : onglets dans l'en-tête Actions */
+.cb2 .cbacth{flex-wrap:wrap}.cb2 .cbacth .ctabs{flex-basis:100%;margin:6px 0 0;font-size:.7em;text-shadow:none}
+.cb2 .cbcrest{display:none}
+/* combat mobile (maquette) */
+@container (max-width:699px){
+.cb2{padding:0}
+.cb2 .cbhead{height:92px;margin:-10px -12px 10px;background:url(ui/cb_ban.jpg) center top/auto 86px no-repeat,#0d0b0a;border-bottom:0}
+.cb2 .cbcrest{display:block;position:absolute;left:8px;top:6px;width:58px;filter:drop-shadow(0 2px 4px #000)}
+.cb2 .cbsub{margin-bottom:-6px;font-size:.95em}
+.cb2 .sidetog{top:14px;right:8px;width:44px;height:44px;padding:0!important;font-size:0!important;border-radius:6px}
+.cb2 .sidetog::before{content:'☰';font-size:22px;color:#f1e2bd}
+.cb2 .cbgrid{gap:10px}
+.cb2 .cbmain{order:1;padding:0;border:0;background:transparent;box-shadow:none}
+.cb2 .cbact{order:2}.cb2 .cblog{order:3}
+#main .cb2 .cbmain .fight{display:flex!important;flex-direction:column!important;gap:10px!important;padding:8px 6px 0!important;border-radius:6px!important;align-items:stretch!important}
+#main .cb2 .fight .vs{display:none!important}
+#main .cb2 .fight .foes{order:0;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;gap:8px!important;width:100%}
+#main .cb2 .fight .hcard{order:1}
+/* ennemis : grande illustration + plaque */
+#main .cb2 .foes .card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;position:relative;max-width:none!important;width:100%!important}
+#main .cb2 .foes .fcimg{height:230px!important;aspect-ratio:auto!important;background:transparent!important;border:0!important;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+#main .cb2 .foes .fcimg img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+#main .cb2 .foes .fcname{position:relative!important;inset:auto!important;margin:-34px 6px 0!important;padding:6px 8px!important;text-align:center;background:linear-gradient(#211c17,#110e0c)!important;border:1px solid #6e5426;border-radius:10px 10px 0 0;z-index:2}
+#main .cb2 .foes .fcname b{font-size:1.15em}
+#main .cb2 .foes .cbars{margin:0 6px;padding:2px 8px 8px!important;background:#110e0c;border:1px solid #6e5426;border-top:0;border-radius:0 0 12px 12px}
+#main .cb2 .foes .cbars .bar{height:20px!important;border-radius:10px!important}
+#main .cb2 .foes .fsel .fcname,#main .cb2 .foes .fsel .cbars{border-color:#f0c55e;box-shadow:0 0 14px #e9b54e88}
+#main .cb2 .foes .fsel{border:0!important;box-shadow:none!important}
+#main .cb2 .foes .ftags,#main .cb2 .foes .tags{display:none}
+/* héros : barre compacte */
+#main .cb2 .fight .hcard{display:grid!important;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:6px!important;margin:0 -6px!important;width:auto!important;max-width:none!important;background:linear-gradient(#1c1915,#121010)!important;border:2px solid #9c7a37!important;border-radius:6px!important;box-shadow:inset 0 0 0 3px #15120f,inset 0 0 0 4px #c9a24f44!important}
+#main .cb2 .hcard .fcimg{grid-row:1/4;height:128px!important;aspect-ratio:auto!important;border-radius:4px;overflow:hidden}
+#main .cb2 .hcard .fcimg img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+#main .cb2 .hcard .fcname{padding:4px!important;text-align:center}
+#main .cb2 .hcard .fcname small,#main .cb2 .hcard .fcname .dim{font-size:.8em}
+#main .cb2 .hcard .cbars{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:center}
+#main .cb2 .hcard .cbars>div{background:#0e0c0b;border:1px solid #4b3a20;border-radius:4px;padding:8px}
+#main .cb2 .hcard .cbars .bar{height:12px!important;border-radius:6px!important}
+#main .cb2 .hcard .ftags{grid-column:2}
+/* actions en grille 2 colonnes */
+.cb2 .cbacth{flex-wrap:nowrap;gap:6px;font-size:1.2em}
+.cb2 .cbacth>span{flex:1}
+.cb2 .cbacth .ctabs{flex-basis:auto;margin:0;display:flex;gap:4px;font-size:.6em}
+.cb2 .cbacth .ctab{padding:6px 7px!important;gap:4px}
+.cb2 .acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.cb2 .acts>.cgrp,.cb2 .acts>.ctabp,.cb2 .acts .ctabp>.cgrp{display:contents}
+.cb2 .acts .ctiles,.cb2 .acts .ctabp>p,.cb2 .acts>.alert,.cb2 .acts>p{grid-column:1/-1}
+.cb2 .acts .cb{min-height:62px!important;margin:0!important}
+.cb2 .cb.main{font-size:1.05em}
+}
+@container (max-width:380px){.cb2 .cbacth .ctab span{display:none}}
+@container (max-width:699px){
+#main .cb2 .cside>.acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+#main .cb2 .cside>.acts>.cb{width:auto!important;flex:none!important}
+#main .cb2 .foes .fcimg{-webkit-mask-image:none;mask-image:none}
+#main .cb2 .foes .fcimg img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+#main .cb2 .foes .card>.row{display:none}
+#main .cb2 .foes .fcname b{color:#f1e2bd!important}
+.cb2 .cbtgt{display:none}
+#main .cb2 .fight .hcard{display:block!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;margin:0 -6px!important}
+#main .cb2 .hcard>.card{display:grid!important;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;padding:6px!important;margin:0!important;width:auto!important;max-width:none!important;background:linear-gradient(#1c1915,#121010)!important;border:2px solid #9c7a37!important;border-radius:6px!important;box-shadow:inset 0 0 0 3px #15120f,inset 0 0 0 4px #c9a24f44!important}
+#main .cb2 .hcard .fcimg{grid-column:1;grid-row:1/3;height:132px!important;position:relative}
+#main .cb2 .hcard .fcname{position:absolute!important;left:0;right:0;bottom:0;background:linear-gradient(transparent,#0d0b0af0)!important;padding:14px 4px 4px!important;text-align:center}
+#main .cb2 .hcard .fcname span{display:none}
+#main .cb2 .hcard .cbars{grid-column:2;grid-row:1;display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:0!important}
+#main .cb2 .hcard .cbars>div{background:#0e0c0b;border:1px solid #4b3a20;border-radius:4px;padding:8px 8px 10px}
+#main .cb2 .hcard .cbars .lbl{font-size:.85em}
+#main .cb2 .hcard>.card>.row,#main .cb2 .hcard .ftags{grid-column:2;grid-row:2}
+}
+@container (max-width:380px){.cb2 .cbacth .ctab span{display:inline}}@container (max-width:340px){.cb2 .cbacth .ctab span{display:none}}
+@container (max-width:699px){#main .cb2 .cside>.acts>.cgrp,#main .cb2 .cside>.acts>.ctabp,#main .cb2 .cside>.acts>.ctabp>.cgrp{display:contents!important}
+#main .cb2 .cside>.acts .ctiles,#main .cb2 .cside>.acts .ctabp>p{grid-column:1/-1}
+#main .cb2 .hcard .fcimg{height:104px!important}#main .cb2 .hcard>.card{grid-template-columns:96px minmax(0,1fr)}}
+@container (max-width:699px){#main .cb2 .hcard .fcimg{height:92px!important}#main .cb2 .hcard>.card{grid-template-rows:auto}}
+@container (min-width:700px){.cb2 .cbacth .ctabs{font-size:.62em}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -2065,7 +2141,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 07h45';
+const GAME_VERSION='2026-12-23 08h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3392,7 +3468,7 @@ V.combat=()=>{
   +`<div class="ctabs">${[['tac','Tactique','shield'],['pot','Potions','flask'],['obj','Objets','burst']].map(([k,l,ic])=>`<button data-a="ctab" data-v="${k}" class="ctab${(C.tab||'tac')===k?' on':''}">${ci(ic,18)}<span>${l}</span></button>`).join('')}</div><div class="ctabp">${(C.tab||'tac')==='tac'?`<div class="cgrp">${cbtn(`data-a="act" data-v="def" ${D}`,'shield','Se défendre',`½ dégâts${CASTERS.includes(a.cls)?'':' · +2 én.'}`)}${C.o.noFlee?'':cbtn(`data-a="act" data-v="flee" ${D}`,'flee',C.o.kind==='pvp'?'Abandonner':'Fuir','')}</div>`:C.tab==='pot'?(POTS.some(([k])=>h.pots[k]>0)?`<div class="ctiles">${POTS.filter(([k])=>h.pots[k]>0).map(([k,l,dd])=>`<button class="ctile pk-${k}" data-a="act" data-v="pot${k}" ${D} title="${l} · ${dd} PV">${ci('flask',34)}<small>${l}</small><b>×${h.pots[k]}</b></button>`).join('')}</div>`:'<p class="small dim">Aucune potion dans ton sac.</p>'):(()=>{const K=['torche','eau','herbes'].concat(a.bf.poison>0?['antidote']:[]).filter(k=>(h.kit||{})[k]>0);return K.length?`<div class="ctiles">${K.map(k=>`<button class="ctile kt-${k}" data-a="act" data-v="kit${k}" ${D} title="${esc(KIT[k][1])}">${ci(k==='herbes'||k==='antidote'?'heal':'burst',34)}<small>${KIT[k][0]}</small><b>×${h.kit[k]}</b></button>`).join('')}</div>`:'<p class="small dim">Aucun objet utilisable en combat.</p>'})()}</div>`}
  const bgi=(C.foes.find(f=>f.hp>0&&!f.av&&monImg(f.name))||C.foes.find(f=>!f.av&&monImg(f.name)));
  const nf=C.foes.filter(f=>f.hp>0).length,tgt=!C.over&&C.foes.length>1?cur:null,imOf=x=>x===C.a&&x.isH?{src:esc(heroPor(S.hero)),pos:'50% 15%'}:x.por?{src:esc(x.por),pos:'50% 15%'}:monImg(x.name)||(x.mk&&monImg(x.mk))||(x.isH&&x.cls&&PIMG.has('p_'+x.cls)?{src:'por/p_'+x.cls+'.jpg',pos:'50% 15%'}:null),th=x=>{const im=imOf(x);return `<i class="${x.hp<=0?'dead':''}${x===a?' me':''}${x===tgt?' tg':''}" title="${esc(x.name)}">${im?`<img src="${im.src}" alt="" style="object-position:${im.pos}">`:'☠'}</i>`},ord=C.hf===false?[...C.foes,a]:[a,...C.foes];
- return `<div class="cbstone cb2"><div class="cbhead"><div class="cbsub">Tour ${C.turn} · ${nf} ennemi${nf>1?'s':''}</div><button data-a="sidetog" class="sidetog" aria-pressed="${document.body.classList.contains('sideopen')}">☰ ${document.body.classList.contains('sideopen')?'Masquer le menu':'Menu'}</button></div><div class="cbgrid"><div class="cbmain"><div class="fight${C.foes.length===1?' fn1':''}" style="--bg:url('${bgi?monImg(bgi.name).src:'banner2.jpg'}');--fw:${[0,250,225,205,180,160][Math.min(5,C.foes.length)]}px;--n:${Math.min(3,C.foes.length)}"><div class="hcard">${card(a)}</div><div class="vs" aria-label="contre"><span>VS</span></div><div class="grid foes" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${C.foes.map(x=>card(x,1)).join('')}</div></div>${C.foes.length>1?`<div class="cbtgt">${tgt?`<div class="cbtgl">Cible : <b>${esc(tgt.name)}</b></div>`:''}<div class="cbinit"><span>Initiative</span><span class="cbord">${ord.map(th).join('')}</span><em>Ordre du tour ↻</em></div></div>`:''}</div><div class="cside cbact"><div class="cbacth">${ci('crossed',24)}<span>Actions</span></div>${chg?`<div class="alert${C.alarm?' alnew':''}" role="alert"><div class="alt">⚠ DANGER — ${esc(chg.sn||chg.name)} prépare ${spName(chg)} !</div><div>${esc(chg.sn||chg.name)} ${TELE[spName(chg)]||'rassemble ses forces…'}</div></div>`:''}<div class="acts">${acts}</div></div><div class="cblog"><div class="cblogh">✒ Journal de combat</div><div class="log" id="log">${C.logs.join('')}</div></div></div>${heroPanel()}</div>`;
+ return `<div class="cbstone cb2"><div class="cbhead"><img class="cbcrest" src="ui/crest.png" alt=""><div class="cbsub">Tour ${C.turn} · ${nf} ennemi${nf>1?'s':''}</div><button data-a="sidetog" class="sidetog" aria-pressed="${document.body.classList.contains('sideopen')}">☰ ${document.body.classList.contains('sideopen')?'Masquer le menu':'Menu'}</button></div><div class="cbgrid"><div class="cbmain"><div class="fight${C.foes.length===1?' fn1':''}" style="--bg:url('${bgi?monImg(bgi.name).src:'banner2.jpg'}');--fw:${[0,250,225,205,180,160][Math.min(5,C.foes.length)]}px;--n:${Math.min(3,C.foes.length)}"><div class="hcard">${card(a)}</div><div class="vs" aria-label="contre"><span>VS</span></div><div class="grid foes" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">${C.foes.map(x=>card(x,1)).join('')}</div></div>${C.foes.length>1?`<div class="cbtgt">${tgt?`<div class="cbtgl">Cible : <b>${esc(tgt.name)}</b></div>`:''}</div>`:''}</div><div class="cside cbact"><div class="cbacth">${ci('crossed',24)}<span>Actions</span>${(acts.match(/<div class="ctabs">[\s\S]*?<\/div>(?=<div class="ctabp">)/)||[''])[0]}</div>${chg?`<div class="alert${C.alarm?' alnew':''}" role="alert"><div class="alt">⚠ DANGER — ${esc(chg.sn||chg.name)} prépare ${spName(chg)} !</div><div>${esc(chg.sn||chg.name)} ${TELE[spName(chg)]||'rassemble ses forces…'}</div></div>`:''}<div class="acts">${acts.replace(/<div class="ctabs">[\s\S]*?<\/div>(?=<div class="ctabp">)/,'')}</div></div><div class="cblog"><div class="cblogh">✒ Journal de combat</div><div class="log" id="log">${C.logs.join('')}</div></div></div>${heroPanel()}</div>`;
 };
 const GLADN=['le Taureau','la Vipère','le Mur','l\'Éclair','la Lame grise','le Boucher','la Chouette','le Roc','la Mante','le Loup blanc','l\'Ombre rouge','le Colosse'];
 /* --- arène des Éveillés : reflets des autres joueurs (Supabase) --- */
