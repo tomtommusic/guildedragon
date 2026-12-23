@@ -101,3 +101,34 @@ Format : portrait vertical 2:3, même style peinture fantasy sombre que les autr
 1. **mon/hydre.jpg** — L'Hydre de la Fosse : « Dark fantasy painting, a huge swamp hydra rising from a black underground pool inside a stone cavern, three serpent heads with dripping green venom, wet dark-green scales, faint blue breach light reflecting on the water, menacing, dramatic lighting, vertical portrait 2:3, no text. »
 2. **mon/reine_cendres.jpg** — La Reine des cendres : « Dark fantasy painting, a regal woman made of grey ash and glowing embers seated on a throne of charcoal, eyes like burning coals, sparks floating in the air, cracked stone hall lit in orange and red, vertical portrait 2:3, no text. »
 3. **mon/colosse.jpg** — Le Colosse d'obsidienne : « Dark fantasy painting, a towering colossus of black volcanic glass tearing itself free from a cavern floor, sharp obsidian shards, faint blue light glowing through its cracks, dust and falling rocks, vertical portrait 2:3, no text. »
+
+
+## Acte IV — nouveaux monstres et personnages (niveaux 31 à 50)
+
+Même format : portrait vertical 2:3, peinture fantasy sombre, dans `mon/`.
+
+4. **mon/wyrm_givre.jpg** — Wyrm de givre : « Dark fantasy painting, a long serpentine frost wyrm coiled on a glacier, icy breath, pale blue scales covered in rime, dramatic lighting, vertical portrait 2:3, no text. »
+5. **mon/chev_couronne.jpg** — Chevalier de la Couronne : « Dark fantasy painting, an armored knight in black plate with a crown of dragon scales on his helm, scaled shield, cult banner, dramatic lighting, vertical portrait 2:3, no text. »
+6. **mon/golem_runique.jpg** — Golem runique : « Dark fantasy painting, a massive stone golem carved with glowing blue runes, spells breaking against its body, dramatic lighting, vertical portrait 2:3, no text. »
+7. **mon/harpie_tempete.jpg** — Harpie des tempêtes : « Dark fantasy painting, a storm harpy with grey feathers diving through lightning clouds, talons outstretched, dramatic lighting, vertical portrait 2:3, no text. »
+8. **mon/spectre_glacier.jpg** — Spectre du Glacier : « Dark fantasy painting, a translucent ghost frozen inside ice, reaching out with frost-covered hands, blue glow, dramatic lighting, vertical portrait 2:3, no text. »
+9. **mon/basilic_cendres.jpg** — Basilic des cendres : « Dark fantasy painting, an eight-legged reptile of grey ash and embers, burning yellow eyes, petrified statues around it, dramatic lighting, vertical portrait 2:3, no text. »
+10. **mon/pretresse_ecailles.jpg** — Prêtresse d'écailles : « Dark fantasy painting, a cult priestess in robes sewn with dragon scales, holding a green glowing scale, chanting, dramatic lighting, vertical portrait 2:3, no text. »
+11. **mon/behemoth_racines.jpg** — Béhémoth des racines : « Dark fantasy painting, a huge horned beast covered in moss and tree roots charging through a dark forest, dramatic lighting, vertical portrait 2:3, no text. »
+12. **mon/necrophage_brumes.jpg** — Nécrophage des brumes : « Dark fantasy painting, a gaunt ghoul half dissolved into thick fog, long claws emerging from the mist, dramatic lighting, vertical portrait 2:3, no text. »
+13. **mon/drake_brume.jpg** — Drake de brume : « Dark fantasy painting, a slender grey dragon made partly of mist, flying above a foggy medieval town, dramatic lighting, vertical portrait 2:3, no text. »
+14. **mon/hydre_noire.jpg** — Hydre noire : « Dark fantasy painting, a black hydra with five heads in a dark swamp, one stump regrowing, torchlight, dramatic lighting, vertical portrait 2:3, no text. »
+15. **mon/titan_pierre.jpg** — Titan de pierre : « Dark fantasy painting, a giant made of mountain rock, as tall as a cliff, raising an enormous stone fist, dramatic lighting, vertical portrait 2:3, no text. »
+16. **mon/sorciere_couronne.jpg** — Sorcière de la Couronne : « Dark fantasy painting, a pale witch with a crown of black scales casting a violet curse, floating runes, dramatic lighting, vertical portrait 2:3, no text. »
+17. **mon/ver_cristal.jpg** — Ver de cristal : « Dark fantasy painting, a gigantic worm with a body of sharp translucent crystal bursting out of a cavern floor, dramatic lighting, vertical portrait 2:3, no text. »
+18. **mon/seigneur_vampire.jpg** — Seigneur vampire : « Dark fantasy painting, an aristocratic vampire lord in a dark red coat in a ruined castle hall, blood mist, dramatic lighting, vertical portrait 2:3, no text. »
+19. **mon/archonte_dechu.jpg** — Archonte déchu : « Dark fantasy painting, a fallen angelic warrior with broken golden wings and cracked armor, dim holy aura, dramatic lighting, vertical portrait 2:3, no text. »
+20. **mon/kraken_abimes.jpg** — Kraken des abîmes : « Dark fantasy painting, a colossal kraken rising from an underground black lake, many tentacles, blue breach light, dramatic lighting, vertical portrait 2:3, no text. »
+21. **mon/garde_draconique.jpg** — Garde draconique : « Dark fantasy painting, a dragon-headed humanoid warrior in heavy scale armor with a halberd, guarding a gate, dramatic lighting, vertical portrait 2:3, no text. »
+22. **mon/demon_failles.jpg** — Démon des failles : « Dark fantasy painting, a horned demon stepping out of a glowing blue rift, smaller creatures crawling behind it, dramatic lighting, vertical portrait 2:3, no text. »
+23. **mon/rejeton_ancien.jpg** — Rejeton d'Ancien : « Dark fantasy painting, a young dragon with scales of ice, stone and mist mixed together, newly hatched, fierce, dramatic lighting, vertical portrait 2:3, no text. »
+24. **mon/nhaelle.jpg** — Nhaëlle, Dragonne de givre : « Dark fantasy painting, an ancient white dragon sleeping inside a vast glacier cave, frost on her wings, proud and wounded, dramatic lighting, vertical portrait 2:3, no text. »
+25. **mon/ghor_varun.jpg** — Ghor-Varun, le Roc premier : « Dark fantasy painting, an ancient dragon made of living mountain rock, moss and crystals, slowly opening one eye, dramatic lighting, vertical portrait 2:3, no text. »
+26. **mon/sael.jpg** — Saël, Dragonne de brume : « Dark fantasy painting, an ancient dragon made of fog coiled beneath a misty city, only her glowing eyes clearly visible, dramatic lighting, vertical portrait 2:3, no text. »
+27. **mon/ormath.jpg** — Ormath le Premier : « Dark fantasy painting, the oldest dragon, enormous, scarred, black and gold scales, lying on a throne of bones at the bottom of an abyss, dramatic lighting, vertical portrait 2:3, no text. »
+28. **mon/vesper.jpg** — Vesper Maudrel : « Dark fantasy painting, a young woman cult leader with dark hair, cloak of dragon scales, holding a glowing dragon heart, determined eyes, dramatic lighting, vertical portrait 2:3, no text. »
