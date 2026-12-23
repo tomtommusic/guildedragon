@@ -2192,7 +2192,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 11h15';
+const GAME_VERSION='2026-12-23 11h20';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3672,7 +3672,7 @@ V.auberge=()=>{const h=S.hero,q=innCost(h),p=q.c;return `<h2>Auberge du Dragon I
 
 const REPK={aube:{p:"+1 CA"},main:{p:"+10 % d'or"},veilleurs:{p:"+10 % d'expérience"}};
 const RANKS=[[-1e9,'Hostile','#c0503a'],[-10,'Méfiant','#c98a3a'],[0,'Neutre','#9a9080'],[15,'Apprécié','#8fb98a'],[30,'Ami','#5fb8a8'],[50,'Honoré','#6fa8d6'],[80,'Exalté','#d9b45a']];
-const repLock=(h,k)=>{const f=(h&&h.fl)||{};return k==='aube'?f.aube==='hostile':k==='main'?f.oswin==='denonce':k==='veilleurs'?f.oeuf==='detruit':false};
+const repLock=(h,k)=>{const f=(h&&h.fl)||{};return k==='aube'&&f.aube==='hostile'};
 const REPHINT={aube:"L'Ordre remarque ceux qui ferment les brèches.",main:'La Main Grise aime ceux qui font tourner le commerce.',veilleurs:'Les Veilleurs observent ceux qui chassent sur leurs terres.'};
 function repGain(h,k,n){if(!h||repLock(h,k))return '';const dd=Math.floor(Date.now()/864e5);h.repd=h.repd&&h.repd.d===dd?h.repd:{d:dd};const u=h.repd[k]||0,g=Math.min(n,4-u);if(g<=0)return '';h.repd[k]=u+g;h.rep=h.rep||{};h.rep[k]=(h.rep[k]||0)+g;const t=`+${g} réputation : ${GU[k].n}`;addAct('rep',t,'');return t}
 function soldRep(h,g){h.rsold=(h.rsold||0)+g;const st=40*h.lvl;let n=0;while(h.rsold>=st){h.rsold-=st;n++}if(n)repGain(h,'main',n)}
@@ -3686,7 +3686,7 @@ function repOf(h,k){const f=(h&&h.fl)||{};let a=0,m=0,v=0;
  if(f.mordecai==='quitte')m+=10;else if(f.mordecai==='dette')m+=3;if(f.mgmet)m+=2;
  const cd=h&&h.sq&&h.sq.conseil&&h.sq.conseil.st==='done';
  if(f.al_aube)a+=15;else if(cd)a-=5;if(f.al_main)m+=15;else if(cd)m-=5;if(f.al_veil)v+=15;else if(cd)v-=5;
- const t=Math.round(({aube:a,main:m,veilleurs:v}[k]||0)*.5)+((h&&h.rep&&h.rep[k])||0)+(h&&h.guild===k?5:0);return repLock(h,k)?Math.min(t,-1):t}
+ const t=Math.round(({aube:a,main:m,veilleurs:v}[k]||0)*.5)+((h&&h.rep&&h.rep[k])||0)+(h&&h.guild===k?5:0)-(k==='main'&&(h&&h.fl||{}).oswin==='denonce'?20:0)-(k==='veilleurs'&&(h&&h.fl||{}).oeuf==='detruit'?20:0);return repLock(h,k)?Math.min(t,-1):t}
 const repRank=n=>{let r=RANKS[0];RANKS.forEach(x=>{if(n>=x[0])r=x});return r};
 const repOk=(h,k)=>repOf(h,k)>=15;
 const repHtml=h=>`<h3 style="margin-top:22px">Réputation</h3><div class="grid">${Object.keys(GU).map(k=>{const n=repOf(h,k),r=repRank(n),i=RANKS.indexOf(r),nx=RANKS[i+1],lo=Math.max(r[0],-20),pc=nx?Math.max(4,Math.min(100,(n-lo)/(nx[0]-lo)*100)):100;
