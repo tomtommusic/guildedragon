@@ -700,7 +700,7 @@ button.sm{padding:4px 10px;font-size:13px}
 .stonepg h3{color:#e6c374;border-bottom:1px solid #c9a24f55;padding-bottom:4px;text-shadow:0 1px 2px #000}
 .stonepg .dim,.stonepg .small.dim{color:#b9ab92!important}
 .stonepg .card,.stonepg .vit,.stonepg .pgcard{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .48 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.3 .75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),linear-gradient(160deg,#34302b 0%,#22201d 45%,#161412 100%)!important;background-size:180px,420px,auto!important;border:2px solid #9c7a37!important;border-radius:3px!important;box-shadow:inset 0 0 0 3px #1a1816,inset 0 0 0 4px #c9a24f66,0 4px 10px #0009!important;color:#e8dcc4!important}
-.stonepg .card b,.stonepg .vit b{color:#f1d89a}
+.stonepg .card>b,.stonepg .vbuy b{color:#f1d89a}
 .stonepg button:not(.gopt):not(.gsw){background:linear-gradient(#3a332b,#1f1b17)!important;border:1px solid #c9a24f!important;color:#f1e2bd!important;text-shadow:0 1px 2px #000}
 .stonepg button.main{background:linear-gradient(#a8312a,#741c16 55%,#4e110d)!important;border-color:#e0bb65!important}
 .stonepg button:disabled{opacity:.45}
@@ -911,6 +911,11 @@ button.sm{padding:4px 10px;font-size:13px}
 .gdet .gdi{width:96px;height:96px;box-shadow:0 0 16px #e9b54e55}
 .gpbar{display:flex;gap:3px;padding:2px;height:16px}.gpbar i{flex:1;height:100%;background:#2a241e;border-radius:2px}.gpbar i.on{background:linear-gradient(#f0c55e,#b8862f)}
 .abim{background:radial-gradient(#2a2430,#0e0c0b)}
+
+/* rareté visible sur pierre */
+.stonepg .r0,.stonepg .r0 b{color:#e6ddcc!important}.stonepg .r1,.stonepg .r1 b{color:#8fe08a!important}.stonepg .r2,.stonepg .r2 b{color:#8fc0ff!important}.stonepg .r3,.stonepg .r3 b{color:#dba8ff!important}.stonepg .r4,.stonepg .r4 b{color:#ffb35a!important}.stonepg .r5,.stonepg .r5 b{color:#f6d36a!important}
+.stonepg .vit.rr0{border-left:6px solid #9a9080!important}.stonepg .vit.rr1{border-left:6px solid #5cc24a!important}.stonepg .vit.rr2{border-left:6px solid #4d95f0!important}.stonepg .vit.rr3{border-left:6px solid #b46cf0!important}.stonepg .vit.rr4{border-left:6px solid #f08a2a!important}.stonepg .vit.rr5{border-left:6px solid #f0c040!important}
+.stonepg .vit.rr1 .tag{border-color:#5cc24a;color:#8fe08a}.stonepg .vit.rr2 .tag{border-color:#4d95f0;color:#8fc0ff}.stonepg .vit.rr3 .tag{border-color:#b46cf0;color:#dba8ff}.stonepg .vit.rr4 .tag{border-color:#f08a2a;color:#ffb35a}.stonepg .vit.rr5 .tag{border-color:#f0c040;color:#f6d36a}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -1382,7 +1387,7 @@ function cmpLine(h,it,sl){const cur=h.eq[sl],h2={...h,eq:{...h.eq,[sl]:it}},rows
  const ring=it.slot==='anneau'?` (${SLOTS.find(x=>x[0]===sl)[1].toLowerCase()})`:'';
  return `<div class="cmpl"><div style="margin-bottom:4px">${cur?`<b>Si tu l'équipes${ring}</b>, il remplace <span class="r${cur.r}">${esc(cur.n)}</span> :`:`<b>Emplacement libre${ring}</b> : en l'équipant, tu gagnes :`}</div>${rows.length?rows.join(''):'<span class="dim">Aucun changement</span>'}</div>`}
 const cmpFold=(h,i)=>{const b=cmpHtml(h,i);if(!b)return'';const u=(b.match(/class="cup"/g)||[]).length,d=(b.match(/class="cdn"/g)||[]).length;return `<details class="cmpd"><summary>Comparer avec ton équipement <span class="cmps">${u?`<b class="up">${u} ▲ mieux</b>`:''}${u&&d?' · ':''}${d?`<b class="dn">${d} ▼ moins bien</b>`:''}${!u&&!d?'aucun changement':''}</span></summary>${b}</details>`};
-const shopCard=(h,i,price,act,lab,cmp)=>`<div class="vit"><div class="vimg">${itVis(i,h,40)}</div><div class="vtx">${itemHtml(i)}</div><div class="vbuy"><b>${price} or</b><button data-a="${act}" data-v="${i.id}" ${act==='buy'&&h.gold<price?'disabled':''}>${lab}</button></div>${cmp?`<div class="vcmp">${cmpFold(h,i)}</div>`:''}</div>`;
+const shopCard=(h,i,price,act,lab,cmp)=>`<div class="vit rr${i.r}"><div class="vimg">${itVis(i,h,40)}</div><div class="vtx">${itemHtml(i)}</div><div class="vbuy"><b>${price} or</b><button data-a="${act}" data-v="${i.id}" ${act==='buy'&&h.gold<price?'disabled':''}>${lab}</button></div>${cmp?`<div class="vcmp">${cmpFold(h,i)}</div>`:''}</div>`;
 const cmpBtn=(h,i)=>{const b=cmpHtml(h,i);return b?`<span class="cmpw"><button type="button" class="cmpbtn" aria-label="Comparer avec l'objet porté" title="">⇄</button>${b}</span>`:''};
 function cmpHtml(h,it){if(it.slot==='bouclier'&&!CL[h.cls].sh&&it.kind==='bouclier')return '';const sls=it.slot==='anneau'?['anneau','anneau2']:[it.slot];return `<div class="cmpb" role="tooltip">${sls.map(sl=>cmpLine(h,it,sl)).join('')}</div>`}
 const itemHtml=i=>`<span class="r${i.r}"><b>${esc(i.n)}</b></span> <span class="tag">${STAR[i.r]} ${RAR[i.r]}</span> <span class="dim small">${itemTxt(i)} · niv. ${i.lvl}</span>`;
@@ -2060,7 +2065,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-22 23h00';
+const GAME_VERSION='2026-12-22 23h10';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
