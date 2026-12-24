@@ -2215,7 +2215,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),h.cls)};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 18h45';
+const GAME_VERSION='2026-12-23 21h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -3451,7 +3451,7 @@ function sAbyss(){const h=S.hero;if(!h||!h.sq)return;for(const [id,x] of Object.
 /* forge de Hilda */
 const forgeCost=it=>Math.round((it.lvl*30+60)*(it.r+1)*((it.up||0)+1));
 function forgeUp(it,h){const c=CL[h.cls];it.up=(it.up||0)+1;it.af=it.af||{};const ks=Object.keys(it.af).filter(k=>k!=='crit');if(!ks.length){it.af[c.main]=0;ks.push(c.main)}
- for(const k of ks){const [lo,hi]=AFX[k][2](itT(it.lvl));it.af[k]+=Math.max(1,Math.round(hi*.15))}it.n=it.n.replace(/ \+\d$/,'')+' +'+it.up}
+ for(const k of ks){const [lo,hi]=AFX[k][2](itT(it.lvl));it.af[k]+=Math.max(1,Math.round(hi*.15*(ST.includes(k)?.6:1)))}it.n=it.n.replace(/ \+\d$/,'')+' +'+it.up}
 V.forge=()=>{const h=S.hero;return `<h2>La forge de Hilda</h2><p class="story">Sous les Collines grises, la flamme bleue de la forge de la Guilde ronfle de nouveau. Hilda Martelpierre fait sauter son marteau dans sa main. « Trois fois, pas une de plus. Après, le métal ne tient plus. »</p>
  <table class="stack"><thead><tr><th>Objet équipé</th><th>Renforcement</th><th></th></tr></thead><tbody>${SLOTS.filter(([k])=>h.eq[k]).map(([k,l])=>{const it=h.eq[k],u=it.up||0,cst=forgeCost(it);return `<tr><td><b>${esc(it.n)}</b><div class="small dim">${l} · niveau ${it.lvl}</div></td><td>${u} / 3</td><td>${u>=3?'<span class="dim">Au maximum</span>':`<button data-a="forgeup" data-v="${k}" ${h.gold<cst?'disabled':''}>Renforcer (${cst} or)</button>`}</td></tr>`}).join('')}</tbody></table><p id="fmsg" class="small"></p>`};
 
@@ -4225,7 +4225,7 @@ const H={
  gunl:v=>gDo(async()=>{const H=await gH();const ok=await sbFetch('/rest/v1/rpc/guild_unlock',{method:'POST',headers:H,body:JSON.stringify({p_tal:v})});if(ok){const t=gTalN(v);hist(`Talent de guilde débloqué : ${t[1]}`);news(`La guilde ${GS.mine.name} débloque « ${t[1]} ».`)}else toast('Impossible de débloquer ce talent.')}),
  gsave:()=>{const motto=(($('#gmotto')||{}).value||'').trim();gDo(async()=>{const H=await gH();await sbFetch(`/rest/v1/guilds?id=eq.${GS.mine.id}`,{method:'PATCH',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({emblem:GED,motto:motto||null})});GED=null})},
  arref:()=>{ARS.at=0;arLoad(true);render()},
- pduel:v=>{const x=ARS.list.find(p=>p.uid===v),h=S.hero;if(!x||ARS.done.has(v))return;let n,o;try{n=JSON.parse(JSON.stringify(x.hero));n.eq=n.eq||{};n.chg={};n.hp=maxHP(n);n.mp=maxMP(n);o=combatant(n);o.hp=o.maxhp;o.mp=o.maxmp;o.por=heroPor(n)}catch(e){return}
+ pduel:v=>{const x=ARS.list.find(p=>p.uid===v),h=S.hero;if(!x||ARS.done.has(v))return;let n,o;try{n=JSON.parse(JSON.stringify(x.hero));n.eq=n.eq||{};n.chg={};if(CL[n.cls]){convHero(n);convStat3(n)}n.hp=maxHP(n);n.mp=maxMP(n);o=combatant(n);o.hp=o.maxhp;o.mp=o.maxmp;o.por=heroPor(n)}catch(e){return}
   startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre le reflet de ${esc(n.name)} ! La silhouette d'argent prend sa posture, son arme, son regard.`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor=(h.honor||0)+hon;h.w=(h.w||0)+1;arSend(v,n.name,true);gPts('arene',3);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre le reflet de '+n.name))},lose:()=>{h.l=(h.l||0)+1;h.honor=Math.max(0,(h.honor||0)-1);arSend(v,n.name,false);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
  duel:v=>{const n=gladiators().find(x=>x.name===v);if(!n)return;const o=combatant(n),h=S.hero;
   startFight(o,{kind:'pvp',intro:`Le héraut annonce : ${esc(h.name)} contre ${esc(n.name)} !`,win:()=>{const hon=Math.max(1,3+n.lvl-h.lvl);h.honor+=hon;h.w++;n.l++;n.honor=Math.max(0,n.honor-1);return[`+${hon} honneur`].concat(reward({gold:n.lvl*8},'Victoire à l\'arène contre '+n.name))},lose:()=>{h.l++;n.w++;n.honor+=2;h.honor=Math.max(0,h.honor-1);return['−1 honneur. Les guérisseurs de l\'arène te remettent sur pied.']},back:'arene'})},
