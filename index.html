@@ -3784,7 +3784,7 @@ async function coopAllyLoad(c){const h=S.hero,pu=c.a_uid===AU.uid?c.b_uid:c.a_ui
 function coopAlly(h){const A=h.coopAlly;if(!A||!h.coop)return null;const n=JSON.parse(JSON.stringify(A.hero));n.eq=n.eq||{};n.npc=1;convHero(n);convStat3(n);const o=combatant(n);o.hp=o.maxhp=Math.round(o.maxhp*.8);o.pal=1;o.isH=0;o.bf={};return o}
 function allyAct(al,C){const ht=['pretre','druide','sage','paladin','barde'],tk=['guerrier','paladin','barbare'],hurt=[C.a,...C.al].filter(x=>x.hp>0&&x.hp<x.maxhp*.5).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
  if(al.pal&&ht.includes(al.cls)&&hurt&&R(100)<70){const x=d(2,8)+al.lvl+mod(al.st[CL[al.cls].main]);hurt.hp=Math.min(hurt.maxhp,hurt.hp+x);C.log(`<b>${esc(al.name)}</b> soigne ${hurt===C.a?N(hurt):esc(hurt.name)} : +<b>${x}</b> PV.`,'heal');return}
- if(al.pal&&tk.includes(al.cls)&&!(C.taunt>0)&&R(100)<30){C.taunt=2;C.al.forEach(x=>x.tank=0);al.tank=1;C.log(`<b>${esc(al.name)}</b> provoque l'ennemi pour te protéger.`,'sys');return}
+ if(al.pal&&tk.includes(al.cls)&&!(C.taunt>0)&&C.a.hp<C.a.maxhp*.7&&al.hp>al.maxhp*.35&&R(100)<60){C.taunt=2;C.al.forEach(x=>x.tank=0);al.tank=1;C.log(`<b>${esc(al.name)}</b> provoque l'ennemi pour te protéger.`,'sys');return}
  const t=curT();if(t&&t.hp>0)swing(al,t,C)}
 function coopSync(){const h=S.hero,c=coopMine();if(!h)return;if(!c){if(h.coop){h.coop=null;h.coopAlly=null;save()}return}if(c.b_uid&&!c.solo_by)coopAllyLoad(c);
  const a=c.a_uid===AU.uid,t=a?c.a_task:c.b_task,ot=a?c.b_task:c.a_task;if(!h.coop||h.coop.id!==c.id){h.coop={id:c.id,t,n:0,t2:null,n2:0};save()}
