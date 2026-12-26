@@ -1296,12 +1296,12 @@ const TRES={brasier:{feu:.5,froid:1.5},givre:{froid:.5,feu:1.5},ignifuge:{feu:.5
 function dmult(t,dt,c){if(!dt||!t.tags)return[1,''];if(t.tr)for(const k of t.tr){const m=TRES[k]&&TRES[k][dt];if(m!=null)return m<1?[m,` <i>${esc(t.name)} résiste ${dt==='feu'?'au feu':'au froid'} : −50 %.</i>`]:[m,` <b>Vulnérable ${dt==='feu'?'au feu':'au froid'} : ×1,5 !</b>`]}if(dt==='feu'&&t.tags.includes('regen')){t.bf.burn=2;return[1,` <b>Les brûlures empêcheront ${t.name} de se régénérer.</b>`]}
  if(t.tags.includes('mort')){if(dt==='sacré')return[1.5,' <b>Vulnérable : ×1,5 !</b>'];if(dt==='ombre')return[.75,' <i>Les morts résistent à l\'ombre : −25 %.</i>']}return[1,'']}
 function defd(t,dmg){return t.bf&&t.bf.def?Math.ceil(dmg/2):dmg}
-function gelT(t,c){if(!t||t.hp<=0)return;const was=t.bf.gel>0;t.bf.gel=2;t.bf.gelB=1;if(!t.bf.gelA){t.bf.gelA=1;t.bf.atk=(t.bf.atk||0)-1;t.bf.ca=(t.bf.ca||0)-1}if(!was)c.log(`Le givre prend ${N(t)} : ses gestes ralentissent.`,'sys')}
-function thawT(t,c,why){if(!t.bf.gelA)return;t.bf.gelA=0;t.bf.gel=0;t.bf.gelB=0;t.bf.atk=(t.bf.atk||0)+1;t.bf.ca=(t.bf.ca||0)+1;if(c)c.log(why||`La glace qui couvrait ${N(t)} fond.`,'sys')}
+function gelT(t,c){if(!t||t.hp<=0)return;const was=t.bf.gel>0;t.bf.gel=2;t.bf.gelB=1;if(!t.bf.gelA){t.bf.gelA=1;t.bf.atk=(t.bf.atk||0)-2;t.bf.ca=(t.bf.ca||0)-2}if(!was)c.log(`Le givre prend ${N(t)} : ses gestes ralentissent.`,'sys')}
+function thawT(t,c,why){if(!t.bf.gelA)return;t.bf.gelA=0;t.bf.gel=0;t.bf.gelB=0;t.bf.atk=(t.bf.atk||0)+2;t.bf.ca=(t.bf.ca||0)+2;if(c)c.log(why||`La glace qui couvrait ${N(t)} fond.`,'sys')}
 function burnT(t,c,n){if(!t||t.hp<=0)return;const was=t.bf.burn>0;t.bf.burn=Math.max(t.bf.burn||0,n);if(!was)c.log(`${N(t)} prend feu.`,'sys')}
 function spell(u,t,c,name,dice,bonus,saveHalf,mul){
  let dmg=d(dice[0]+tdx(u,name),dice[1])+bonus+tdb(u,name)+(u.bf&&u.bf.aig?2:0),note='';if(mul&&mul!==1)dmg=Math.round(dmg*mul);if(u.bf&&u.bf.arc)dmg=Math.round(dmg*1.2);if(u.fx&&u.fx.pmul)dmg=Math.round(dmg*(1+u.fx.pmul));if(u.fx&&u.fx.spd)dmg=Math.round(dmg*(1+u.fx.spd));if(typeof C!=='undefined'&&C&&u===C.a&&C.o&&C.o.kind!=='pvp')dmg=Math.round(dmg*bestMul(t));
- {const ty=SPDT[name];if(ty==='froid'&&t.bf&&t.bf.gelB){dmg=Math.round(dmg*1.5);t.bf.gelB=0;note+=' <i>Givre sur glace : +50 %.</i>'}if(ty==='feu'&&t.bf&&t.bf.burn>0&&(name==='Boule de feu'||name==='Météore')){dmg=Math.round(dmg*1.25);note+=' <i>Déjà en feu : +25 %.</i>'}if(ty==='feu'&&t.bf&&t.bf.gelA){thawT(t,null);note+=` <i>La glace fond.</i>`}if(ty==='froid'&&t.bf&&t.bf.burn>0){t.bf.burn=0;note+=` <i>Le givre éteint les flammes.</i>`}}
+ {const ty=SPDT[name];if(ty==='froid'&&t.bf&&t.bf.gelB){dmg=Math.round(dmg*1.75);t.bf.gelB=0;note+=' <i>Givre sur glace : +75 %.</i>'}if(ty==='feu'&&t.bf&&t.bf.burn>0&&(name==='Boule de feu'||name==='Météore')){dmg=Math.round(dmg*1.25);note+=' <i>Déjà en feu : +25 %.</i>'}if(ty==='feu'&&t.bf&&t.bf.gelA){thawT(t,null);note+=` <i>La glace fond.</i>`}if(ty==='froid'&&t.bf&&t.bf.burn>0){t.bf.burn=0;note+=` <i>Le givre éteint les flammes.</i>`}}
  if(saveHalf){const s=1+R(20)+Math.floor(t.lvl/2);if(s>=u.dc){dmg=Math.floor(dmg/2);note+=` ${N(t)} se protège en partie <span class="dim small">(sauvegarde ${s} contre DD ${u.dc})</span>.`}}
  let [mu,mn]=dmult(t,SPDT[name],c);dmg=Math.max(mu===0?0:1,Math.round(dmg*mu));if(hasT(t,'antimagie')&&dmg>1){dmg=Math.round(dmg*.65);mn+=' <i>Antimagie : une partie du sort se dissipe (−35 %).</i>'}t.hp=Math.max(0,t.hp-dmg);c.log(`<b>${name}</b> — ${N(u)} ${fill(SPT[name]||'vise {t}',u,t)}.${note} <span class="c-hp">${dg(dmg)}</span>.${mn}`,'hit');killed(t,c);
 }
@@ -1842,8 +1842,8 @@ const SKT={
   armure:{n:'Armure du mage',tab:2,row:0,col:0,lvl:1,ic:'armor',d:'Un voile de force pour tout le combat.',v:r=>`+${2+fl(r/3)} CA`,act:{c:2,once:'arm',f:BUFF('Armure du mage','arm',r=>({ca:2+fl(r/3)}),r=>`tisse un voile de force translucide autour de lui : +${2+fl(r/3)} CA pour le combat`)}},
   garde:{n:'Garde arcanique',tab:2,row:1,col:1,lvl:6,req:['armure'],ic:'bubble',d:'Une barrière permanente amortit chaque coup.',v:r=>`dégâts reçus −${fl((r+2)/3)}`,pas:r=>({dr:fl((r+2)/3)})},
   contre:{n:'Contresort',tab:2,row:2,col:2,lvl:12,ic:'counter',d:'Tu résistes mieux aux attaques spéciales.',v:r=>`sauvegardes +${ce(r/2)}`,pas:r=>({save:ce(r/2)})},
-  rgivre:{n:'Rayon de givre',tab:2,row:1,col:2,lvl:6,ic:'frost',d:'Sort mineur, gratuit : un rayon glacé sur un ennemi, sauvegarde pour moitié. La cible est gelée pendant 2 tours : −1 à l\'attaque et −1 CA. Le prochain sort de givre sur une cible gelée fait 50 % de dégâts en plus. Le feu fait fondre la glace.',v:r=>`${1+ce(r/2)}d6 + INT · gèle 2 tours`,act:{c:0,tag:'froid',f:SPL('Rayon de givre',r=>[1+ce(r/2),6],'int',1,(r,u,t,c)=>gelT(t,c))}},
-  nova:{n:'Nova de givre',tab:2,row:3,col:0,lvl:18,req:['armure'],ic:'frost',d:"Une onde de glace frappe tous les ennemis (sauvegarde pour moitié) et les gèle pendant 2 tours.",v:r=>`${3+r}d6 · tous`,syn:[['armure',5]],act:{c:4,aoe:1,tag:'froid',f:SPL('Nova de givre',r=>[3+r,6],0,1,(r,u,t,c)=>gelT(t,c))}},
+  rgivre:{n:'Rayon de givre',tab:2,row:1,col:2,lvl:6,ic:'frost',d:'Sort mineur, gratuit : un rayon glacé sur un ennemi, sauvegarde pour moitié. La cible est gelée pendant 2 tours : −2 à l\'attaque et −2 CA. Le prochain sort de givre sur une cible gelée fait 75 % de dégâts en plus. Le feu fait fondre la glace.',v:r=>`${1+ce(r/2)}d6 + INT · gèle 2 tours`,act:{c:0,tag:'froid',f:SPL('Rayon de givre',r=>[1+ce(r/2),6],'int',1,(r,u,t,c)=>gelT(t,c))}},
+  nova:{n:'Nova de givre',tab:2,row:3,col:0,lvl:18,req:['armure'],ic:'frost',d:"Une onde de glace frappe tous les ennemis (sauvegarde pour moitié) et les gèle pendant 2 tours.",v:r=>`${3+r}d8 · tous`,syn:[['armure',5]],act:{c:4,aoe:1,tag:'froid',f:SPL('Nova de givre',r=>[3+r,8],0,1,(r,u,t,c)=>gelT(t,c))}},
   egide:{n:"Barrière d'Égide",tab:2,row:5,col:1,lvl:30,req:['garde'],ic:'sun',d:'Pouvoir Égide (attaques spéciales −25 %) et régénération.',v:r=>`Égide · +${fl((r+1)/2)} PV par tour`,pas:r=>({pow:{egide:1},regen:fl((r+1)/2)})}}},
  sage:{tabs:[{n:'Érudition',d:'Les mots qui frappent.',c:'#16305e',ic:'book'},{n:'Guérison',d:'Les mots qui réparent.',c:'#1d4a2a',ic:'leaf'},{n:'Révélation',d:'Voir avant les autres.',c:'#6e1a10',ic:'eye'}],sk:{
   soing:{n:'Soin de groupe',tab:1,row:4,col:0,lvl:18,ic:'heart',d:"Soigne toi et tous tes alliés. Compétence de groupe.",v:r=>`rang ${r}`,act:{c:4,h:1,f:GHEAL('Soin de groupe','int','récite une formule apaisante')}},
@@ -2159,7 +2159,7 @@ const monXp=L=>{const h=typeof S!=='undefined'&&S&&S.hero;if(!h)return xpFor(L);
 const prof=l=>2+Math.floor((l-1)/4);
 function mkMon(name,L){
  const b=MON[name],L2=Math.max(L||b[0],b[0]),k=L2-b[0];
- const hp=Math.round(b[1]*(1+BAL.monHp*k)*BAL.monHpX),m={name,mk:name,lvl:L2,hp,maxhp:hp,ca:b[2]+Math.floor(k/BAL.monCa),atk:b[3]+Math.floor(k/BAL.monAtk),dmg:b[4],db:b[5]+Math.floor(k/BAL.monDb),bf:{},xp:monXp(L2),gold:Math.round((d(1,L2*6)+L2*2)*BAL.goldX)};if(MSP[name])m.sp={n:MSP[name],every:4,dmg:[Math.max(2,Math.floor(L2/BAL.spDiv)),8],dc:10+Math.floor(L2/2)};return m;
+ const hp=Math.round(b[1]*(1+BAL.monHp*k)*BAL.monHpX*(b[0]>30?BAL.hiHp:1)),m={name,mk:name,lvl:L2,hp,maxhp:hp,ca:b[2]+Math.floor(k/BAL.monCa),atk:b[3]+Math.floor(k/BAL.monAtk),dmg:b[4],db:b[5]+Math.floor(k/BAL.monDb),bf:{},xp:monXp(L2),gold:Math.round((d(1,L2*6)+L2*2)*BAL.goldX)};if(MSP[name])m.sp={n:MSP[name],every:4,dmg:[Math.max(2,Math.floor(L2/BAL.spDiv)),8],dc:10+Math.floor(L2/2)};return m;
 }
 function mkBoss(o){return Object.assign({bf:{},boss:1,maxhp:o.hp,xp:Math.round(monXp(o.lvl)*2.5),gold:o.lvl*40},o)}
 
@@ -2235,7 +2235,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-23 22h30';
+const GAME_VERSION='2026-12-26 00h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
@@ -2420,7 +2420,7 @@ const DGOAL={k:[8,'Vaincre des monstres'],d:[1,"Remporter un duel d'arène"],g:[
 const dayN=()=>{const t=today();let x=0;for(const c of t)x=(x*31+c.charCodeAt(0))>>>0;return x};
 const dgoal=()=>dayN()%7<2?{k:DGOAL.k,f:[1,'Écrire un message roleplay au forum (30 mots, sans faute)'],g:DGOAL.g}:DGOAL;
 const PLACES=['du Vieux Moulin','du cimetière de Haute-Lande','de la mine abandonnée','du Pont des Soupirs','du Bois-Sombre','du marché aux grains','des ruines de Valrose','du lac gelé',"de la carrière de l'Est",'de la tour effondrée','des égouts de Brumefosse','du monastère muet'];
-const BAL={monHpX:1.05,goldX:.7,huntDay:20,monHp:.14,monAtk:2,monDb:1.5,monCa:4,bossHp:1.65,bossHpRk:.08,bossAtk:0,bossDb:1,spDiv:5,roomsBase:3,roomsDiv:3,campHeal:.35,abPer:2,abBoss:1.4,abMajor:2,abXp:.5,abGold:1.5,abRec:5,abFight:92,abUniq:35,abSpread:2,mix:30,elite:6,abShop:4,uniq:15,curio:20,sealedHp:2.9,sealedChance:3,roomMp:2,roomHp:.08};
+const BAL={hiHp:.72,monHpX:1.05,goldX:.7,huntDay:20,monHp:.14,monAtk:2,monDb:1.5,monCa:4,bossHp:1.65,bossHpRk:.08,bossAtk:0,bossDb:1,spDiv:5,roomsBase:3,roomsDiv:3,campHeal:.35,abPer:2,abBoss:1.4,abMajor:2,abXp:.5,abGold:1.5,abRec:5,abFight:92,abUniq:35,abSpread:2,mix:30,elite:6,abShop:4,uniq:15,curio:20,sealedHp:2.9,sealedChance:3,roomMp:2,roomHp:.08};
 function genGates(){setTimeout(()=>hist(`Nouvelles brèches : ${S.gates.list.map(g=>g.rank).join(', ')}`),0);
  const h=S.hero,i=rIdx(h.lvl),rs=[Math.max(0,i-1),i,i,Math.min(5,i+1)],names=mpool();
  S.gates={until:Date.now()+4*3600e3,list:rs.map(r=>{
@@ -3985,7 +3985,7 @@ function abDescend(){const r=S.run,h=S.hero;h.abyss=h.abyss||{best:0,cp:0};r.f++
  r.log.push(`Tu descends à l'étage ${r.f}. L'air devient plus lourd.`);coopTick('abime');hist(`Descend à l'étage ${r.f} de l'Abîme`);
  if(r.f>h.abyss.best){h.abyss.best=r.f;const g=r.f*BAL.abRec;h.gold+=g;r.log.push(`<span class="cx">[ CODEX ]</span> Nouveau record : étage ${r.f}. +${g} pièces d'or.`);if(r.f%10===0)news(`${h.name} atteint l'étage ${r.f} de l'Abîme d'Aurvandel.`)}
  if(isBar(r.f)){if(h.abyss.bars&&h.abyss.bars[r.f])r.log.push(`${barOf(r.f).n} te reconnaît et te laisse passer.`);else{r.bar={i:0,ok:0,ko:0,res:[]};r.log.push(`<span class="cx">[ CODEX ]</span> Une barrière bloque l'étage ${r.f} : ${barOf(r.f).n}.`);hist(`Abîme étage ${r.f} : barrière « ${barOf(r.f).n} »`)}}}
-function abMod(A){A.forEach(m=>{m.xp=Math.round(m.xp*BAL.abXp);m.gold=Math.round(m.gold*BAL.abGold)});return A}
+function abMod(A){A.forEach(m=>{const b0=MON[m.mk];if(b0&&b0[0]>30&&!m.abHp){m.abHp=1;m.hp=m.maxhp=Math.round(m.maxhp/BAL.hiHp)}m.xp=Math.round(m.xp*BAL.abXp);m.gold=Math.round(m.gold*BAL.abGold)});return A}
 /* --- curios propres à l'Abîme : rares, à plusieurs étapes, jamais deux fois dans la même descente --- */
 const ABC={
  porte:{n:'La Porte aux trois serrures',steps:{
