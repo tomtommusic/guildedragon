@@ -1225,7 +1225,7 @@ function killed(t,c){if(t.hp<=0&&!t.dead){t.dead=1;c.log(fill(pick(KILLT),t,t),'
 const ATKSRC=[['aura','Aura',1],['ben','Bénédiction',2],['insp','Inspiration',2],['rage','Rage',1],['moq','Moquerie',-1],['cri','Cri de guerre',-2],['autel','Autel',1],['maudit','Malédiction',-1]];
 function swing(u,t,c,o={}){
  const hid=u.bf&&u.bf.hid;if(hid){u.bf.hid=0;o={...o,adv:1}}
- const r1=1+R(20),r2=1+R(20),am=Math.sign((o.adv?1:0)-(o.dis?1:0)-(t.bf&&t.bf.hid?1:0)+(C&&t===C.a&&t.bf.par>0?1:0)),r=am>0?Math.max(r1,r2):am<0?Math.min(r1,r2):r1,rT=am?`${r1} et ${r2}, ${am>0?'avantage':'désavantage'} → ${r}`:r,bonus=u.atk+(u.bf.atk||0)+(o.atk||0),ca=effCA(t),tot=r+bonus,crit=!!o.acrit||r>=20-(u.fx?u.fx.crit:0),hit=!!o.acrit||r!==1&&(crit||tot>=ca);
+ const r1=1+R(20),r2=1+R(20),am=Math.sign((o.adv?1:0)-(o.dis?1:0)-(t.bf&&t.bf.hid?1:0)+(C&&t===C.a&&t.bf.par>0?1:0)),r=am>0?Math.max(r1,r2):am<0?Math.min(r1,r2):r1,rT=am?`${r1} et ${r2}, ${am>0?'avantage':'désavantage'} → ${r}`:r,bonus=u.atk+(u.bf.atk||0)+(o.atk||0),ca=effCA(t),tot=r+bonus,crit=!!o.acrit||r>=20-(u.fx?u.fx.crit:0),hit=!!o.acrit||r!==1&&(crit||tot>=ca);if(hit&&u.cls==='guerrier'&&u.bf&&!u.npc)u.bf.elan=Math.min(3,(u.bf.elan||0)+1);
  const ap=ATKSRC.filter(([k])=>u.bf[k]).map(([k,n,v])=>`${sg(v)} ${n}`);if(u.bf.tm)u.bf.tm.filter(e=>e.k==='atk').forEach(e=>ap.push(`${sg(e.v)} ${e.n}`));if(o.atk)ap.unshift(`${sg(o.atk)} ${o.ab||o.abk||'technique'}`);
  const txt=`${hid?'<i>Depuis l\'ombre.</i> ':''}${o.ab?'<b>'+o.ab+'</b> — ':''}${N(u)} ${fill(o.verb||atkTxt(u),u,t)}. <span class="dim small">(d20 : ${rT} ${sg(bonus)} = ${tot} contre CA ${ca}${ap.length?' · dont '+ap.join(', '):''})</span>`;
  const side=u.foe||(C&&C.foes&&C.foes.includes(u))?'e':'p';
@@ -1239,6 +1239,7 @@ function swing(u,t,c,o={}){
  {const k=o.abk||o.ab,x=k?tdb(u,k):0;if(x){dmg+=x;parts.push(`talents +${x}`)}}
  if(o.add){dmg+=o.add;parts.push(`${o.ab||o.abk||'technique'} +${o.add}`)}
  if(o.mul&&o.mul!==1){dmg=Math.round(dmg*o.mul);parts.push(`synergies +${Math.round((o.mul-1)*100)} %`)}
+ if(STM&&STM.m>1){dmg=Math.round(dmg*STM.m);parts.push(`${STM.why} +${Math.round((STM.m-1)*100)} %`)}
  if(u.fx&&u.fx.pmul){dmg=Math.round(dmg*(1+u.fx.pmul));parts.push(`parangon +${Math.round(u.fx.pmul*100)} %`)}if(C&&u===C.a&&C.o&&C.o.kind!=='pvp'){const bm=bestMul(t);if(bm>1){dmg=Math.round(dmg*bm);parts.push(`bestiaire +${Math.round((bm-1)*100)} %`)}}
  if(u.fx||u.isH){if(hasT(t,'carapace')){const x=2+Math.floor(t.lvl/6);dmg-=x;parts.push(`carapace −${x}`)}if(hasT(t,'intangible')){dmg=Math.round(dmg*.75);parts.push('intangible −25 %')}}if(u.dm)dmg=Math.round(dmg*u.dm);const [mu,mn]=dmult(t,o.dtype,c);if(mu!==1)dmg=Math.round(dmg*mu);if(t.bf.def){dmg=Math.ceil(dmg/2);parts.push('défense ½')}if(u.fx){if(u.fx.pow.premier&&!u.bf.p1){const x=d(2,6);dmg+=x;u.bf.p1=1;parts.push(`Premier sang +${x}`)}if(u.fx.pow.fureur&&u.bf.kills){const x=Math.min(3,u.bf.kills);dmg+=x;parts.push(`Fureur +${x}`)}}if(t.fx&&t.fx.dr){dmg-=t.fx.dr;parts.push(`armure −${t.fx.dr}`)}if(t.bf&&t.bf.dr){dmg-=t.bf.dr;parts.push(`rage −${t.bf.dr}`)}dmg=Math.max(1,dmg);t.hp=Math.max(0,t.hp-dmg);if(crit)c.shake=t;
  c.log(txt+` <span class="c-${crit?'c':'h'}${side}">${crit?'<b>COUP CRITIQUE !</b> '+pick(CRITT):tot-ca>=8?pick(HITB):pick(HITT)} ${dg(dmg)}</span> <span class="dim small">(${parts.join(' · ')})</span>.${mn}`,'hit');killed(t,c);heroAfter(u,t,c,dmg,o);trHit(u,t,c,dmg,o);return true;
@@ -1301,12 +1302,31 @@ const TRES={brasier:{feu:.5,froid:1.5},givre:{froid:.5,feu:1.5},ignifuge:{feu:.5
 function dmult(t,dt,c){if(!dt||!t.tags)return[1,''];if(t.tr)for(const k of t.tr){const m=TRES[k]&&TRES[k][dt];if(m!=null)return m<1?[m,` <i>${esc(t.name)} résiste ${dt==='feu'?'au feu':'au froid'} : −50 %.</i>`]:[m,` <b>Vulnérable ${dt==='feu'?'au feu':'au froid'} : ×1,5 !</b>`]}if(dt==='feu'&&t.tags.includes('regen')){t.bf.burn=2;return[1,` <b>Les brûlures empêcheront ${t.name} de se régénérer.</b>`]}
  if(t.tags.includes('mort')){if(dt==='sacré')return[1.5,' <b>Vulnérable : ×1,5 !</b>'];if(dt==='ombre')return[.75,' <i>Les morts résistent à l\'ombre : −25 %.</i>']}return[1,'']}
 function defd(t,dmg){return t.bf&&t.bf.def?Math.ceil(dmg/2):dmg}
+
+let STM=null;
+const STX={
+ guerrier:{coup:{elan:1},exec:{elan:1}},
+ paladin:{jugement:{set:'juge',w:'jugée',txt:"La cible est jugée pour tout le combat."},chat:{need:'juge',m:2,why:'Cible jugée',txt:"Contre une cible jugée, dégâts doublés."}},
+ rodeur:{marque:{set:'marq',w:'marquée',txt:"Ta cible actuelle est marquée."},double:{need:'marq',m:1.25,why:'Cible marquée',txt:"Contre une cible marquée, +25 % de dégâts."},perfo:{need:'marq',m:1.5,why:'Cible marquée',txt:"Contre une cible marquée, +50 % de dégâts."},pluie:{need:'marq',m:1.25,why:'Cible marquée',txt:"+25 % contre une cible marquée."}},
+ pretre:{bened:{self:'beni',txt:"Tu restes béni jusqu'à la fin du combat."},flamme:{selfNeed:'beni',m:1.3,why:'Béni',txt:"Béni, +30 % de dégâts."},celeste:{selfNeed:'beni',m:1.3,why:'Béni',txt:"Béni, +30 % de dégâts."},colonne:{selfNeed:'beni',m:1.3,why:'Béni',txt:"Béni, +30 % de dégâts."}},
+ sage:{parole:{set:'revel',w:'révélée',txt:"La cible est révélée."},mot:{need:'revel',m:1.3,why:'Cible révélée',txt:"Contre une cible révélée, +30 %."},eclair:{need:'revel',m:1.3,why:'Cible révélée',txt:"Contre une cible révélée, +30 %."},verbe:{need:'revel',m:1.3,why:'Cible révélée',txt:"Contre une cible révélée, +30 %."},motfin:{need:'revel',m:1.5,why:'Cible révélée',txt:"Contre une cible révélée, +50 %."}},
+ moine:{paume:{need:'stun',m:2,why:'Cible étourdie',txt:"Contre une cible étourdie, dégâts doublés."},deluge:{need:'stun',m:1.3,why:'Cible étourdie',txt:"Contre une cible étourdie, +30 %."}},
+ barde:{moq:{set:'vexe',w:'vexée',fx:t=>{t.bf.atk=(t.bf.atk||0)-2},txt:"La cible vexée frappe moins bien (−2 à l'attaque)."},satire:{need:'vexe',m:1.5,why:'Cible vexée',txt:"Contre une cible vexée, +50 %."},inspi:{self:'insp',txt:"Ta prochaine Botte secrète en profite."},botte:{selfNeed:'insp',m:1.6,why:'Inspiré',use:'insp',txt:"Inspiré, +60 % (l'inspiration se dépense)."}},
+ druide:{ronces:{set:'entr',w:'entravée',fx:t=>{t.bf.ca=(t.bf.ca||0)-2},txt:"La cible entravée se défend moins bien (−2 CA)."},fouet:{set:'entr',w:'entravée',fx:t=>{t.bf.ca=(t.bf.ca||0)-2},txt:"La cible est entravée (−2 CA)."},feu:{need:'entr',m:1.4,why:'Cible entravée',txt:"Contre une cible entravée, +40 %."},tempete:{need:'entr',m:1.4,why:'Cible entravée',txt:"+40 % contre une cible entravée."}},
+ necromancien:{traitn:{set:'flet',w:'flétrie',txt:"La cible est flétrie."},drain:{need:'flet',m:1.3,why:'Cible flétrie',txt:"Contre une cible flétrie, +30 %."},doigt:{need:'flet',m:1.3,why:'Cible flétrie',txt:"Contre une cible flétrie, +30 %."}}};
+function stxPre(x,u,t){let m=1,why='';if(x.need&&t&&t.bf&&t.bf[x.need]){m=x.m;why=x.why}if(x.selfNeed&&u.bf&&u.bf[x.selfNeed]){m=x.m;why=x.why}if(x.elan&&u.bf&&u.bf.elan){m=1+.25*u.bf.elan;why=`Élan ×${u.bf.elan}`}return m>1?{m,why}:null}
+function stxPost(x,u,t,c){if(x.use&&u.bf)u.bf[x.use]=0;if(x.elan&&u.bf)u.bf.elan=0;if(x.self&&u.bf)u.bf[x.self]=1;if(x.set&&t&&t.hp>0&&t.bf){if(!t.bf[x.set]){t.bf[x.set]=1;if(x.fx)x.fx(t);c.log(`${N(t)} : <i>cible ${x.w}</i>.`,'sys')}}}
+function stxWrap(){for(const [cls,o] of Object.entries(STX))for(const [id,x] of Object.entries(o)){const sk=SKT[cls]&&SKT[cls].sk[id];if(!sk||!sk.act||sk.act._stx)continue;const f0=sk.act.f;sk.act._stx=1;if(x.txt)sk.d=(sk.d||'')+' '+x.txt;
+ sk.act.f=(r,m)=>{const g=f0(r,m);return(u,t,c)=>{const pre=stxPre(x,u,t),old=STM;STM=pre;try{g(u,t,c)}finally{STM=old}stxPost(x,u,t,c)}}}
+ if(SKT.guerrier){const d=SKT.guerrier.sk.coup;if(d)d.d+=" Chaque coup d'arme qui touche te donne de l'élan (3 au maximum) : Coup puissant et Coup d'exécution le dépensent pour +25 % par point.";const e=SKT.guerrier.sk.exec;if(e)e.d+=" Dépense ton élan : +25 % par point."}}
+
 const monSv=t=>Math.floor((t.lvl||1)/3)+(t.boss?3:0)+(t.bf&&t.bf.svb||0);
 function gelT(t,c){if(!t||t.hp<=0)return;const was=t.bf.gel>0;t.bf.gel=2;t.bf.gelB=1;if(!t.bf.gelA){t.bf.gelA=1;t.bf.atk=(t.bf.atk||0)-2;t.bf.ca=(t.bf.ca||0)-2}if(!was)c.log(`Le givre prend ${N(t)} : ses gestes ralentissent.`,'sys')}
 function thawT(t,c,why){if(!t.bf.gelA)return;t.bf.gelA=0;t.bf.gel=0;t.bf.gelB=0;t.bf.atk=(t.bf.atk||0)+2;t.bf.ca=(t.bf.ca||0)+2;if(c)c.log(why||`La glace qui couvrait ${N(t)} fond.`,'sys')}
 function burnT(t,c,n){if(!t||t.hp<=0)return;const was=t.bf.burn>0;t.bf.burn=Math.max(t.bf.burn||0,n);if(!was)c.log(`${N(t)} prend feu.`,'sys')}
 function spell(u,t,c,name,dice,bonus,saveHalf,mul){
  let dmg=d(dice[0]+tdx(u,name),dice[1])+bonus+tdb(u,name)+(u.bf&&u.bf.aig?2:0),note='';if(mul&&mul!==1)dmg=Math.round(dmg*mul);if(u.bf&&u.bf.arc)dmg=Math.round(dmg*1.2);if(u.fx&&u.fx.pmul)dmg=Math.round(dmg*(1+u.fx.pmul));if(u.fx&&u.fx.spd)dmg=Math.round(dmg*(1+u.fx.spd));if(typeof C!=='undefined'&&C&&u===C.a&&C.o&&C.o.kind!=='pvp')dmg=Math.round(dmg*bestMul(t));
+ if(STM&&STM.m>1){dmg=Math.round(dmg*STM.m);note+=` <i>${STM.why} : +${Math.round((STM.m-1)*100)} %.</i>`}
  {const ty=SPDT[name];if(ty==='froid'&&t.bf&&t.bf.gelB){dmg=Math.round(dmg*1.75);t.bf.gelB=0;note+=' <i>Givre sur glace : +75 %.</i>'}if(ty==='feu'&&t.bf&&t.bf.burn>0&&(name==='Boule de feu'||name==='Météore')){dmg=Math.round(dmg*1.25);note+=' <i>Déjà en feu : +25 %.</i>'}if(ty==='feu'&&t.bf&&t.bf.gelA){thawT(t,null);note+=` <i>La glace fond.</i>`}if(ty==='froid'&&t.bf&&t.bf.burn>0){t.bf.burn=0;note+=` <i>Le givre éteint les flammes.</i>`}}
  if(saveHalf){const s=1+R(20)+monSv(t);if(s>=u.dc){dmg=Math.floor(dmg/2);note+=` ${N(t)} se protège en partie <span class="dim small">(sauvegarde ${s} contre DD ${u.dc})</span>.`}}
  let [mu,mn]=dmult(t,SPDT[name],c);dmg=Math.max(mu===0?0:1,Math.round(dmg*mu));if(hasT(t,'antimagie')&&dmg>1){dmg=Math.round(dmg*.65);mn+=' <i>Antimagie : une partie du sort se dissipe (−35 %).</i>'}t.hp=Math.max(0,t.hp-dmg);c.log(`<b>${name}</b> — ${N(u)} ${fill(SPT[name]||'vise {t}',u,t)}.${note} <span class="c-hp">${dg(dmg)}</span>.${mn}`,'hit');killed(t,c);
@@ -2242,7 +2262,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-30 18h45';
+const GAME_VERSION='2026-12-30 19h15';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -2250,7 +2270,7 @@ let UPD=null,updBusy=0;
 async function updCheck(){if(updBusy||UPD)return;updBusy=1;try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const m=(await r.text()).match(new RegExp('GAME_'+"VERSION='(\\d{4}-[^']+)'"));if(m&&m[1]!==GAME_VERSION){UPD=m[1];updTry()}}}catch(e){}updBusy=0}
 async function updTry(){if(!UPD)return;if(typeof C!=='undefined'&&C&&!C.over)return;if(!document.getElementById('updban')){const d=document.createElement('div');d.id='updban';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;background:#2a1d0c;color:#f3e3bf;border:2px solid #e9b54e;border-radius:8px;padding:8px 14px;font-weight:700;box-shadow:0 4px 16px #000a';d.textContent='Nouvelle version du jeu : mise à jour…';document.body.appendChild(d)}
  try{save();if(typeof cloudPush==='function'&&AU)await Promise.race([cloudPush(),new Promise(z=>setTimeout(z,2500))])}catch(e){}setTimeout(()=>location.reload(),400)}
-setTimeout(updCheck,20000);setInterval(updCheck,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+setTimeout(updCheck,20000);try{stxWrap()}catch(e){console.error(e)}setInterval(updCheck,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
 
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
  const eq=SLOTS.filter(([k])=>h.eq[k]).map(([k,l])=>`${l} : ${h.eq[k].n} (${RAR[h.eq[k].r]}, ${strip(itemTxt(h.eq[k]))})`).join(' ; ');
