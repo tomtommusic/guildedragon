@@ -866,7 +866,9 @@ button.sm{padding:4px 10px;font-size:13px}
 .cb2 .fn1 .fcname b{font-size:1.6em}
 .cb2 .fn1 .cbars{padding:4px 16px 14px}
 }
-@container (min-width:700px){.cb2 .fight.fn1{max-width:none!important;width:100%!important;justify-content:stretch!important}.cb2 .fn1>*{max-width:none!important;justify-self:stretch!important;align-self:stretch!important}.cb2 .fn1 .hcard{width:100%!important}.cb2 .fn1 .foes>.card{flex:1}.cb2 .fn1 .fcimg img{object-position:50% 20%!important}}
+@container (min-width:700px){.cb2 .fight.fn1{max-width:none!important;width:100%!important;justify-content:stretch!important}.cb2 .fn1>*{max-width:none!important;justify-self:stretch!important;align-self:stretch!important}.cb2 .fn1 .hcard{width:100%!important}.cb2 .fn1 .foes>.card{flex:1}.cb2 .fn1 .fcimg img{object-position:50% 20%!important}
+.cb2 .fn1 .hcard .fcimg img{object-position:50% 4%!important}
+.cb2 .fn1 .foes .fcimg img{object-position:50% 18%!important}}
 @container (min-width:700px){.cb2 .cbmain .fight.fn1{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;height:440px;min-height:0}.cb2 .cbmain .fn1 .fcimg{aspect-ratio:auto!important;min-height:0!important}.cb2 .cbmain .fn1 .card{height:440px!important}}
 @container (min-width:700px){#main .cb2 .cbmain .fight.fn1{display:grid!important}#main .cb2 .cbmain .fight:not(.fn1){display:grid!important}}
 @container (min-width:700px){#main .cb2 .fight.fn1 .vs{left:calc(50% - 48px)!important;top:calc(44% - 54px)!important;transform:none!important;margin:0!important}#main .cb2 .fn1 .hcard .cbars,#main .cb2 .fn1 .hcard .fcname{padding-right:9%!important}#main .cb2 .fn1 .foes .cbars,#main .cb2 .fn1 .foes .fcname,#main .cb2 .fn1 .foes .ftags{padding-left:9%!important}}
@@ -2235,7 +2237,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-26 00h45';
+const GAME_VERSION='2026-12-30 12h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
