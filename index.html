@@ -1263,7 +1263,7 @@ function trHit(u,t,c,dmg,o){
  const L=u.lvl,dc=10+Math.floor(L/2);
  if(u.taunt&&u.hp>0&&R(100)<45)c.log(`<b>${esc(u.name.split(',')[0])}</b> — ${pick(u.taunt)}`,'bad');
  if(hasT(u,'drain')&&u.hp>0){const x=Math.min(u.maxhp-u.hp,Math.ceil(dmg/2));if(x>0){u.hp+=x;c.log(`<b>Drain de vie</b> — ${N(u)} se nourrit de la force ${de(t)} : +${x} PV.`,'bad')}}
- if(hasT(u,'esprit')&&t.maxmp){const x=Math.min(t.mp,2+Math.floor(L/6));if(x>0){t.mp-=x;c.log(`<b>Dévoreur</b> — ${N(u)} aspire ${x} points d'énergie ${de(t)}.`,'bad')}}
+ if(hasT(u,'esprit')&&t.maxmp&&!u.child&&R(100)<40){const x=Math.min(t.mp,1+Math.floor(L/10));if(x>0){t.mp-=x;c.log(`<b>Dévoreur</b> — ${N(u)} aspire ${x} points d'énergie ${de(t)}.`,'bad')}}
  if(hasT(u,'vol')&&C&&C.o&&C.o.kind!=='pvp'&&S.hero&&S.hero.gold>0){const g=Math.min(S.hero.gold,d(1,6)+L*2);S.hero.gold-=g;u.stolen=(u.stolen||0)+g;c.log(`<b>Chapardeur</b> — ${N(u)} arrache ${g} pièces d'or à ta bourse !`,'bad')}
  if(hasT(u,'poison')&&!t.bf.poison&&R(100)<40){const s=hSave(t,'con',dc);if(s.ok)c.log(`${N(t)} résiste au venin ${de(u)}.${s.t}`,'sys');else{t.bf.poison=2;t.bf.pd=1+Math.floor(L/8);t.bf.pk='';c.log(`<b>Venin</b> — Le venin ${de(u)} brûle dans les veines ${de(t)} : empoisonné 2 tours.${s.t}`,'bad')}}
  if(hasT(u,'engloutir')&&!u.swd&&!t.bf.poison&&!t.bf.sw&&R(100)<20){const s=hSave(t,'dex',dc);if(!s.ok)u.swd=1;if(s.ok)c.log(`${N(t)} échappe de justesse à la gueule ${de(u)}.${s.t}`,'sys');else if(C&&t===C.a&&C.o.kind!=='pvp'){t.bf.sw=u;t.bf.swT=4;t.bf.swD=2+Math.floor(L/8);t.bf.swDC=dc;c.log(`<b>Englouti !</b> — ${N(u)} avale ${N(t)} tout entier. Le noir, la chaleur, l'odeur. Les parois se resserrent et l'acide commence son œuvre.${s.t}`,'bad')}else{t.bf.poison=3;t.bf.pd=2+Math.floor(L/8);t.bf.pk='acide';c.log(`<b>Englouti !</b> — ${N(u)} avale ${N(t)} tout entier. L'acide le ronge pendant qu'il se débat pour sortir : 3 tours.${s.t}`,'bad')}}
@@ -2240,7 +2240,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-30 17h40';
+const GAME_VERSION='2026-12-30 17h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
