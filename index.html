@@ -1277,8 +1277,35 @@ function monTurn0(b){
  if(hasT(b,'enrage')&&!b.enr&&b.hp<b.maxhp/2){b.enr=1;const x=2+Math.floor(b.lvl/6);b.db+=x;clog(`<b>Rage</b> — Blessé, ${N(b)} entre en furie : +${x} dégâts.`,'warn')}
  if(hasT(b,'scission')&&!b.spl&&!b.child&&!b.boss&&b.hp<b.maxhp/2&&alive().length<5){b.spl=1;const mk=b.mk||lpre(MON,b.base||b.name);if(!mk)return;const m=mkMon(mk,b.lvl);m.hp=m.maxhp=Math.max(3,Math.round(b.maxhp*.35));m.child=1;m.atk=b.atk;m.db=Math.max(0,b.db-2);m.name=m.base=mk+' (rejeton)';m.tags=b.tags;m.tr=b.tr;m.xp=Math.round(b.xp*.3);m.gold=0;C.foes.push(m);clog(`<b>Scission</b> — ${N(b)} se déchire en deux : un rejeton s'en détache !`,'bad')}
 }
+
+const SPFAM={_:{st:'dex'},
+ dragon:{st:'dex',fx:(b,a)=>{addTm(a,'ca',-2,2,'Armure fondue');clog(`Le souffle a rongé l'armure ${de(a)} : −2 CA pendant 2 tours.`,'bad')}},
+ feu:{st:'dex',fx:(b,a)=>{addTm(a,'ca',-2,2,'Brûlure');clog(`${N(a)} brûle encore : −2 CA pendant 2 tours.`,'bad')}},
+ givre:{st:'con',fx:(b,a)=>{addTm(a,'atk',-2,2,'Engourdi');clog(`Le froid engourdit ${N(a)} : −2 à l'attaque pendant 2 tours.`,'bad')}},
+ mort:{st:'sag',fx:(b,a,dm)=>{const x=Math.min(b.maxhp-b.hp,Math.round(dm/2));if(x>0){b.hp+=x;clog(`${N(b)} se nourrit de la vie arrachée : +${x} PV.`,'bad')}const e=Math.min(a.mp,3+Math.floor(b.lvl/8));if(e>0){a.mp-=e;clog(`Ton énergie s'écoule vers ${N(b)} : −${e} énergie.`,'bad')}}},
+ geant:{st:'for',fx:(b,a)=>{if(canPar(a)){a.bf.par=1;a.bf.parN='Renversé';a.bf.parS='for';a.bf.parDC=b.sp.dc-4;clog(`${N(a)} est projeté au sol et doit se relever.`,'bad')}}},
+ golem:{st:'for',fx:(b,a)=>{if(canPar(a)){a.bf.par=1;a.bf.parN='Renversé';a.bf.parS='for';a.bf.parDC=b.sp.dc-4;clog(`${N(a)} est renversé par le choc et doit se relever.`,'bad')}}},
+ demon:{st:'sag',fx:(b,a)=>{addTm(a,'atk',-2,2,'Effroi');clog(`Une terreur infernale saisit ${N(a)} : −2 à l'attaque pendant 2 tours.`,'bad')}},
+ abime:{st:'int',fx:(b,a)=>{const e=Math.min(a.mp,4+Math.floor(b.lvl/8));a.mp-=e;addTm(a,'atk',-1,2,'Confusion');clog(`Ton esprit vacille : −${e} énergie et −1 à l'attaque pendant 2 tours.`,'bad')}},
+ couronne:{st:'sag',fx:(b,a)=>{addTm(a,'atk',-2,3,'Malédiction');clog(`Une malédiction s'accroche à ${N(a)} : −2 à l'attaque pendant 3 tours.`,'bad')}},
+ culte:{st:'sag',fx:(b,a)=>{addTm(a,'atk',-2,2,'Malédiction');clog(`Le sort du culte s'accroche à ${N(a)} : −2 à l'attaque pendant 2 tours.`,'bad')}},
+ bete:{st:'con',fx:(b,a,dm)=>{const x=Math.round(dm*.25);a.hp=Math.max(0,a.hp-x);clog(`La plaie saigne abondamment : ${x} dégâts de plus.`,'bad')}},
+ ecaille:{st:'con',fx:(b,a)=>{addTm(a,'atk',-1,3,'Venin');addTm(a,'ca',-1,3,'Venin');clog(`Le venin court dans les veines ${de(a)} : −1 à l'attaque et −1 CA pendant 3 tours.`,'bad')}},
+ ciel:{st:'dex',fx:(b,a)=>{addTm(a,'ca',-2,1,'Déséquilibré');clog(`${N(a)} est déséquilibré : −2 CA au prochain tour.`,'bad')}},
+ foret:{st:'for',fx:(b,a)=>{addTm(a,'ca',-2,2,'Entravé');clog(`Des racines s'enroulent autour ${de(a)} : −2 CA pendant 2 tours.`,'bad')}},
+ peauverte:{st:'dex'},horde:{st:'for'},vermine:{st:'con'},vase:{st:'con',fx:(b,a)=>{addTm(a,'atk',-1,2,'Acide');clog(`L'acide ronge l'arme ${de(a)} : −1 à l'attaque pendant 2 tours.`,'bad')}}};
+/* --- chefs d'escorte : un rôle selon le chef --- */
+function leadAct(b,a){if(!b.lead||b.hp<=0)return false;const mins=alive().filter(f=>f!==b),dead=C.foes.filter(f=>f!==b&&f.hp<=0&&!f.rz&&!f.child);b.lt=(b.lt||0)+1;const nm=b.mk||b.base||b.name;
+ if(/Liche|Nécrophage/.test(nm)&&dead.length&&b.lt%3===0){const z=dead[0];z.rz=1;z.hp=Math.round(z.maxhp*.5);clog(`<b>Relève-toi</b> — ${N(b)} tend une main osseuse : ${N(z)} se relève !`,'bad');return true}
+ if(/chaman|Prêtresse|Dryade/.test(nm)&&b.lt%3===0){const w=mins.filter(f=>f.hp<f.maxhp*.7).sort((x,y)=>x.hp/x.maxhp-y.hp/y.maxhp)[0];if(w){const x=Math.round(w.maxhp*.3);w.hp=Math.min(w.maxhp,w.hp+x);clog(`<b>Soins du chef</b> — ${N(b)} soigne ${N(w)} : +${x} PV.`,'bad');return true}}
+ if(/Sorcière|Archonte|Garde draconique|Ogre|Géant/.test(nm)&&!b.ord&&mins.length){b.ord=1;mins.forEach(f=>{f.bf.atk=(f.bf.atk||0)+2;f.db=(f.db||0)+2});clog(`<b>Ordre</b> — ${N(b)} lance un ordre sec : ses alliés frappent plus fort (+2 à l'attaque et aux dégâts).`,'bad');return true}
+ if(/Loup-garou|Géant du givre/.test(nm)&&!b.hurl&&mins.length){b.hurl=1;mins.forEach(f=>{f.bf.atk=(f.bf.atk||0)+2});clog(`<b>Hurlement</b> — ${N(b)} hurle, et la meute se jette en avant (+2 à l'attaque).`,'bad');return true}
+ if(/Vampire|vampire/.test(nm)&&mins.length&&b.hp<b.maxhp*.5&&!b.sac){b.sac=1;const m=mins[0],x=Math.min(b.maxhp-b.hp,m.hp);m.hp=0;b.hp+=x;clog(`<b>Festin</b> — ${N(b)} vide ${N(m)} de son sang : +${x} PV.`,'bad');killed(m,C);return true}
+ if(/Cultiste|Dragon rouge/.test(nm)&&mins.length&&b.hp<b.maxhp*.4&&!b.sac){b.sac=1;const m=mins[0],x=Math.round(b.maxhp*.25);m.hp=0;b.hp=Math.min(b.maxhp,b.hp+x);clog(`<b>Sacrifice</b> — ${N(b)} sacrifie ${N(m)} : +${x} PV.`,'bad');killed(m,C);return true}
+ return false}
 function monAct(b,a){
  const L=b.lvl,dc=10+Math.floor(L/2);
+ if(leadAct(b,a))return;
  if(hasT(b,'soigneur')&&(b.hcd||0)<=C.turn){const w=alive().filter(f=>f.hp<f.maxhp*.6).sort((x,y)=>x.hp/x.maxhp-y.hp/y.maxhp)[0];if(w){const x=Math.round(w.maxhp*.25);w.hp=Math.min(w.maxhp,w.hp+x);b.hcd=C.turn+3;clog(`<b>Prière noire</b> — ${N(b)} soigne ${w===b?'ses propres plaies':N(w)} : +${x} PV.`,'bad');return}}
  if(hasT(b,'chant')&&!b.sang&&canPar(a)){b.sang=1;const s=hSave(a,'sag',dc);if(s.ok)clog(`<b>Chant</b> — ${N(b)} entonne un chant envoûtant. ${N(a)} se bouche les oreilles à temps.${s.t}`,'sys');else{a.bf.par=2;a.bf.parN='Envoûté';a.bf.parS='sag';a.bf.parDC=dc;clog(`<b>Chant</b> — ${N(b)} entonne un chant envoûtant. ${N(a)} baisse son arme, les yeux dans le vague.${s.t}`,'bad')}return}
  if(hasT(b,'petrif')&&R(100)<30&&!(a.bf.tm||[]).some(e=>e.n==='Pétrification')){const s=hSave(a,'con',dc);if(s.ok)clog(`<b>Regard pétrifiant</b> — ${N(b)} plante ses yeux dans ceux ${de(a)}, qui détourne la tête à temps.${s.t}`,'sys');else{addTm(a,'ca',-2,2,'Pétrification');addTm(a,'atk',-2,2,'Pétrification');clog(`<b>Regard pétrifiant</b> — La peau ${de(a)} se couvre de pierre : −2 CA et −2 à l'attaque pendant 2 tours.${s.t}`,'bad')}return}
@@ -2262,7 +2289,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-30 19h15';
+const GAME_VERSION='2026-12-30 19h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -2341,8 +2368,9 @@ function unleash(b,a){
  if(b.mech==='summon'&&alive().length<5){const k=weak(mkMon('Kobold sournois',Math.max(2,b.lvl-2)),3);k.name=k.base='Kobold de la meute '+(C.foes.length);k.tags=[];C.foes.push(k);clog(`<b>Appel de la meute</b> — ${N(b)} frappe le sol de son bâton : un kobold surgit d'une fissure !`,'bad');return}
  if(b.mech==='mirror'){const w={name:b.name,sn:b.sn,atk:b.atk,dmg:a.dmg,db:a.db,bf:{},foe:1};swing(w,a,C,{ab:'Lame miroir',verb:'imite ta propre technique et la retourne contre {t}'});return}
  if(!b.sp){swing(b,a,C);return}
- let dm=d(b.sp.dmg[0],b.sp.dmg[1]);const s=d(1,20)+mod(a.st.dex)+prof(a.lvl)+(a.fx?a.fx.save:0),sv=s>=b.sp.dc;const df=a.bf.def;if(sv||df)dm=Math.floor(dm/2);if(a.fx&&a.fx.pow.egide)dm=Math.round(dm*.75);a.hp=Math.max(0,a.hp-dm);C.shake=a;const rfl=a.fx&&a.fx.sets.chevalier&&dm>1?Math.floor(dm/2):0;if(rfl)b.hp=Math.max(0,b.hp-rfl);
- clog(`<b>${b.sp.n}</b> — ${N(b)} ${SPF[b.sp.n]||'déchaîne toute sa puissance'} ! ${sv&&df?`${N(a)} plonge à l'abri derrière sa garde et ne subit que la moitié`:sv?`${N(a)} plonge à l'abri et ne subit que la moitié`:df?`La garde de ${N(a)} absorbe la moitié du choc`:`L'onde frappe ${N(a)} de plein fouet`} <span class="dim small">(sauvegarde ${s} contre DD ${b.sp.dc})</span> : <span class="c-he">${dg(dm)}</span>.`,'bad');if(rfl){clog(`<b>Panoplie sans visage</b> — Le choc se reflète sur ${N(b)} : <span class="c-hp">${dg(rfl)}</span>.`,'hit');killed(b,C)}}
+ const fam=MFOF[b.mk]||MFOF[b.base]||MFOF[lpre(MFOF,b.base||b.name)||''],SF=SPFAM[fam]||SPFAM._,stt=SF.st;
+ let dm=d(b.sp.dmg[0],b.sp.dmg[1]);const s=d(1,20)+mod(a.st[stt])+prof(a.lvl)+(a.fx?a.fx.save:0),sv=s>=b.sp.dc;const df=a.bf.def;if(sv||df)dm=Math.floor(dm/2);if(a.fx&&a.fx.pow.egide)dm=Math.round(dm*.75);a.hp=Math.max(0,a.hp-dm);C.shake=a;const rfl=a.fx&&a.fx.sets.chevalier&&dm>1?Math.floor(dm/2):0;if(rfl)b.hp=Math.max(0,b.hp-rfl);
+ clog(`<b>${b.sp.n}</b> — ${N(b)} ${SPF[b.sp.n]||'déchaîne toute sa puissance'} ! ${sv&&df?`${N(a)} plonge à l'abri derrière sa garde et ne subit que la moitié`:sv?`${N(a)} plonge à l'abri et ne subit que la moitié`:df?`La garde de ${N(a)} absorbe la moitié du choc`:`L'onde frappe ${N(a)} de plein fouet`} <span class="dim small">(sauvegarde de ${STN[stt]} ${s} contre DD ${b.sp.dc})</span> : <span class="c-he">${dg(dm)}</span>.`,'bad');if(!sv&&a.hp>0&&SF.fx)SF.fx(b,a,dm);if(rfl){clog(`<b>Panoplie sans visage</b> — Le choc se reflète sur ${N(b)} : <span class="c-hp">${dg(rfl)}</span>.`,'hit');killed(b,C)}}
 function enemyTurn(){
  const a=C.a;
  if(C.taunt>0)C.taunt--;
