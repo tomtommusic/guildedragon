@@ -2240,7 +2240,7 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-30 18h00';
+const GAME_VERSION='2026-12-30 18h15';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -2666,8 +2666,10 @@ V.creation=()=>{
 V.accueil=()=>{
  const h=S.hero;if(!h)return V.creation();arCheck();gLoad();return annHtml()+(h.pts?`<div class="note" style="border-color:#c9a24f"><b>✦ Choix du Codex en attente</b> — Tu as ${h.pts} point${h.pts>1?'s':''} à placer (caractéristiques ou don). <button data-a="nav" data-v="perso">Faire mon choix</button></div>`:'')+(ARN.list.length?arNote():'')+V.accueil0()};
 /* annonce du créateur : affichée une fois à chaque joueur, jusqu'à ce qu'il la ferme */
-const ANN={id:'maj-equipement-2026-12-23',t:"Grosse mise à jour de l'équipement ! Chaque classe a maintenant ses familles d'armes et d'armures (une main, deux mains, légère, à distance, bâton ; robe, légère, intermédiaire, lourde). Les objets ne donnent plus que deux caractéristiques chacun : il faut chercher le bon profil pour ta classe. Ton équipement a été converti automatiquement, et ce que ta classe ne peut pas porter reste dans ton sac. Ton héros sera peut-être un peu moins fort : c'est voulu."};
-const annHtml=()=>S.annSeen===ANN.id?'':`<div class="arnote"><b>📜 Un mot du créateur</b><p style="margin:6px 0">${ANN.t}</p><div class="row" style="gap:8px"><button data-a="annok" data-v="guilde">Voir les guildes</button><button data-a="annok">Compris</button></div></div>`;
+const ANN={id:'maj-2026-12-30',t:"Nouveautés : 59 nouvelles illustrations (monstres, boss, zones, quêtes), l'hôtel des ventes au Marché, le partenaire de contrat qui se bat à tes côtés, des compétences de groupe, la Rage du barbare, l'ombre du voleur, le givre et le feu du mage, et l'Arme spirituelle du prêtre. Le jeu se met maintenant à jour tout seul, hors combat.",t0:"Grosse mise à jour de l'équipement ! Chaque classe a maintenant ses familles d'armes et d'armures (une main, deux mains, légère, à distance, bâton ; robe, légère, intermédiaire, lourde). Les objets ne donnent plus que deux caractéristiques chacun : il faut chercher le bon profil pour ta classe. Ton équipement a été converti automatiquement, et ce que ta classe ne peut pas porter reste dans ton sac. Ton héros sera peut-être un peu moins fort : c'est voulu."};
+let ANNR=null;async function annLoad(){try{const l=await sbFetch('/rest/v1/annonces?select=id,t&order=at.desc&limit=1');if(l&&l[0]&&(!ANNR||ANNR.id!==l[0].id)){ANNR=l[0];if(S&&S.annSeenR!==ANNR.id&&typeof view!=='undefined'&&view==='accueil')render()}}catch(e){}}
+setTimeout(annLoad,3000);setInterval(annLoad,600000);
+const annHtml=()=>ANNR&&S.annSeenR!==ANNR.id?`<div class="arnote"><b>📜 Un mot du créateur</b><p style="margin:6px 0">${esc(ANNR.t)}</p><div class="row" style="gap:8px"><button data-a="annok" data-v="r">Compris</button></div></div>`:S.annSeen===ANN.id?'':`<div class="arnote"><b>📜 Un mot du créateur</b><p style="margin:6px 0">${ANN.t}</p><div class="row" style="gap:8px"><button data-a="annok" data-v="guilde">Voir les guildes</button><button data-a="annok">Compris</button></div></div>`;
 V.accueil0=()=>{
  const h=S.hero;
  const nq=sMain(),eqn=SLOTS.filter(([k])=>h.eq[k]).length,eqm=SLOTS.length;
@@ -4283,7 +4285,7 @@ const H={
  apparence:()=>{go('fiche');const a=$('#apparence');if(a)a.scrollIntoView({block:'start'})},
  quick:()=>{const h=S.hero;let k=0;ZONES.forEach((z,i)=>{if(h.lvl>=z.min)k=i});H.hunt(k)},
  dleave:()=>{hist('Rebrousse chemin / remonte à la surface');S.run=null;save();go('donjons')},
- annok:v=>{S.annSeen=ANN.id;save();if(v)go(v);else render()},
+ annok:v=>{if(v==='r'&&ANNR){S.annSeenR=ANNR.id;save();return render()}S.annSeen=ANN.id;save();if(v)go(v);else render()},
  arok:v=>{arSeen();if(v)go('arene');else render()},
  gref:()=>{GS.at=0;gLoad(true);render()},
  gnew:()=>{GNEW={name:'',motto:'',bonus:'ca'};GED={...EDEF,f:[...EDEF.f]};render()},gnewx:()=>{GNEW=null;GED=null;render()},
