@@ -1224,9 +1224,9 @@ function heroAfter(u,t,c,dmg,o){if(!u.fx)return;
 function killed(t,c){if(t.hp<=0&&!t.dead){t.dead=1;c.log(fill(pick(KILLT),t,t),'sys');if(t.stolen&&S.hero){S.hero.gold+=t.stolen;c.log(`Tu récupères les ${t.stolen} pièces que ${N(t)} t'avait volées.`,'heal');t.stolen=0}}}
 const ATKSRC=[['aura','Aura',1],['ben','Bénédiction',2],['insp','Inspiration',2],['rage','Rage',1],['moq','Moquerie',-1],['cri','Cri de guerre',-2],['autel','Autel',1],['maudit','Malédiction',-1]];
 function swing(u,t,c,o={}){
- const hid=u.bf&&u.bf.hid;if(hid){u.bf.hid=0;o={...o,adv:1}}
- const r1=1+R(20),r2=1+R(20),am=Math.sign((o.adv?1:0)-(o.dis?1:0)-(t.bf&&t.bf.hid?1:0)+(C&&t===C.a&&t.bf.par>0?1:0)),r=am>0?Math.max(r1,r2):am<0?Math.min(r1,r2):r1,rT=am?`${r1} et ${r2}, ${am>0?'avantage':'désavantage'} → ${r}`:r,bonus=u.atk+(u.bf.atk||0)+(o.atk||0),ca=effCA(t),tot=r+bonus,crit=!!o.acrit||r>=20-(u.fx?u.fx.crit:0),hit=!!o.acrit||r!==1&&(crit||tot>=ca);if(hit&&u.cls==='guerrier'&&u.bf&&!u.npc)u.bf.elan=Math.min(3,(u.bf.elan||0)+1);
- const ap=ATKSRC.filter(([k])=>u.bf[k]).map(([k,n,v])=>`${sg(v)} ${n}`);if(u.bf.tm)u.bf.tm.filter(e=>e.k==='atk').forEach(e=>ap.push(`${sg(e.v)} ${e.n}`));if(o.atk)ap.unshift(`${sg(o.atk)} ${o.ab||o.abk||'technique'}`);
+ const hid=u.bf&&u.bf.hid;if(hid){u.bf.hid=0;o={...o,adv:1};if(u.fx&&u.fx.pow&&u.fx.pow.ombreprof&&R(100)<50)u.bf.hidN=1}
+ const r1=1+R(20),r2=1+R(20),am=Math.sign((o.adv?1:0)-(o.dis?1:0)-(t.bf&&t.bf.hid?1:0)+(C&&t===C.a&&t.bf.par>0?1:0)),r=am>0?Math.max(r1,r2):am<0?Math.min(r1,r2):r1,rT=am?`${r1} et ${r2}, ${am>0?'avantage':'désavantage'} → ${r}`:r,gp=lvGap(u,t),bonus=u.atk+(u.bf.atk||0)+(o.atk||0)+(gp>0?gp:0),ca=effCA(t)+(gp<0?-gp:0),tot=r+bonus,crit=!!o.acrit||r>=20-(u.fx?u.fx.crit:0),hit=!!o.acrit||r!==1&&(crit||tot>=ca);if(hit&&u.cls==='guerrier'&&u.bf&&!u.npc)u.bf.elan=Math.min(u.fx&&u.fx.pow&&u.fx.pow.champion?5:3,(u.bf.elan||0)+1);if(hit&&t.fx&&t.fx.pow&&t.fx.pow.rageet&&t.bf&&t.bf.rage&&(t.bf.rgS||0)<5){t.bf.rgS=(t.bf.rgS||0)+1;t.db=(t.db||0)+1}
+ const ap=ATKSRC.filter(([k])=>u.bf[k]).map(([k,n,v])=>`${sg(v)} ${n}`);if(u.bf.tm)u.bf.tm.filter(e=>e.k==='atk').forEach(e=>ap.push(`${sg(e.v)} ${e.n}`));if(o.atk)ap.unshift(`${sg(o.atk)} ${o.ab||o.abk||'technique'}`);if(gp>0)ap.push(`+${gp} écart de niveau`);
  const txt=`${hid?'<i>Depuis l\'ombre.</i> ':''}${o.ab?'<b>'+o.ab+'</b> — ':''}${N(u)} ${fill(o.verb||atkTxt(u),u,t)}. <span class="dim small">(d20 : ${rT} ${sg(bonus)} = ${tot} contre CA ${ca}${ap.length?' · dont '+ap.join(', '):''})</span>`;
  const side=u.foe||(C&&C.foes&&C.foes.includes(u))?'e':'p';
  if(!hit){c.log(txt+' <span class="c-miss">'+(r===1?'Maladresse ! '+fill(pick(["{u} trébuche.","{u} manque de lâcher son arme."]),u,t):fill(pick(MISST),u,t))+'</span>','miss');if(t.fx&&t.fx.pow.riposte&&!u.isH&&t.hp>0&&u.hp>0&&R(100)<30)swing(t,u,c,{ab:'Riposte',verb:'profite de l\'ouverture et contre-attaque {t}'});return false}
@@ -1240,6 +1240,7 @@ function swing(u,t,c,o={}){
  if(o.add){dmg+=o.add;parts.push(`${o.ab||o.abk||'technique'} +${o.add}`)}
  if(o.mul&&o.mul!==1){dmg=Math.round(dmg*o.mul);parts.push(`synergies +${Math.round((o.mul-1)*100)} %`)}
  if(STM&&STM.m>1){dmg=Math.round(dmg*STM.m);parts.push(`${STM.why} +${Math.round((STM.m-1)*100)} %`)}
+ if(gp>0){dmg=Math.round(dmg*(1+.05*gp));parts.push(`écart de niveau +${5*gp} %`)}
  if(u.fx&&u.fx.pmul){dmg=Math.round(dmg*(1+u.fx.pmul));parts.push(`parangon +${Math.round(u.fx.pmul*100)} %`)}if(C&&u===C.a&&C.o&&C.o.kind!=='pvp'){const bm=bestMul(t);if(bm>1){dmg=Math.round(dmg*bm);parts.push(`bestiaire +${Math.round((bm-1)*100)} %`)}}
  if(u.fx||u.isH){if(hasT(t,'carapace')){const x=2+Math.floor(t.lvl/6);dmg-=x;parts.push(`carapace −${x}`)}if(hasT(t,'intangible')){dmg=Math.round(dmg*.75);parts.push('intangible −25 %')}}if(u.dm)dmg=Math.round(dmg*u.dm);const [mu,mn]=dmult(t,o.dtype,c);if(mu!==1)dmg=Math.round(dmg*mu);if(t.bf.def){dmg=Math.ceil(dmg/2);parts.push('défense ½')}if(u.fx){if(u.fx.pow.premier&&!u.bf.p1){const x=d(2,6);dmg+=x;u.bf.p1=1;parts.push(`Premier sang +${x}`)}if(u.fx.pow.fureur&&u.bf.kills){const x=Math.min(3,u.bf.kills);dmg+=x;parts.push(`Fureur +${x}`)}}if(t.fx&&t.fx.dr){dmg-=t.fx.dr;parts.push(`armure −${t.fx.dr}`)}if(t.bf&&t.bf.dr){dmg-=t.bf.dr;parts.push(`rage −${t.bf.dr}`)}dmg=Math.max(1,dmg);t.hp=Math.max(0,t.hp-dmg);if(crit)c.shake=t;
  c.log(txt+` <span class="c-${crit?'c':'h'}${side}">${crit?'<b>COUP CRITIQUE !</b> '+pick(CRITT):tot-ca>=8?pick(HITB):pick(HITT)} ${dg(dmg)}</span> <span class="dim small">(${parts.join(' · ')})</span>.${mn}`,'hit');killed(t,c);heroAfter(u,t,c,dmg,o);trHit(u,t,c,dmg,o);return true;
@@ -1341,14 +1342,16 @@ const STX={
  barde:{moq:{set:'vexe',w:'vexée',fx:t=>{t.bf.atk=(t.bf.atk||0)-2},txt:"La cible vexée frappe moins bien (−2 à l'attaque)."},satire:{need:'vexe',m:1.5,why:'Cible vexée',txt:"Contre une cible vexée, +50 %."},inspi:{self:'insp',txt:"Ta prochaine Botte secrète en profite."},botte:{selfNeed:'insp',m:1.6,why:'Inspiré',use:'insp',txt:"Inspiré, +60 % (l'inspiration se dépense)."}},
  druide:{ronces:{set:'entr',w:'entravée',fx:t=>{t.bf.ca=(t.bf.ca||0)-2},txt:"La cible entravée se défend moins bien (−2 CA)."},fouet:{set:'entr',w:'entravée',fx:t=>{t.bf.ca=(t.bf.ca||0)-2},txt:"La cible est entravée (−2 CA)."},feu:{need:'entr',m:1.4,why:'Cible entravée',txt:"Contre une cible entravée, +40 %."},tempete:{need:'entr',m:1.4,why:'Cible entravée',txt:"+40 % contre une cible entravée."}},
  necromancien:{traitn:{set:'flet',w:'flétrie',txt:"La cible est flétrie."},drain:{need:'flet',m:1.3,why:'Cible flétrie',txt:"Contre une cible flétrie, +30 %."},doigt:{need:'flet',m:1.3,why:'Cible flétrie',txt:"Contre une cible flétrie, +30 %."}}};
-function stxPre(x,u,t){let m=1,why='';if(x.need&&t&&t.bf&&t.bf[x.need]){m=x.m;why=x.why}if(x.selfNeed&&u.bf&&u.bf[x.selfNeed]){m=x.m;why=x.why}if(x.elan&&u.bf&&u.bf.elan){m=1+.25*u.bf.elan;why=`Élan ×${u.bf.elan}`}return m>1?{m,why}:null}
-function stxPost(x,u,t,c){if(x.use&&u.bf)u.bf[x.use]=0;if(x.elan&&u.bf)u.bf.elan=0;if(x.self&&u.bf)u.bf[x.self]=1;if(x.set&&t&&t.hp>0&&t.bf){if(!t.bf[x.set]){t.bf[x.set]=1;if(x.fx)x.fx(t);c.log(`${N(t)} : <i>cible ${x.w}</i>.`,'sys')}}}
+function stxPre(x,u,t){let m=1,why='';const P=(u.fx&&u.fx.pow)||{};if(x.need&&t&&t.bf&&t.bf[x.need]){m=x.m;why=x.why;if(x.need==='stun'&&x.m===2&&P.vent)m=3;if(x.need==='flet'&&P.maitre)m=1.6}if(x.selfNeed==='beni'&&u.bf&&u.bf.beni&&P.aube){m=x.m+.2;why=x.why}if(x.selfNeed&&u.bf&&u.bf[x.selfNeed]){m=x.m;why=x.why}if(x.elan&&u.bf&&u.bf.elan){m=1+.25*u.bf.elan;why=`Élan ×${u.bf.elan}`}return m>1?{m,why}:null}
+function stxPost(x,u,t,c){const P=(u.fx&&u.fx.pow)||{};if(x.use&&u.bf&&!(x.use==='insp'&&P.luth))u.bf[x.use]=0;if(x.elan&&u.bf)u.bf.elan=0;if(x.self&&u.bf)u.bf[x.self]=1;if(x.set&&t&&t.hp>0&&t.bf){if(!t.bf[x.set]){t.bf[x.set]=1;if(x.fx)x.fx(t);if(x.set==='entr'&&P.ronce)t.bf.atk=(t.bf.atk||0)-2;c.log(`${N(t)} : <i>cible ${x.w}</i>.`,'sys');if(x.set==='juge'&&P.serment){const v=heal(u,Math.round(u.maxhp*.15));c.log(`<b>Serment</b> — ${N(u)} récupère ${v} PV.`,'heal')}}}if(x.set==='revel'&&P.verite&&c.foes)c.foes.forEach(f=>{if(f.hp>0&&f.bf&&!f.bf.revel){f.bf.revel=1;c.log(`${N(f)} : <i>cible révélée</i>.`,'sys')}})}
 function stxWrap(){for(const [cls,o] of Object.entries(STX))for(const [id,x] of Object.entries(o)){const sk=SKT[cls]&&SKT[cls].sk[id];if(!sk||!sk.act||sk.act._stx)continue;const f0=sk.act.f;sk.act._stx=1;if(x.txt)sk.d=(sk.d||'')+' '+x.txt;
  sk.act.f=(r,m)=>{const g=f0(r,m);return(u,t,c)=>{const pre=stxPre(x,u,t),old=STM;STM=pre;try{g(u,t,c)}finally{STM=old}stxPost(x,u,t,c)}}}
  if(SKT.guerrier){const d=SKT.guerrier.sk.coup;if(d)d.d+=" Chaque coup d'arme qui touche te donne de l'élan (3 au maximum) : Coup puissant et Coup d'exécution le dépensent pour +25 % par point.";const e=SKT.guerrier.sk.exec;if(e)e.d+=" Dépense ton élan : +25 % par point."}}
 
+/* écart de niveau : un monstre plus haut que toi touche plus, frappe plus fort, et se défend mieux (CA affichée plus haute) */
+function lvGap(u,t){if(!C||!C.o||C.o.kind==='pvp'||!C.a)return 0;const H=C.a;if(t===H&&u!==H&&!u.isH&&C.foes&&C.foes.includes(u))return Math.max(0,Math.min(10,(u.lvl||0)-(H.lvl||0)));if(u===H&&C.foes&&C.foes.includes(t))return -Math.max(0,Math.min(10,(t.lvl||0)-(H.lvl||0)));return 0}
 const monSv=t=>Math.floor((t.lvl||1)/3)+(t.boss?3:0)+(t.bf&&t.bf.svb||0);
-function gelT(t,c){if(!t||t.hp<=0)return;const was=t.bf.gel>0;t.bf.gel=2;t.bf.gelB=1;if(!t.bf.gelA){t.bf.gelA=1;t.bf.atk=(t.bf.atk||0)-2;t.bf.ca=(t.bf.ca||0)-2}if(!was)c.log(`Le givre prend ${N(t)} : ses gestes ralentissent.`,'sys')}
+function gelT(t,c){if(!t||t.hp<=0)return;const was=t.bf.gel>0;t.bf.gel=C&&C.a&&C.a.fx&&C.a.fx.pow&&C.a.fx.pow.givreet?3:2;t.bf.gelB=1;if(!t.bf.gelA){t.bf.gelA=1;t.bf.atk=(t.bf.atk||0)-2;t.bf.ca=(t.bf.ca||0)-2}if(!was)c.log(`Le givre prend ${N(t)} : ses gestes ralentissent.`,'sys')}
 function thawT(t,c,why){if(!t.bf.gelA)return;t.bf.gelA=0;t.bf.gel=0;t.bf.gelB=0;t.bf.atk=(t.bf.atk||0)+2;t.bf.ca=(t.bf.ca||0)+2;if(c)c.log(why||`La glace qui couvrait ${N(t)} fond.`,'sys')}
 function burnT(t,c,n){if(!t||t.hp<=0)return;const was=t.bf.burn>0;t.bf.burn=Math.max(t.bf.burn||0,n);if(!was)c.log(`${N(t)} prend feu.`,'sys')}
 function spell(u,t,c,name,dice,bonus,saveHalf,mul){
@@ -1439,7 +1442,7 @@ const WTYPE={lame:'Une main',masse:'Une main',dague:'Légère',arc:'À distance'
 const CLW={guerrier:{w:['lame','masse','dague','arc','deux'],a:['leger','inter','lourd']},paladin:{w:['masse','lame','deux'],a:['leger','inter','lourd']},barbare:{w:['lame','masse','deux'],a:['leger','inter']},voleur:{w:['dague','arc'],a:['leger']},rodeur:{w:['arc','dague','lame'],a:['leger','inter']},moine:{w:['poings','baton'],a:['kimono']},barde:{w:['dague','lame','baton'],a:['leger']},pretre:{w:['masse','baton'],a:['inter','lourd']},druide:{w:['baton','dague'],a:['leger','inter']},mage:{w:['baton','dague'],a:['robe']},sage:{w:['baton','dague'],a:['robe']},necromancien:{w:['baton','dague'],a:['robe']}};
 const famL=k=>FAM[k]||FAMX[k];
 const wPick=(c,list,pri)=>R(100)<55?pri:pick(list);
-function eqOk(h,it){const W=CLW[h.cls];if(!W)return true;if(it.slot==='arme')return !it.fam||W.w.includes(it.fam);if(it.slot==='armure')return !it.w||W.a.includes(it.w);if(it.slot==='bouclier'&&it.kind==='bouclier')return !!CL[h.cls].sh;return true}
+function eqOk(h,it){if(it.cl&&it.cl!==h.cls)return false;const W=CLW[h.cls];if(!W)return true;if(it.slot==='arme')return !it.fam||W.w.includes(it.fam);if(it.slot==='armure')return !it.w||W.a.includes(it.w);if(it.slot==='bouclier'&&it.kind==='bouclier')return !!CL[h.cls].sh;return true}
 const twoH=it=>!!(it&&it.slot==='arme'&&it.fam==='deux');
 const DICE=[[1,6],[1,8],[1,10],[2,6],[2,8],[2,10],[2,12],[3,8],[3,10],[4,8],[4,10]];
 const SUF=[[''],[' de qualité',' affûté',' solide'],[' du Faucon',' de la Vipère',' du Loup'," de l'Aube",' du Sanglier'],[' des Rois oubliés'," de l'Ombre éternelle",' du Lion d\'argent',' de la Tempête'],[' de Sombrécaille',' des Dragons primordiaux',' du Premier Âge',' de la Fracture']];
@@ -1554,7 +1557,7 @@ function makeItem(slot,lvl,r,cls){
  it.n=baseName(slot,it.t,c,it)+pick(SUF[r]);it.v=Math.round((10+lvl*8)*(1+r*r*1.5));return it}
 function makeUnique(boss,k,lvl,cls){{const h=S&&S.hero;if(h){h.uqf=h.uqf||[];if(!h.uqf.includes(boss+k))h.uqf.push(boss+k)}}const u=UNIQ[boss].items[k],c=CL[cls],it={id:uid++,slot:u.slot,r:5,lvl,set:boss,uq:boss+k,pow:u.pow,lore:u.lore};itemBase(it,c);
  const T=itT(lvl),af={};for(const[a,m]of Object.entries(u.af)){const key=a==='main'?c.main:a,[lo,hi]=AFX[key][2](T);af[key]=key==='crit'?1:Math.max(1,Math.round(hi*m/2)+(m>1?1:0));if(ST.includes(key))af[key]=Math.max(1,Math.round(af[key]*.6))}it.af=af;it.n=u.n;it.v=Math.round((10+lvl*8)*40);return it}
-const itemTxt=i=>{const p=[];if(i.slot==='arme')p.push(`${i.dmg[0]}d${i.dmg[1]}`+(i.fam?' · '+WTYPE[i.fam]:''));if(i.b)p.push('CA '+sg(i.b));if(i.slot==='armure')p.push(i.w==='lourd'?'lourde : DEX max +1':i.w==='inter'?'intermédiaire : DEX max +2':i.w==='robe'?'robe':i.w==='kimono'?'kimono':'légère');{const h=S&&S.hero;if(h&&!eqOk(h,i))p.unshift('<b style="color:#c0503a">Pas pour ta classe</b>')}
+const itemTxt=i=>{const p=[];if(i.slot==='arme')p.push(`${i.dmg[0]}d${i.dmg[1]}`+(i.fam?' · '+WTYPE[i.fam]:''));if(i.b)p.push('CA '+sg(i.b));if(i.slot==='armure')p.push(i.w==='lourd'?'lourde : DEX max +1':i.w==='inter'?'intermédiaire : DEX max +2':i.w==='robe'?'robe':i.w==='kimono'?'kimono':'légère');if(i.cl)p.unshift(`<b style="color:#e9b54e">Réservé : ${CL[i.cl].n}</b>`);{const h=S&&S.hero;if(h&&!eqOk(h,i))p.unshift('<b style="color:#c0503a">Pas pour ta classe</b>')}
  for(const[k,v]of Object.entries(i.af||{}))p.push(AFXT(k,v));if(i.pow)p.push('<b>'+POW[i.pow][0]+'</b> : '+POW[i.pow][1]);if(i.set)p.push('<i>'+UNIQ[i.set].set+'</i>');return p.join(' · ')};
 /* bulle de comparaison : ce que l'objet remplacerait et ce que ça change */
 function cmpSnap(h){const e=eff(h);return{CA:CA(h),Attaque:ATK(h),Dégâts:DB(h),PV:maxHP(h),Énergie:maxMP(h),...Object.fromEntries(ST.map(k=>[STN[k],e[k]]))}}
@@ -2285,11 +2288,15 @@ function reward({xp=0,gold=0,item=null,pot=null},label){{const h0=S.hero;if(h0&&
  return out;
 }
 /* rareté : table de base, puis une chance de monter d'un cran (bonus de la source + Trouvaille) */
-const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960?3:x>=870?2:x>=600?1:0;const up=Math.min(50,boost*2+(heroFx(h).mf||0));if(r<4&&R(100)<up)r++;if(boost>=10)r=Math.max(r,1);if(l<10)r=Math.min(r,3);if(l<5)r=Math.min(r,2);return r};
-const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
+const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=996?4:x>=982?3:x>=930?2:x>=760?1:0;const up=Math.min(50,boost*2+(heroFx(h).mf||0));if(r<4&&R(100)<up)r++;if(boost>=10)r=Math.max(r,1);if(l<10)r=Math.min(r,3);if(l<5)r=Math.min(r,2);return r};
+/* --- objets réservés à une classe : très rares, un pouvoir qui change le style --- */
+const CLI={voleur:['arme','dague',"Lame de l'ombre profonde",'ombreprof'],barbare:['arme','deux','Hache de la rage éternelle','rageet'],guerrier:['arme','deux','Espadon du champion','champion'],paladin:['arme','masse','Marteau du serment','serment'],rodeur:['arme','arc','Arc de la traque','traque'],pretre:['amulette',null,"Symbole de l'aube",'aube'],mage:['arme','baton','Bâton du givre éternel','givreet'],sage:['amulette',null,'Sceau de vérité','verite'],moine:['arme','poings','Bandes du vent','vent'],barde:['amulette',null,'Médaillon du luth des héros','luth'],druide:['amulette',null,'Graine de la ronce-mère','ronce'],necromancien:['amulette',null,'Crâne du maître','maitre']};
+Object.assign(POW,{ombreprof:["L'ombre profonde","Après une attaque depuis l'ombre, une chance sur deux de t'y fondre de nouveau."],rageet:['Rage éternelle',"En rage, chaque coup que tu reçois te donne +1 dégât, jusqu'à +5."],champion:['Champion',"Ton élan peut monter jusqu'à 5."],serment:['Serment',"Quand tu juges une cible, tu récupères 15 % de tes PV."],traque:['Traque',"La première cible de chaque combat est marquée d'office."],aube:["Lumière de l'aube","Tu commences chaque combat béni, et la bénédiction te renforce davantage."],givreet:['Givre éternel',"Ton givre gèle pendant 3 tours au lieu de 2."],verite:['Vérité',"Parole de savoir révèle tous les ennemis."],vent:['Vent intérieur',"La Paume tremblante triple ses dégâts sur une cible étourdie."],luth:['Luth des héros',"Ton inspiration ne se dépense pas."],ronce:['Ronce-mère',"Une cible entravée frappe aussi moins bien (−2 à l'attaque)."],maitre:['Maître des morts',"Contre une cible flétrie, +60 % au lieu de +30 %."]});
+function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for(let k=0;k<30;k++){it=makeItem(c[0],L,4,cls);if(!c[1]||it.fam===c[1])break}if(c[1]&&it.fam!==c[1]){it.fam=c[1];itemBase(it,CL[cls])}it.r=4;it.cl=cls;it.pow=c[3];it.n=c[2];it.v=Math.round(it.v*3);return it}
+const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-30 20h00';
+const GAME_VERSION='2026-12-30 20h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -2349,6 +2356,7 @@ function startFight(enemy,o){
  if(a.cls==='voleur'&&o.kind==='pve'&&!o.noSneak){C.sneak=1;clog(`Personne ne t'a encore vu.`,'sys');render();return}
  fightInit(a,foes)}
 function fightInit(a,foes){
+ if(a.fx&&a.fx.pow){if(a.fx.pow.traque&&foes[0]&&foes[0].bf){foes[0].bf.marq=1;clog(`<b>Traque</b> — ${N(foes[0])} : <i>cible marquée</i>.`,'sys')}if(a.fx.pow.aube&&a.bf){a.bf.beni=1;clog(`<b>Lumière de l'aube</b> — ${N(a)} est béni.`,'sys')}}
  const ia=d(1,20)+mod(a.st.dex)+(a.fx?a.fx.init:0),ib=Math.max(...foes.map(e=>d(1,20)+(e.st?mod(e.st.dex):Math.floor(e.lvl/3))));
  clog(`Initiative : ${esc(a.name)} ${ia} — ${foes.length>1?'les ennemis':esc(foes[0].name)} ${ib}.`,'sys');
  C.hf=ia>=ib;if(ib>ia){enemyTurn()}render();
@@ -2374,6 +2382,7 @@ function unleash(b,a){
 function enemyTurn(){
  const a=C.a;
  if(C.taunt>0)C.taunt--;
+ if(a.bf&&a.bf.hidN){a.bf.hidN=0;a.bf.hid=1;clog(`${N(a)} se fond de nouveau dans l'ombre.`,'sys')}
  for(const al of (C.al||[])){if(al.hp<=0)continue;if(al.spirit){if(--al.left<0){al.hp=0;al.fell=1;clog(`L'<b>Arme spirituelle</b> se dissipe.`,'sys');continue}}allyAct(al,C);if(check())return}
  for(const b of C.foes){
   if(b.hp<=0)continue;guard(b);tick(b);if(check())return;if(b.hp<=0)continue;
