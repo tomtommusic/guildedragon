@@ -2240,9 +2240,16 @@ const lootRar=(boost=0)=>{const h=S.hero,l=h.lvl,x=R(1000);let r=x>=988?4:x>=960
 const lootItem=(boost,L)=>{const h=S.hero;return uqRoll(boost,L||h.lvl)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-30 17h45';
+const GAME_VERSION='2026-12-30 18h00';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
+/* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
+let UPD=null,updBusy=0;
+async function updCheck(){if(updBusy||UPD)return;updBusy=1;try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const m=(await r.text()).match(new RegExp('GAME_'+"VERSION='(\\d{4}-[^']+)'"));if(m&&m[1]!==GAME_VERSION){UPD=m[1];updTry()}}}catch(e){}updBusy=0}
+async function updTry(){if(!UPD)return;if(typeof C!=='undefined'&&C&&!C.over)return;if(!document.getElementById('updban')){const d=document.createElement('div');d.id='updban';d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;background:#2a1d0c;color:#f3e3bf;border:2px solid #e9b54e;border-radius:8px;padding:8px 14px;font-weight:700;box-shadow:0 4px 16px #000a';d.textContent='Nouvelle version du jeu : mise à jour…';document.body.appendChild(d)}
+ try{save();if(typeof cloudPush==='function'&&AU)await Promise.race([cloudPush(),new Promise(z=>setTimeout(z,2500))])}catch(e){}setTimeout(()=>location.reload(),400)}
+setTimeout(updCheck,20000);setInterval(updCheck,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});
+
 function exportText(){const h=S.hero,r=S.run,f=x=>{const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
  const eq=SLOTS.filter(([k])=>h.eq[k]).map(([k,l])=>`${l} : ${h.eq[k].n} (${RAR[h.eq[k].r]}, ${strip(itemTxt(h.eq[k]))})`).join(' ; ');
  return [`JOURNAL — La Guilde du Dragon (version ${GAME_VERSION}), exporté le ${f(Date.now())}`,
@@ -2348,7 +2355,7 @@ function end(win){
  if(!win&&o.kind!=='pvp'&&!o.titan){const lost=Math.floor(h.gold*.1);h.gold-=lost;h.hp=Math.ceil(maxHP(h)/2);h.l++;res.push(`Tu t'effondres… Les prêtres du temple de Brumefosse te ramènent à la vie, contre ${lost} pièces d'or.`)}
  if(win&&o.kind!=='pvp'&&!o.titan&&!C.esc){const n=C.foes.length;h.kills+=n;dly().k+=n}if(win&&o.kind==='pvp')dly().d++;
  C.rw={xp:0,gold:0,items:[],pots:0};C.win=win;
- const r=win?(C.esc?o.esc&&o.esc():o.win&&o.win()):o.lose&&o.lose();if(r)res=res.concat(r);C.resL=res;
+ const r=win?(C.esc?o.esc&&o.esc():o.win&&o.win()):o.lose&&o.lose();if(r)res=res.concat(r);C.resL=res;if(UPD)setTimeout(updTry,1500);
  hist(`Déroulement du combat : ${C.logs.map(strip).join(' | ')}`);hist(`${win?'VICTOIRE':'DÉFAITE'} en ${C.turn} tours — PV restants ${C.a.hp}/${C.a.maxhp} — ${res.map(strip).join(' ; ')}`);
  C.res=`<h3>${C.o.titan?'Assaut terminé':C.esc?'Il s\'est échappé…':win?'Victoire !':'Défaite…'}</h3>`+(res.length?'<ul>'+res.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'');
  save();
@@ -4111,7 +4118,7 @@ const isBar=f=>f>=13&&f%10===3;
 const ABIMG=new Set(['horloge','balance','porte','marchand','coffres','miroir','chaudron','bibli','pacte','puits',"joueur","soldat","lettres","arbre"]);
 const BIMG={"Le Miroir d'Aurvandel":'b_miroir','Le Pont des Murmures':'b_pont','La Salle du Jugement':'b_jugement','Le Labyrinthe de Brume':'b_labyrinthe','La Forge des Damnés':'b_forge'};
 const barOf=f=>BARS[((f-13)/10)%BARS.length];
-const barDC=f=>12+Math.round(f*.27);
+const barDC=f=>12+Math.round(f*.22);
 const barBonus=(h,k)=>mod(eff(h)[k])+prof(h.lvl);
 function barDo(v){const r=S.run,h=S.hero;if(!r||!r.bar||r.bar.done)return;const b=barOf(r.f),T=b.tr[r.bar.i],o=T[1][+v];if(!o)return;
  const dc=barDC(r.f),x=d(1,20),bon=barBonus(h,o[1]),tot=x+bon,ok=x!==1&&(x===20||tot>=dc);
