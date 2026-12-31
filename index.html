@@ -2358,7 +2358,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-30 23h30';
+const GAME_VERSION='2026-12-31 08h15';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -4171,7 +4171,7 @@ let rT=0;
 /* garde contre le double clic : un bouton apparu il y a moins d'une seconde ignore les clics */
 const FREEA=new Set(['nav','mnav','isel','ifr','ifs','ifo','ifx','edfmt','sidetog','mus','mmore','tgt','sktab','sksel','board','thread','potnav','pdef']);
 function render(){
- const _y=window.scrollY,_same=render._v===view;if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))document.activeElement.blur();
+ const _y=window.scrollY,_k=view+'|'+(view==='quete'&&S.q?S.q.id+':'+S.q.node:''),_same=render._v===_k;if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))document.activeElement.blur();
  if(!S.hero&&view!=='creation'&&view!=='intro'&&view!=='connexion')view=S.seen?'accueil':'intro';
  const gated=GATE&&!AU;if(gated)view='connexion';else if(view==='connexion')view=S.hero?'accueil':S.seen?'accueil':'intro';document.body.classList.toggle('gate',gated);
  $('#side').innerHTML=side();const m=$('#main');m.innerHTML=(C&&!C.over&&view!=='combat'?`<div class="codex" style="margin-bottom:14px;border-color:#ff6b5c"><span class="cx">[ CODEX ]</span> Un combat est en cours. Tu peux consulter tes menus, mais rien d'autre tant qu'il n'est pas terminé. <button class="main" data-a="nav" data-v="combat" style="margin-left:8px;min-height:34px">Retourner au combat</button></div>`:'')+(V[view]||V.accueil)();m.classList.toggle('dash',view==='accueil'&&!!S.hero);
@@ -4179,7 +4179,7 @@ function render(){
  const fc=view==='combat'&&C&&(!C.over||(C.win&&!C.esc&&!C.o.titan&&C.rw));document.body.classList.toggle('incombat',!!fc);document.body.classList.toggle('cview',view==='combat');m.classList.toggle('vcombat',view==='combat');m.classList.toggle('vbreche',view==='donjons');document.body.classList.toggle('vbr',view==='donjons');
  $('#mnav').innerHTML=S.hero&&!fc&&!gated&&view!=='creation'&&view!=='intro'?mnavHtml():'';
  const l=$('#log');if(l){try{const lh=+localStorage.getItem('gdd-logh');if(lh>=140)l.style.setProperty('--logh',lh+'px')}catch(e){}l.scrollTop=l.scrollHeight;if(window.ResizeObserver&&matchMedia('(min-width:901px)').matches){new ResizeObserver(en=>{const hh=Math.round(en[0].target.getBoundingClientRect().height);if(hh>=140)try{localStorage.setItem('gdd-logh',hh)}catch(e){}}).observe(l)}}if(C){C.shake=null;C.alarm=0}musSync();
- if(_same&&Math.abs(window.scrollY-_y)>1)window.scrollTo(0,_y);render._v=view;
+ if(_same){if(Math.abs(window.scrollY-_y)>1)window.scrollTo(0,_y)}else{const w=$('.wrap'),top=w?Math.max(0,w.offsetTop-4):0;if(window.scrollY>top)window.scrollTo(0,top)}render._v=_k;
 }
 function go(v){view=v;render();window.scrollTo({top:Math.min(window.scrollY,$('.wrap').offsetTop)})}
 
