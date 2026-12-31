@@ -1057,6 +1057,28 @@ button.sm{padding:4px 10px;font-size:13px}
 .fxperk{display:flex;gap:8px;align-items:flex-start;margin:5px 0;color:#c9bc9e;font-size:.88rem;line-height:1.35}.fxperk.on{color:#f3e8cf;font-weight:700}.fxi{flex:none;width:20px;text-align:center;filter:grayscale(.3)}
 .fxhint{margin:0;padding:10px 14px 12px;border-top:1px solid #b8913f66;text-align:center;font-style:italic;color:#e9cf8a;font-size:.9rem;background:#120e09}
 .fxnote{display:flex;gap:10px;align-items:center;justify-content:center;color:#d8c9a6;font-size:.9rem;border-top:1px solid #b8913f55;padding-top:10px}.fxnote span{flex:none;width:22px;height:22px;border:1.5px solid #e9b54e;border-radius:50%;display:grid;place-items:center;color:#e9b54e;font-weight:700;font-style:italic}
+
+.exc{position:relative;display:grid;grid-template-columns:70px minmax(160px,38%) 1fr;margin:14px 0;border:2px solid #b8913f;border-radius:6px;background:#17120c;box-shadow:0 0 0 1px #000,inset 0 0 0 3px #e9c46a33,0 6px 16px #0009;overflow:hidden;min-height:190px}
+.exc.low .exsc{filter:saturate(.75) brightness(.85)}
+.expen{position:relative;background:linear-gradient(90deg,#3a2a16,#5a4224 45%,#3a2a16);}
+.expen::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:linear-gradient(90deg,#4a3218,#8a6a3a,#4a3218)}
+.expen span{position:absolute;left:8px;right:8px;top:10px;height:118px;background:linear-gradient(180deg,#fff1,#0003),var(--pc);clip-path:polygon(0 0,100% 0,100% 100%,80% 86%,62% 100%,50% 88%,38% 100%,20% 86%,0 100%);display:flex;justify-content:center;padding-top:22px;color:#ecdcb2;box-shadow:0 4px 8px #0008}
+.expen span svg,.expen span img{width:40px;height:40px;filter:drop-shadow(0 1px 2px #000)}
+.exsc{background-size:cover;background-position:center 30%;position:relative}
+.exsc::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0000 55%,#17120c 100%)}
+.exbd{padding:14px 18px 12px;display:flex;flex-direction:column}
+.exhd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-bottom:1px solid #b8913f55;padding-bottom:6px}
+.exhd h3{margin:0;font-family:'Cinzel',serif;color:#f0d9a0;font-size:1.35rem;text-shadow:0 2px 3px #000}
+.exlv{border:1px solid #b8913f;border-radius:4px;padding:2px 12px;color:#f0e2bf;font-size:.95rem;background:#0006;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.exd{margin:8px 0;color:#efe4cc;line-height:1.45}
+.exft{margin-top:auto;border-top:1px solid #b8913f33;padding-top:8px;color:#e9dcc0}
+.exft p{margin:4px 0}.exft .gplog{margin:4px 0 8px}
+.exlow{display:flex;align-items:center;gap:12px;color:#efe4cc}
+.exx{flex:none;width:36px;height:36px;border:1.5px solid #b8913f;border-radius:50%;display:grid;place-items:center;color:#e9b54e;background:#0006}.exx svg,.exx img{width:20px;height:20px}
+.exbtns{display:flex;gap:10px;margin-top:6px}
+.exbtn,.gpquit{border:2px solid #b8913f!important;background:linear-gradient(180deg,#3a2c18,#1e160c)!important;color:#f3e3bb!important;font-family:'Cinzel',serif;font-weight:700;padding:8px 18px!important;box-shadow:inset 0 0 0 1px #000,0 3px 6px #0008}
+.gpquit{background:linear-gradient(180deg,#7a2418,#45120c)!important}
+@media (max-width:700px){.exc{grid-template-columns:48px 1fr}.exsc{grid-column:2;height:150px}.exbd{grid-column:1/-1}.expen{grid-row:1}.expen span{left:5px;right:5px;height:90px;padding-top:16px}.expen span svg,.expen span img{width:30px;height:30px}.exsc::after{background:linear-gradient(180deg,#0000 55%,#17120c 100%)}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -2372,7 +2394,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-31 09h00';
+const GAME_VERSION='2026-12-31 09h20';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -4005,7 +4027,7 @@ function exHtml(){const h=S.hero;if(!AU)return '';if(EXS.st==='idle'||(EXS.st!==
  if(EXS.err==='nosrv')return '<p class="dim">Les expéditions ne sont pas encore ouvertes sur le serveur.</p>';if(EXS.st==='loading'&&!EXS.at)return '<p class="dim">Le Codex consulte les cartes…</p>';
  return `<p>Une expédition se fait à 2 ou 3 membres de la guilde, une fois par semaine. Chacun accomplit une étape de préparation de son côté. Ensuite, chacun peut lancer l'assaut final : les copies de ses coéquipiers se battent à ses côtés. Chaque préparation réussie affaiblit le boss.</p>`+Object.entries(EXP).map(([k,x])=>{const e=EXS.list.find(y=>y.ex===k),ms=e?EXS.mem.filter(m=>m.exped_id===e.id):[],me=ms.find(m=>m.user_id===AU.uid),low=h.lvl<x.min;
   let body;
-  if(!e)body=low?`<p class="dim">Niveau ${x.min} requis.</p>`:`<button class="main" data-a="exstart" data-v="${k}:3">Lancer à trois</button> <button data-a="exstart" data-v="${k}:2">Lancer à deux</button>`;
+  if(!e)body=low?`<p class="exlow"><span class="exx">${ski('swords',22)}</span>Niveau ${x.min} requis.</p>`:`<button class="main" data-a="exstart" data-v="${k}:3">Lancer à trois</button> <button data-a="exstart" data-v="${k}:2">Lancer à deux</button>`;
   else{const team=`<ul class="gplog">${ms.map(m=>`<li><b>${esc(m.name||'?')}</b> — ${m.step?x.steps[m.step].n:'<i>étape à choisir</i>'} ${m.step_done?(m.step_ok?'<b style="color:#3f8a3a">✔ réussie</b>':'<b style="color:#c0503a">✘ ratée</b>'):''}${m.boss_won?' · 🏆 boss vaincu':''}</li>`).join('')}${Array.from({length:e.size-ms.length},()=>'<li class="dim">place libre</li>').join('')}</ul>`;
    let act='';
    if(!me)act=low?`<p class="dim">Niveau ${x.min} requis.</p>`:ms.length<e.size?`<button class="main" data-a="exjoin" data-v="${e.id}">Rejoindre</button>`:'<p class="dim">L\'équipe est complète.</p>';
@@ -4014,7 +4036,8 @@ function exHtml(){const h=S.hero;if(!AU)return '';if(EXS.st==='idle'||(EXS.st!==
    else if(me.boss_won)act=me.claimed?'<p class="dim">Récompense reçue. Revenez la semaine prochaine.</p>':`<button class="main" data-a="exclaim" data-v="${e.id}">Réclamer la récompense</button>`;
    else{const ok=ms.filter(m=>m.step_ok).length;act=`<p class="small">${ok} préparation${ok>1?'s':''} réussie${ok>1?'s':''} sur ${e.size}.${ms.some(m=>!m.step_done)?' Tu peux attendre tes coéquipiers pour un boss plus faible.':''}</p><button class="main" data-a="exboss" data-v="${e.id}">Lancer l'assaut final</button>`}
    body=team+act}
-  return `<div class="card" style="margin:10px 0"><h3 style="margin:0 0 4px">${x.n} <span class="small dim">· niveau ${x.min}+</span></h3><p class="small">${x.d}</p>${body}</div>`}).join('')+`<button class="sm" data-a="exref">Actualiser</button>`}
+  const P=EXPEN[k]||{c:'#2a2a2a',i:'swords'};return `<div class="exc${low?' low':''}"><div class="expen" style="--pc:${P.c}"><span>${ski(P.i,44)}</span></div><div class="exsc" style="background-image:url('ex/${k}.jpg'),url('mon/${x.img}.jpg')"></div><div class="exbd"><div class="exhd"><h3>${x.n}</h3><span class="exlv">niveau ${x.min}+</span></div><p class="exd">${x.d}</p><div class="exft">${body}</div></div></div>`}).join('')+`<div class="exbtns"><button class="exbtn" data-a="exref">⟳ Actualiser</button></div>`}
+const EXPEN={croc:{c:'#2b2f36',i:'wolf'},monastere:{c:'#6e1f1a',i:'cross'},colosse:{c:'#1f2a3a',i:'anvil'}};
 function exChk(e,x,st,i){const h=S.hero,[l,k]=st.a[i],dc=12+Math.floor(Math.max(h.lvl,x.min)/2),r0=d(1,20),bon=mod(eff(h)[k])+prof(h.lvl)+stealthPen(h,k,l),tot=r0+bon,ok=r0!==1&&(r0===20||tot>=dc);hist(`Expédition ${x.n} — ${st.n} : ${l} (${STN[k]} ${r0} ${sg(bon)} = ${tot} contre DD ${dc}) → ${ok?'réussite':'échec'}`);toast(`${l} : ${tot} contre DD ${dc} — ${ok?'réussite !':'échec.'}`);return ok}
 function exBossFoes(e,x){const h=S.hero,ms=EXS.mem.filter(m=>m.exped_id===e.id),ok=k=>ms.some(m=>m.step===k&&m.step_ok),L=Math.max(h.lvl,x.min)+1,B=x.boss,ks=Object.keys(x.steps);
  const base=mkMon(B.mk,L),nOk=ks.filter(ok).length,hpM=B.hp*(1-.15*nOk),b=mkBoss({name:B.name,mk:B.mk,lvl:L,hp:Math.round(base.maxhp*hpM),ca:base.ca+1-(x===EXP.colosse&&ok('plans')?2:0),atk:base.atk+1,dmg:base.dmg,db:base.db+2,sp:{n:B.sp,every:3,dmg:[Math.max(3,Math.floor(L/4)),8],dc:12+Math.floor(L/2)}});b.lead=1;b.mk=B.mk;
@@ -4075,7 +4098,7 @@ function pgHtml(){const h=S.hero;
   :tab==='mem'?`<table class="stack gptbl"><thead><tr><th>Nom</th><th>Classe</th><th>Niveau</th><th>Points apportés</th><th></th></tr></thead><tbody>${GS.mem.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.user_id===g.chief?' <span class="tag">Chef</span>':''}${m.user_id===AU.uid?' (toi)':''}</td><td>${CL[m.cls]?CL[m.cls].n:'—'}</td><td>${m.lvl||'—'}</td><td>${m.pts}</td><td>${ch&&m.user_id!==AU.uid?`<button class="sm" data-a="gkick" data-v="${m.user_id}">Renvoyer</button>`:''}</td></tr>`).join('')}</tbody></table>`
   :tab==='exp'?exHtml():tab==='coop'?coopHtml():tab==='frep'?gRepHtml():tab==='act'?gBlessHtml()+(GS.log.length?`<ul class="gplog">${GS.log.map(l=>`<li><b>${esc(l.name||'?')}</b> : +${l.pts} points (${GPTS[l.src]||esc(l.src)})</li>`).join('')}</ul>`:'<p class="dim">Aucun exploit pour l\'instant.</p>')
   :`${GED?`${gEditor()}<label class="small">Devise <input id="gmotto" maxlength="80" value="${esc(g.motto||'')}"></label><div class="row" style="gap:8px;margin-top:8px"><button class="main" data-a="gsave">Enregistrer l'emblème</button><button data-a="gedx">Annuler</button></div>`:`<button data-a="gedo">Modifier l'emblème et la devise</button>`}`}
-  <div class="row" style="gap:8px;margin-top:14px">${ch?`<button data-a="gdel">Dissoudre la guilde</button>`:`<button data-a="gquit">Quitter la guilde</button>`}</div></div>`}
+  <div class="row" style="gap:8px;margin-top:14px">${ch?`<button data-a="gdel">Dissoudre la guilde</button>`:`<button class="gpquit" data-a="gquit">Quitter la guilde</button>`}</div></div>`}
  if(GNEW)return `<div class="pgcard"><h2 style="margin-top:0">Fonder une guilde</h2><p class="small dim">Coût : <b>${GFOUND.toLocaleString('fr-CA')} or</b> (tu en as ${h.gold.toLocaleString('fr-CA')}). Tu en deviens le chef.</p>
   <label>Nom de la guilde <input id="gname" maxlength="32" value="${esc(GNEW.name||'')}"></label><label>Devise (facultative) <input id="gmotto" maxlength="80" value="${esc(GNEW.motto||'')}"></label>
   <h4>Bonus de guilde</h4><div class="gopts">${Object.entries(GBON).map(([k,[n,d]])=>`<button class="gopt txt${GNEW.bonus===k?' on':''}" data-a="gbon" data-v="${k}" title="${d}">${n}</button>`).join('')}</div>
