@@ -2398,7 +2398,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2027-01-01 10h15';
+const GAME_VERSION='2027-01-01 10h30';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -4415,7 +4415,7 @@ const BARS=[
   ["Le reflet rejoue tes pires souvenirs, en les changeant un peu.",[['Distinguer le vrai du faux','int'],['Ne pas céder à la peur','sag'],['Endurer la douleur','con']]],
   ["Le reflet tend la main pour prendre ta place.",[['Le repousser de force','for'],["Lui ordonner de s'effacer",'cha'],['Retenir ton nom de toutes tes forces','con']]]]}];
 const isBar=f=>f>=13&&f%10===3;
-const ABIMG=new Set(['horloge','balance','porte','marchand','coffres','miroir','chaudron','bibli','pacte','puits',"joueur","soldat","lettres","arbre"]);
+const ABIMG=new Set(['passeur','fontaine','pont','armurier','prisonnier','champis','enfant','corbeaux','autel','horloge','balance','porte','marchand','coffres','miroir','chaudron','bibli','pacte','puits',"joueur","soldat","lettres","arbre"]);
 const BIMG={"Le Miroir d'Aurvandel":'b_miroir','Le Pont des Murmures':'b_pont','La Salle du Jugement':'b_jugement','Le Labyrinthe de Brume':'b_labyrinthe','La Forge des Damnés':'b_forge'};
 const barOf=f=>BARS[((f-13)/10)%BARS.length];
 const barDC=f=>12+Math.round(f*.22);
