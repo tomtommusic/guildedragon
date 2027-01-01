@@ -20,7 +20,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 button.main{background:linear-gradient(#f6d06a,#d4952c);color:#2a1a08;border-color:#8c5d17}button.main:hover:not(:disabled){color:#2a1a08;filter:brightness(1.07)}
 input,textarea{font:inherit;font-size:17px;color:var(--ink);background:#fbf5e6;border:1px solid var(--line);border-radius:6px;padding:10px;width:100%}
 .dim{color:var(--dim)}.small{font-size:15px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim)}.stack td:empty{display:none}.stack td[data-l=""]{padding-inline-start:0}.stack td[data-l=""]::before{display:none}}
 .monimg{display:block;width:100%;height:130px;object-fit:cover;border:1px solid #8f6d36;border-radius:4px;margin-bottom:8px}
@@ -1090,43 +1089,54 @@ button.sm{padding:4px 10px;font-size:13px}
 .wbloot{margin-bottom:14px;padding:14px 16px;border:2px solid #b8913f;border-radius:6px;background:#1a140d;color:#f3e8cf;box-shadow:inset 0 0 0 1px #000,0 4px 12px #0008}
 .wbloot .wblt{color:#f0d9a0;font-size:1.1rem}.wbloot>span{color:#d8c9a6}.wbloot ul{margin:8px 0 0;padding-left:20px}.wbloot li{margin:4px 0;color:#f3e8cf}.wbloot li b{color:#f0d9a0}.wbloot .dim,.wbloot .small{color:#d8c9a6!important;opacity:1}.wbloot .dim b{color:#f0d9a0}.wbloot .tag{color:#f3e8cf;border-color:#b8913f;background:#0005}.wbloot .r1{color:#8fd47a}.wbloot .r2{color:#7ab8ff}.wbloot .r3{color:#d9a0ff}.wbloot .r4 b,.wbloot .r4{color:#ffab4a}
 
-.hvlink{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border:2px solid #b8913f;border-radius:6px;background:#1a140d}.hvlink>span{font-size:1.8em;color:#e9b54e}.hvlink div{flex:1}.hvlink small{display:block;color:#d8c9a6}
-.hvpg{background:#14100b;border:2px solid #b8913f;border-radius:8px;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 4px #e9c46a22,0 6px 16px #0009;color:#efe4cc;overflow:hidden;padding-bottom:14px}
-.hvhead{background:linear-gradient(180deg,#0000 40%,#14100bee 100%),url('ui/hdv.jpg') center/cover,radial-gradient(120% 90% at 50% 0%,#3a2a16,#14100b 70%);padding:26px 14px 10px;text-align:center}
-.hvban{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.hvsc{font-size:1.8em;color:#e9b54e;text-shadow:0 2px 4px #000}
-.hvban h2{margin:0;padding:8px 26px;font-family:'Cinzel',serif;text-transform:uppercase;letter-spacing:1px;color:#f0d9a0;font-size:clamp(1.3em,6vw,2em);background:linear-gradient(#2a1e12,#15100a);border:2px solid #b8913f;clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);text-shadow:0 2px 3px #000}
-.hvhead p{margin:12px auto 0;max-width:620px;color:#e9dcc0;line-height:1.5;text-shadow:0 1px 3px #000}
-.hvpad{padding:0 16px}.hvempty{text-align:center;margin:14px 0}
-.hvf{padding:12px 14px 4px;display:flex;flex-direction:column;gap:8px}.hvf1,.hvf2{display:flex;flex-wrap:wrap;gap:8px}
-.hvb{border:2px solid #8a6a32!important;background:linear-gradient(180deg,#2e2416,#18120b)!important;color:#f3e3bb!important;font-weight:700;border-radius:5px;padding:8px 14px!important;box-shadow:inset 0 0 0 1px #000}
-.hvb.on{border-color:#e9b54e!important;background:linear-gradient(180deg,#6a4d1c,#3a2a10)!important;color:#fff3cf!important}
-.hvsel{display:flex;align-items:center;gap:6px;flex:1;min-width:150px;border:2px solid #8a6a32;border-radius:5px;background:#18120b;padding:0 8px}.hvsel span{color:#e9b54e}.hvsel select{flex:1;background:transparent;border:0;color:#f3e3bb;padding:8px 2px;font:inherit}
-.hvsel select option{background:#18120b}
-@media(max-width:700px){.hvsel{flex-basis:100%}}
-.hvgrid{padding:8px 14px}
-.hvpan{margin:14px 14px 0;border:2px solid #8a6a32;border-radius:6px;background:#17120c;overflow:hidden}
-.hvpan h3{margin:0;padding:9px 14px;display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;color:#f0d9a0;font-size:1.15em;background:linear-gradient(90deg,#2a2014,#17120c);border-bottom:1px solid #8a6a3266}.hvpan h3 small{color:#d8c9a6;font-family:inherit}
-.hvpan h3>span{color:#e9b54e;width:22px;text-align:center}
-.hvred h3{background:linear-gradient(90deg,#4a1712,#17120c)}
-.hvrow{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #8a6a3222}.hvrow:first-of-type{border-top:0}
-.hvim{flex:none;width:60px;height:60px;display:grid;place-items:center;border:2px solid #8a6a32;border-radius:5px;background:#0d0a07;overflow:hidden}
-.hvim.rr1{border-color:#5fae4f}.hvim.rr2{border-color:#4f86d6}.hvim.rr3{border-color:#a45ee0}.hvim.rr4{border-color:#e08a2e}
-.hvrt{flex:1;min-width:0}.hvrt b{display:block;color:#f3e8cf}.hvrt small{color:#e9cf8a;font-size:1em}
-.hvbag{font-size:2.4em;flex:none;width:60px;text-align:center}
-.hvsold{color:#8fd47a;font-weight:700}
-.hvsell{display:flex;flex-wrap:wrap;gap:14px;padding:12px 14px}.hvsl{flex:1 1 260px;min-width:0}.hvsr{flex:1 1 200px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
-.hvsl select{width:100%;margin-bottom:8px;background:#18120b;color:#f3e3bb;border:2px solid #8a6a32;border-radius:5px;padding:7px 6px;font:inherit}
-.hvitem{display:flex;align-items:center;gap:12px}.hvitem small{display:block;color:#d8c9a6}
-.hvn{font-size:1.1em}.hvn.rr1{color:#8fd47a}.hvn.rr2{color:#7ab8ff}.hvn.rr3{color:#d9a0ff}.hvn.rr4{color:#ffab4a}
-.hvinfo{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;padding-top:8px;border-top:1px solid #8a6a3244;color:#d8c9a6;font-size:.9em}.hvinfo span{flex:none;width:20px;height:20px;border:1.5px solid #e9b54e;border-radius:50%;display:grid;place-items:center;color:#e9b54e;font-style:italic;font-weight:700;font-size:.85em}
-.hvsr label{color:#e9dcc0}.hvpr{display:flex;align-items:center;border:2px solid #e9b54e;border-radius:6px;background:#0d0a07;padding:0 10px}.hvpr input{flex:1;min-width:0;background:transparent;border:0;color:#fff3cf;font-size:1.2em;padding:9px 2px;outline:none}
-.hvgold{border:2px solid #e9b54e!important;background:linear-gradient(180deg,#f3cf72,#c48f2a)!important;color:#2a1a08!important;font-family:'Cinzel',serif;font-weight:700;font-size:1.05em;padding:11px 14px!important;box-shadow:0 3px 8px #0008}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .leavebar{margin-top:34px;padding-top:12px;border-top:1px dashed #8a6a3299;display:flex;justify-content:flex-end}
 .leavebtn{font-size:.9em;padding:6px 14px!important;opacity:.9}
 
 .leavebtn.armed{border-color:#e05a3a!important;background:linear-gradient(180deg,#7a2418,#45120c)!important;color:#fff!important;opacity:1}
+
+.hvpg{position:relative;padding:0 0 18px;border:2px solid #b8913f;border-radius:8px;background:radial-gradient(140% 60% at 50% 0%,#241b12 0%,#15110c 55%,#0f0c08 100%);box-shadow:inset 0 0 0 1px #000,inset 0 0 0 5px #15110c,inset 0 0 0 6px #b8913f66,0 8px 22px #000b;color:#efe4cc;overflow:hidden}
+.hvcn{position:absolute;width:34px;height:34px;border:2px solid #d9b25c;z-index:3;pointer-events:none}.hvcn.tl{top:5px;left:5px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}.hvcn.tr{top:5px;right:5px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}.hvcn.bl{bottom:5px;left:5px;border-right:0;border-top:0;border-radius:0 0 0 8px}.hvcn.br{bottom:5px;right:5px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.hvhead{min-height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#0000 55%,#15110c 100%),url('ui/hdv.jpg') center/cover,radial-gradient(90% 100% at 20% 60%,#6a4414 0%,#0000 40%),radial-gradient(90% 100% at 85% 70%,#4a2a10 0%,#0000 40%),linear-gradient(#241a10,#15110c);border-bottom:1px solid #b8913f55}
+.hvban{display:flex;flex-direction:column;align-items:center}
+.hvscale{width:64px;height:40px;fill:none;stroke:#f0c55e;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #000);margin-bottom:-2px;position:relative;z-index:1;background:#1c150d;border:2px solid #b8913f;border-bottom:0;border-radius:30px 30px 0 0;padding:3px 10px 0;box-sizing:content-box}
+.hvban h2{margin:0;padding:10px 34px;font-family:'Cinzel',serif;text-transform:uppercase;letter-spacing:1.5px;font-size:clamp(1.35em,6.4vw,2.2em);color:transparent;background:linear-gradient(#fff1c2,#f0c55e 50%,#a8741f) text,linear-gradient(#2a1e12,#120d08);-webkit-background-clip:text,border-box;background-clip:text,border-box;border:2px solid #c9a24f;clip-path:polygon(6% 0,94% 0,100% 50%,94% 100%,6% 100%,0 50%);filter:drop-shadow(0 3px 5px #000)}
+@supports not (background-clip:text){.hvban h2{color:#f0d9a0;background:linear-gradient(#2a1e12,#120d08)}}
+.hvintro{margin:14px 20px 4px;text-align:center;color:#eadfc4;line-height:1.55}
+.hvnote{margin:10px 18px;color:#cdbf9f;font-size:.95em}.hvempty{text-align:center}
+.hvi{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hvf{padding:14px 16px 2px;display:flex;flex-direction:column;gap:10px}.hvf1,.hvf2{display:flex;flex-wrap:wrap;gap:10px}
+.hvb{display:inline-flex;align-items:center;gap:9px;border:2px solid #7d6030!important;background:linear-gradient(180deg,#2b2218,#15100b)!important;color:#f0e2bf!important;font-weight:700;border-radius:6px;padding:9px 16px!important;box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 #ffffff14,0 2px 5px #0008}.hvb .hvi{color:#e9b54e}
+.hvbig{font-size:1.08em;padding:11px 22px!important;min-width:120px}
+.hvb.on{border-color:#f0c55e!important;background:linear-gradient(180deg,#7a5a22,#46300f)!important;color:#fff3cf!important;box-shadow:inset 0 0 0 1px #000,0 0 12px #e9b54e55}.hvb.on .hvi{color:#fff3cf}
+.hvsm{padding:8px 22px!important;font-size:1.02em}
+.hvsel{position:relative;display:flex;align-items:center;gap:8px;flex:1 1 170px;border:2px solid #7d6030;border-radius:6px;background:linear-gradient(180deg,#1f1811,#120e09);padding:0 10px;box-shadow:inset 0 0 0 1px #000}.hvsel>.hvi{color:#e9b54e}.hvsel .hvdd{color:#e9b54e;width:18px;height:18px;pointer-events:none}
+.hvsel select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;background:transparent;border:0;color:#f0e2bf;padding:10px 2px;font:inherit;font-size:1em}.hvsel select option{background:#18120b}
+.hvgrid{padding:12px 16px 0}
+.hvpan{margin:16px 14px 0;border:2px solid #7d6030;border-radius:6px;background:linear-gradient(180deg,#1a140e,#120e09);box-shadow:inset 0 0 0 1px #000,0 3px 8px #0008;overflow:hidden}
+.hvpan h3{margin:0;padding:11px 16px;display:flex;align-items:center;gap:12px;font-family:'Cinzel',serif;font-weight:700;color:#f3dfa8;font-size:1.22em;background:linear-gradient(90deg,#2c2215 0%,#1e1710 60%,#17120c 100%);border-bottom:2px solid #7d6030;text-shadow:0 2px 3px #000}.hvpan h3 .hvi{width:26px;height:26px;color:#f0c55e}.hvpan h3 span{color:#f3dfa8;font-family:inherit}
+.hvred h3{background:linear-gradient(90deg,#5a1a12 0%,#3a120c 55%,#17120c 100%)}
+.hvbody{padding:4px 0}
+.hvrow{display:flex;align-items:center;gap:14px;padding:12px 16px}.hvrow+.hvrow{border-top:1px solid #7d603033}
+.hvim{flex:none;width:64px;height:64px;display:grid;place-items:center;border:2px solid #9c7a37;border-radius:5px;background:radial-gradient(#2a2016,#0c0906);box-shadow:inset 0 0 8px #000;overflow:hidden}.hvim.big{width:82px;height:82px}
+.hvim.rr1{border-color:#5fae4f}.hvim.rr2{border-color:#4f86d6}.hvim.rr3{border-color:#a45ee0}.hvim.rr4{border-color:#e08a2e;box-shadow:inset 0 0 8px #000,0 0 10px #e08a2e55}
+.hvrt{flex:1;min-width:0}.hvrt b{display:block;color:#f3e8cf;font-size:1.08em}.hvrt small{display:flex;align-items:center;gap:8px;margin-top:4px;color:#f0e2bf;font-size:1.02em}
+.hvcoin{position:relative;display:inline-block;width:22px;height:18px;flex:none}.hvcoin i{position:absolute;left:0;width:20px;height:7px;border-radius:50%;background:linear-gradient(#ffe08a,#c48f2a);border:1px solid #6a4a12}.hvcoin i:nth-child(1){bottom:0}.hvcoin i:nth-child(2){bottom:5px;left:2px}.hvcoin i:nth-child(3){bottom:10px}
+.hvbag{font-size:3em;flex:none;width:76px;text-align:center;filter:drop-shadow(0 3px 4px #000)}
+.hvloot{background:radial-gradient(60% 90% at 10% 50%,#3a2a1433,#0000)}
+.hvsold{color:#8fd47a;font-weight:700}
+.hvsell{display:flex;flex-wrap:wrap;gap:0;padding:10px 0}.hvsl{flex:1 1 280px;min-width:0;padding:4px 16px}.hvsr{flex:1 1 220px;display:flex;flex-direction:column;gap:10px;justify-content:center;padding:4px 16px;border-left:1px solid #7d603055}
+.hvitem{position:relative;display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #7d603055}.hvitem select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;font-size:16px}
+.hvit{min-width:0}.hvit small{display:block;color:#d8c9a6;margin-top:3px}.hvch{display:inline-flex!important;align-items:center;gap:4px;color:#e9b54e!important;font-size:.85em}.hvch .hvi{width:14px;height:14px}
+.hvn{font-size:1.18em;line-height:1.2}.hvn.rr1{color:#8fd47a}.hvn.rr2{color:#7ab8ff}.hvn.rr3{color:#d9a0ff}.hvn.rr4{color:#ffab4a}
+.hvinfo{display:flex;gap:12px;align-items:flex-start;margin:10px 0 0;color:#d8c9a6;font-size:.92em;line-height:1.45}.hvic{flex:none;width:24px;height:24px;border:1.5px solid #d9b25c;border-radius:50%;display:grid;place-items:center;color:#e9b54e}.hvic .hvi{width:14px;height:14px;stroke-width:2.6}
+.hvsr label{color:#eadfc4;font-size:1.02em}.hvpr{display:flex;align-items:center;gap:8px;border:2px solid #e9b54e;border-radius:7px;background:#0b0906;padding:0 12px;box-shadow:inset 0 0 6px #000}.hvpr input{flex:1;min-width:0;background:transparent;border:0;color:#fff3cf;font-size:1.3em;padding:10px 2px;outline:none}
+.hvgold{display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid #f3cf72!important;background:linear-gradient(180deg,#f6d57c 0%,#d9a441 55%,#b07a22 100%)!important;color:#2a1806!important;font-family:'Cinzel',serif;font-weight:700;font-size:1.15em;padding:12px 16px!important;border-radius:7px;box-shadow:inset 0 0 0 1px #6a4a12,inset 0 2px 0 #fff6,0 4px 10px #000a;text-shadow:0 1px 0 #fff5}.hvgold .hvi{width:24px;height:24px;stroke-width:2.2}
+.hvb{white-space:nowrap}
+@media(max-width:700px){.hvsel{flex-basis:100%}.hvsr{border-left:0;border-top:1px solid #7d603055;padding-top:12px;margin-top:6px}.hvbig{flex:1;min-width:0;padding:10px 8px!important;justify-content:center;gap:6px;font-size:1em}.hvban h2{padding:9px 22px;font-size:1.25em;text-align:center;letter-spacing:1px;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%)}.hvhead{min-height:150px}.hvrow{gap:10px;padding:10px 12px}.hvim{width:52px;height:52px}.hvim.big{width:68px;height:68px}.hvsm{padding:7px 12px!important}.hvbag{width:52px;font-size:2.4em}.hvrt b{font-size:1em}.hvpan h3{font-size:1.08em;padding:10px 12px}}
+
+.hvlink{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border:2px solid #b8913f;border-radius:6px;background:#1a140d;color:#efe4cc}.hvlink>span{font-size:1.8em;color:#e9b54e}.hvlink div{flex:1}.hvlink small{display:block;color:#d8c9a6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -2443,7 +2453,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2027-01-01 15h30';
+const GAME_VERSION='2027-01-01 15h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -4300,27 +4310,31 @@ function ahHtml(h){if(!AU)return '<p class="dim">Connecte-toi pour utiliser l\'h
  <h4 style="margin-top:14px">Tes ventes en cours (${AH.mine.length}/8)</h4>${AH.mine.length?AH.mine.map(x=>`<div class="small">${esc(x.item.n)} · ${x.price.toLocaleString('fr-CA')} or${x.buyer_name?` · <b>vendu à ${esc(x.buyer_name)}</b>`:` <button data-a="ahcan" data-v="${x.id}">Retirer</button>`}</div>`).join(''):'<p class="dim small">Aucune.</p>'}
  ${sellable.length&&AH.mine.length<8?`<div class="ahsell" style="margin-top:8px"><select id="ahit">${sellable.map(i=>`<option value="${i.id}">${esc(i.n)} (${RAR[i.r]}, niv. ${i.lvl}) · min. ${ahMin(i)} or</option>`).join('')}</select> <input id="ahpr" type="number" min="1" inputmode="numeric" placeholder="Prix en or" style="width:110px"> <button data-a="ahlist">Mettre en vente</button></div><p class="dim small">Les objets communs ne se vendent pas ici. Prix minimum : la moitié de la valeur de l'objet.</p>`:''}`}
 
-const HVI={coin:'🪙',cls:'⛑',all:'▦',pin:'⌖',rar:'◈',ref:'⟳',hour:'⌛',tag:'🏷',chest:'🧰',info:'i',gavel:'⚒'};
-function hvSellHtml(h){const sellable=h.inv.filter(i=>i.r>=1);if(AH.mine.length>=8)return '<p class="dim small hvpad">Tu as déjà 8 ventes en cours.</p>';if(!sellable.length)return '<p class="dim small hvpad">Aucun objet à vendre (les objets communs ne se vendent pas ici).</p>';
+
+const HVP={cls:'M5 13a7 7 0 0114 0v4H5zM9 17v3M15 17v3M12 6V3M7 13h10',all:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',pin:'M12 21s-6-6.2-6-11a6 6 0 0112 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',rar:'M12 3l8 9-8 9-8-9zM12 8l4 4-4 4-4-4z',ref:'M20 11a8 8 0 00-14.3-4.9M4 4v4h4M4 13a8 8 0 0014.3 4.9M20 20v-4h-4',hour:'M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9',tag:'M3 12V4h8l10 10-8 8zM7.5 8.5h.01',chest:'M3 10h18v10H3zM3 10l2-5h14l2 5M10 13h4v3h-4zM3 14h7M14 14h7',gavel:'M14 4l6 6-3 3-6-6zM11 7l-6 6 3 3 6-6M4 20h8',info:'M12 8h.01M11 12h1v5h1',coins:'M12 7c4 0 7-1 7-2.5S16 2 12 2 5 3 5 4.5 8 7 12 7zM5 4.5v4C5 10 8 11 12 11s7-1 7-2.5v-4M5 8.5v4C5 14 8 15 12 15s7-1 7-2.5v-4M5 12.5v4C5 18 8 19 12 19s7-1 7-2.5v-4',arrow:'M7 10l5 5 5-5'};
+const hvI=(k,c='')=>`<svg viewBox="0 0 24 24" class="hvi ${c}" aria-hidden="true"><path d="${HVP[k]}"/></svg>`;
+const hvCoin=()=>`<span class="hvcoin" aria-hidden="true"><i></i><i></i><i></i></span>`;
+function hvSellHtml(h){const sellable=h.inv.filter(i=>i.r>=1);if(AH.mine.length>=8)return '<p class="hvnote">Tu as déjà 8 ventes en cours.</p>';if(!sellable.length)return '<p class="hvnote">Aucun objet à vendre. Les objets communs ne se vendent pas ici.</p>';
  let cur=sellable.find(i=>i.id==AH.pick)||sellable[0];AH.pick=cur.id;
- return `<div class="hvsell"><div class="hvsl"><label class="sr" for="ahit">Objet à vendre</label><select id="ahit" onchange="H.ahpick()">${sellable.map(i=>`<option value="${i.id}" ${i===cur?'selected':''}>${esc(i.n)} (${RAR[i.r]}, niv. ${i.lvl})</option>`).join('')}</select>
-  <div class="hvitem"><span class="hvim rr${cur.r}">${itVis(cur,h,64)}</span><div><b class="hvn rr${cur.r}">${esc(cur.n)}</b><small>${RAR[cur.r]} · Niv. ${cur.lvl}</small></div></div>
-  <p class="hvinfo"><span>${HVI.info}</span>Les objets communs ne se vendent pas ici. Prix minimum : ${ahMin(cur).toLocaleString('fr-CA')} or (la moitié de la valeur).</p></div>
-  <div class="hvsr"><label for="ahpr">Prix de vente</label><div class="hvpr"><input id="ahpr" type="number" min="${ahMin(cur)}" inputmode="numeric" value="${AH.pr||''}" placeholder="${ahMin(cur)}"><span>${HVI.coin}</span></div><button class="hvgold" data-a="ahlist">${HVI.gavel} Mettre en vente</button></div></div>`}
+ return `<div class="hvsell"><div class="hvsl"><div class="hvitem" title="Choisir un autre objet"><span class="hvim big rr${cur.r}">${itVis(cur,h,76)}</span><div class="hvit"><b class="hvn rr${cur.r}">${esc(cur.n)}</b><small>${RAR[cur.r]} · Niv. ${cur.lvl}</small>${sellable.length>1?`<small class="hvch">${hvI('arrow')} Changer d'objet (${sellable.length})</small>`:''}</div>
+   <select id="ahit" aria-label="Objet à vendre" onchange="H.ahpick()">${sellable.map(i=>`<option value="${i.id}" ${i===cur?'selected':''}>${esc(i.n)} (${RAR[i.r]}, niv. ${i.lvl})</option>`).join('')}</select></div>
+  <p class="hvinfo"><span class="hvic">${hvI('info')}</span><span>Les objets communs ne se vendent pas ici.<br>Prix minimum : ${ahMin(cur).toLocaleString('fr-CA')} or, la moitié de la valeur de l'objet.</span></p></div>
+  <div class="hvsr"><label for="ahpr">Prix de vente</label><div class="hvpr"><input id="ahpr" type="number" min="${ahMin(cur)}" inputmode="numeric" value="${AH.pr||''}" placeholder="${ahMin(cur)}">${hvCoin()}</div><button class="hvgold" data-a="ahlist">${hvI('gavel')}Mettre en vente</button></div></div>`}
 V.hdv=()=>{const h=S.hero,SL={arme:'Armes',armure:'Armures',bouclier:'Boucliers',tete:'Têtes',mains:'Mains',pieds:'Pieds',cape:'Capes',amulette:'Amulettes',anneau:'Anneaux'};
- const head=`<div class="hvhead"><div class="hvban"><span class="hvsc">⚖</span><h2>L'hôtel des ventes</h2></div><p>Les autres joueurs vendent ici ce qu'ils ne peuvent pas porter.<br>Une vente dure 3 jours. Le vendeur récolte le prix moins une taxe de 10 %.</p></div>`;
- if(!AU)return `<div class="hvpg">${head}<p class="dim hvpad">Connecte-toi pour utiliser l'hôtel des ventes.</p></div>`;
+ const head=`<div class="hvhead"><div class="hvban"><svg viewBox="0 0 64 40" class="hvscale" aria-hidden="true"><path d="M32 4v30M20 36h24M10 10h44M10 10l-7 14a7 4 0 0014 0zM54 10l-7 14a7 4 0 0014 0zM32 4a3 3 0 110 .1"/></svg><h2>L'hôtel des ventes</h2></div></div><p class="hvintro">Les autres joueurs vendent ici ce qu'ils ne peuvent pas porter.<br>Une vente dure 3 jours. Le vendeur récolte le prix moins une taxe de 10 %.</p>`;
+ const wrap=x=>`<div class="hvpg"><i class="hvcn tl"></i><i class="hvcn tr"></i><i class="hvcn bl"></i><i class="hvcn br"></i>${head}${x}</div>`;
+ if(!AU)return wrap('<p class="hvnote">Connecte-toi pour utiliser l\'hôtel des ventes.</p>');
  if(AH.st==='idle'||(AH.st!=='loading'&&Date.now()-AH.at>60000))setTimeout(()=>ahLoad(),0);
- if(AH.err==='nosrv')return `<div class="hvpg">${head}<p class="dim hvpad">L'hôtel des ventes n'est pas encore ouvert sur le serveur.</p></div>`;
+ if(AH.err==='nosrv')return wrap('<p class="hvnote">L\'hôtel des ventes n\'est pas encore ouvert sur le serveur.</p>');
  let L=AH.list.filter(x=>x.item&&x.item.slot);if(AH.f==='moi')L=L.filter(x=>eqOk(h,x.item));if(AH.sl)L=L.filter(x=>x.item.slot===AH.sl);if(AH.rr>=0)L=L.filter(x=>(x.item.r||0)>=AH.rr);
  const com=h.inv.filter(i=>i.r===0),cg=com.reduce((a,i)=>a+Math.round(i.v*.6),0);
- return `<div class="hvpg">${head}${AH.err?`<p class="dim hvpad">${esc(AH.err)}</p>`:''}
- <div class="hvf"><div class="hvf1"><button class="hvb ${AH.f==='moi'?'on':''}" data-a="ahf" data-v="moi">${HVI.cls} Pour ma classe</button><button class="hvb ${AH.f==='tout'?'on':''}" data-a="ahf" data-v="tout">${HVI.all} Tout</button></div>
-  <div class="hvf2"><label class="hvsel"><span>${HVI.pin}</span><select id="ahsl" onchange="H.ahsl()"><option value="">Tous les emplacements</option>${Object.entries(SL).map(([k,n])=>`<option value="${k}" ${AH.sl===k?'selected':''}>${n}</option>`).join('')}</select></label><label class="hvsel"><span>${HVI.rar}</span><select id="ahrr" onchange="H.ahrr()"><option value="-1">Toutes les raretés</option>${RAR.map((n,i)=>i?`<option value="${i}" ${AH.rr===i?'selected':''}>${n} et mieux</option>`:'').join('')}</select></label><button class="hvb" data-a="ahref">${HVI.ref} Rafraîchir</button></div></div>
- ${AH.st==='loading'&&!AH.at?'<p class="dim hvpad">Le crieur consulte ses registres…</p>':L.length?`<div class="vgrid hvgrid">${L.slice(0,60).map(x=>`<div class="vit rr${x.item.r}"><div class="vimg">${itVis(x.item,h,40)}</div><div class="vtx">${itemHtml(x.item)}<div class="small dim">Vendu par ${esc(x.seller_name||'?')}</div></div><div class="vbuy"><b>${x.price.toLocaleString('fr-CA')} or</b><button data-a="ahbuy" data-v="${x.id}" ${h.gold<x.price?'disabled':''}>Acheter</button></div><div class="vcmp">${cmpFold(h,x.item)}</div></div>`).join('')}</div>`:'<p class="dim hvpad hvempty">Rien à vendre pour l\'instant.</p>'}
- <section class="hvpan hvred"><h3><span>${HVI.hour}</span>Tes ventes en cours <small>(${AH.mine.length}/8)</small></h3>${AH.mine.length?AH.mine.map(x=>`<div class="hvrow"><span class="hvim rr${x.item.r||0}">${itVis(x.item,h,56)}</span><div class="hvrt"><b>${esc(x.item.n)}</b><small>${HVI.coin} ${x.price.toLocaleString('fr-CA')} or</small></div>${x.buyer_name?`<span class="hvsold">Vendu à ${esc(x.buyer_name)}</span>`:`<button class="hvb" data-a="ahcan" data-v="${x.id}">Retirer</button>`}</div>`).join(''):'<p class="dim small hvpad">Aucune vente en cours.</p>'}</section>
- <section class="hvpan"><h3><span>${HVI.tag}</span>Mettre un objet en vente</h3>${hvSellHtml(h)}</section>
- <section class="hvpan"><h3><span>${HVI.chest}</span>Vendre ton butin</h3>${com.length?`<div class="hvrow"><span class="hvbag">💰</span><div class="hvrt"><b>Vendre tous les objets communs (${com.length})</b><small>${HVI.coin} ${cg.toLocaleString('fr-CA')} or</small></div><button class="hvb" data-a="sellcom">Vendre</button></div>`:'<p class="dim small hvpad">Aucun objet commun dans ton sac.</p>'}</section></div>`};
+ return wrap(`${AH.err?`<p class="hvnote">${esc(AH.err)}</p>`:''}
+ <div class="hvf"><div class="hvf1"><button class="hvb hvbig ${AH.f==='moi'?'on':''}" data-a="ahf" data-v="moi">${hvI('cls')}Pour ma classe</button><button class="hvb hvbig ${AH.f==='tout'?'on':''}" data-a="ahf" data-v="tout">${hvI('all')}Tout</button></div>
+  <div class="hvf2"><label class="hvsel">${hvI('pin')}<select id="ahsl" aria-label="Emplacement" onchange="H.ahsl()"><option value="">Tous les emplacements</option>${Object.entries(SL).map(([k,n])=>`<option value="${k}" ${AH.sl===k?'selected':''}>${n}</option>`).join('')}</select>${hvI('arrow','hvdd')}</label><label class="hvsel">${hvI('rar')}<select id="ahrr" aria-label="Rareté" onchange="H.ahrr()"><option value="-1">Toutes les raretés</option>${RAR.map((n,i)=>i?`<option value="${i}" ${AH.rr===i?'selected':''}>${n} et mieux</option>`:'').join('')}</select>${hvI('arrow','hvdd')}</label><button class="hvb" data-a="ahref">${hvI('ref')}Rafraîchir</button></div></div>
+ ${AH.st==='loading'&&!AH.at?'<p class="hvnote">Le crieur consulte ses registres…</p>':L.length?`<div class="vgrid hvgrid">${L.slice(0,60).map(x=>`<div class="vit rr${x.item.r}"><div class="vimg">${itVis(x.item,h,40)}</div><div class="vtx">${itemHtml(x.item)}<div class="small dim">Vendu par ${esc(x.seller_name||'?')}</div></div><div class="vbuy"><b>${x.price.toLocaleString('fr-CA')} or</b><button data-a="ahbuy" data-v="${x.id}" ${h.gold<x.price?'disabled':''}>Acheter</button></div><div class="vcmp">${cmpFold(h,x.item)}</div></div>`).join('')}</div>`:'<p class="hvnote hvempty">Rien à vendre pour l\'instant.</p>'}
+ <section class="hvpan hvred"><h3>${hvI('hour')}Tes ventes en cours <span>(${AH.mine.length}/8)</span></h3><div class="hvbody">${AH.mine.length?AH.mine.map(x=>`<div class="hvrow"><span class="hvim rr${x.item.r||0}">${itVis(x.item,h,60)}</span><div class="hvrt"><b>${esc(x.item.n)}</b><small>${hvCoin()}${x.price.toLocaleString('fr-CA')} or</small></div>${x.buyer_name?`<span class="hvsold">Vendu à ${esc(x.buyer_name)}</span>`:`<button class="hvb hvsm" data-a="ahcan" data-v="${x.id}">Retirer</button>`}</div>`).join(''):'<p class="hvnote">Aucune vente en cours.</p>'}</div></section>
+ <section class="hvpan"><h3>${hvI('tag')}Mettre un objet en vente</h3><div class="hvbody">${hvSellHtml(h)}</div></section>
+ <section class="hvpan"><h3>${hvI('chest')}Vendre ton butin</h3><div class="hvbody">${com.length?`<div class="hvrow hvloot"><span class="hvbag" aria-hidden="true">💰</span><div class="hvrt"><b>Vendre tous les objets communs (${com.length})</b><small>${hvCoin()}${cg.toLocaleString('fr-CA')} or</small></div><button class="hvb hvsm" data-a="sellcom">Vendre</button></div>`:'<p class="hvnote">Aucun objet commun dans ton sac.</p>'}</div></section>`)};
 const innCost=h=>{const hp=Math.max(0,maxHP(h)-h.hp),mp=Math.max(0,maxMP(h)-h.mp),ch=Object.values(h.chg||{}).reduce((a,b)=>a+b,0);return{hp,mp,ch,c:Math.ceil(hp/3)+Math.ceil(mp/4)+ch*h.lvl}};
 V.auberge=()=>{const h=S.hero,q=innCost(h),p=q.c;return `<h2>Auberge du Dragon Ivre</h2><p class="story">Borin essuie un verre qui ne sera jamais propre. « Une chambre ? Un lit chaud, un bon ragoût, et tu repars comme neuf. Sinon, il y a l'écurie… »</p><div class="grid"><div class="card"><b>Chambre</b><div class="small dim">PV, énergie et charges au maximum. Tu paies ce que tu récupères : 1 or pour 3 PV, 1 or pour 4 points d'énergie, ${h.lvl} or par charge de capacité signature.</div><div class="small" style="margin-top:4px">À récupérer : ${q.hp} PV · ${q.mp} énergie${q.ch?` · ${q.ch} charge${q.ch>1?'s':''}`:''}</div><button class="main" data-a="sleep" ${!p||h.gold<p?'disabled':''}>${p?`Dormir · ${p} or`:'Tu es déjà en pleine forme'}</button></div><div class="card"><b>Écurie</b><div class="small dim">Gratuit. Énergie et charges au maximum, la moitié des PV seulement, et une odeur tenace.</div><button data-a="stable">Dormir dans la paille</button></div></div><p id="inn" class="small" style="color:var(--gold);margin-top:12px"></p>`};
 
