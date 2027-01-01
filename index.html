@@ -1281,6 +1281,7 @@ function swing(u,t,c,o={}){
  if(STM&&STM.m>1){dmg=Math.round(dmg*STM.m);parts.push(`${STM.why} +${Math.round((STM.m-1)*100)} %`)}
  if(C&&u===C.a&&C.o&&C.o.titan&&u.bf&&u.bf.gbl){dmg=Math.round(dmg*1.1);parts.push('bénédiction de guilde +10 %')}
  if(gp>0){dmg=Math.round(dmg*(1+.05*gp));parts.push(`écart de niveau +${5*gp} %`)}
+ {const ac=achM(u);if(ac>1){dmg=Math.round(dmg*ac);parts.push(`acharnement +${Math.round((ac-1)*100)} %`)}}
  if(u.fx&&u.fx.pmul){dmg=Math.round(dmg*(1+u.fx.pmul));parts.push(`parangon +${Math.round(u.fx.pmul*100)} %`)}if(C&&u===C.a&&C.o&&C.o.kind!=='pvp'){const bm=bestMul(t);if(bm>1){dmg=Math.round(dmg*bm);parts.push(`bestiaire +${Math.round((bm-1)*100)} %`)}}
  if(u.fx||u.isH){if(hasT(t,'carapace')){const x=2+Math.floor(t.lvl/6);dmg-=x;parts.push(`carapace −${x}`)}if(hasT(t,'intangible')){dmg=Math.round(dmg*.75);parts.push('intangible −25 %')}}if(u.dm)dmg=Math.round(dmg*u.dm);const [mu,mn]=dmult(t,o.dtype,c);if(mu!==1)dmg=Math.round(dmg*mu);if(t.bf.def){dmg=Math.ceil(dmg/2);parts.push('défense ½')}if(u.fx){if(u.fx.pow.premier&&!u.bf.p1){const x=d(2,6);dmg+=x;u.bf.p1=1;parts.push(`Premier sang +${x}`)}if(u.fx.pow.fureur&&u.bf.kills){const x=Math.min(3,u.bf.kills);dmg+=x;parts.push(`Fureur +${x}`)}}if(t.fx&&t.fx.dr){dmg-=t.fx.dr;parts.push(`armure −${t.fx.dr}`)}if(t.bf&&t.bf.dr){dmg-=t.bf.dr;parts.push(`rage −${t.bf.dr}`)}dmg=Math.max(1,dmg);t.hp=Math.max(0,t.hp-dmg);thrAdd(u,dmg,t);if(crit)c.shake=t;
  c.log(txt+` <span class="c-${crit?'c':'h'}${side}">${crit?'<b>COUP CRITIQUE !</b> '+pick(CRITT):tot-ca>=8?pick(HITB):pick(HITT)} ${dg(dmg)}</span> <span class="dim small">(${parts.join(' · ')})</span>.${mn}`,'hit');killed(t,c);heroAfter(u,t,c,dmg,o);trHit(u,t,c,dmg,o);return true;
@@ -2397,7 +2398,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2027-01-01 08h45';
+const GAME_VERSION='2027-01-01 09h35';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -2474,12 +2475,15 @@ const TELE={'Tempête de givre':'inspire longuement ; le givre gagne les murs au
 const PH2=['rugit, ses blessures attisent sa fureur.','se redresse, plus méfiant, et change de posture.','crache du sang et serre les dents.'],PH3=['entre dans une rage désespérée.','puise dans ses dernières forces.','laisse échapper un cri qui fait trembler la salle.'];
 const spName=b=>b.mech==='summon'?'Appel de la meute':b.mech==='mirror'?'Lame miroir':b.sp?b.sp.n:null;
 function phase(b){if(!b.boss)return;const r=b.hp/b.maxhp;if(!b.ph2&&r<=.66){b.ph2=1;b.atk+=1;clog(`<b>Phase 2</b> — ${N(b)} ${pick(PH2)} <i>(+1 à l'attaque)</i>`,'warn')}if(!b.ph3&&r<=.33){b.ph3=1;b.db+=2;clog(`<b>Phase 3</b> — ${N(b)} ${pick(PH3)} <i>(+2 dégâts)</i>`,'warn')}}
+/* acharnement : un combat qui s'éternise rend les monstres plus féroces (pas en arène, pas contre le titan) */
+const achT=()=>C.foes.some(f=>f.boss)?40:30;
+function achM(u){if(!C||!C.o||C.o.kind==='pvp'||C.o.maxTurns||!C.foes||!C.foes.includes(u))return 1;const x=C.turn-achT();if(x<=0)return 1;if(!C.achSaid){C.achSaid=1;clog("<b>Acharnement</b> — Les ennemis s'acharnent : chaque tour qui passe les rend plus féroces.",'warn')}return 1+.05*x}
 function unleash(b,a){
  if(b.mech==='summon'&&alive().length<5){const k=weak(mkMon('Kobold sournois',Math.max(2,b.lvl-2)),3);k.name=k.base='Kobold de la meute '+(C.foes.length);k.tags=[];C.foes.push(k);clog(`<b>Appel de la meute</b> — ${N(b)} frappe le sol de son bâton : un kobold surgit d'une fissure !`,'bad');return}
  if(b.mech==='mirror'){const w={name:b.name,sn:b.sn,atk:b.atk,dmg:a.dmg,db:a.db,bf:{},foe:1};swing(w,a,C,{ab:'Lame miroir',verb:'imite ta propre technique et la retourne contre {t}'});return}
  if(!b.sp){swing(b,a,C);return}
  const fam=MFOF[b.mk]||MFOF[b.base]||MFOF[lpre(MFOF,b.base||b.name)||''],SF=SPFAM[fam]||SPFAM._,stt=SF.st;
- let dm=d(b.sp.dmg[0],b.sp.dmg[1]);const s=d(1,20)+mod(a.st[stt])+prof(a.lvl)+(a.fx?a.fx.save:0),sv=s>=b.sp.dc;const df=a.bf.def;if(sv||df)dm=Math.floor(dm/2);if(a.fx&&a.fx.pow.egide)dm=Math.round(dm*.75);a.hp=Math.max(0,a.hp-dm);C.shake=a;const rfl=a.fx&&a.fx.sets.chevalier&&dm>1?Math.floor(dm/2):0;if(rfl)b.hp=Math.max(0,b.hp-rfl);
+ let dm=Math.round(d(b.sp.dmg[0],b.sp.dmg[1])*achM(b));const s=d(1,20)+mod(a.st[stt])+prof(a.lvl)+(a.fx?a.fx.save:0),sv=s>=b.sp.dc;const df=a.bf.def;if(sv||df)dm=Math.floor(dm/2);if(a.fx&&a.fx.pow.egide)dm=Math.round(dm*.75);a.hp=Math.max(0,a.hp-dm);C.shake=a;const rfl=a.fx&&a.fx.sets.chevalier&&dm>1?Math.floor(dm/2):0;if(rfl)b.hp=Math.max(0,b.hp-rfl);
  clog(`<b>${b.sp.n}</b> — ${N(b)} ${SPF[b.sp.n]||'déchaîne toute sa puissance'} ! ${sv&&df?`${N(a)} plonge à l'abri derrière sa garde et ne subit que la moitié`:sv?`${N(a)} plonge à l'abri et ne subit que la moitié`:df?`La garde de ${N(a)} absorbe la moitié du choc`:`L'onde frappe ${N(a)} de plein fouet`} <span class="dim small">(sauvegarde de ${STN[stt]} ${s} contre DD ${b.sp.dc})</span> : <span class="c-he">${dg(dm)}</span>.`,'bad');if(!sv&&a.hp>0&&SF.fx)SF.fx(b,a,dm);if(rfl){clog(`<b>Panoplie sans visage</b> — Le choc se reflète sur ${N(b)} : <span class="c-hp">${dg(rfl)}</span>.`,'hit');killed(b,C)}}
 function enemyTurn(){
  const a=C.a;
