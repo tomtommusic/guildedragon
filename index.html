@@ -1397,16 +1397,18 @@ const SPFAM={_:{st:'dex'},
 /* --- chefs d'escorte : un rôle selon le chef --- */
 function leadAct(b,a){if(!b.lead||b.hp<=0)return false;const mins=alive().filter(f=>f!==b),dead=C.foes.filter(f=>f!==b&&f.hp<=0&&!f.rz&&!f.child);b.lt=(b.lt||0)+1;const nm=b.mk||b.base||b.name;
  if(/Liche|Nécrophage/.test(nm)&&dead.length&&b.lt%3===0){const z=dead[0];z.rz=1;z.hp=Math.round(z.maxhp*.5);clog(`<b>Relève-toi</b> — ${N(b)} tend une main osseuse : ${N(z)} se relève !`,'bad');return true}
- if(/chaman|Prêtresse|Dryade/.test(nm)&&b.lt%3===0){const w=mins.filter(f=>f.hp<f.maxhp*.7).sort((x,y)=>x.hp/x.maxhp-y.hp/y.maxhp)[0];if(w){const x=Math.round(w.maxhp*.3);w.hp=Math.min(w.maxhp,w.hp+x);clog(`<b>Soins du chef</b> — ${N(b)} soigne ${N(w)} : +${x} PV.`,'bad');return true}}
+ if(/chaman|Prêtresse|Dryade/.test(nm)&&b.lt%3===0){const w=mins.filter(f=>f.hp<f.maxhp*.7).sort((x,y)=>x.hp/x.maxhp-y.hp/y.maxhp)[0];if(w){const x=monHealAmt(w,.3);w.hp=Math.min(w.maxhp,w.hp+x);clog(`<b>Soins du chef</b> — ${N(b)} soigne ${N(w)} : +${x} PV.`,'bad');return true}}
  if(/Sorcière|Archonte|Garde draconique|Ogre|Géant/.test(nm)&&!b.ord&&mins.length){b.ord=1;mins.forEach(f=>{f.bf.atk=(f.bf.atk||0)+2;f.db=(f.db||0)+2});clog(`<b>Ordre</b> — ${N(b)} lance un ordre sec : ses alliés frappent plus fort (+2 à l'attaque et aux dégâts).`,'bad');return true}
  if(/Loup-garou|Géant du givre/.test(nm)&&!b.hurl&&mins.length){b.hurl=1;mins.forEach(f=>{f.bf.atk=(f.bf.atk||0)+2});clog(`<b>Hurlement</b> — ${N(b)} hurle, et la meute se jette en avant (+2 à l'attaque).`,'bad');return true}
  if(/Vampire|vampire/.test(nm)&&mins.length&&b.hp<b.maxhp*.5&&!b.sac){b.sac=1;const m=mins[0],x=Math.min(b.maxhp-b.hp,m.hp);m.hp=0;b.hp+=x;clog(`<b>Festin</b> — ${N(b)} vide ${N(m)} de son sang : +${x} PV.`,'bad');killed(m,C);return true}
  if(/Cultiste|Dragon rouge/.test(nm)&&mins.length&&b.hp<b.maxhp*.4&&!b.sac){b.sac=1;const m=mins[0],x=Math.round(b.maxhp*.25);m.hp=0;b.hp=Math.min(b.maxhp,b.hp+x);clog(`<b>Sacrifice</b> — ${N(b)} sacrifie ${N(m)} : +${x} PV.`,'bad');killed(m,C);return true}
  return false}
+/* soins répétés sur la même cible : −5 % par soin reçu dans les 3 derniers tours */
+function monHealAmt(w,f){if(w.hlt!=null&&C.turn-w.hlt>3)w.hn=0;const n=w.hn||0;w.hn=n+1;w.hlt=C.turn;return Math.round(w.maxhp*f*Math.max(.5,1-.05*n))}
 function monAct(b,a){
  const L=b.lvl,dc=10+Math.floor(L/2);
  if(leadAct(b,a))return;
- if(hasT(b,'soigneur')&&(b.hcd||0)<=C.turn){const w=alive().filter(f=>f.hp<f.maxhp*.6).sort((x,y)=>x.hp/x.maxhp-y.hp/y.maxhp)[0];if(w){const x=Math.round(w.maxhp*.25);w.hp=Math.min(w.maxhp,w.hp+x);b.hcd=C.turn+3;clog(`<b>Prière noire</b> — ${N(b)} soigne ${w===b?'ses propres plaies':N(w)} : +${x} PV.`,'bad');return}}
+ if(hasT(b,'soigneur')&&(b.hcd||0)<=C.turn){const w=alive().filter(f=>f.hp<f.maxhp*.6).sort((x,y)=>x.hp/x.maxhp-y.hp/y.maxhp)[0];if(w){const x=monHealAmt(w,.25);w.hp=Math.min(w.maxhp,w.hp+x);b.hcd=C.turn+3;clog(`<b>Prière noire</b> — ${N(b)} soigne ${w===b?'ses propres plaies':N(w)} : +${x} PV.`,'bad');return}}
  if(hasT(b,'chant')&&!b.sang&&canPar(a)){b.sang=1;const s=hSave(a,'sag',dc);if(s.ok)clog(`<b>Chant</b> — ${N(b)} entonne un chant envoûtant. ${N(a)} se bouche les oreilles à temps.${s.t}`,'sys');else{a.bf.par=2;a.bf.parN='Envoûté';a.bf.parS='sag';a.bf.parDC=dc;clog(`<b>Chant</b> — ${N(b)} entonne un chant envoûtant. ${N(a)} baisse son arme, les yeux dans le vague.${s.t}`,'bad')}return}
  if(hasT(b,'petrif')&&R(100)<30&&!(a.bf.tm||[]).some(e=>e.n==='Pétrification')){const s=hSave(a,'con',dc);if(s.ok)clog(`<b>Regard pétrifiant</b> — ${N(b)} plante ses yeux dans ceux ${de(a)}, qui détourne la tête à temps.${s.t}`,'sys');else{addTm(a,'ca',-2,2,'Pétrification');addTm(a,'atk',-2,2,'Pétrification');clog(`<b>Regard pétrifiant</b> — La peau ${de(a)} se couvre de pierre : −2 CA et −2 à l'attaque pendant 2 tours.${s.t}`,'bad')}return}
  if(hasT(b,'rayons')){const k=R(6);
@@ -2456,7 +2458,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2027-01-01 15h35';
+const GAME_VERSION='2027-01-01 15h50';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
