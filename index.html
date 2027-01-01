@@ -1043,6 +1043,13 @@ button.sm{padding:4px 10px;font-size:13px}
 .cbvic .vfoe .vfbg{position:absolute;inset:-30px;width:calc(100% + 60px)!important;height:calc(100% + 60px)!important;object-fit:cover;filter:blur(22px) brightness(.4) saturate(.8)!important;-webkit-mask-image:none!important;mask-image:none!important}
 .cbvic .vfoe .vfim{position:relative;display:block;max-width:760px;margin:0 auto;-webkit-mask-image:linear-gradient(#000 60%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 60%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect;filter:brightness(.82) saturate(.9)}
 .cbvic .vfoe .vvaincu,.cbvic .vfoe .vname{z-index:2}
+.vbot{position:absolute;left:0;right:0;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
+.vbot .vvaincu,.vbot .vname{position:static}
+.vbot .vname{width:84%;font-size:clamp(1em,4.6vw,1.4em);padding:6px 18px;line-height:1.2}
+.vname small{display:block;margin-top:2px}
+.vhero .vbar{min-width:0}.vhero .vbar *{white-space:nowrap}
+.vrib{white-space:nowrap;font-size:clamp(1.3em,6vw,1.6em)}
+.vvaincu{font-size:clamp(1.9em,10vw,2.4em)}
 
 .fxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:14px 0}
 .fxc{position:relative;display:flex;flex-direction:column;border:2px solid #b8913f;border-radius:6px;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000,inset 0 0 0 3px #e9c46a55,0 6px 18px #0009;background:#14100b;overflow:hidden}
@@ -2398,7 +2405,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2027-01-01 11h30';
+const GAME_VERSION='2027-01-01 14h35';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -3995,7 +4002,7 @@ function vicHtml(){const h=S.hero,a=C.a,rw=C.rw,main=C.foes.find(f=>f.boss)||C.f
  hpor=esc(heroPor(h)),
  tiles=[rw.xp?`<div class="vtile"><span class="vic vxp">EXP</span><b>+${rw.xp.toLocaleString('fr-CA')}</b><small>EXP</small></div>`:'',rw.gold?`<div class="vtile"><span class="vic">🪙</span><b>+${rw.gold.toLocaleString('fr-CA')}</b><small>pièces d'or</small></div>`:'',rw.pots?`<div class="vtile"><span class="vic">⚗️</span><b>+${rw.pots}</b><small>potion${rw.pots>1?'s':''}</small></div>`:''].join('');
  return `<div class="cbstone cb2 cbvic"><div class="cbhead"><img class="cbcrest" src="ui/crest.png" alt=""><div class="cbsub">Tour ${C.turn} · 0 ennemi</div><button data-a="sidetog" class="sidetog">☰ Menu</button></div>
- <div class="vfoe">${im?`<img class="vfbg" src="${im.src}" alt="" aria-hidden="true"><img class="vfim" src="${im.src}" alt="" style="object-position:${im.pos}">`:''}<div class="vvaincu"><span class="vlau">❦</span>VAINCU<span class="vlau r">❦</span></div><div class="vname">${nm}</div></div>
+ <div class="vfoe">${im?`<img class="vfbg" src="${im.src}" alt="" aria-hidden="true"><img class="vfim" src="${im.src}" alt="" style="object-position:${im.pos}">`:''}<div class="vbot"><div class="vvaincu"><span class="vlau">❦</span>VAINCU<span class="vlau r">❦</span></div><div class="vname">${nm}</div></div></div>
  <div class="vhero"><div class="vhp"><img src="${hpor}" alt=""><b>${esc(h.name)}</b></div><div class="vbar">${barH('PV',a.hp,a.maxhp,'var(--hp)')}</div><div class="vbar">${barH('Énergie',a.mp,a.maxmp,'var(--en)')}</div></div>
  <div class="vpan"><span class="vcrown">♛</span><div class="vrib">Victoire !</div>
  ${tiles?`<div class="vsec">Récompenses</div><div class="vtiles">${tiles}</div>`:''}
