@@ -2398,7 +2398,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2027-01-01 09h50';
+const GAME_VERSION='2027-01-01 10h15';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -4247,6 +4247,54 @@ function abDescend(){const r=S.run,h=S.hero;h.abyss=h.abyss||{best:0,cp:0};r.f++
 function abMod(A){A.forEach(m=>{const b0=MON[m.mk];if(b0&&b0[0]>30&&!m.abHp){m.abHp=1;m.hp=m.maxhp=Math.round(m.maxhp/BAL.hiHp)}m.xp=Math.round(m.xp*BAL.abXp);m.gold=Math.round(m.gold*BAL.abGold)});return A}
 /* --- curios propres à l'Abîme : rares, à plusieurs étapes, jamais deux fois dans la même descente --- */
 const ABC={
+ fontaine:{n:'La Fontaine aux trois voix',steps:{
+  s0:{t:"Une fontaine tarie, trois visages de pierre au-dessus du bassin. Chacun parle d'une voix différente. « Une seule d'entre nous dit vrai, étranger. Bois l'eau de celle-là. » La voix grave : « La voix douce ment. » La voix douce : « La voix grave et la voix brisée mentent toutes les deux. » La voix brisée : « Moi, je dis vrai. »",ch:[{l:'Boire sous la voix grave',go:'mauvais'},{l:'Boire sous la voix douce',go:'juste'},{l:'Boire sous la voix brisée',go:'mauvais'},{l:'Ne pas boire',go:'part'}]}},
+  end:{juste:(r,h)=>{r.ab.atk=(r.ab.atk||0)+2;r.ab.dmg=(r.ab.dmg||0)+2;h.hp=Math.min(maxHP(h),h.hp+Math.round(maxHP(h)*.25));return "L'eau jaillit, claire et froide. Tu te sens lucide comme jamais (+25 % de tes PV) : +2 à l'attaque et aux dégâts jusqu'à ta sortie de l'Abîme."},
+   mauvais:(r,h)=>{const x=Math.round(maxHP(h)*.25);h.hp=Math.max(1,h.hp-x);r.ab.atk=(r.ab.atk||0)-2;r.ab.ca=(r.ab.ca||0)-2;return `L'eau a un goût de fer et de tombe (−${x} PV). Les trois visages rient ensemble : −2 à l'attaque et −2 CA jusqu'à ta sortie de l'Abîme.`},
+   part:()=>"Tu laisses les trois voix se disputer dans le noir."}},
+ pont:{n:'Le Pont de fil',forced:1,steps:{
+  s0:{t:"Le couloir s'arrête net au bord d'un gouffre sans fond. Pour continuer, un seul pont : deux cordes effilochées et quelques planches. Il n'y a pas d'autre chemin, et l'escalier derrière toi s'est effondré.",ch:[{l:'Traverser avec agilité',test:['dex',16],ok:'passe',ko:'chute'},{l:'Tirer sur les cordes pour passer vite',test:['for',16],ok:'passe',ko:'chute'},{l:'Avancer lentement sans regarder en bas',test:['sag',16],ok:'passe',ko:'chute'}]}},
+  end:{passe:(r,h,L)=>{const g=L*20;h.gold+=g;return `Tu poses le pied de l'autre côté au moment où une corde cède derrière toi. Dans la poussière, le sac d'un voyageur moins chanceux : ${g} pièces d'or.`},
+   chute:(r,h)=>{const x=Math.round(maxHP(h)*.4);h.hp=Math.max(1,h.hp-x);const k=['sup','std','min'].find(k=>h.pots[k]>0);if(k)h.pots[k]--;return `Une planche cède. Tu te rattrapes à la dernière seconde et te hisses de l'autre côté, en sang (−${x} PV)${k?', une fiole brisée dans ton sac':''}.`}}},
+ armurier:{n:"L'Armurier fantôme",steps:{
+  s0:{t:"Un forgeron translucide martèle une enclume qui ne fait aucun bruit. Il lève les yeux vers ton sac. « Donne-moi deux de tes babioles. Je t'en forgerai une vraie. »",ch:[{l:'Lui donner deux objets de ton sac',go:'troc'},{l:'Lui voler une de ses pièces',test:['dex',17],ok:'vol',ko:'pris'},{l:'Le laisser à sa forge',go:'part'}]}},
+  end:{troc:(r,h,L)=>{const ok=h.inv.map((it,i)=>[it,i]).filter(([it])=>!it.lock).sort((a,b)=>(a[0].r||0)-(b[0].r||0)).slice(0,2);if(ok.length<2)return "Il regarde ton sac presque vide et secoue la tête. « Reviens quand tu auras quelque chose à perdre. »";const gone=ok.map(x=>x[0].n);h.inv=h.inv.filter(it=>!ok.some(x=>x[0]===it));const it=lootItem(85,L+2);h.inv.push(it);return `Il jette ${esc(gone[0])} et ${esc(gone[1])} dans un feu sans chaleur. Quand il retire la pièce de l'enclume : ${itemHtml(it)}.`},
+   vol:(r,h,L)=>{const it=lootItem(55,L+1);h.inv.push(it);return `Tes doigts se referment sur une pièce tiède. Il ne s'est rendu compte de rien : ${itemHtml(it)}.`},
+   pris:(r,h)=>{const g=Math.round(h.gold*.2);h.gold-=g;r.ab.dmg=(r.ab.dmg||0)-3;return `Sa main de fumée te saisit le poignet. « Voleur. » Il te prend ${g} pièces d'or et frappe ton arme de son marteau : −3 aux dégâts jusqu'à ta sortie de l'Abîme.`},
+   part:()=>"Tu laisses le forgeron à son enclume muette."}},
+ prisonnier:{n:'Le Prisonnier enchaîné',steps:{
+  s0:{t:"Un homme est enchaîné au mur, la barbe longue, les poignets en sang. « Libère-moi… Je t'en prie. Je sais des choses sur ce qui t'attend plus bas. »",ch:[{l:'Briser ses chaînes',test:['for',16],ok:'libre',ko:'chaines'},{l:"L'écouter d'abord, attentivement",test:['sag',16],ok:'vrai',ko:'dupe'},{l:'Passer ton chemin',go:'part'}]}},
+  end:{libre:(r,h,L)=>{if(R(2)){r.weak=(r.weak||0)+2;const g=L*25;h.gold+=g;return `Les chaînes tombent. L'homme te serre le bras, te donne ${g} pièces cachées dans sa botte et te dit où frapper le prochain gardien : il aura −2 CA contre toi.`}const x=Math.round(maxHP(h)*.35);h.hp=Math.max(1,h.hp-x);return `Les chaînes tombent… et ses dents s'allongent. Il te mord au cou avant de disparaître dans le noir (−${x} PV).`},
+   chaines:(r,h)=>{const x=Math.round(maxHP(h)*.25);h.hp=Math.max(1,h.hp-x);return `Les chaînes ne cèdent pas. Elles se resserrent sur tes propres mains comme des serpents avant de te relâcher (−${x} PV). Le prisonnier pleure.`},
+   vrai:(r,h,L)=>{r.weak=(r.weak||0)+3;const o=reward({xp:Math.round(xpNext(h.lvl)*.06)});return `Tu l'écoutes jusqu'au bout et tu repères ses mensonges. Sous les mensonges, une vérité : comment il a perdu contre le prochain gardien. Il aura −3 CA contre toi. ${o.join(', ')}.`},
+   dupe:(r,h)=>{const x=Math.round(maxHP(h)*.35),g=Math.round(h.gold*.15);h.hp=Math.max(1,h.hp-x);h.gold-=g;return `Il parle si bien que tu défais toi-même ses chaînes. Il te frappe, prend ta bourse (${g} pièces d'or) et s'enfuit (−${x} PV).`},
+   part:()=>"Ses supplications te suivent longtemps dans l'escalier."}},
+ champis:{n:'Le Cercle de champignons',steps:{
+  s0:{t:"Un cercle parfait de champignons pâles qui brillent d'une lumière douce. L'air sent le miel et la pourriture.",ch:[{l:'En manger un',test:['con',16],ok:'fort',ko:'malade'},{l:'En cueillir avec soin',test:['int',15],ok:'cueille',ko:'spores'},{l:'Contourner le cercle',go:'part'}]}},
+  end:{fort:(r)=>{r.ab.dmg=(r.ab.dmg||0)+3;return "Une chaleur sauvage te monte au visage. Tes mains tremblent d'envie de frapper : +3 aux dégâts jusqu'à ta sortie de l'Abîme."},
+   malade:(r,h)=>{const x=Math.round(maxHP(h)*.35);h.hp=Math.max(1,h.hp-x);r.ab.atk=(r.ab.atk||0)-2;return `Le monde se met à tourner. Tu vomis longtemps (−${x} PV) et ta vue reste trouble : −2 à l'attaque jusqu'à ta sortie de l'Abîme.`},
+   cueille:(r,h)=>{h.pots.std+=2;return "Tu cueilles sans briser le cercle et tu en tires deux potions de soin."},
+   spores:(r)=>{r.ab.ca=(r.ab.ca||0)-2;return "Un nuage de spores t'explose au visage. Tu tousses, tu pleures, tes gestes sont lents : −2 CA jusqu'à ta sortie de l'Abîme."},
+   part:()=>"Tu fais un large détour. Les champignons semblent se tourner vers toi quand tu passes."}},
+ enfant:{n:"L'Enfant perdu",forced:1,steps:{
+  s0:{t:"Au milieu du couloir, un enfant pleure, assis par terre, le visage dans les mains. Il est exactement sur ton chemin. Ici, à cette profondeur.",ch:[{l:'Le prendre par la main',go:'mord'},{l:'Le regarder vraiment',test:['sag',17],ok:'voit',ko:'trouble'},{l:'Le bousculer pour passer',test:['for',15],ok:'passe',ko:'griffe'}]}},
+  end:{mord:(r,h)=>{const x=Math.round(maxHP(h)*.4);h.hp=Math.max(1,h.hp-x);return `Sa main est froide. Beaucoup trop froide. Il lève la tête, et il n'a pas de visage, seulement une bouche (−${x} PV). Il disparaît en riant.`},
+   voit:(r,h,L)=>{const it=lootItem(50,L+1);h.inv.push(it);return `Tu regardes l'enfant sans ciller, et l'illusion se déchire. La chose qui se cachait dessous s'enfuit en laissant tomber ${itemHtml(it)}.`},
+   trouble:(r,h)=>{const x=Math.round(maxHP(h)*.3);h.hp=Math.max(1,h.hp-x);r.ab.ca=(r.ab.ca||0)-2;return `Tu n'arrives pas à voir ce qu'il est vraiment. Il se jette sur toi (−${x} PV) et son rire te suit : −2 CA jusqu'à ta sortie de l'Abîme.`},
+   passe:()=>"Tu le bouscules sans un regard. Il ne pèse rien. Quand tu te retournes, il n'y a plus personne.",
+   griffe:(r,h)=>{const x=Math.round(maxHP(h)*.25);h.hp=Math.max(1,h.hp-x);return `Il ne bouge pas d'un pouce. Ses ongles s'enfoncent dans ta jambe quand tu passes (−${x} PV).`}}},
+ corbeaux:{n:'La Cage aux corbeaux',steps:{
+  s0:{t:"Une cage rouillée pend au plafond. Dedans, trois corbeaux aux yeux blancs. Ils parlent ensemble : « Je vole sans ailes. Je pleure sans yeux. Partout où je vais, l'obscurité me suit. Qui suis-je ? »",ask:{acc:['nuage','le nuage','un nuage','nuages'],ok:'cle',ko:'bec'},ch:[{l:'Laisser les corbeaux',go:'part'}]}},
+  end:{cle:(r,h,L)=>{h.pots.sup++;const it=lootItem(45,L+1);h.inv.push(it);return `Les corbeaux croassent de plaisir. L'un d'eux laisse tomber une clé : la cage voisine contient une potion supérieure et ${itemHtml(it)}.`},
+   bec:(r,h)=>{const x=Math.round(maxHP(h)*.25),g=Math.round(h.gold*.15);h.hp=Math.max(1,h.hp-x);h.gold-=g;return `La cage s'ouvre d'elle-même. Les corbeaux fondent sur toi, becs en avant (−${x} PV), et repartent avec ${g} pièces d'or dans leurs serres.`},
+   part:()=>"Les corbeaux te regardent partir en silence."}},
+ autel:{n:"L'Autel renversé",steps:{
+  s0:{t:"Un autel de marbre noir gît sur le flanc, brisé en deux. Une présence ancienne flotte encore dans la salle. Elle attend quelque chose.",ch:[{l:"Redresser l'autel",test:['for',17],ok:'beni',ko:'ecrase'},{l:'Prier devant lui',test:['sag',16],ok:'garde',ko:'repond'},{l:'Sortir sans bruit',go:'part'}]}},
+  end:{beni:(r,h)=>{h.hp=maxHP(h);h.mp=maxMP(h);restChg(h);return "L'autel retombe sur son socle avec un bruit sourd. Une lumière grise te traverse : PV, énergie et charges au maximum."},
+   ecrase:(r,h)=>{const x=Math.round(maxHP(h)*.35);h.hp=Math.max(1,h.hp-x);r.ab.atk=(r.ab.atk||0)-2;return `L'autel glisse et retombe sur ton bras (−${x} PV). Tu as encore mal en serrant ton arme : −2 à l'attaque jusqu'à ta sortie de l'Abîme.`},
+   garde:(r)=>{r.ab.ca=(r.ab.ca||0)+2;return "La présence t'écoute, puis se pose sur tes épaules comme un manteau : +2 CA jusqu'à ta sortie de l'Abîme."},
+   repond:(r,h)=>{const x=Math.round(maxHP(h)*.2);h.hp=Math.max(1,h.hp-x);r.ab.ca=(r.ab.ca||0)-2;return `Quelque chose répond à ta prière. Ce n'était pas le bon dieu (−${x} PV) : −2 CA jusqu'à ta sortie de l'Abîme.`},
+   part:()=>"Tu recules sans te retourner. La présence ne te suit pas."}},
  passeur:{n:'Le Passeur',steps:{
   s0:{t:'',ch:[{l:'Payer le passeur',go:'paye'},{l:'Marchander',test:['cha',20],ok:'rabais',ko:'vexe'},{l:'Passer ton chemin',go:'part'}]}},
   end:{paye:(r,h)=>psPay(r,h,1),rabais:(r,h)=>psPay(r,h,.5),
@@ -4257,56 +4305,56 @@ const ABC={
   s1:{t:"La première serrure tourne avec un claquement sec. Sous la deuxième : « Je n'ai ni voix ni bouche, pourtant je réponds à qui m'appelle. »",ask:{acc:['echo'],ok:'s2',ko:'rate'},ch:[]},
   s2:{t:"Deux serrures ouvertes. La porte frémit. Sous la dernière : « Le matin sur quatre pattes, à midi sur deux, le soir sur trois. »",ask:{acc:['homme','humain','etre humain','humanite','personne','humains','hommes'],ok:'gagne',ko:'rate'},ch:[]}},
   end:{gagne:(r,h,L)=>{const it=lootItem(40,L+2);h.inv.push(it);return `La porte s'ouvre sur une petite salle oubliée. Sur un socle : ${itemHtml(it)}.`},
-   rate:(r,h)=>{const x=Math.round(maxHP(h)*.2);h.hp=Math.max(1,h.hp-x);return `Les serrures se referment d'un coup et crachent une nuée d'aiguilles. Tu perds ${x} PV. La porte ne s'ouvrira plus.`},
+   rate:(r,h)=>{const x=Math.round(maxHP(h)*.35);h.hp=Math.max(1,h.hp-x);return `Les serrures se referment d'un coup et crachent une nuée d'aiguilles. Tu perds ${x} PV. La porte ne s'ouvrira plus.`},
    part:()=>"Tu laisses la porte à son silence."}},
  marchand:{n:'Le Marchand sans ombre',steps:{
   s0:{t:"Sous une lanterne éteinte, un marchand t'attend, assis sur une malle. Sa lanterne n'éclaire rien, et il n'a pas d'ombre. « Tout se vend, Éveillé. Même ce que tu ne vois pas. »",ch:[{l:'Lui vendre ton souffle (−30 % de tes PV actuels)',go:'souffle'},{l:"Lui offrir le tiers de ton or",go:'or'},{l:'Lui demander son nom',test:['cha',15],ok:'nom',ko:'colere'},{l:'Passer ton chemin',go:'part'}]}},
   end:{souffle:(r,h,L)=>{const x=Math.round(h.hp*.3);h.hp=Math.max(1,h.hp-x);const it=lootItem(60,L+2);h.inv.push(it);return `Il inspire longuement. Tu te sens vide, plus lourd (−${x} PV). Il pose devant toi ${itemHtml(it)}.`},
    or:(r,h,L)=>{const g=Math.floor(h.gold/3);h.gold-=g;h.pots.sup++;const it=lootItem(25,L+1);h.inv.push(it);return `Il compte tes ${g} pièces une à une, sans les toucher. En échange : une potion supérieure et ${itemHtml(it)}.`},
    nom:(r,h)=>{h.pots.sup+=2;r.ab.atk=(r.ab.atk||0)+1;return "Il sourit pour la première fois. « Personne ne me l'avait demandé depuis mille ans. » Il te glisse deux potions supérieures et un conseil qui affûte ton regard : +1 à l'attaque jusqu'à ta sortie de l'Abîme."},
-   colere:(r)=>{r.ab.atk=(r.ab.atk||0)-1;return "« Les noms ne se donnent pas. » La lanterne s'allume enfin, d'une lumière froide qui te suit : −1 à l'attaque jusqu'à ta sortie de l'Abîme."},
+   colere:(r)=>{r.ab.atk=(r.ab.atk||0)-2;return "« Les noms ne se donnent pas. » La lanterne s'allume enfin, d'une lumière froide qui te suit : −2 à l'attaque jusqu'à ta sortie de l'Abîme."},
    part:()=>"Tu passes. Quand tu te retournes, il n'y a plus personne."}},
  coffres:{n:'Les Trois Coffres',steps:{
   s0:{t:"Trois coffres sur une estrade : un d'or, un d'argent, un de plomb. Une plaque : « Un seul de nous dit vrai. Un seul de nous garde le trésor. Les autres gardent des crocs. » Coffre d'or : « Le trésor est ici. » Coffre d'argent : « Le trésor n'est pas dans le coffre d'or. » Coffre de plomb : « Le trésor n'est pas ici. »",ch:[{l:"Ouvrir le coffre d'or",go:'crocs'},{l:"Ouvrir le coffre d'argent",go:'crocs'},{l:'Ouvrir le coffre de plomb',go:'tresor'},{l:"N'en ouvrir aucun",go:'part'}]}},
   end:{tresor:(r,h,L)=>{const g=L*40+d(L,20);h.gold+=g;const it=lootItem(35,L+2);h.inv.push(it);return `Le couvercle de plomb grince. Dedans : ${g} pièces d'or et ${itemHtml(it)}.`},
-   crocs:(r,h)=>{const x=Math.round(maxHP(h)*.25);h.hp=Math.max(1,h.hp-x);return `Le coffre se hérisse de dents. Un mimique ! Il te mord jusqu'à l'os (−${x} PV) puis détale dans le noir.`},
+   crocs:(r,h)=>{const x=Math.round(maxHP(h)*.4);h.hp=Math.max(1,h.hp-x);return `Le coffre se hérisse de dents. Un mimique ! Il te mord jusqu'à l'os (−${x} PV) puis détale dans le noir.`},
    part:()=>"Tu laisses les trois coffres à leurs mensonges."}},
 
  joueur:{n:'Le Joueur de dés',steps:{
   s0:{t:"Un squelette en habit de noble est assis devant une table de pierre. Il agite trois dés d'os. « Une partie ? Si tu gagnes, je te donne ce que j'ai. Si tu perds… je prends ce que tu as. »",ch:[{l:'Jouer',test:['cha',15],ok:'gagne',ko:'perd'},{l:'Tricher',test:['dex',17],ok:'triche',ko:'pris'},{l:"Refuser poliment",go:'part'}]}},
   end:{gagne:(r,h,L)=>{const g=L*25+d(L,10);h.gold+=g;return `Les dés roulent en ta faveur. Le squelette s'incline et pousse vers toi une pile de pièces anciennes : ${g} or.`},
-   perd:(r,h)=>{const x=Math.min(h.gold,Math.round(h.gold*.05)+50);h.gold-=x;return `Les dés te trahissent. Le squelette ramasse ${x} pièces d'or avec un claquement de mâchoire satisfait.`},
+   perd:(r,h)=>{const x=Math.min(h.gold,Math.round(h.gold*.12)+100);h.gold-=x;return `Les dés te trahissent. Le squelette ramasse ${x} pièces d'or avec un claquement de mâchoire satisfait.`},
    triche:(r,h,L)=>{const it=lootItem(30,L+1);h.inv.push(it);return `Tu glisses un dé pipé. Le squelette ne voit rien, ou fait semblant. Il te tend ce qu'il gardait sous la table : ${itemHtml(it)}.`},
-   pris:(r,h)=>{const x=Math.round(maxHP(h)*.2);h.hp=Math.max(1,h.hp-x);return `Le squelette attrape ton poignet avec une force terrible. « On ne triche pas avec les morts. » Ses doigts te glacent jusqu'à l'os : −${x} PV.`},
+   pris:(r,h)=>{const x=Math.round(maxHP(h)*.35);h.hp=Math.max(1,h.hp-x);return `Le squelette attrape ton poignet avec une force terrible. « On ne triche pas avec les morts. » Ses doigts te glacent jusqu'à l'os : −${x} PV.`},
    part:()=>"« Dommage. L'éternité est longue, ici. »"}},
  arbre:{n:"L'Arbre de verre",steps:{
   s0:{t:"Au milieu de la salle pousse un arbre entièrement fait de verre. Ses fruits brillent de toutes les couleurs. Une pancarte, de la main d'un ancien Éveillé : « Un seul. »",ch:[{l:'Cueillir le fruit rouge',go:'rouge'},{l:'Cueillir le fruit bleu',go:'bleu'},{l:'Cueillir le fruit noir',go:'noir'},{l:"Ne rien toucher",go:'part'}]}},
   end:{rouge:(r,h)=>{r.ab.dmg=(r.ab.dmg||0)+2;return "Le fruit fond dans ta bouche comme une braise : +2 dégâts jusqu'à ta sortie de l'Abîme."},
    bleu:(r,h)=>{h.mp=maxMP(h);r.ab.ca=(r.ab.ca||0)+1;return "Une fraîcheur te traverse : énergie au maximum et +1 CA jusqu'à ta sortie de l'Abîme."},
-   noir:(r,h,L)=>{if(R(2)){const o=reward({xp:Math.round(xpNext(h.lvl)*.12)});return `Le fruit noir a le goût de la mémoire de quelqu'un d'autre. ${o.join(', ')}.`}const x=Math.round(maxHP(h)*.25);h.hp=Math.max(1,h.hp-x);return `Le fruit noir est amer. Très amer. −${x} PV.`},
+   noir:(r,h,L)=>{if(R(2)){const o=reward({xp:Math.round(xpNext(h.lvl)*.12)});return `Le fruit noir a le goût de la mémoire de quelqu'un d'autre. ${o.join(', ')}.`}const x=Math.round(maxHP(h)*.4);h.hp=Math.max(1,h.hp-x);return `Le fruit noir est amer. Très amer. −${x} PV.`},
    part:()=>"Tu laisses l'arbre à sa solitude. Une branche tinte doucement derrière toi."}},
  soldat:{n:'Le Soldat qui attend',steps:{
   s0:{t:"Un spectre en armure de la vieille Guilde monte la garde devant un mur nu. « Halte. Le mot de passe. » Il attend depuis des siècles.",ch:[{l:"Inventer un mot de passe",test:['cha',16],ok:'passe',ko:'combat'},{l:"Lui dire que la guerre est finie",test:['sag',15],ok:'paix',ko:'combat'},{l:"Le saluer et repartir",go:'part'}]}},
   end:{passe:(r,h,L)=>{const it=lootItem(25,L+1);h.inv.push(it);return `Le spectre s'écarte. Le mur n'était qu'une illusion : derrière, un vieux râtelier. Tu y trouves ${itemHtml(it)}.`},
    paix:(r,h)=>{const o=reward({xp:Math.round(xpNext(h.lvl)*.1)});r.weak=(r.weak||0)+1;return `Le spectre baisse sa lance. « Finie… » Il s'efface en souriant, et te murmure le point faible du prochain gardien (−1 CA). ${o.join(', ')}.`},
-   combat:(r,h)=>{const x=Math.round(maxHP(h)*.18);h.hp=Math.max(1,h.hp-x);return `« Mauvaise réponse. » Sa lance te traverse avant de disparaître avec lui : −${x} PV.`},
+   combat:(r,h)=>{const x=Math.round(maxHP(h)*.3);h.hp=Math.max(1,h.hp-x);return `« Mauvaise réponse. » Sa lance te traverse avant de disparaître avec lui : −${x} PV.`},
    part:()=>"Il te rend ton salut, raide comme au premier jour."}},
  lettres:{n:'Le Mur aux lettres',steps:{
   s0:{t:"Des lettres de pierre sont incrustées dans le mur, dans le désordre : N, G, R, O, A, D. Au-dessus, gravé : « Rends-moi mon nom, et je te rendrai ton chemin. »",ask:{acc:['dragon'],ok:'gagne',ko:'rate'},ch:[{l:"Laisser le mur",go:'part'}]}},
   end:{gagne:(r,h,L)=>{h.hp=Math.min(maxHP(h),h.hp+Math.round(maxHP(h)*.5));const g=L*15;h.gold+=g;return `Les lettres glissent d'elles-mêmes à leur place. Un passage s'ouvre sur une source tiède : +50 % de tes PV, et ${g} pièces d'or au fond de l'eau.`},
-   rate:(r,h)=>{r.ab.atk=(r.ab.atk||0)-1;return "Les lettres se figent. Une voix soupire dans ta tête et ne te lâche plus : −1 à l'attaque jusqu'à ta sortie de l'Abîme."},
+   rate:(r,h)=>{r.ab.atk=(r.ab.atk||0)-2;return "Les lettres se figent. Une voix soupire dans ta tête et ne te lâche plus : −2 à l'attaque jusqu'à ta sortie de l'Abîme."},
    part:()=>"Tu laisses le mur à son désordre."}},
  horloge:{n:"L'Horloge figée",steps:{
   s0:{t:"Une horloge immense, arrêtée. Sur son cadran, des chiffres gravés : 3, 6, 12, 24… La dernière case est vide, et l'aiguille attend.",ask:{acc:['48','quarante huit','quarantehuit'],ok:'s1',ko:'rate'},ch:[{l:"Laisser l'horloge",go:'part'}]},
   s1:{t:"L'aiguille avance d'un cran. Un second cadran s'allume : 1, 1, 2, 3, 5, 8…",ask:{acc:['13','treize'],ok:'gagne',ko:'rate'},ch:[]}},
   end:{gagne:(r,h)=>{h.hp=maxHP(h);h.mp=maxMP(h);restChg(h);const o=reward({xp:Math.round(xpNext(h.lvl)*.08)});return `Le balancier repart. Le temps coule à rebours autour de toi : PV, énergie et charges au maximum. ${o.join(', ')}.`},
-   rate:(r)=>{r.ab.ca=(r.ab.ca||0)-1;return "Les aiguilles s'emballent. Pendant un instant, tu vieillis de dix ans. Tes articulations protestent : −1 CA jusqu'à ta sortie de l'Abîme."},part:()=>"Tu laisses l'horloge à son silence."}},
+   rate:(r)=>{r.ab.ca=(r.ab.ca||0)-2;return "Les aiguilles s'emballent. Pendant un instant, tu vieillis de dix ans. Tes articulations protestent : −2 CA jusqu'à ta sortie de l'Abîme."},part:()=>"Tu laisses l'horloge à son silence."}},
  miroir:{n:'Le Miroir qui ment',steps:{
   s0:{t:"Un grand miroir au cadre noirci. Ton reflet ne bouge pas en même temps que toi. Il sourit, alors que tu ne souris pas.",ch:[{l:'Briser le miroir',test:['for',16],ok:'brise',ko:'coupe'},{l:'Parler au reflet',test:['sag',15],ok:'secret',ko:'vole'},{l:'Détourner le regard',go:'part'}]}},
   end:{brise:(r,h,L)=>{const it=lootItem(30,L+1);h.inv.push(it);return `Le verre éclate. Derrière, une niche cachée : ${itemHtml(it)}.`},
-   coupe:(r,h)=>{const x=Math.round(maxHP(h)*.15);h.hp=Math.max(1,h.hp-x);return `Le verre résiste, puis se fend d'un coup et t'entaille les mains (−${x} PV). Ton reflet, lui, n'a rien.`},
+   coupe:(r,h)=>{const x=Math.round(maxHP(h)*.3);h.hp=Math.max(1,h.hp-x);return `Le verre résiste, puis se fend d'un coup et t'entaille les mains (−${x} PV). Ton reflet, lui, n'a rien.`},
    secret:(r)=>{r.ab.dmg=(r.ab.dmg||0)+2;return "Ton reflet se penche et murmure où frapper, comme s'il t'avait déjà vu mourir. +2 aux dégâts jusqu'à ta sortie de l'Abîme."},
-   vole:(r,h)=>{const g=Math.round(h.gold*.1);h.gold-=g;return `Ton reflet tend la main à travers le verre et te prend ${g} pièces d'or. Le miroir redevient un miroir.`},
+   vole:(r,h)=>{const g=Math.round(h.gold*.2);h.gold-=g;return `Ton reflet tend la main à travers le verre et te prend ${g} pièces d'or. Le miroir redevient un miroir.`},
    part:()=>"Tu détournes les yeux. Dans ton dos, quelqu'un rit doucement."}},
  balance:{n:"La Balance d'Aurvandel",steps:{
   s0:{t:"Une balance de pierre, haute comme deux hommes. Ses plateaux sont vides. Une voix ancienne : « Donne, et il te sera rendu… parfois. »",ch:[{l:"Poser le quart de ton or",go:'por'},{l:'Poser le meilleur objet de ton sac',go:'pobj'},{l:'Poser ton sang (−30 % de tes PV actuels)',go:'psang'},{l:'Ne rien poser',go:'part'}]}},
@@ -4321,27 +4369,27 @@ const ABC={
   n:{t:"Le mélange devient d'un noir d'encre. Rien ne s'en échappe, pas même la lumière. Une deuxième fiole ?",ch:[{l:'La rouge',go:'force'},{l:'La verte',go:'poison'},{l:'Les deux autres',go:'boum'}]}},
   end:{vie:(r,h)=>{h.hp=maxHP(h);h.pots.std+=2;return "Le breuvage a le goût de la soupe de ta mère. PV au maximum, et tu remplis deux fioles : +2 potions de soins."},
    force:(r)=>{r.ab.dmg=(r.ab.dmg||0)+2;return "Tu bois. Tes muscles brûlent, puis se tendent comme des cordes d'arc : +2 aux dégâts jusqu'à ta sortie de l'Abîme."},
-   poison:(r,h)=>{const x=Math.round(maxHP(h)*.2);h.hp=Math.max(1,h.hp-x);return `Le mélange te retourne l'estomac (−${x} PV). La note avait raison sur un point, au moins.`},
-   boum:(r,h)=>{const x=Math.round(maxHP(h)*.3);h.hp=Math.max(1,h.hp-x);return `« Jamais trois. » Le chaudron t'explose au visage (−${x} PV).`},
+   poison:(r,h)=>{const x=Math.round(maxHP(h)*.3);h.hp=Math.max(1,h.hp-x);return `Le mélange te retourne l'estomac (−${x} PV). La note avait raison sur un point, au moins.`},
+   boum:(r,h)=>{const x=Math.round(maxHP(h)*.45);h.hp=Math.max(1,h.hp-x);return `« Jamais trois. » Le chaudron t'explose au visage (−${x} PV).`},
    part:()=>"Tu laisses le chaudron bouillonner pour personne."}},
  bibli:{n:'La Bibliothèque engloutie',steps:{
   s0:{t:"Des rayonnages à moitié sous l'eau noire. Trois livres flottent encore, secs, comme si l'eau n'osait pas les toucher.",ch:[{l:'Le grimoire relié de cuir rouge',test:['int',15],ok:'feu',ko:'brule'},{l:'Le livre aux pages noires',test:['sag',15],ok:'secret',ko:'folie'},{l:'Le petit carnet de voyage',go:'carnet'},{l:'Ne rien lire',go:'part'}]}},
   end:{feu:(r)=>{r.ab.atk=(r.ab.atk||0)+1;r.ab.dmg=(r.ab.dmg||0)+1;return "Les formules s'impriment dans ta mémoire. +1 à l'attaque et aux dégâts jusqu'à ta sortie de l'Abîme."},
-   brule:(r,h)=>{const x=Math.round(maxHP(h)*.15);h.hp=Math.max(1,h.hp-x);return `Les lettres prennent feu sous tes yeux (−${x} PV). Le grimoire n'aimait pas être lu.`},
+   brule:(r,h)=>{const x=Math.round(maxHP(h)*.3);h.hp=Math.max(1,h.hp-x);return `Les lettres prennent feu sous tes yeux (−${x} PV). Le grimoire n'aimait pas être lu.`},
    secret:(r)=>{r.weak=(r.weak||0)+3;return "Les pages noires décrivent le prochain gardien, et la façon dont il mourra. Il aura −3 CA contre toi."},
-   folie:(r)=>{r.ab.ca=(r.ab.ca||0)-1;return "Les pages noires te regardent lire. Tu n'arrives plus à fermer les yeux : −1 CA jusqu'à ta sortie de l'Abîme."},
+   folie:(r)=>{r.ab.ca=(r.ab.ca||0)-2;return "Les pages noires te regardent lire. Tu n'arrives plus à fermer les yeux : −2 CA jusqu'à ta sortie de l'Abîme."},
    carnet:(r,h,L)=>{const g=L*15+d(L,10);h.gold+=g;const o=reward({xp:Math.round(xpNext(h.lvl)*.05)});return `Le carnet d'un Éveillé disparu. Entre deux pages, une carte et ${g} pièces d'or. ${o.join(', ')}.`},
    part:()=>"Tu laisses les livres à l'eau."}},
  pacte:{n:'Le Pacte de cendre',steps:{
   s0:{t:"Une silhouette cornue est assise sur un trône de cendre. « Je peux te rendre fort, Éveillé. Le prix ? Presque rien. Ton sang, et ce que tu portes dans ton sac. »",ch:[{l:'Accepter (−40 % de tes PV actuels et toutes tes potions)',go:'accepte'},{l:'Négocier',test:['cha',16],ok:'nego',ko:'colere'},{l:'Refuser',go:'part'}]}},
   end:{accepte:(r,h)=>{const x=Math.round(h.hp*.4);h.hp=Math.max(1,h.hp-x);h.pots={min:0,std:0,sup:0};r.ab.atk=(r.ab.atk||0)+2;r.ab.dmg=(r.ab.dmg||0)+3;return `La cendre te monte jusqu'aux coudes (−${x} PV, potions perdues). Quand elle retombe, tes bras sont plus lourds et plus sûrs : +2 à l'attaque et +3 aux dégâts jusqu'à ta sortie de l'Abîme.`},
    nego:(r,h)=>{const x=Math.round(h.hp*.15);h.hp=Math.max(1,h.hp-x);r.ab.atk=(r.ab.atk||0)+2;return `Il rit longtemps. « Tu me plais. » Une goutte de sang suffira (−${x} PV) : +2 à l'attaque jusqu'à ta sortie de l'Abîme.`},
-   colere:(r)=>{r.ab.ca=(r.ab.ca||0)-1;r.ab.atk=(r.ab.atk||0)-1;return "« On ne marchande pas avec moi. » La cendre te colle à la peau : −1 CA et −1 à l'attaque jusqu'à ta sortie de l'Abîme."},
+   colere:(r)=>{r.ab.ca=(r.ab.ca||0)-2;r.ab.atk=(r.ab.atk||0)-2;return "« On ne marchande pas avec moi. » La cendre te colle à la peau : −2 CA et −2 à l'attaque jusqu'à ta sortie de l'Abîme."},
    part:()=>"Tu tournes le dos au trône. La silhouette ne te retient pas. Elle a tout son temps."}},
  puits:{n:'Le Puits des murmures',steps:{
   s0:{t:"Un puits sans fond s'ouvre au milieu de la salle. Des voix montent des profondeurs, trop nombreuses pour être comprises.",ch:[{l:'Te pencher et écouter',test:['sag',14],ok:'entend',ko:'folie'},{l:"Y jeter une pièce d'or",go:'piece'},{l:"T'éloigner",go:'part'}]}},
   end:{entend:(r)=>{r.weak=(r.weak||0)+2;return "Une voix se détache : elle te dit où le prochain gardien a été blessé jadis. Il aura −2 CA contre toi."},
-   folie:(r)=>{r.ab.ca=(r.ab.ca||0)-1;return "Les voix s'accrochent à toi et ne te lâchent plus. Tu sursautes à chaque ombre : −1 CA jusqu'à ta sortie de l'Abîme."},
+   folie:(r)=>{r.ab.ca=(r.ab.ca||0)-2;return "Les voix s'accrochent à toi et ne te lâchent plus. Tu sursautes à chaque ombre : −2 CA jusqu'à ta sortie de l'Abîme."},
    piece:(r,h)=>{if(h.gold<1)return "Tu n'as pas une seule pièce à offrir.";h.gold--;if(R(2)){h.pots.std++;return "La pièce tombe longtemps. Puis quelque chose remonte : une potion de soins, encore tiède."}return "La pièce tombe. Rien ne remonte. Les voix rient un peu plus fort."},
    part:()=>"Tu t'éloignes. Les murmures te suivent jusqu'à l'escalier."}}};
 /* --- barrières de l'Abîme : épreuves fixes aux étages 13, 23, 33… ; 2 réussites sur 3, sinon retour à la surface --- */
@@ -4403,7 +4451,7 @@ const psPrice=f=>f*200;
 function psPay(r,h,k){const p=Math.round(psPrice(r.f)*k);if(h.gold<p)return `Tu fouilles ta bourse : il te manque ${(p-h.gold).toLocaleString('fr-CA')} pièces d'or. Le passeur hausse les épaules et retourne à son feu.`;h.gold-=p;h.abyss.rl=r.f;hist(`Relais du passeur marqué à l'étage ${r.f} (${p} or)`);return `Tu paies ${p.toLocaleString('fr-CA')} pièces d'or${k<1?', moitié prix':''}. Le passeur grave un signe sur la pierre et plante son bâton au milieu. « Si l'Abîme te recrache, reviens ici. Une fois. Pas deux. »<br><span class="cx">[ CODEX ]</span> Relais marqué à l'étage ${r.f}. Si tu tombes ou remontes plus bas dans cette tranche, tu pourras reprendre ta descente d'ici, une seule fois.`}
 function abcShuffle(k){const c=ABC[k];if(k==='passeur'){const f=S.run.f,p=psPrice(f);c.steps.s0.t=`Un vieil homme est assis près d'un petit feu bleu, un long bâton planté à côté de lui. « L'Abîme reprend ce qu'on lui prend, étranger. Pour ${p.toLocaleString('fr-CA')} pièces d'or, je marque ce lieu pour toi. S'il te recrache, tu reviendras ici. »`;c.steps.s0.ch[1].test[1]=12+Math.floor(f/5)}if(k==='porte'){const P=[...RIDDLES].sort(()=>Math.random()-.5).slice(0,3),pre=["Une porte de bronze barre le couloir. Trois serrures, trois inscriptions. Sous la première, gravée d'une main patiente : ","La première serrure tourne avec un claquement sec. Sous la deuxième : ","Deux serrures ouvertes. La porte frémit. Sous la dernière : "];['s0','s1','s2'].forEach((sk,i)=>{c.steps[sk].t=pre[i]+"« "+P[i][0]+" »";c.steps[sk].ask.acc=P[i][1]})}
  if(k==='horloge'){const P=[...SEQS].sort(()=>Math.random()-.5).slice(0,2);c.steps.s0.t="Une horloge immense, arrêtée. Sur son cadran, des chiffres gravés : "+P[0][0]+" La dernière case est vide, et l'aiguille attend.";c.steps.s0.ask.acc=P[0][1];c.steps.s1.t="L'aiguille avance d'un cran. Un second cadran s'allume : "+P[1][0];c.steps.s1.ask.acc=P[1][1]}}
-function abcPick(r){r.seenC=r.seenC||[];const h=S.hero;h.abcLast=h.abcLast||[];let ks=Object.keys(ABC).filter(k=>!r.seenC.includes(k)&&(k!=='passeur'||(r.f>=30&&r.f%10!==0&&!((h.abyss&&h.abyss.rl)>=r.f))));if(!ks.length)return null;const fresh=ks.filter(k=>!h.abcLast.includes(k));if(fresh.length)ks=fresh;const k=pick(ks);r.seenC.push(k);h.abcLast=[k,...h.abcLast.filter(x=>x!==k)].slice(0,8);abcShuffle(k);return k}
+function abcPick(r){r.seenC=r.seenC||[];const h=S.hero;h.abcLast=h.abcLast||[];let ks=Object.keys(ABC).filter(k=>!r.seenC.includes(k)&&(k!=='passeur'||(r.f>=30&&r.f%10!==0&&!((h.abyss&&h.abyss.rl)>=r.f))));if(ks.some(k=>!ABC[k].forced)&&R(100)>=30)ks=ks.filter(k=>!ABC[k].forced);if(!ks.length)return null;const fresh=ks.filter(k=>!h.abcLast.includes(k));if(fresh.length)ks=fresh;const k=pick(ks);r.seenC.push(k);h.abcLast=[k,...h.abcLast.filter(x=>x!==k)].slice(0,8);abcShuffle(k);return k}
 function abcDo(v){const r=S.run,h=S.hero;if(!r||!r.acur)return;const c=ABC[r.acur.id],st=c.steps[r.acur.step],ch=st.ch[+v];if(!ch)return;r.ab=r.ab||{};
  let nx=ch.go,pre='';if(ch.test){const[k,dc]=ch.test,x=d(1,20),hv=stealthPen(h,k,ch.l),tot=x+mod(eff(h)[k])+hv;nx=tot>=dc?ch.ok:ch.ko;pre=`(${STN[k]} ${x} ${sg(mod(eff(h)[k]))}${hv?` −5 armure lourde`:''} = ${tot} contre DD ${dc}) `}
  hist(`Curio de l'Abîme « ${c.n} » : ${ch.l} ${pre}→ ${nx}`);
