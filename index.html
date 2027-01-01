@@ -1079,6 +1079,9 @@ button.sm{padding:4px 10px;font-size:13px}
 .exbtn,.gpquit{border:2px solid #b8913f!important;background:linear-gradient(180deg,#3a2c18,#1e160c)!important;color:#f3e3bb!important;font-family:'Cinzel',serif;font-weight:700;padding:8px 18px!important;box-shadow:inset 0 0 0 1px #000,0 3px 6px #0008}
 .gpquit{background:linear-gradient(180deg,#7a2418,#45120c)!important}
 @media (max-width:700px){.exc{grid-template-columns:48px 1fr}.exsc{grid-column:2;height:150px}.exbd{grid-column:1/-1}.expen{grid-row:1}.expen span{left:5px;right:5px;height:90px;padding-top:16px}.expen span svg,.expen span img{width:30px;height:30px}.exsc::after{background:linear-gradient(180deg,#0000 55%,#17120c 100%)}}
+
+.wbloot{margin-bottom:14px;padding:14px 16px;border:2px solid #b8913f;border-radius:6px;background:#1a140d;color:#f3e8cf;box-shadow:inset 0 0 0 1px #000,0 4px 12px #0008}
+.wbloot .wblt{color:#f0d9a0;font-size:1.1rem}.wbloot>span{color:#d8c9a6}.wbloot ul{margin:8px 0 0;padding-left:20px}.wbloot li{margin:4px 0;color:#f3e8cf}.wbloot li b{color:#f0d9a0}.wbloot .dim,.wbloot .small{color:#d8c9a6!important;opacity:1}.wbloot .dim b{color:#f0d9a0}.wbloot .tag{color:#f3e8cf;border-color:#b8913f;background:#0005}.wbloot .r1{color:#8fd47a}.wbloot .r2{color:#7ab8ff}.wbloot .r3{color:#d9a0ff}.wbloot .r4 b,.wbloot .r4{color:#ffab4a}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -2394,7 +2397,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2026-12-31 09h20';
+const GAME_VERSION='2027-01-01 08h45';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -4554,7 +4557,7 @@ const H={
   const iv=setInterval(async()=>{if(pend){clearInterval(iv);WBS.msg=await pend;if(view==='donjons')render()}},400)},
  wbclaim:v=>{const h=S.hero,w=+v;h.wb=h.wb||{};if(h.wb['c'+w])return;const b=w===weekId()?WBS.cur:WBS.prev,me=(b||[]).find(x=>x.user_id===AU.uid);if(!me)return;const tot=wbTot(b),share=tot?me.dmg/tot:0,beaten=tot>=wbHp(w===weekId()?WBS.lv:WBS.plv);h.wb['c'+w]=1;
   const out=reward(wbReward(share,beaten),`Brèche du Monde : ${wbTitan(w).n}`);if(beaten&&b[0]&&b[0].user_id===AU.uid){h.titles=h.titles||[];if(!h.titles.includes('Fléau des titans')){h.titles.push('Fléau des titans');out.push('<b>Titre obtenu : Fléau des titans</b>')}}
-  save();render();$('#main').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:14px"><b>Butin de la Brèche du Monde</b> (${pct(share,1)} des dégâts${beaten?'':', titan retiré avant sa chute : demi-butin'})<ul>${out.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`)},
+  save();render();$('#main').insertAdjacentHTML('afterbegin',`<div class="wbloot" id="wbloot"><b class="wblt">Butin de la Brèche du Monde</b> <span>(${pct(share,1)} des dégâts${beaten?'':', titan retiré avant sa chute : demi-butin'})</span><ul>${out.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`);setTimeout(()=>{const e=$('#wbloot');if(e)window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+window.scrollY-12),behavior:'smooth'})},30)},
  isel:v=>{tipHide();if(matchMedia('(hover:hover)').matches){const h=S.hero,[k,x]=v.split(/:(.*)/s);if(k==='inv'){const it=h.inv.find(i=>String(i.id)===x);if(it){invSel=null;return H.equip(x)}}if(k==='eq'&&h.eq[x]){invSel=null;return H.unequip(x)}if(k==='pot'&&h.pots[x]&&h.hp<maxHP(h)){return H.drink(x)}}invSel=invSel===v?null:v;const y=window.scrollY;render();window.scrollTo(0,y);const d=$('.pddet');if(invSel&&d&&innerWidth<820){const r=d.getBoundingClientRect();if(r.top>innerHeight-120)d.scrollIntoView({behavior:'smooth',block:'center'})}},
  sksel:v=>{skSel=v;const y=window.scrollY;render();window.scrollTo(0,y)},sktab:v=>{skTab=+v;const y=window.scrollY;render();window.scrollTo(0,y)},
  sklearn:v=>{const h=S.hero;if(!hasSK(h)||!skCan(h,v))return;const mh=maxHP(h),m0=maxMP(h);h.sk=h.sk||{};h.sk[v]=skR(h,v)+1;h.mp+=Math.max(0,maxMP(h)-m0);hist(`Compétence : ${SKT[h.cls].sk[v].n} rang ${h.sk[v]}`);save();const y=window.scrollY;render();window.scrollTo(0,y)},
