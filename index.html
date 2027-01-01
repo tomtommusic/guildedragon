@@ -2405,7 +2405,7 @@ function makeClassItem(cls,L){const c=CLI[cls];if(!c)return null;let it=null;for
 const lootItem=(boost,L)=>{const h=S.hero,LL=L||h.lvl;if(LL>=15&&R(1000)<(boost?12:3))return makeClassItem(pick(Object.keys(CLI)),LL);return uqRoll(boost,LL)||makeItem(pick(['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau']),L||h.lvl,lootRar(boost),pick(Object.keys(CL)))};
 
 /* --- combat --- */
-const GAME_VERSION='2027-01-01 14h45';
+const GAME_VERSION='2027-01-01 14h55';
 const strip=t=>String(t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function hist(t){if(!S)return;S.hist=S.hist||[];{const x=strip(t),ts=Date.now();for(let k=0;k<x.length&&k<16000;k+=4000)S.hist.push({ts,t:(k?'(suite) ':'')+x.slice(k,k+4000)})}if(S.hist.length>150)S.hist.splice(0,S.hist.length-150)}
 /* --- mise à jour automatique : vérifie la version en ligne et recharge hors combat --- */
@@ -4231,9 +4231,10 @@ V.arene=()=>{
  <div class="arhd sm"><h2><i class="arlf">${ARI.lf}</i>Les gladiateurs<i class="arlf r">${ARI.lf}</i></h2>${arDiv}<p>Des combattants de métier payés par la ville. Ils changent quand tu gagnes un niveau. Les guérisseurs de l'arène te remettent sur pied après chaque duel : on n'y perd que son honneur.</p></div>
  ${opp.map(n=>arCard({name:n.name,tag:'PNJ',por:PIMG.has('p_'+n.cls)?'por/p_'+n.cls+'.jpg':heroPor(n),rc:`${RACES[n.race].n} ${CL[n.cls].n.toLowerCase()}`,lvl:n.lvl,hon:null,btn:arBtn('duel',n.name,'Défier')})).join('')}</div>`;
 };
+const potP=(h,p)=>Math.round(p*(gRepAmi(h,'veilleurs')?.9:1));
 V.marche=()=>{
  const h=S.hero;if(!S.shop||S.shop.lvl!==h.lvl||S.shop.v!==3)S.shop={lvl:h.lvl,v:3,items:['arme','armure','bouclier','tete','mains','pieds','cape','amulette','anneau'].map(k=>makeItem(k,h.lvl,R(3),h.cls))};
- const potP=(h,p)=>Math.round(p*(gRepAmi(h,'veilleurs')?.9:1)),P=[['min','Potion mineure','2d4+2 PV',potP(h,45)],['std','Potion de soins','4d4+4 PV',potP(h,150)],['sup','Potion supérieure','8d4+8 PV',potP(h,450)]];
+ const P=[['min','Potion mineure','2d4+2 PV',potP(h,45)],['std','Potion de soins','4d4+4 PV',potP(h,150)],['sup','Potion supérieure','8d4+8 PV',potP(h,450)]];
  return `<div class="stonepg"><h2>Le marché de Brumefosse</h2><p class="dim">L'étal se renouvelle à chaque niveau que tu gagnes. Tu as <b>${h.gold}</b> pièces d'or.</p>
  <h3>Potions</h3><div class="grid">${P.map(([k,n,e,p])=>`<div class="card"><b>${n}</b> <span class="dim small">${e}</span><div class="small">Tu en as ${h.pots[k]}</div><button data-a="bpot" data-v="${k}" ${h.gold<p?'disabled':''}>Acheter · ${p} or</button></div>`).join('')}</div>
  <h3 style="margin-top:18px">Étal du forgeron</h3><div class="vgrid">${S.shop.items.map(i=>shopCard(h,i,mkP(h,i),'buy','Acheter',1)).join('')}</div>
@@ -4323,7 +4324,7 @@ function mnavHtml(){
 }
 let rT=0;
 /* garde contre le double clic : un bouton apparu il y a moins d'une seconde ignore les clics */
-const FREEA=new Set(['nav','mnav','isel','ifr','ifs','ifo','ifx','edfmt','sidetog','mus','mmore','tgt','sktab','sksel','board','thread','potnav','pdef']);
+const FREEA=new Set(['nav','mnav','isel','ifr','ifs','ifo','ifx','edfmt','sidetog','mus','mmore','tgt','sktab','sksel','board','thread','potnav','pdef','bpot']);
 function render(){
  const _y=window.scrollY,_k=view+'|'+(view==='quete'&&S.q?S.q.id+':'+S.q.node:''),_same=render._v===_k;if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))document.activeElement.blur();
  if(!S.hero&&view!=='creation'&&view!=='intro'&&view!=='connexion')view=S.seen?'accueil':'intro';
